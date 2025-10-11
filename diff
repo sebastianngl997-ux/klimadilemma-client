@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Klimadilemma – ohne Firebase</title>
+<style>
+  body{font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;background:#0b1220;color:#e9eef7}
+  header{padding:16px 20px;background:#0f1a30;border-bottom:1px solid #223;position:sticky;top:0}
+  main{max-width:900px;margin:24px auto;padding:0 16px}
+  .card{background:#111b2e;border:1px solid #223;border-radius:12px;padding:16px;margin:12px 0}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .grid{display:grid;gap:12px}
+  .two{grid-template-columns:1fr 1fr}
+  input,button,select{padding:10px;border-radius:10px;border:1px solid #344;background:#0f1a30;color:#e9eef7}
+  button.primary{background:#2b7cff;border-color:#3a6fff;cursor:pointer}
+  .hidden{display:none}
+  .tag{display:inline-block;padding:2px 8px;border:1px solid #345;border-radius:999px;margin-right:6px}
+  .good{color:#8ee08e}.bad{color:#ff7a7a}.muted{opacity:.8}
+</style>
+<header><strong>Klimadilemma – Socket.IO</strong></header>
+<main>
+  <section class="card" id="auth">
+    <h2>Beitreten oder Raum erstellen</h2>
+    <div class="row">
+      <input id="name" placeholder="Dein Name" />
+      <button id="go" class="primary">Weiter</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="lobby">
+    <div class="grid two">
+      <div>
+        <h3>Raum erstellen (Lehrkraft)</h3>
+        <label>Runden:
+          <select id="rounds">
+            <option>8</option><option selected>10</option><option>12</option><option>15</option>
+          </select>
+        </label>
+        <div><button id="create" class="primary">Erstellen</button></div>
+      </div>
+      <div>
+        <h3>Beitreten</h3>
+        <div class="row">
+          <input id="code" placeholder="Raumcode (z.B. 7KQ2)"/>
+          <button id="join" class="primary">Beitreten</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card hidden" id="room">
+    <div class="row">
+      <div style="flex:1">
+        <h2>Raum <span id="roomcode" class="tag"></span></h2>
+        <div>Leitung: <span id="host" class="tag"></span></div>
+        <div>Spieler:innen: <span id="players"></span></div>
+      </div>
+      <div id="hostCtl" class="hidden">
+        <button id="start" class="primary">Spiel starten</button>
+        <button id="reset">Zurücksetzen</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card hidden" id="game">
+    <h2>Runde <span id="rnow">1</span> / <span id="rmax">10</span></h2>
+    <div>Temperatur: <strong><span id="temp">0.00</span> °C</strong> <span id="tstatus" class="tag"></span></div>
+    <p class="muted">Ziel: ≤ 1,5 °C am Ende.</p>
+    <div class="row">
+      <button id="voteInvest" class="primary">Investieren (−100)</button>
+      <button id="voteNot">Nicht investieren (+120)</button>
+    </div>
+    <div id="last">Letzte Runde – Invest: <span id="linv">0</span>, Nicht: <span id="lnot">0</span></div>
+  </section>
+
+  <section class="card hidden" id="result">
+    <h2>Ergebnis</h2>
+    <p>End-Temperatur: <strong><span id="tend">0.00</span> °C</strong></p>
+    <div id="msg"></div>
+    <h3>Kontostände</h3>
+    <div id="scores"></div>
+    <div id="againWrap" class="hidden" style="margin-top:8px">
+      <button id="again" class="primary">Nochmal spielen</button>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script>
+const WS_URL = "https://DEIN-SERVER.onrender.com"; // diese URL ändern wir später
+const socket = io(WS_URL, { transports:["websocket"] });
+
+let ME = { name:null, code:null, isHost:false };
+const $ = s=>document.querySelector(s);
+const show=(id,on)=>$(id).classList.toggle("hidden",!on);
+
+$("#go").onclick = ()=>{
+  const name = $("#name").value.trim() || "Gast";
+  ME.name = name;
+  show("#auth",false); show("#lobby",true);
+};
+$("#create").onclick = ()=>{
+  const rounds = parseInt($("#rounds").value,10)||10;
+  socket.emit("create_room", { name: ME.name, settings:{ ROUNDS: rounds } }, (res)=>{
+    if(!res.ok) return alert("Fehler beim Erstellen.");
+    ME.code = res.code; ME.isHost = true;
+    $("#roomcode").textContent = res.code;
+    show("#lobby",false); show("#room",true);
+    $("#hostCtl").classList.toggle("hidden", !ME.isHost);
+  });
+};
+$("#join").onclick = ()=>{
+  const code = $("#code").value.trim().toUpperCase();
+  socket.emit("join_room", { name: ME.name, code }, (res)=>{
+    if(!res.ok){ alert("Raum nicht gefunden oder läuft schon."); return; }
+    ME.code = code; ME.isHost = false;
+    $("#roomcode").textContent = code;
+    show("#lobby",false); show("#room",true);
+    $("#hostCtl").classList.add("hidden");
+  });
+};
+$("#start").onclick = ()=> socket.emit("start_game");
+$("#reset").onclick = ()=> socket.emit("reset_to_lobby");
+$("#voteInvest").onclick = ()=> socket.emit("vote",{choice:"invest"});
+$("#voteNot").onclick     = ()=> socket.emit("vote",{choice:"not"});
+$("#again").onclick = ()=> socket.emit("play_again");
+
+socket.on("state", (s)=>{
+  if(s.state==="lobby"){ show("#room",true); show("#game",false); show("#result",false); }
+  if(s.state==="playing"){ show("#room",false); show("#game",true); show("#result",false); }
+  if(s.state==="done"){ show("#room",false); show("#game",false); show("#result",true); }
+  $("#host").textContent = s.hostName||"—";
+  $("#players").innerHTML = (s.players||[]).map(p=>`<span class="tag">${p.name} (${p.money}€)</span>`).join(" ");
+  $("#rnow").textContent = s.round||0;
+  $("#rmax").textContent = s.settings?.ROUNDS||10;
+  $("#temp").textContent = (s.temp||0).toFixed(2);
+  $("#tstatus").textContent = (s.temp||0)<=1.5?"im Ziel":"über Ziel";
+  $("#tstatus").className="tag "+((s.temp||0)<=1.5?"good":"bad");
+  $("#linv").textContent = s.last?.invest||0;
+  $("#lnot").textContent = s.last?.not||0;
+  $("#tend").textContent = (s.temp||0).toFixed(2);
+  const lose=(s.temp||0)>1.5;
+  $("#msg").textContent=lose?"Über 1,5 °C – alle verlieren.":"Ziel erreicht!";
+  $("#scores").innerHTML=(s.players||[]).sort((a,b)=>b.money-a.money).map(p=>`• ${p.name}: ${p.money} €`).join("<br/>");
+  $("#againWrap").classList.toggle("hidden",s.state!=="done");
+});
+</script>
+</html>

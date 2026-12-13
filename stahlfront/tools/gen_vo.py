@@ -33,7 +33,8 @@ def main():
         out = os.path.join(VO, l['id'] + '.mp3')
         if only and l['id'] not in only: continue
         if os.path.exists(out): continue
-        body = {'contents': [{'parts': [{'text': STYLE[l['s']] + '\n\n' + l['x']}]}],
+        # Das TTS-Modell spricht Regieanweisungen mit; deshalb nur der reine Text. STYLE dient als Notiz für menschliche Sprecher.
+        body = {'contents': [{'parts': [{'text': l['x']}]}],
                 'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': VOICE[l['s']]}}}}}
         for attempt in range(8):
             try:
@@ -45,14 +46,18 @@ def main():
                 print('Fehler', e.code, msg); return 1
         else:
             print('Abbruch wegen Limit. Später erneut starten, fertige Dateien bleiben erhalten.'); return 2
+        if 'content' not in r['candidates'][0]: print('leere Antwort', l['id']); continue
         part = r['candidates'][0]['content']['parts'][0]['inlineData']
         pcm = base64.b64decode(part['data'])
         rate = 24000
         if 'rate=' in part.get('mimeType', ''): rate = int(part['mimeType'].split('rate=')[1].split(';')[0])
+        dur = len(pcm) / (rate * 2)
+        if dur > len(l['x']) / 7 + 4 or dur < len(l['x']) / 30:
+            print('Länge unplausibel, übersprungen:', l['id'], round(dur, 1), 's'); continue
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 's16le', '-ar', str(rate), '-ac', '1', '-i', '-',
                         '-af', 'silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse',
                         '-codec:a', 'libmp3lame', '-q:a', '4', out], input=pcm, check=True)
         done += 1; print('ok', l['id'], l['s'], len(pcm) // (rate * 2), 's')
-        time.sleep(float(os.environ.get('TTS_PAUSE', '21')))
+        time.sleep(float(os.environ.get('TTS_PAUSE', '4')))
     print('fertig, neu erzeugt:', done); return 0
 if __name__ == '__main__': sys.exit(main())

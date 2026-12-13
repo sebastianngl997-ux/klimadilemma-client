@@ -870,7 +870,7 @@ function pathTo(u,x,y){MVc=u.mvc;MTeam=u.p.team;if(u.air){u.path=[{x:clamp(x,TS,
  const pts=p.map(i=>({x:(i%MW+.5)*TS,y:((i/MW|0)+.5)*TS}));const li=p[p.length-1];if(li===I(gx,gy)&&freeAt(x,y,4))pts[pts.length-1]={x,y};if(pts.length>1)pts.shift();
  u.path=pts;u.pi=0;u.stk=0;u.pt=0;u.px=u.x;u.py=u.y;return true}
 function order(u,o,shift){if(u.d.dep&&u.dep>0&&!o.sys){if(u.depS==='on'&&o.k==='attack'&&distTo(u,o.e)<=u.d.r){u.o=o;u.tg=o.e;return}if(u.p.ai&&u.tg&&!u.tg.dead&&distTo(u,u.tg)<=u.d.r)return;u.pend=o;u.depS='pack';u.tg=null;return}if(u.d.ammo){if(u.ammo<=0&&(o.k==='attack'||o.k==='amove')){u.rr={o,wq:[]};if(!u.landed&&u.o.k!=='rearm')goRearm(u);else if(u.p===me)msg(`${u.d.n} lädt noch nach – startet danach automatisch`);return}if(u.landed)takeoff(u)}if(u.rrK&&!o.sys){u.rr=null;u.rrK=null}if(shift&&(u.o.k==='move'||u.o.k==='amove')&&(o.k==='move'||o.k==='amove')){u.wq.push(o);return}
- u.wq=[];u.o=o;u.chasing=false;u.fs=0;if(o.k==='move'){u.tg=null}
+ u.wq=[];u.o=o;u.chasing=false;u.fs=0;u.fg=null;if(o.k==='move'){u.tg=null}
  if(o.k==='move'||o.k==='amove')pathTo(u,o.x,o.y);else if(o.k==='attack'||o.k==='capture'||o.k==='infil'||o.k==='c4'||o.k==='demo'){u.tg=o.e;pathTo(u,o.e.x,o.e.y)}else u.path=null;
  if(u.t==='harv'&&o.k==='harvest'){u.hs=u.cargo>=u.d.cap?'ret':'seek';u.pref=o.tx!==undefined?I(o.tx,o.ty):null}}
 let formation='frei',holdForm=true,customForm=null;try{customForm=JSON.parse(localStorage.getItem('stahlfront-form')||'null')}catch(e){}
@@ -887,6 +887,31 @@ function saveForm(){const us=sel.filter(s=>s.kind==='u'&&s.p===me);if(us.length<
  let cx=0,cy=0,ax=0,ay=0;for(const u of us){cx+=u.x;cy+=u.y;ax+=Math.cos(u.ang);ay+=Math.sin(u.ang)}cx/=us.length;cy/=us.length;const a=hyp(ax,ay)>.3*us.length?Math.atan2(ay,ax):-PI/2;
  const sp=1.15*TS;customForm=us.map(u=>{const dx=u.x-cx,dy=u.y-cy;return[(dx*Math.cos(a)+dy*Math.sin(a))/sp,(-dx*Math.sin(a)+dy*Math.cos(a))/sp]}).sort((p,q)=>q[0]-p[0]);
  try{localStorage.setItem('stahlfront-form',JSON.stringify(customForm))}catch(e){}formation='eigen';msg(`Eigene Formation gespeichert (${us.length} Plätze, Blickrichtung = Ausrichtung der Einheiten)`,'#8fd16a');sfx('ready');updCmd(true)}
+// Marsch in Formation: Ankerpunkt folgt einem Pfad, Einheiten halten ihre Plätze relativ dazu; Hindernisse brechen die Formation nur kurz auf
+let FG=[];
+function formMarch(us,cx,cy,wx,wy,k,tgt,slots){if(us.some(u=>u.air||u.mvc!==us[0].mvc||u.d.dep))return;if(hyp(wx-cx,wy-cy)<TS*6)return;
+ let sp=1.05;for(const u of us)sp=Math.max(sp,u.d.rad*2.3);sp*=TS;let mf=0,ml=0;for(const q of slots){mf+=q[0];ml+=q[1]}mf/=slots.length;ml/=slots.length;
+ const h=Math.atan2(wy-cy,wx-cx),ca=Math.cos(h),sa=Math.sin(h);const W=slots.map(q=>({f:(q[0]-mf)*sp,l:(q[1]-ml)*sp})).sort((p,q)=>q.f-p.f);
+ const slot=new Map(),left=us.slice();for(const w of W){if(!left.length)break;const wx2=cx+w.f*ca-w.l*sa,wy2=cy+w.f*sa+w.l*ca;let bi=0,bs=1e18;for(let i=0;i<left.length;i++){const u=left[i],sc=fPrio(u)*1e9+hyp(u.x-wx2,u.y-wy2);if(sc<bs){bs=sc;bi=i}}slot.set(left[bi],w);left.splice(bi,1)}
+ const L=us.reduce((a,u)=>hyp(u.x-cx,u.y-cy)<hyp(a.x-cx,a.y-cy)?a:u),ox=L.x,oy=L.y,op=L.path,opi=L.pi;MVc=L.mvc;MTeam=L.p.team;const nw=nearestWalk(cx/TS|0,cy/TS|0);if(!nw)return;L.x=(nw[0]+.5)*TS;L.y=(nw[1]+.5)*TS;pathTo(L,wx,wy);const path=L.path?L.path.slice():null;L.x=ox;L.y=oy;L.path=op;L.pi=opi;if(!path||!path.length)return;
+ const G={us:us.slice(),slot,fin:tgt,x:L.x,y:L.y,h,path,pi:0,sp:Math.min(...us.map(u=>u.d.sp))*.92,k,ph:0,t0:gtime,mv:false};G.x=(nw[0]+.5)*TS;G.y=(nw[1]+.5)*TS;for(const u of us){u.fg=G;u.lag=undefined}FG.push(G)}
+function formPt(G,u){const w=G.slot.get(u),ca=Math.cos(G.h),sa=Math.sin(G.h);return{x:G.x+w.f*ca-w.l*sa,y:G.y+w.f*sa+w.l*ca}}
+function formStep(u,dt){const G=u.fg;if(!G||G.done||!G.slot.has(u)){u.fg=null;return false}if(G.k==='amove'&&u.tg&&!u.tg.dead){u.lag=0;return false}
+ const{x:tx,y:ty}=formPt(G,u),dx=tx-u.x,dy=ty-u.y,dl=hyp(dx,dy),d=u.d;u.lag=dl;MVc=u.mvc;MTeam=u.p.team;
+ if(dl<4){if(d.cat==='veh'&&G.mv)u.ang=turnTo(u.ang,G.h,2*dt);u.path=null;return true}
+ const ti=clamp(tx/TS|0,0,MW-1),tj=clamp(ty/TS|0,0,MH-1);if(!walk(ti,tj))u.lag=0;if(!walk(ti,tj)||!los(u.x,u.y,tx,ty,d.rad*TS*.6)){if(!u.path||gtime-(u.fpT||0)>1.2){u.fpT=gtime;const nw=walk(ti,tj)?[ti,tj]:nearestWalk(ti,tj);if(nw)pathTo(u,(nw[0]+.5)*TS,(nw[1]+.5)*TS)}u.fs=0;return false}
+ const a=Math.atan2(dy,dx);let sp=(dl>TS*.5?d.sp:Math.min(d.sp,G.sp*1.15))*TS;const tt=ter[I(u.x/TS|0,u.y/TS|0)];if(tt===DI)sp*=1.08;
+ if(d.cat==='veh'){u.ang=turnTo(u.ang,a,3*dt);const df=Math.abs(angD(u.ang,a));if(df>.9)sp*=.15;else if(df>.35)sp*=.6}else u.ang=a;
+ const mv=Math.min(sp*dt,dl),ma=d.cat==='veh'?u.ang:a,nx=u.x+Math.cos(ma)*mv,ny=u.y+Math.sin(ma)*mv,r=d.rad*TS*.45;
+ if(freeAt(nx,ny,r)||!freeAt(u.x,u.y,r)){u.x=nx;u.y=ny}else if(freeAt(nx,u.y,r))u.x=nx;else if(freeAt(u.x,ny,r))u.y=ny;
+ u.moving=true;u.trk+=mv;u.ph+=dt;u.path=null;if(d.cat==='veh'&&u.mvc!==1&&CRUSH.has(d.key||u.t)&&(u.ck=(u.ck||0)+dt)>.1){u.ck=0;crushCheck(u)}return true}
+function updForms(dt){for(let i=FG.length-1;i>=0;i--){const G=FG[i];G.us=G.us.filter(u=>!u.dead&&u.fg===G);if(!G.us.length){FG.splice(i,1);continue}
+ if(G.ph===0){G.mv=false;if(G.us.every(u=>u.lag!==undefined&&u.lag<TS*.9)||gtime-G.t0>6)G.ph=1;continue}
+ const fight=G.k==='amove'&&G.us.some(u=>u.tg&&!u.tg.dead);let mx=0;for(const u of G.us)if(!(u.tg&&!u.tg.dead))mx=Math.max(mx,u.lag||0);
+ let sp=G.sp*TS;if(fight)sp=0;else if(mx>TS*2.6)sp*=.12;else if(mx>TS*1.4)sp*=.55;let mv=sp*dt;
+ while(mv>0&&G.pi<G.path.length){const q=G.path[G.pi],ddx=q.x-G.x,ddy=q.y-G.y,dd=hyp(ddx,ddy);if(dd<=mv){G.x=q.x;G.y=q.y;mv-=dd;G.pi++}else{G.x+=ddx/dd*mv;G.y+=ddy/dd*mv;mv=0}}
+ const la=G.path[Math.min(G.pi+1,G.path.length-1)];if(la&&hyp(la.x-G.x,la.y-G.y)>4)G.h=turnTo(G.h,Math.atan2(la.y-G.y,la.x-G.x),1.1*dt);G.mv=sp>0;
+ if(G.pi>=G.path.length){G.done=true;FG.splice(i,1);for(const u of G.us){u.fg=null;const w=G.fin.get(u);if(w)order(u,{k:G.k,x:w.fx??w.x,y:w.fy??w.y})}}}}
 function groupMove(us,wx,wy,k,shift,pat){let cx=0,cy=0;for(const u of us){cx+=u.x;cy+=u.y}cx/=us.length;cy/=us.length;
  const slots=us.length>1&&us[0].p===me&&formation!=='frei'?formSlots(us.length,formation):null;const tgt=new Map();
  if(slots){const a=Math.atan2(wy-cy,wx-cx);let sp=1.05;for(const u of us)sp=Math.max(sp,u.d.rad*2.3);sp*=TS;
@@ -897,7 +922,8 @@ function groupMove(us,wx,wy,k,shift,pat){let cx=0,cy=0;for(const u of us){cx+=u.
  else{const maxR=(Math.sqrt(us.length)*.62+.3)*TS;let mo=1;for(const u of us)mo=Math.max(mo,hyp(u.x-cx,u.y-cy));const sc=Math.min(1,maxR/mo);for(const u of us)tgt.set(u,{x:wx+(u.x-cx)*sc,y:wy+(u.y-cy)*sc})}
  const minSp=Math.min(...us.map(u=>u.d.sp));
  for(const u of us){MVc=u.mvc;MTeam=u.p.team;let{x:tx,y:ty}=tgt.get(u);const nw=nearestWalk(clamp(tx/TS|0,0,MW-1),clamp(ty/TS|0,0,MH-1));if(nw&&!walk(tx/TS|0,ty/TS|0)){tx=(nw[0]+.5)*TS;ty=(nw[1]+.5)*TS}
-  let kk=k;if(u.t==='harv'&&kk==='amove')kk='move';const o={k:pat?'amove':kk,x:tx,y:ty};if(pat)o.pat={ax:u.x,ay:u.y,bx:tx,by:ty};order(u,o,shift);if(slots&&holdForm&&!shift)u.fs=minSp}}
+  let kk=k;if(u.t==='harv'&&kk==='amove')kk='move';const o={k:pat?'amove':kk,x:tx,y:ty};if(pat)o.pat={ax:u.x,ay:u.y,bx:tx,by:ty};order(u,o,shift);if(slots&&holdForm&&!shift)u.fs=minSp;tgt.get(u).fx=tx;tgt.get(u).fy=ty}
+ if(slots&&holdForm&&!shift&&!pat)formMarch(us,cx,cy,wx,wy,k,tgt,slots)}
 
 // ---------------- combat
 function findTarget(u,range,wp,minR){let best=null,bs=0;const W=WP[wp];
@@ -1097,8 +1123,8 @@ function aim(u,tg,dt){const d=u.d,a=Math.atan2(tg.y-u.y,tg.x-u.x);let ok;
  if(ok&&u.cd<=0&&!(d.ammo&&u.ammo<=0)&&!(d.dep&&u.depS!=='on')){u.cd=d.rof*(1-.06*u.vet)*(.9+Math.random()*.2);if(d.ammo)u.ammo--;const fa=d.turret?u.tur:u.ang,L=d.cat==='inf'?8:d.key==='heavy'?24:d.key==='arty'?26:d.key==='cruiser'?30:d.key==='dest'?24:18;
   if(d.twin){const off=(u.tw=(u.tw||0)^1)?3.5:-3.5;fire(u,tg,u.x+Math.cos(fa)*L-Math.sin(fa)*off,u.y+Math.sin(fa)*L+Math.cos(fa)*off)}else fire(u,tg,u.x+Math.cos(fa)*L,u.y+Math.sin(fa)*L)}}
 function nextWq(u){const o=u.wq.shift();u.o=o;u.chasing=false;pathTo(u,o.x,o.y)}
-function arrive(u){if(u.under){u.under=0;digFx(u)}u.path=null;if(u.chasing)return;if(u.o.lay&&u.t==='minel'){layMine(u);u.o.lay=false}const k=u.o.k;if(u.o.pat&&!u.wq.length){const q=u.o.pat;if(q.pts){if(q.G){u.pidx=q.i;return}q.i=(q.i+1)%q.pts.length;u.o.x=q.pts[q.i].x;u.o.y=q.pts[q.i].y;pathTo(u,u.o.x,u.o.y);return}u.o={k:'amove',x:q.ax,y:q.ay,pat:{ax:q.bx,ay:q.by,bx:q.ax,by:q.ay}};pathTo(u,q.ax,q.ay);return}if(k==='move'||k==='amove'){if(u.wq.length)nextWq(u);else setIdle(u)}}
-function move(u,dt){u.moving=false;if(u.dep>0){u.path=null;return}if(u.hold||!u.path)return;const d=u.d;MVc=u.mvc;MTeam=u.p.team;
+function arrive(u){if(u.under){u.under=0;digFx(u)}u.path=null;if(u.fg)return;if(u.chasing)return;if(u.o.lay&&u.t==='minel'){layMine(u);u.o.lay=false}const k=u.o.k;if(u.o.pat&&!u.wq.length){const q=u.o.pat;if(q.pts){if(q.G){u.pidx=q.i;return}q.i=(q.i+1)%q.pts.length;u.o.x=q.pts[q.i].x;u.o.y=q.pts[q.i].y;pathTo(u,u.o.x,u.o.y);return}u.o={k:'amove',x:q.ax,y:q.ay,pat:{ax:q.bx,ay:q.by,bx:q.ax,by:q.ay}};pathTo(u,q.ax,q.ay);return}if(k==='move'||k==='amove'){if(u.wq.length)nextWq(u);else setIdle(u)}}
+function move(u,dt){u.moving=false;if(u.dep>0){u.path=null;return}if(u.fg&&formStep(u,dt))return;if(u.hold||!u.path)return;const d=u.d;MVc=u.mvc;MTeam=u.p.team;
  u.losT-=dt;if(!u.air&&u.losT<=0){u.losT=.25;let k=0;while(u.pi<u.path.length-1&&k<5&&los(u.x,u.y,u.path[u.pi+1].x,u.path[u.pi+1].y,d.rad*TS*.6)){u.pi++;k++}}
  const tg=u.path[u.pi],dx=tg.x-u.x,dy=tg.y-u.y,dl=hyp(dx,dy),last=u.pi===u.path.length-1;
  if(dl<(last?5:12)){if(last){arrive(u);return}u.pi++;return}
@@ -1280,7 +1306,7 @@ function startPatrol(us,pts){const mx=us.reduce((a,u)=>a+u.x,0)/us.length,my=us.
  for(const u of us){const ox=u.o.x-pts[0].x,oy=u.o.y-pts[0].y;const Q=pts.map(p=>({x:p.x+ox,y:p.y+oy}));const P=own?Q:[{x:u.x,y:u.y}].concat(Q);u.o.pat={pts:P,i:own?0:1,G};u.pidx=own?-1:0;if(G)u.fs=minSp}
  if(G)patrols.push(G)}
 function updPatrols(){patrols=patrols.filter(G=>{const m=G.m.filter(u=>!u.dead&&u.o.pat&&u.o.pat.G===G);if(!m.length)return false;if(m.every(u=>u.pidx===G.i)){const n=m[0].o.pat.pts.length;G.i=(G.i+1)%n;for(const u of m){const q=u.o.pat;q.i=G.i;u.o.x=q.pts[G.i].x;u.o.y=q.pts[G.i].y;pathTo(u,u.o.x,u.o.y)}}return true})}
-function tick(dt){gtime+=dt;if((gtime*2|0)!==((gtime-dt)*2|0))updPatrols();if((gtime*4|0)!==((gtime-dt)*4|0)){updCloak();updFences();crateCheck();if(CAMP&&CAMP.storm&&Math.random()<.55)stormStrike()}if((gtime|0)!==((gtime-dt)|0)){updRules();checkUnlocks();pwCheck();techTick();beastTick();crateTick();if(CAMP)campTick()}if((gtime/5|0)!==((gtime-dt)/5|0))for(const p of players)if(p.alive&&p.ai&&!p.ai.passive&&!(p.ai.sleep&&gtime<p.ai.sleep))aiExtra(p);updMines();
+function tick(dt){gtime+=dt;if(FG.length)updForms(dt);if((gtime*2|0)!==((gtime-dt)*2|0))updPatrols();if((gtime*4|0)!==((gtime-dt)*4|0)){updCloak();updFences();crateCheck();if(CAMP&&CAMP.storm&&Math.random()<.55)stormStrike()}if((gtime|0)!==((gtime-dt)|0)){updRules();checkUnlocks();pwCheck();techTick();beastTick();crateTick();if(CAMP)campTick()}if((gtime/5|0)!==((gtime-dt)/5|0))for(const p of players)if(p.alive&&p.ai&&!p.ai.passive&&!(p.ai.sleep&&gtime<p.ai.sleep))aiExtra(p);updMines();
  for(let i=timers.length-1;i>=0;i--)if(timers[i].t<=gtime){timers[i].f();timers.splice(i,1)}
  for(const p of NEU?players.concat(NEU):players){p.cnt={};p.pw.prod=0;p.pw.use=0}
  for(const b of blds){if(b.dead)continue;const p=b.p;p.cnt[b.t]=(p.cnt[b.t]||0)+1;if(b.up)p.cnt[b.t+'+']=(p.cnt[b.t+'+']||0)+1;if(b.d.pw>0)p.pw.prod+=b.d.pw*(b.t==='pow'?(.5+.5*b.hp/b.mhp):1)*(b.up?1.75:1);else p.pw.use-=b.d.pw}
@@ -2000,7 +2026,7 @@ const mapById=id=>MAPS[id]||MAPS[0];
 function activeSlots(){const M=mapById(opts.map);return opts.slots.map((sl,k)=>Object.assign({},sl,{k})).filter(sl=>sl.k===0||sl.ty!=='zu').slice(0,M.max)}
 function slotName(k){const sl=opts.slots[k];if(k===0)return opts.name||'Du';return['','Alpha','Bravo','Charlie','Delta','Echo'][k]+' ('+({leicht:'leicht',normal:'normal',schwer:'schwer'}[sl.ty]||'KI')+')'}
 function newGame(){const M=mapById(opts.map);opts.theme=opts.thc==='karte'?M.th:opts.thc;const seed=M.seed;lastSeed=seed;allocWorld(M.s);genMap(seed,M.t,M.F);renderTerrain(seed);reveals=[];mines=[];avail=null;contacts.clear();mmAlerts.length=0;
- units=[];blds=[];projs=[];parts=[];sel=[];groups={};armySig='';cmdSig='';gtime=0;nextId=1;timers.length=0;advDone=new Set();advOpen=false;$('adv').hidden=true;lastAlert=-99;alertPos=null;placing=null;mode=null;
+ units=[];blds=[];projs=[];parts=[];sel=[];groups={};FG=[];armySig='';cmdSig='';gtime=0;nextId=1;timers.length=0;advDone=new Set();advOpen=false;$('adv').hidden=true;lastAlert=-99;alertPos=null;placing=null;mode=null;
  players=[];const c=opts.cash;
  {const SL=activeSlots(),S=starts.length,fixed=new Map();for(const sl of SL)if(sl.s>=0&&sl.s<S&&![...fixed.values()].includes(sl.s))fixed.set(sl.k,sl.s);
   const used=[...fixed.values()],free=[...Array(S).keys()].filter(i=>!used.includes(i));let best=null,bs=-1;const cands=[];
@@ -2046,90 +2072,152 @@ const CSPK={voss:{n:'Generalin Mara Voss',img:'general',crop:[.36,.02,.28],pitch
 const CIMG={};for(const k of['general','prophet','waste','battle','fortress']){const im=new Image();im.src='assets/cine/'+k+'.jpg';CIMG[k]=im}
 const CFX={general:'holo',prophet:'glow',waste:'storm',battle:'battle',fortress:'glow'};
 const S_=(s,x,img)=>({s,x,img:img||CSPK[s].img});
+const VOF=new Set(/*VO*/[]/*/VO*/);let curVO=null;
+const spkTxt=t=>t.replace(/\bIV\b/g,'vier').replace(/\bIII\b/g,'drei').replace(/\bII\b/g,'zwei').replace(/\bI\b/g,'eins').replace(/\s*·\s*/g,', ');
 const MIS=[
 {id:'m1',n:'Funkstille',akt:'Akt I',ep:1,ort:'Grenzland Valmor',typ:'Basisbau',map:'Grenzland',light:'tag',img:'general',
- d:'Die ersten Glutkristalle sind eingeschlagen, die Außenposten schweigen. Baue eine Basis und zerschlage den Außenposten des Glut-Bundes.',
+ d:'Im Grenzland Valmor sind die ersten Glutkristalle eingeschlagen, und seitdem schweigen die Außenposten. Errichte eine Basis, sichere die Kristalle und zerschlage den Außenposten des Glut-Bundes.',
  me:{fac:0,cash:3500,age:1,base:['hq'],units:[['rifle',4],['scout',1]]},
- foes:[{fac:1,diff:0,cash:1500,age:1,sleep:240,base:['hq','pow','bar','ref','mg','mg'],units:[['rifle',4]]}],
- obj:[{k:'build',t:'ref',txt:'Baue eine Raffinerie'},{k:'build',t:'bar',txt:'Baue eine Kaserne'},{k:'destroy',who:1,seq:1,txt:'Vernichte den Außenposten des Glut-Bundes'}],
- brief:[S_('voss','Kommandant, hier spricht Generalin Mara Voss. Vor drei Wochen sind im Grenzland Valmor die ersten Glutkristalle eingeschlagen. Seitdem schweigen unsere Außenposten.'),
-  S_('vael','Hört mich, Kinder der Glut! Was vom Himmel fiel, ist kein Fluch. Es ist das Erbe, das man euch vorenthält.'),
-  S_('voss','Das ist Ashur Vael. Er nennt sich Prophet, und seine Anhänger, der Glut-Bund, besetzen die Kristallfelder. Bauen Sie eine Basis und zerschlagen Sie seinen Außenposten.')],
- radio:[{at:3,s:'reker',x:'Leutnant Reker hier, wir sind gelandet. Zuerst ein Kraftwerk, dann die Raffinerie, Kommandant.'},{on:0,s:'aura',x:'Raffinerie betriebsbereit. Kristallernte läuft.'},{on:1,s:'reker',x:'Kaserne steht. Der Außenposten liegt jenseits der Hügel. Wir sollten aufrüsten.'},{at:240,s:'reker',x:'Bewegung beim Feind! Sie haben uns bemerkt.'}],
- debrief:[S_('voss','Gute Arbeit. Doch in den Trümmern fanden wir Funkcodes, die nicht vom Glut-Bund stammen. Jemand hilft Vael, und ich will wissen, wer.')]},
+ foes:[{fac:1,diff:0,cash:1500,age:1,sleep:260,base:['hq','pow','bar','ref','mg','mg'],units:[['rifle',4]]}],
+ obj:[{k:'build',t:'ref',txt:'Errichten Sie eine Raffinerie.'},{k:'build',t:'bar',txt:'Errichten Sie eine Kaserne.'},{k:'destroy',who:1,seq:1,txt:'Vernichten Sie den Außenposten des Glut-Bundes.'}],
+ brief:[S_('voss','Kommandant, ich mache es kurz, denn die gute Nachricht passt in einen Satz und die schlechte nicht. Die gute lautet: Sie sind gelandet, und Sie haben einen Bauhof.'),
+  S_('voss','Die schlechte lautet: Vor drei Wochen sind im Grenzland Valmor Kristalle vom Himmel gefallen. Seitdem hat sich keiner unserer Außenposten mehr gemeldet, und Funkstille ist nie ein gutes Zeichen.'),
+  S_('vael','Hört mich an, Kinder der Glut. Was vom Himmel fiel, ist kein Unglück, sondern ein Geschenk. Man hat es euch nur verschwiegen, weil man euch noch nie etwas geschenkt hat.'),
+  S_('voss','Das war Ashur Vael. Er nennt sich Prophet, und erstaunlich viele Menschen glauben ihm. Seine Leute haben im Tal einen Außenposten errichtet. Bauen Sie Ihre Basis auf, und wenn Sie so weit sind, räumen Sie dieses Tal auf.')],
+ radio:[{at:3,s:'reker',x:'Hier spricht Leutnant Reker. Wir sind gelandet, und es sind noch alle Schrauben dran. Ich schlage vor, Sie bauen zuerst ein Kraftwerk, Kommandant, denn ohne Strom ist eine Raffinerie nur ein sehr teurer Schuppen.'},
+  {on:0,s:'aura',x:'Hier spricht AURA, Ihre taktische Assistenz. Die Raffinerie arbeitet, und der Sammler ist bereits unterwegs. Ich habe ihm geraten, nicht mit den Kristallen zu sprechen. Er hat nicht geantwortet, was ich als gutes Zeichen werte.'},
+  {on:1,s:'reker',x:'Die Kaserne steht, und die ersten Rekruten salutieren bereits, wenn auch noch in die falsche Richtung. Der Außenposten liegt jenseits der Hügel. Wir sollten eine anständige Truppe beisammen haben, bevor wir dort anklopfen.'},
+  {at:150,s:'reker',k:'raid',x:'Kommandant, da kommen Leute über den Hügel, und sie sehen nicht aus, als wollten sie uns Kuchen vorbeibringen. Stellen Sie die Schützen vor die Raffinerie!'},
+  {at:260,s:'reker',x:'Der Außenposten ist aufgewacht. Ab jetzt schicken sie uns regelmäßig Besuch, also sollten wir ihnen besser zuvorkommen.'}],
+ tick(C){if(gtime>=150&&!C.raid){C.raid=1;const foe=players[1],[fx,fy]=foe.start,[mx,my]=me.start;for(const u of campUnits(foe,[['rifle',4+cdiff*2]],fx+(mx-fx)*.45,fy+(my-fy)*.45,1.1))order(u,{k:'amove',x:(mx+.5)*TS,y:(my+.5)*TS})}},
+ debrief:[S_('voss','Saubere Arbeit, Kommandant. Allerdings haben wir in den Trümmern Funkcodes gefunden, die nicht vom Glut-Bund stammen. Irgendjemand hilft Vael, und ich hasse es, wenn man mir ein Rätsel schenkt, ohne die Lösung beizulegen.')]},
 {id:'m2',n:'Nachtfalke',akt:'Akt I',ep:1,ort:'Felsen von Karst',typ:'Kommando ohne Basis',map:'Felsentor',light:'nacht',img:'prophet',
- d:'Nur ein Elitetrupp, keine Basis. Schleiche durch die Nacht und sprenge die drei Kraftwerke, die Vaels Lager mit Strom versorgen.',
+ d:'Nur ein Elitetrupp, keine Basis und eine sehr dunkle Nacht. Sprenge die drei Kraftwerke, die Vaels Lager mit Strom versorgen. Sobald das erste fällt, wird Alarm ausgelöst.',
  me:{fac:0,cash:0,age:1,units:[['hero',1,1],['rifle',3],['medic',1]]},
  foes:[{fac:1,diff:1,cash:0,age:1,passive:1,base:['hq','pow','pow','pow','bar','ref','mg','mg','mg'],units:[['rifle',6],['dog',2],['flame',2]],spread:1}],
- obj:[{k:'kill',t:'pow',who:1,txt:'Zerstöre alle Kraftwerke im Lager'},{k:'keep',txt:'Das Elite-Kommando „Nachtfalke“ muss überleben'}],
- brief:[S_('voss','Vael hat in den Felsen von Karst ein Lager errichtet. Seine Geschütztürme hängen an drei Kraftwerken.'),
-  S_('voss','Wir schicken keine Armee, sondern Nachtfalke, unsere beste Elite-Einheit. Ein Trupp, eine Nacht. Sprengladungen setzt man per Rechtsklick auf ein Gebäude.'),
-  S_('vael','Ihr kommt im Dunkeln wie Diebe. Doch die Glut sieht euch trotzdem.')],
- radio:[{at:4,s:'reker',x:'Nachtfalke ist abgesetzt. Hunde patrouillieren im Lager, Vorsicht.'},{when:C=>C.powLeft===2,s:'aura',x:'Kraftwerk zerstört. Noch zwei.'},{when:C=>C.powLeft===1,s:'reker',x:'Nur noch eines! Ihre Abwehr wird schwächer.'}],
- debrief:[S_('voss','Das Lager ist blind und taub. Doch Vael war nicht dort. Unsere Späher melden Truppen auf dem Weg nach Hügelwacht.')]},
+ obj:[{k:'kill',t:'pow',who:1,txt:'Zerstören Sie alle Kraftwerke im Lager.'},{k:'keep',txt:'Das Elite-Kommando „Nachtfalke“ muss überleben.'}],
+ brief:[S_('voss','Vael hat sich in den Felsen von Karst ein Lager gebaut. Es ist gut versteckt und noch besser bewacht. Die Geschütztürme hängen allerdings an drei Kraftwerken, und genau dort setzen wir an.'),
+  S_('voss','Ich schicke Ihnen keine Armee, sondern Nachtfalke, unsere beste Elite-Einheit, mit einem kleinen Trupp. Sprengladungen werden per Rechtsklick an einem Gebäude angebracht. Wenn die Kraftwerke fallen, gehen in diesem Lager buchstäblich die Lichter aus.'),
+  S_('vael','Ihr kommt bei Nacht, wie es Diebe tun. Doch die Glut leuchtet auch im Dunkeln, und sie vergisst kein Gesicht.')],
+ radio:[{at:4,s:'reker',x:'Nachtfalke ist abgesetzt. Ich sehe Hunde am Lagertor, und Hunde haben leider ausgezeichnete Nasen. Halten Sie Abstand und schalten Sie die Wachen einzeln aus.'},
+  {when:C=>C.powLeft===2,s:'aura',x:'Ein Kraftwerk ist zerstört. Gleichzeitig registriere ich einen Alarm im Lager. Die Wachen schwärmen aus, und ich fürchte, sie suchen nach Ihnen.'},
+  {when:C=>C.powLeft===1,s:'reker',x:'Nur noch ein Kraftwerk! Die Geschütztürme laufen schon auf Notstrom, man hört sie bis hierher stottern.'}],
+ tick(C){if(C.powLeft!==undefined&&C.powLeft<3&&(!C.alT||gtime>C.alT)){C.alT=gtime+18;const h=units.find(u=>!u.dead&&u.vip===1);if(h)for(const u of units)if(!u.dead&&u.p===players[1]&&u.o.k==='idle'&&hyp(u.x-h.x,u.y-h.y)<22*TS)order(u,{k:'amove',x:h.x+(Math.random()-.5)*TS*3,y:h.y+(Math.random()-.5)*TS*3})}},
+ debrief:[S_('voss','Das Lager ist blind und taub, und Ihr Trupp ist heil zurück. Vael selbst war allerdings nicht dort. Unsere Späher melden, dass seine Panzer auf Hügelwacht zurollen, und das gefällt mir überhaupt nicht.')]},
 {id:'m3',n:'Die lange Nacht',akt:'Akt II',ep:2,ort:'Hügelwacht',typ:'Verteidigung',map:'Hügelwacht',light:'daemmerung',img:'battle',
- d:'Epoche II: Panzer rollen auf beiden Seiten. Halte die Basis auf dem Hügel zehn Minuten lang gegen immer stärkere Angriffswellen.',
+ d:'Epoche II: Auf beiden Seiten rollen jetzt Panzer. Halte die Basis auf dem Hügel zehn Minuten lang. Die Angriffe kommen in Wellen, später auch von der Flanke, und ganz am Ende kommt der große Sturm.',
  me:{fac:0,cash:5000,age:2,base:['hq','pow','pow','ref','bar','fac','mg','mg'],units:[['tank',2],['rifle',4],['rocket',2]]},
  foes:[{fac:1,diff:1,cash:8000,age:2,base:['hq','pow','pow','ref','bar','fac','pow']}],
- obj:[{k:'survive',s:600,txt:'Halte durch, bis die Verstärkung eintrifft'},{k:'keepB',t:'hq',txt:'Der Bauhof darf nicht fallen'}],
- brief:[S_('voss','Die Industrie läuft auf Hochtouren. Wir haben jetzt Panzer. Leider der Glut-Bund auch.'),S_('vael','Der Hügel wird brennen, und mit ihm eure Hoffnung.'),S_('voss','Hügelwacht ist der Schlüssel zum Tal. Unsere Panzerdivision braucht zehn Minuten. Halten Sie aus, Kommandant.')],
- radio:[{at:3,s:'reker',x:'Späher melden große Verbände. Bauen Sie Stellungen, Kommandant.'},{at:300,s:'reker',x:'Halbzeit! Die Angriffe werden stärker.'},{at:540,s:'voss',x:'Noch eine Minute. Die Division ist im Anmarsch!'}],
- tick(C){if(gtime>=55&&gtime<570&&gtime>=(C.nw||55)){C.nw=gtime+[80,66,55][cdiff];C.wn=(C.wn||0)+1;const n=C.wn,foe=players[1];const L=[['rifle',2+n],['flame',1+(n>>1)],['tank',1+(n>>1)]];if(n>=3)L.push(['mlrs',1]);if(n>=5)L.push(['tank',2]);const[fx,fy]=foe.start,[mx,my]=me.start;const W2=campUnits(foe,L,fx+(mx-fx)*.22,fy+(my-fy)*.22,1.2);for(const u of W2)order(u,{k:'amove',x:(mx+.5)*TS,y:(my+.5)*TS});if(n===1)radio('aura','Feindliche Angriffswelle im Anmarsch.')}},
- debrief:[S_('voss','Sie haben gehalten! Die Division übernimmt. Jetzt holen wir uns die Kristallproben aus dem Flussland.')]},
+ obj:[{k:'survive',s:600,txt:'Halten Sie durch, bis die Panzerdivision eintrifft'},{k:'keepB',t:'hq',txt:'Der Bauhof darf nicht fallen.'}],
+ brief:[S_('voss','Unsere Fabriken laufen inzwischen rund um die Uhr, und wir bauen endlich Panzer. Bedauerlicherweise hatte der Glut-Bund dieselbe Idee, und er baut sie schneller.'),
+  S_('vael','Euer Hügel wird brennen, Kommandant. Und wenn sich der Rauch verzogen hat, wird niemand mehr wissen, wofür ihr ihn verteidigt habt.'),
+  S_('voss','Hügelwacht ist der Schlüssel zum ganzen Tal. Unsere Panzerdivision braucht zehn Minuten, bis sie bei Ihnen ist. Halten Sie den Hügel so lange, und halten Sie vor allem den Bauhof.')],
+ radio:[{at:3,s:'reker',x:'Die Späher melden große Verbände jenseits des Tals. Ich würde Ihnen jetzt gern etwas Beruhigendes sagen, aber mir fällt nichts ein. Bauen Sie Geschütztürme, Kommandant.'},
+  {when:C=>C.wn===1,s:'aura',x:'Die erste Angriffswelle ist unterwegs. Ich zähle Infanterie, Flammenwerfer und Panzer. Die Flammenwerfer würde ich zuerst bekämpfen, denn sie mögen Gebäude ganz besonders.'},
+  {at:300,s:'reker',x:'Kommandant, sie kommen jetzt auch von der Flanke! Jemand dort drüben kann offenbar Karten lesen.'},
+  {at:470,s:'aura',x:'Ich registriere schwere Kettenfahrzeuge. Das ist vermutlich der letzte und größte Angriff. Falls Sie noch Credits haben, wäre jetzt ein ausgezeichneter Moment, sie auszugeben.'},
+  {at:585,s:'voss',x:'Hier spricht Voss. Die Division ist eingetroffen, und sie hat schlechte Laune mitgebracht. Gut gehalten, Kommandant.'}],
+ tick(C){const foe=players[1],[fx,fy]=foe.start,[mx,my]=me.start,tg={k:'amove',x:(mx+.5)*TS,y:(my+.5)*TS};
+  if(gtime>=55&&gtime<560&&gtime>=(C.nw||55)){C.nw=gtime+[80,66,55][cdiff];C.wn=(C.wn||0)+1;const n=C.wn;const L=[['rifle',2+n],['flame',1+(n>>1)],['tank',1+(n>>1)]];if(n>=3)L.push(['mlrs',1]);for(const u of campUnits(foe,L,fx+(mx-fx)*.22,fy+(my-fy)*.22,1.2))order(u,tg)}
+  if(gtime>=300&&!C.flank){C.flank=1;const o=starts.filter(s=>s!==foe.start&&s!==me.start).sort((a,b)=>hyp(a[0]-mx,a[1]-my)-hyp(b[0]-mx,b[1]-my))[0]||foe.start;for(const u of campUnits(foe,[['tank',2+cdiff],['flame',2],['rifle',4]],o[0],o[1],1.3))order(u,tg)}
+  if(gtime>=475&&!C.big){C.big=1;for(const u of campUnits(foe,[['heavy',2+cdiff],['tank',3],['mlrs',2],['flame',3]],fx+(mx-fx)*.25,fy+(my-fy)*.25,1.4))order(u,tg)}
+  if(gtime>=585&&!C.ally){C.ally=1;const ex=mx<MW/2?2:MW-3;for(const u of campUnits(me,[['tank',5],['heavy',2]],ex,my,1.3))order(u,{k:'amove',x:(fx+.5)*TS,y:(fy+.5)*TS})}},
+ debrief:[S_('voss','Sie haben gehalten, und die Division kümmert sich jetzt um den Rest. Ihr nächster Auftrag ist leiser, aber nicht weniger wichtig. Wir brauchen die Kristallproben aus dem Flussland.')]},
 {id:'m4',n:'Der Konvoi',akt:'Akt II',ep:2,ort:'Brückenkopf am Varn',typ:'Eskorte',map:'Brückenkopf',light:'tag',img:'waste',
- d:'Drei Bergepanzer tragen Kristallproben. Begleite sie über Flüsse und Brücken bis zur Evakuierungszone. Mindestens zwei müssen ankommen.',
+ d:'Drei Bergepanzer tragen Kristallproben. Begleite sie über Flüsse und Brücken bis zur Evakuierungszone. Auf dem Weg warten Hinterhalte, und irgendwo da draußen ist ein Sprengwagen unterwegs. Mindestens zwei Transporter müssen ankommen.',
  me:{fac:0,cash:0,age:2,units:[['mech',3,2],['tank',4],['rifle',4],['rocket',3]]},
  foes:[{fac:1,diff:1,cash:0,age:2,passive:1}],
- obj:[{k:'escort',n:2,txt:'Bringe mindestens 2 Probentransporter in die Evakuierungszone'}],
- brief:[S_('voss','In den Kristallproben steckt die Antwort, warum die Kristalle wachsen. Drei Bergepanzer bringen sie zur Evakuierungszone.'),S_('reker','Der Weg führt über die Brücken am Fluss. Perfekt für einen Hinterhalt. Ich empfehle, vorauszuspähen.'),S_('vael','Nehmt, was ihr tragen könnt. Die Glut wächst schneller, als ihr fliehen könnt.')],
- radio:[{at:3,s:'reker',x:'Konvoi bereit. Die Evakuierungszone ist auf der Karte markiert.'},{at:150,s:'aura',x:'Feindliche Einheiten nähern sich von der Flanke.'}],
+ obj:[{k:'escort',n:2,txt:'Bringen Sie mindestens zwei Probentransporter in die Evakuierungszone'}],
+ brief:[S_('voss','In den Kristallproben vom Varn steckt vielleicht die Antwort darauf, warum die Kristalle wachsen. Drei Bergepanzer haben sie geladen, und Sie bringen sie sicher zur Evakuierungszone.'),
+  S_('reker','Der Weg führt über die Brücken am Fluss. Wenn ich ein Hinterhalt wäre, würde ich genau dort warten. Ich bin zum Glück keiner, aber der Glut-Bund hat bestimmt jemanden, der das sehr gut kann.'),
+  S_('vael','Nehmt mit, so viel ihr tragen könnt. Die Glut wächst schneller, als sich eure Räder drehen.')],
+ radio:[{at:3,s:'reker',x:'Der Konvoi steht bereit, und die Zone ist auf der Karte markiert. Schicken Sie die Panzer voraus und lassen Sie die Transporter nie allein. Bergepanzer sind tapfer, aber leider nicht kugelsicher.'},
+  {at:150,s:'aura',x:'Feindliche Einheiten nähern sich von der Flanke. Ich empfehle, den Konvoi kurz anzuhalten und die Eskorte nach außen zu drehen.'},
+  {at:215,s:'aura',x:'Achtung, ein Sprengwagen hält direkt auf den Konvoi zu! Er ist schneller, als mir lieb ist. Zerstören Sie ihn, bevor er nahe genug herankommt.'},
+  {when:C=>C.esc>=1,s:'reker',x:'Der erste Transporter ist in der Zone! Nur noch einer, Kommandant, dann haben wir es geschafft.'}],
  init(C){const[sx,sy]=me.start;let far=null,fd=0;for(const s of starts){const d=hyp(s[0]-sx,s[1]-sy);if(d>fd){fd=d;far=s}}C.zone={x:(far[0]+.5)*TS,y:(far[1]+.5)*TS,r:4.5*TS,n:'EVAKUIERUNG'};campReveal(far[0],far[1],6);
   const v=units.find(u=>u.p===me&&u.vip===2),foe=players[1];if(!v)return;pathTo(v,C.zone.x,C.zone.y);const P=v.path?v.path.slice():[];setIdle(v);
   [.32,.56,.8].forEach((f,k)=>{const q=P[Math.floor(P.length*f)];if(!q)return;const tx=q.x/TS|0,ty=q.y/TS|0;campUnits(foe,k===1?[['tank',2],['rifle',4],['rocket',2]]:k===2?[['tank',2],['flame',2],['rocket',2]]:[['rifle',3],['rocket',2],['flame',1]],tx+2,ty+2,1.4);if(k>0){const s=freeSpot(tx+3,ty-3,1,1,6);if(s)addBld(k===2?'tur':'mg',foe,s[0],s[1],false)}})},
- tick(C){if(gtime>=(C.nw||150)&&(C.wn||0)<3){C.nw=gtime+150;C.wn=(C.wn||0)+1;const V=units.filter(u=>!u.dead&&u.vip===2);if(!V.length)return;const cx=V[0].x/TS,cy=V[0].y/TS;const ex=cx<MW/2?Math.min(MW-3,cx+22):Math.max(2,cx-22);const W2=campUnits(players[1],[['tank',1+C.wn],['rifle',3],['rocket',2]],ex,cy,1.3);for(const u of W2)order(u,{k:'amove',x:V[0].x,y:V[0].y})}},
- debrief:[S_('voss','Die Proben sind sicher. Die Analyse ist beunruhigend: Die Kristalle verändern das Land, als würden sie es für etwas vorbereiten.')]},
-{id:'m5',n:'Das Technikum',akt:'Akt III',ep:3,ort:'Zitadelle Orsk',typ:'Übernahme',map:'Zitadelle',light:'tag',img:'fortress',
- d:'Epoche III: Im Technikum des Glut-Bundes liegen Vaels Pläne. Brich in die Festung ein und übernimm das Gebäude mit einem Pionier, ohne es zu zerstören.',
+ tick(C){const V=units.filter(u=>!u.dead&&u.vip===2);if(!V.length)return;const v=V[0],cx=v.x/TS,cy=v.y/TS,ex=cx<MW/2?Math.min(MW-3,cx+22):Math.max(2,cx-22);
+  if(gtime>=(C.nw||150)&&(C.wn||0)<3){C.nw=gtime+150;C.wn=(C.wn||0)+1;for(const u of campUnits(players[1],[['tank',1+C.wn],['rifle',3],['rocket',2]],ex,cy,1.3))order(u,{k:'amove',x:v.x,y:v.y})}
+  if(gtime>=215&&!C.demo){C.demo=1;const d=campUnits(players[1],[['demo',1]],ex,clamp(cy+8,2,MH-3),1)[0];if(d){C.demoU=d;order(d,{k:'attack',e:v})}}
+  if(C.demoU&&!C.demoU.dead&&(C.demoU.o.k!=='attack'||C.demoU.o.e.dead)){order(C.demoU,{k:'attack',e:v})}},
+ debrief:[S_('voss','Die Proben sind sicher, und das Labor hat die halbe Nacht durchgearbeitet. Das Ergebnis ist beunruhigend. Die Kristalle verändern den Boden, als würden sie ihn für etwas vorbereiten, das noch gar nicht hier ist.')]},
+{id:'m5',n:'Das Technikum',akt:'Akt III',ep:3,ort:'Zitadelle Orsk',typ:'Übernahme unter Zeitdruck',map:'Zitadelle',light:'tag',img:'fortress',
+ d:'Epoche III: Im Technikum des Glut-Bundes liegen Vaels Pläne. Brich in die Zitadelle ein und übernimm das Gebäude mit einem Pionier. Sobald der Feind dich bemerkt, beginnt er die Daten zu löschen, und dann läuft die Uhr.',
  me:{fac:0,cash:6000,age:3,base:['hq','pow','pow','ref','bar','fac','rad'],units:[['tank',3],['eng',2],['rifle',4],['rocket',2]]},
  foes:[{fac:1,diff:1,cash:6000,age:3,base:['hq','pow','pow','pow','ref','bar','fac','rad','tec#cap','tur','tur','mg','mg','rkt'],units:[['tank',3],['rifle',5],['rocket',2]]}],
- obj:[{k:'capture',txt:'Übernimm das feindliche Technikum mit einem Pionier (es darf nicht zerstört werden)'}],
- brief:[S_('voss','Wir haben das Gehirn des Glut-Bundes gefunden: ein Technikum in der Zitadelle Orsk.'),S_('voss','Ich will es unbeschädigt. Ihre Truppen greifen es nicht von selbst an. Schicken Sie einen Pionier hinein, sobald die Abwehr fällt.'),S_('vael','Nehmt euch das Wissen. Es wird euch nicht retten, nur erleuchten.')],
- radio:[{at:3,s:'reker',x:'Das Technikum ist markiert. Unsere Einheiten halten das Feuer darauf zurück.'},{on:0,s:'aura',x:'Technikum übernommen. Daten werden übertragen.'}],
+ obj:[{k:'capture',txt:'Übernehmen Sie das Technikum mit einem Pionier. Es darf nicht zerstört werden'}],
+ brief:[S_('voss','Wir haben das Gehirn des Glut-Bundes gefunden. Es ist ein Technikum mitten in der Zitadelle Orsk, und darin liegen Vaels Pläne.'),
+  S_('voss','Ich will dieses Gebäude unbeschädigt. Ihre Truppen schießen nicht von selbst darauf, und das ist Absicht. Sobald die Abwehr fällt, schicken Sie einen Pionier hinein.'),
+  S_('vael','Ihr wollt mein Wissen stehlen? Nehmt es nur. Wissen ist ein Feuer, und wer es in bloßen Händen trägt, verbrennt sich.')],
+ radio:[{at:3,s:'reker',x:'Das Technikum ist markiert. Ich habe allen Kanonieren gesagt, dass sie es nicht einmal schief ansehen dürfen.'},
+  {when:C=>C.dl,s:'aura',x:'Ich habe eine verschlüsselte Übertragung abgefangen. Der Glut-Bund hat begonnen, die Datenbanken im Technikum zu löschen. Uns bleiben nur noch wenige Minuten.'},
+  {when:C=>C.dl&&gtime>C.dl-60,s:'reker',x:'Noch eine Minute, dann sind die Daten weg! Wenn der Pionier jetzt nicht losläuft, können wir uns das Ganze sparen.'},
+  {on:0,s:'aura',x:'Das Technikum gehört uns, und die Löschung ist gestoppt. Ich übertrage die Daten. Es sind sehr viele Daten, und einige davon gefallen mir überhaupt nicht.'}],
  init(C){const b=blds.find(b=>b.tag==='cap');if(b){C.capB=b;b.noAuto=1;b.hp=b.mhp=b.mhp*2;C.zone={x:b.x,y:b.y,r:2.2*TS,n:'ZIEL'};campReveal(b.tx+1,b.ty+1,3)}},
- debrief:[S_('voss','Die Daten sind eindeutig. Vael will die Kristalle nicht nur abbauen. Er will, dass sie die ganze Welt überwuchern. Und er kann Ionenstürme entfesseln.')]},
+ tick(C){const b=C.capB;if(!b||C.dl)return;const near=units.some(u=>!u.dead&&u.p===me&&hyp(u.x-b.x,u.y-b.y)<15*TS);if(near||gtime>320||blds.some(x=>x.dead&&x.p===players[1])){C.dl=gtime+240*[1.4,1,.8][cdiff];C.obj[0].dl=C.dl}},
+ debrief:[S_('voss','Die Daten sind eindeutig, Kommandant. Vael will die Kristalle nicht einfach abbauen. Er will, dass sie die ganze Welt überwuchern, und er hat einen Weg gefunden, Ionenstürme zu entfesseln.')]},
 {id:'m6',n:'Ionensturm',akt:'Akt III',ep:3,ort:'Krater von Sel',typ:'Basisbau im Sturm',map:'Kraterfeld',light:'daemmerung',img:'waste',
- d:'Ionenstürme fegen über den Krater: Blitze schlagen ein, das Radar fällt aus. Erforsche Epoche IV und vernichte die Glut-Basis.',
+ d:'Ionenstürme fegen über den Krater, Blitze schlagen ein, und das Radar fällt aus. Erforsche Epoche IV und vernichte die Glut-Basis. Achte auf den Boden unter deiner Basis.',
  me:{fac:0,cash:7000,age:3,ageMax:4,base:['hq','pow','pow','ref','bar','fac','rad','tec'],units:[['tank',3],['rocket',3],['rifle',3]]},
  foes:[{fac:1,diff:1,cash:9000,age:3,ageMax:4,base:['hq','pow','pow','pow','ref','ref','bar','fac','rad','tur','tur','sam','mg','mg'],units:[['tank',4],['rifle',4]]}],
- obj:[{k:'age',a:4,txt:'Erforsche Epoche IV im Bauhof'},{k:'destroy',who:1,txt:'Vernichte die Glut-Basis im Krater'}],
- brief:[S_('voss','Der Krater von Sel ist das Zentrum der Stürme. Dort wächst Vaels Macht.',),S_('voss','Unsere Forscher sind bereit für den nächsten Schritt. Mit Epoche IV erhalten wir Kampfläufer und Schwebepanzer.','waste'),S_('vael','Spürt ihr den Sturm? Das ist der Atem der neuen Welt.')],
- radio:[{at:3,s:'reker',x:'Die Instrumente spielen verrückt. Wenn der Sturm kommt, sind wir blind.'},{on:0,s:'reker',x:'Epoche vier! Die ersten Kampfläufer verlassen das Werk. Jetzt sind wir dran.'},{at:200,s:'vael',x:'Euer Radar schweigt, Kommandant. Hört ihr jetzt die Glut?'}],
- tick(C){const T=gtime;if(!C.storm&&T>=(C.ns||80)){C.storm=1;C.se=T+35;radio('aura','Warnung: Ionensturm! Radar fällt aus, Blitzeinschläge möglich.');$('stormFx').classList.add('on')}else if(C.storm&&T>=C.se){C.storm=0;C.ns=T+100;$('stormFx').classList.remove('on');radio('aura','Ionensturm abgeklungen. Radar wieder online.')}},
- debrief:[S_('voss','Der Krater ist unser. Doch Vael hat zwei Armeen im Kristallland zusammengezogen. Zeit für unsere Riesen.','battle')]},
+ obj:[{k:'age',a:4,txt:'Erforschen Sie Epoche IV im Bauhof.'},{k:'destroy',who:1,txt:'Vernichten Sie die Glut-Basis im Krater.'}],
+ brief:[S_('voss','Der Krater von Sel ist das Auge der Stürme. Dort wächst Vaels Macht, und dort werden wir sie zerschlagen.'),
+  S_('voss','Unsere Forscher sind bereit für den nächsten großen Schritt. Mit Epoche vier bekommen wir Kampfläufer und Schwebepanzer. Ich habe die Prototypen gesehen, und ich gebe zu, dass ich kurz sprachlos war.','waste'),
+  S_('vael','Spürt ihr den Sturm, Kommandant? Das ist der Atem einer neuen Welt. Ihr könnt ihn nicht aufhalten, ihr könnt höchstens die Luft anhalten.')],
+ radio:[{at:3,s:'reker',x:'Die Instrumente spielen verrückt, und mein Kompass dreht sich im Kreis. Wenn der Sturm kommt, sind wir blind. Bauen Sie die Verteidigung auf, solange wir noch etwas sehen.'},
+  {on:0,s:'reker',x:'Epoche vier! Die ersten Kampfläufer verlassen gerade das Werk, und der Boden wackelt bei jedem Schritt. Ich glaube, ich habe mich gerade ein kleines bisschen verliebt.'},
+  {at:200,s:'vael',x:'Euer Radar schweigt, Kommandant. Hört ihr jetzt endlich die Glut?'},
+  {at:330,s:'aura',x:'Seismische Erschütterungen direkt unter Ihrer Basis! Dort gräbt sich etwas nach oben, und ich bezweifle, dass es Maulwürfe sind.'}],
+ tick(C){stormCycle(C);if(gtime>=334&&!C.raid){C.raid=1;campSurface(players[1],[['rifle',4],['flame',2],['rocket',2]],2)}},
+ debrief:[S_('voss','Der Krater gehört uns. Leider hat Vael rechtzeitig zwei Armeen im Kristallland zusammengezogen. Es wird Zeit für unsere Riesen.','battle')]},
 {id:'m7',n:'Stählerne Riesen',akt:'Akt IV',ep:4,ort:'Kristallland',typ:'Großschlacht',map:'Kontinentalfront',light:'tag',img:'battle',
- d:'Epoche IV: Kampfläufer gegen Cyborgs und Tunnelpanzer. Vernichte beide Armeen des Glut-Bundes. Tipp: Späher spüren eingegrabene Tunnelpanzer auf.',
+ d:'Epoche IV: Kampfläufer gegen Cyborgs und Tunnelpanzer. Vernichte beide Armeen des Glut-Bundes. Tipp: Späher spüren eingegrabene Tunnelpanzer auf, und ein Späher an der eigenen Basis ist Gold wert.',
  me:{fac:0,cash:8000,age:4,base:['hq','pow','pow','pow','ref','bar','fac','rad','tec'],units:[['walk',2],['hovt',2],['tank',3],['rocket',3],['scout',1]]},
  foes:[{fac:1,diff:1,cash:8000,age:4,base:['hq','pow','pow','ref','bar','fac','rad','tec','tur','plas','mg'],units:[['cyborg',3],['tank',2]]},{fac:1,diff:1,c:2,cash:8000,age:4,base:['hq','pow','pow','ref','bar','fac','rad','tec','tur','gat','mg'],units:[['cyborg',3],['tunnel',1]]}],
- obj:[{k:'destroy',who:1,txt:'Vernichte die erste Glut-Armee'},{k:'destroy',who:2,txt:'Vernichte die zweite Glut-Armee'}],
- brief:[S_('voss','Zwei Armeen, zwei Basen. Vael hat Cyborgs gebaut: halb Mensch, halb Maschine. Sie lassen sich nicht überrollen.','battle'),S_('vael','Fleisch vergeht, Kommandant. Meine Kinder nicht.'),S_('reker','Unsere Kampfläufer sind einsatzbereit. Zeit, dass die Erde bebt.','battle')],
- radio:[{at:3,s:'reker',x:'Läufer bereit. Warten auf Ihren Befehl.'},{at:120,s:'aura',x:'Seismische Aktivität! Tunnelpanzer unter der Oberfläche. Späher können sie aufspüren.'},{on:0,s:'reker',x:'Eine Armee weniger! Weiter so.'},{on:1,s:'reker',x:'Die zweite Basis fällt!'}],
- debrief:[S_('voss','Vaels Armeen sind zerschlagen. Nur die Glutsäule steht noch. Beenden wir das.','fortress')]},
+ obj:[{k:'destroy',who:1,txt:'Vernichten Sie die erste Glut-Armee.'},{k:'destroy',who:2,txt:'Vernichten Sie die zweite Glut-Armee.'}],
+ brief:[S_('voss','Zwei Armeen und zwei Basen stehen zwischen uns und Vael. Er hat Cyborgs gebaut, halb Mensch und halb Maschine, und unsere Panzer können sie nicht einfach überrollen.','battle'),
+  S_('vael','Fleisch vergeht, Kommandant. Meine Kinder vergehen nicht. Sie werden noch hier stehen, wenn eure Namen längst niemand mehr ausspricht.'),
+  S_('reker','Unsere Kampfläufer sind einsatzbereit, und ich habe ihnen eigenhändig die Füße poliert. Es wird Zeit, dass die Erde ein bisschen bebt.','battle')],
+ radio:[{at:3,s:'reker',x:'Die Läufer stehen bereit und warten auf Ihren Befehl. Sie sind langsam, aber was ihnen in den Weg kommt, steht hinterher nicht mehr.'},
+  {at:120,s:'aura',x:'Seismische Aktivität: Tunnelpanzer bewegen sich unter der Oberfläche. Späher können sie aufspüren, und ich empfehle dringend, einen an der Basis zu parken.'},
+  {at:205,s:'reker',x:'Sie brechen mitten in unserer Basis durch den Boden! Alle Mann zum Bauhof!'},
+  {on:0,s:'voss',x:'Die erste Armee ist zerschlagen, sehr gut. Ich schicke Ihnen zwei weitere Läufer, frisch aus dem Werk und noch ganz ohne Kratzer.'},
+  {at:360,s:'vael',x:'Ihr zerbrecht meine Armeen, aber nicht meinen Glauben. Glaube braucht keine Panzerung.'}],
+ tick(C){if(gtime>=208&&!C.raid){C.raid=1;campSurface(players[2],[['cyborg',3],['flame',2],['rocket',2]],2)}
+  if(C.obj[0].st===1&&!C.ally){C.ally=1;const[mx,my]=me.start;campUnits(me,[['walk',2]],mx+(mx<MW/2?4:-4),my,1.5)}},
+ debrief:[S_('voss','Vaels Armeen sind zerschlagen, und es bleibt nur noch die Glutsäule. Ruhen Sie sich eine Stunde aus, Kommandant. Danach beenden wir das.','fortress')]},
 {id:'m8',n:'Die Glutsäule',akt:'Finale',ep:4,ort:'Festung Ascheturm',typ:'Finale',map:'Festungsring',light:'daemmerung',img:'fortress',
- d:'Das Finale: Vaels Festung mit der Glutsäule. Sie lädt einen vernichtenden Schlag. Zerstöre sie, bevor die Glut die Welt verschlingt.',
+ d:'Das Finale: Vaels Festung mit der Glutsäule. Sie lädt sich immer wieder auf und schlägt dann zu. Zerstöre sie, bevor die Glut die Welt verschlingt, und rechne damit, dass Vael sein Letztes aufbietet.',
  me:{fac:0,cash:10000,age:4,base:['hq','pow','pow','pow','ref','ref','bar','fac','rad','tec','air'],units:[['walk',3],['hovt',2],['heavy',2],['eng',2]]},
  foes:[{fac:1,diff:2,cash:14000,age:4,sw:1,base:['hq','pow','pow','pow','pow','ref','ref','bar','fac','rad','tec','sw#spire','plas','plas','tur','tur','tur','rkt','sam','mg','mg'],units:[['cyborg',6],['tank',4],['tunnel',2]]}],
- obj:[{k:'kill',t:'sw',who:1,txt:'Zerstöre die Glutsäule'}],
- brief:[S_('voss','Das ist sie: die Glutsäule. Sie verstärkt die Stürme und lässt die Kristalle wuchern. Und sie ist eine Waffe.','fortress'),S_('vael','Ihr seid weit gekommen, Kommandant. Kommt näher. Die Glut wartet auf euch.'),S_('voss','Alles, was wir haben, steht bereit. Viel Glück, Kommandant. Die Welt sieht zu.')],
- radio:[{at:3,s:'reker',x:'Die Festung ist schwer befestigt. Plasmatürme, Raketen, Cyborgs.'},{at:200,s:'aura',x:'Warnung: Die Glutsäule sammelt Energie. Rechnen Sie mit einem Schlag.'},{at:420,s:'vael',x:'Spürt ihr es? Die Säule singt. Bald hört die ganze Welt ihr Lied.'}],
- init(C){const b=blds.find(b=>b.tag==='spire');if(b){b.hp=b.mhp=b.mhp*3;C.zone={x:b.x,y:b.y,r:2.4*TS,n:'GLUTSÄULE'};campReveal(b.tx+1,b.ty+1,3)}},
- debrief:[S_('voss','Die Glutsäule ist gefallen. Die Stürme legen sich. Sie haben es geschafft, Kommandant.','general'),S_('reker','Kein Zeichen von Vael in den Trümmern, Generalin. Nur ein leerer Thron.','fortress'),S_('vael','Ihr habt eine Säule gestürzt. Doch die Glut… erlischt nie.'),{title:'ENDE',sub:'Die Kristallkriege · Fortsetzung folgt?'}]}];
+ obj:[{k:'kill',t:'sw',who:1,txt:'Zerstören Sie die Glutsäule'},{k:'swt',txt:'Die Glutsäule lädt'}],
+ brief:[S_('voss','Das ist sie, die Glutsäule. Sie verstärkt die Stürme, sie lässt die Kristalle wuchern, und sie ist eine Waffe, die alle paar Minuten zuschlägt.','fortress'),
+  S_('vael','Ihr seid weit gekommen, Kommandant, weiter als alle vor euch. Kommt nur näher. Die Glut hat lange auf euch gewartet.'),
+  S_('voss','Alles, was wir haben, steht hinter Ihnen bereit. Behalten Sie die Ladeanzeige im Blick, denn wenn die Säule voll ist, schlägt sie zu. Viel Glück, Kommandant. Die ganze Welt sieht zu.')],
+ radio:[{at:3,s:'reker',x:'Die Festung ist schwer befestigt: Plasmatürme, Raketen und mehr Cyborgs, als ich zählen möchte. Ich zähle sie trotzdem, das beruhigt mich irgendwie.'},
+  {when:C=>C.spire&&!C.spire.dead&&C.spire.charge>SWT-60,s:'aura',x:'Die Glutsäule hat fast ihre volle Ladung erreicht. Ich empfehle, wichtige Gebäude zu verteilen und Einheiten nicht zu dicht zu parken.'},
+  {when:C=>C.half,s:'vael',x:'Ihr verwundet meine Säule? Dann sollt ihr sehen, was sie beschützt!'},
+  {at:420,s:'vael',x:'Spürt ihr es? Die Säule singt. Bald hört die ganze Welt ihr Lied.'}],
+ init(C){const b=blds.find(b=>b.tag==='spire');if(b){C.spire=b;b.hp=b.mhp=b.mhp*3;C.zone={x:b.x,y:b.y,r:2.4*TS,n:'GLUTSÄULE'};campReveal(b.tx+1,b.ty+1,3)}},
+ tick(C){const b=C.spire;if(b&&!b.dead&&!C.half&&b.hp<b.mhp*.5){C.half=1;const foe=players[1];const t=units.filter(u=>!u.dead&&u.p===me).sort((a,c)=>hyp(a.x-b.x,a.y-b.y)-hyp(c.x-b.x,c.y-b.y))[0];for(const u of campUnits(foe,[['cyborg',5+cdiff*2],['tank',3]],b.tx+1,b.ty+4,1.3))if(t)order(u,{k:'amove',x:t.x,y:t.y})}},
+ debrief:[S_('voss','Die Glutsäule ist gefallen, und die Stürme legen sich zum ersten Mal seit Monaten. Sie haben es geschafft, Kommandant. Ich bin nicht gut in Dankesreden, also nehmen Sie bitte einfach diesen Satz.','general'),
+  S_('reker','Wir haben die Trümmer durchsucht, Generalin. Von Vael gibt es keine Spur, nur einen leeren Thron und sehr viel Asche.','fortress'),
+  S_('vael','Ihr habt eine Säule gestürzt, Kommandant. Eine einzige. Die Glut aber erlischt nie.'),{title:'ENDE',sub:'Die Kristallkriege · Fortsetzung folgt?'}]}];
+for(const M of MIS){M.brief.forEach((x,k)=>x.id=M.id+'_b'+(k+1));M.debrief.forEach((x,k)=>x.id=M.id+'_d'+(k+1))}
+const GL={storm_on:S_('aura','Warnung: Ein Ionensturm zieht auf. Das Radar fällt aus, und es schlagen Blitze ein. Lassen Sie Fahrzeuge nicht in Gruppen auf offener Fläche stehen.'),storm_off:S_('aura','Der Ionensturm ist abgeklungen, und das Radar ist wieder online. Ich habe die Schäden notiert, aber Sie wollen die Liste nicht sehen.')};
+function stormCycle(C){const T=gtime;if(!C.storm&&T>=(C.ns||80)){C.storm=1;C.se=T+35;radio('aura',GL.storm_on.x,'g_storm_on');$('stormFx').classList.add('on')}else if(C.storm&&T>=C.se){C.storm=0;C.ns=T+100;$('stormFx').classList.remove('on');radio('aura',GL.storm_off.x,'g_storm_off')}}
+function campSurface(foe,list,nT){const B=blds.filter(b=>!b.dead&&b.p===me);if(!B.length)return;const b=B[Math.random()*B.length|0],a=Math.random()*7,x=b.tx+b.w/2+Math.cos(a)*5,y=b.ty+b.h/2+Math.sin(a)*5;
+ const T=campUnits(foe,[['tunnel',nT]],x,y,1.2),I2=campUnits(foe,list,x,y,1.1);for(const u of T.concat(I2)){digFx(u);order(u,{k:'amove',x:b.x,y:b.y})}}
+
 csave=(()=>{try{return JSON.parse(localStorage.getItem('kk-camp1'))||{done:{}}}catch(e){return{done:{}}}})();cdiff=csave.diff??1;
 function csaveW(){try{localStorage.setItem('kk-camp1',JSON.stringify(csave))}catch(e){}}
-const KEEP=new Set(['keep','keepB']);
+const KEEP=new Set(['keep','keepB','swt']);
 function leaveCamp(){if(optsBak){opts=JSON.parse(optsBak);optsBak=null}CAMP=null;$('objP').hidden=true;$('radioP').hidden=true;$('stormFx').classList.remove('on');RQ.length=0}
 function campPre(){}
 function startMission(i){const M=MIS[i];initAudio();sfx('ui');
- const shots=[{title:`${M.akt} · ${M.n}`,sub:`Epoche ${['','I','II','III','IV'][M.ep]} · ${M.ort}`}].concat(M.brief);
+ const shots=[{id:M.id+'_t',title:`${M.akt} · ${M.n}`,sub:`Epoche ${['','I','II','III','IV'][M.ep]} · ${M.ort}`}].concat(M.brief);
  playCine(shots,()=>{running=false;if(!optsBak)optsBak=JSON.stringify(opts);const mi=MAPS.findIndex(m=>m.n===M.map);
   Object.assign(opts,{adv:i===0?opts.adv:0,map:mi<0?0:mi,var:'epochen',cash:M.me.cash,fog:'voll',sw:M.foes.some(f=>f.sw)?'an':'aus',crates:'aus',beasts:'aus',tech:'an',light:M.light||'tag',thc:'karte'});
   opts.slots=[{ty:'du',f:M.me.fac,c:0,t:1,s:-1}].concat(M.foes.map((f,k)=>({ty:['leicht','normal','schwer'][clamp(f.diff+cdiff-1,0,2)],f:f.fac,c:f.c||1,t:2,s:-1,ps:'ausgewogen'})));
@@ -2156,13 +2244,14 @@ function objChk(o){const C=CAMP,foe=id=>players.find(p=>p.id===id);switch(o.k){
  case'keep':return units.some(u=>!u.dead&&u.vip===1&&u.p===me)?0:-1;
  case'keepB':return blds.some(b=>!b.dead&&b.p===me&&b.t===o.t)?0:-1;
  case'escort':{const V=units.filter(u=>!u.dead&&u.vip===2&&u.p===me),z=C.zone;C.esc=V.filter(u=>hyp(u.x-z.x,u.y-z.y)<z.r).length;if(C.esc>=o.n)return 1;return V.length<o.n?-1:0}
- case'capture':{const b=C.capB;if(!b||b.dead)return -1;return b.p===me?1:0}
+ case'capture':{const b=C.capB;if(!b||b.dead)return -1;if(b.p===me)return 1;return o.dl&&gtime>o.dl?-1:0}
+ case'swt':return 0;
  case'age':return me.age>=o.a?1:0}return 0}
 function objVis(o){const C=CAMP,i=C.obj.indexOf(o);return!o.seq||C.obj.slice(0,i).every(x=>x.st===1||KEEP.has(x.k))}
-function objUI(){const C=CAMP;if(!C)return;$('objL').innerHTML=C.obj.filter(objVis).map(o=>{let t=o.txt;if(o.k==='survive'&&!o.st)t+=` – noch ${fmtT(Math.max(0,o.s-gtime))}`;if(o.k==='escort')t+=` (${C.esc||0}/${o.n})`;if(o.k==='kill'&&o.left)t+=` (noch ${o.left})`;return`<li class="${o.st===1?'ok':o.st===-1?'no':''}">${t}</li>`}).join('')}
+function objUI(){const C=CAMP;if(!C)return;$('objL').innerHTML=C.obj.filter(objVis).map(o=>{let t=o.txt;if(o.k==='survive'&&!o.st)t+=` – noch ${fmtT(Math.max(0,o.s-gtime))}`;if(o.k==='escort')t+=` (${C.esc||0}/${o.n})`;if(o.k==='kill'&&o.left)t+=` (noch ${o.left})`;if(o.dl&&!o.st)t+=` – noch ${fmtT(Math.max(0,o.dl-gtime))}`;if(o.k==='swt'){const b=C.spire;t=!b||b.dead?'Die Glutsäule ist erloschen.':b.ready?'Die Glutsäule ist GELADEN!':`Die Glutsäule feuert in ${fmtT(Math.max(0,SWT-b.charge))}`}return`<li class="${o.st===1?'ok':o.st===-1?'no':''}">${t}</li>`}).join('')}
 function campTick(){const C=CAMP;if(!C||C.over||!running)return;const M=C.M;M.tick&&M.tick(C);
- for(const o of C.obj){if(o.st||!objVis(o))continue;const r=objChk(o);if(r===1&&!KEEP.has(o.k)){o.st=1;sfx('ready');msg('Ziel erfüllt: '+o.txt,'#8fd16a')}else if(r===-1)o.st=-1}
- M.radio.forEach((r,k)=>{if(C.rd.has(k))return;if(r.at!==undefined&&gtime>=r.at||r.on!==undefined&&C.obj[r.on].st===1||r.when&&r.when(C)){C.rd.add(k);radio(r.s,r.x)}});objUI();
+ for(const o of C.obj){if(o.st||!objVis(o)||o.k==='swt')continue;const r=objChk(o);if(r===1&&!KEEP.has(o.k)){o.st=1;sfx('ready');msg('Ziel erfüllt: '+o.txt,'#8fd16a')}else if(r===-1)o.st=-1}
+ M.radio.forEach((r,k)=>{if(C.rd.has(k))return;if(r.at!==undefined&&gtime>=r.at||r.on!==undefined&&C.obj[r.on].st===1||r.when&&r.when(C)){C.rd.add(k);radio(r.s,r.x,M.id+'_r'+(k+1))}});objUI();
  const fail=C.obj.find(o=>o.st===-1),gone=!blds.some(b=>!b.dead&&b.p===me)&&!units.some(u=>!u.dead&&u.p===me&&(u.d.wp||u.vip));
  if(fail||gone){C.over=1;C.why=fail?'Gescheitert: '+fail.txt:'Alle Kräfte verloren.';setTimeout(()=>endGame(false),1800);return}
  if(C.obj.filter(o=>!KEEP.has(o.k)).every(o=>o.st===1)){C.over=1;for(const o of C.obj)o.st=1;objUI();setTimeout(()=>endGame(true),2600)}}
@@ -2171,14 +2260,16 @@ function stormStrike(){const L=units.filter(u=>!u.dead&&!u.p.neu);let x,y;if(L.l
 function campDraw(){const z=CAMP&&CAMP.zone;if(!z)return;const ph=gtime*2%1;ctx.save();ctx.strokeStyle='rgba(120,230,255,.85)';ctx.lineWidth=2.5;ctx.setLineDash([10,8]);ctx.lineDashOffset=-gtime*20;ell(ctx,z.x,z.y,z.r,z.r);ctx.stroke();ctx.setLineDash([]);ctx.strokeStyle=`rgba(120,230,255,${.6*(1-ph)})`;ell(ctx,z.x,z.y,z.r*(.3+ph*.7),z.r*(.3+ph*.7));ctx.stroke();ctx.fillStyle='rgba(120,230,255,.95)';ctx.font='800 16px "Saira Condensed",sans-serif';ctx.textAlign='center';ctx.fillText('▼ '+z.n,z.x,z.y-z.r-6);ctx.restore()}
 function campMini(S){const z=CAMP&&CAMP.zone;if(!z)return;const x=z.x/TS*S,y=z.y/TS*S,ph=gtime*1.5%1;mcx.strokeStyle='rgba(120,230,255,.95)';mcx.lineWidth=2;mcx.beginPath();mcx.arc(x,y,4+ph*8,0,7);mcx.stroke();mcx.fillStyle='#7ae6ff';mcx.fillRect(x-2,y-2,4,4)}
 // ---- Sprache & Funk
-function spVoice(spk){try{const vs=speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang));if(!vs.length)return null;const male=vs.filter(v=>/stefan|markus|yannick|conrad|klaus|hans|jonas|florian|killian|bernd|male|mann/i.test(v.name)&&!/female/i.test(v.name)),fem=vs.filter(v=>!male.includes(v));
+function spVoice(spk){try{const q=v=>(/natural|neural|online|premium|enhanced/i.test(v.name)?0:2)+(/multilingual/i.test(v.name)?1:0);const vs=speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang)).sort((a,b)=>q(a)-q(b));if(!vs.length)return null;const male=vs.filter(v=>/stefan|markus|yannick|conrad|klaus|hans|jonas|florian|killian|bernd|ralf|male|mann/i.test(v.name)&&!/female/i.test(v.name)),fem=vs.filter(v=>!male.includes(v));if(spk==='aura')return fem.find(v=>/amala|seraphina|google/i.test(v.name))||fem[1]||fem[0]||vs[0];
  if(spk==='vael')return male[0]||vs[vs.length-1];if(spk==='reker')return male[1]||male[0]||vs[0];return fem[0]||vs[0]}catch(e){return null}}
-function campSpeak(spk,text,cb,cancel){let fired=false;const fin=()=>{if(fired)return;fired=true;cb&&cb()};const S=CSPK[spk]||CSPK.aura,est=1200+text.length*62;
+function campSpeak(spk,text,cb,cancel,id){let fired=false;const fin=()=>{if(fired)return;fired=true;cb&&cb()};const S=CSPK[spk]||CSPK.aura,est=1200+text.length*62;if(cancel&&curVO){try{curVO.pause()}catch(e){}curVO=null}
+ if(id&&VOF.has(id)&&!muted&&opts.voice!=='aus'){try{if(cancel&&window.speechSynthesis)speechSynthesis.cancel();const a=new Audio('assets/vo/'+id+'.mp3');a.volume=.95;curVO=a;a.onended=()=>setTimeout(fin,200);a.onerror=()=>setTimeout(fin,est);a.play().catch(()=>setTimeout(fin,est));setTimeout(fin,est*2+4000);return}catch(e){}}
+ text=spkTxt(text);
  if(opts.voice==='aus'||muted||!window.speechSynthesis){setTimeout(fin,est);return}
- try{if(cancel)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';const v=spVoice(spk);if(v)u.voice=v;u.pitch=S.pitch;u.rate=S.rate;u.onend=u.onerror=()=>setTimeout(fin,200);speechSynthesis.speak(u);setTimeout(fin,est*2+2500)}catch(e){setTimeout(fin,est)}}
+ try{if(cancel)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';const v=spVoice(spk);if(v)u.voice=v;const nat=v&&/natural|neural|online/i.test(v.name);u.pitch=nat?1+(S.pitch-1)*.5:S.pitch;u.rate=nat?Math.min(1.05,S.rate):S.rate;u.onend=u.onerror=()=>setTimeout(fin,200);speechSynthesis.speak(u);setTimeout(fin,est*2+2500)}catch(e){setTimeout(fin,est)}}
 const RQ=[];let rBusy=false;
-function radio(spk,text){RQ.push([spk,text]);if(!rBusy)rNext()}
-function rNext(){const it=RQ.shift();if(!it||!CAMP){rBusy=false;$('radioP').hidden=true;return}rBusy=true;const[spk,text]=it,S=CSPK[spk],P=$('radioP');P.hidden=false;const b=P.querySelector('b');b.textContent=S.n;b.style.color=S.c;P.querySelector('p').textContent=text;drawPort(P.querySelector('canvas'),spk);sfx('vo');campSpeak(spk,text,()=>setTimeout(rNext,500))}
+function radio(spk,text,id){RQ.push([spk,text,id]);if(!rBusy)rNext()}
+function rNext(){const it=RQ.shift();if(!it||!CAMP){rBusy=false;$('radioP').hidden=true;return}rBusy=true;const[spk,text,id]=it,S=CSPK[spk],P=$('radioP');P.hidden=false;const b=P.querySelector('b');b.textContent=S.n;b.style.color=S.c;P.querySelector('p').textContent=text;drawPort(P.querySelector('canvas'),spk);sfx('vo');campSpeak(spk,text,()=>setTimeout(rNext,500),false,id)}
 function drawPort(cv,spk){const c=cv.getContext('2d'),S=CSPK[spk],w=cv.width,h=cv.height;c.fillStyle='#06090b';c.fillRect(0,0,w,h);const im=S.img&&CIMG[S.img];
  if(im&&im.naturalWidth){const[fx,fy,fw]=S.crop,sw=im.naturalWidth*fw;c.filter='contrast(1.15) saturate(.8)';c.drawImage(im,im.naturalWidth*fx,im.naturalHeight*fy,sw,sw,0,0,w,h);c.filter='none'}
  else{c.strokeStyle=S.c;c.lineWidth=2;c.beginPath();for(let x=0;x<w;x++){const y=h/2+Math.sin(x*.35)*Math.sin(x*.07+performance.now()/300)*h*.3;x?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();c.beginPath();c.arc(w/2,h/2,h*.42,0,7);c.stroke()}
@@ -2187,9 +2278,9 @@ function drawPort(cv,spk){const c=cv.getContext('2d'),S=CSPK[spk],w=cv.width,h=c
 let CINE=null;const GRN=[0,1,2].map(()=>{const c=document.createElement('canvas');c.width=320;c.height=180;const x=c.getContext('2d'),d=x.createImageData(320,180);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0);return c});
 function playCine(shots,done,title){speechSynthesis&&speechSynthesis.cancel&&speechSynthesis.cancel();CINE={shots,i:-1,done,title:title||'',raf:0};$('cine').hidden=false;cineNext();CINE.raf=requestAnimationFrame(cineFrame)}
 function cineNext(){const C=CINE;if(!C)return;C.i++;if(C.i>=C.shots.length){cineEnd();return}const sh=C.shots[C.i];C.t0=performance.now()/1000;C.spDone=false;C.adv=0;C.full=false;sfx('vo');
- const txt=sh.title?sh.title.replace('·','.')+'. '+(sh.sub||'').replace('·','.'):sh.x,spk=sh.title?'aura':sh.s,my=C.i;campSpeak(spk,txt,()=>{if(CINE===C&&C.i===my)C.spDone=true},true)}
-function cineEnd(){const C=CINE;if(!C)return;cancelAnimationFrame(C.raf);CINE=null;$('cine').hidden=true;try{speechSynthesis.cancel()}catch(e){}C.done&&C.done()}
-function cineClick(){const C=CINE;if(!C)return;const sh=C.shots[C.i];if(!C.full&&!sh.title){C.full=true;return}try{speechSynthesis.cancel()}catch(e){}cineNext()}
+ const txt=sh.title?sh.title+'. '+(sh.sub||''):sh.x,spk=sh.title?'aura':sh.s,my=C.i;campSpeak(spk,txt,()=>{if(CINE===C&&C.i===my)C.spDone=true},true,sh.id)}
+function cineEnd(){const C=CINE;if(!C)return;cancelAnimationFrame(C.raf);CINE=null;$('cine').hidden=true;try{speechSynthesis.cancel()}catch(e){}if(curVO){try{curVO.pause()}catch(e){}curVO=null}C.done&&C.done()}
+function cineClick(){const C=CINE;if(!C)return;const sh=C.shots[C.i];if(!C.full&&!sh.title){C.full=true;return}try{speechSynthesis.cancel()}catch(e){}if(curVO){try{curVO.pause()}catch(e){}curVO=null}cineNext()}
 function wrapT(c,t,mw){const w=t.split(' '),L=[];let l='';for(const x of w){const tt=l?l+' '+x:x;if(c.measureText(tt).width>mw&&l){L.push(l);l=x}else l=tt}if(l)L.push(l);return L}
 function cineFrame(){const C=CINE;if(!C)return;C.raf=requestAnimationFrame(cineFrame);const cv=$('cineC'),c=cv.getContext('2d'),W2=960,H2=540,now=performance.now()/1000,sh=C.shots[C.i];if(!sh)return;const el=now-C.t0;
  c.fillStyle='#000';c.fillRect(0,0,W2,H2);const fx=sh.img?CFX[sh.img]:null;if(fx==='battle'&&Math.random()<.04)C.shk=7;C.shk=(C.shk||0)*.9;const sx=(Math.random()-.5)*C.shk,sy=(Math.random()-.5)*C.shk;

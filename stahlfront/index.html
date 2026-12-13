@@ -2068,10 +2068,10 @@ buildMenu();resize();loadAssets(onAssets);
 requestAnimationFrame(frame);
 window.SF={run:src=>eval(src),get:()=>({players,units,blds,gtime,me}),auto:()=>{me.ai={t:0,int:.8,diff:1,wave:6,waves:0,plan:players[1].ai.plan.slice()}},speed:v=>{speed=v},look:(x,y)=>{if(me.ai)me.ai=me.ai;exp.fill(1);centerOn(x,y)}};
 // ---------------- Kampagne „Die Kristallkriege“
-const CSPK={voss:{n:'Generalin Mara Voss',img:'general',crop:[.36,.02,.28],pitch:.8,rate:1.0,c:'#8ec2ff'},reker:{n:'Leutnant Jonas Reker',img:'battle',crop:[.25,.12,.32],pitch:1.05,rate:1.12,c:'#a6e07a'},vael:{n:'Prophet Ashur Vael',img:'prophet',crop:[.34,.04,.3],pitch:.5,rate:.9,c:'#ff8a5a'},aura:{n:'AURA · Taktik-KI',img:null,pitch:1.35,rate:1.15,c:'#7ae6e0'}};
+const CSPK={voss:{n:'Generalin Mara Voss',img:'general',crop:[.36,.02,.28],pitch:.8,rate:1.0,c:'#8ec2ff'},reker:{n:'Leutnant Jonas Reker',img:'battle',crop:[.25,.12,.32],pitch:1.05,rate:1.12,c:'#a6e07a'},vael:{n:'Prophet Ashur Vael',img:'prophet',crop:[.34,.04,.3],pitch:.5,rate:.9,c:'#ff8a5a'},aura:{n:'AURA · Taktik-KI',img:null,pitch:1.35,rate:1.15,c:'#7ae6e0'},lind:{n:'Dr. Edda Lind · Labor',img:null,pitch:1.1,rate:1.05,c:'#f0c674'}};
 const CIMG={};for(const k of['general','prophet','waste','battle','fortress']){const im=new Image();im.src='assets/cine/'+k+'.jpg';CIMG[k]=im}
 const CFX={general:'holo',prophet:'glow',waste:'storm',battle:'battle',fortress:'glow'};
-const S_=(s,x,img)=>({s,x,img:img||CSPK[s].img});
+const S_=(s,x,img)=>({s,x,img:img||CSPK[s].img||'waste'});
 const VOF=new Set(/*VO*/[]/*/VO*/);let curVO=null;
 const spkTxt=t=>t.replace(/\bIV\b/g,'vier').replace(/\bIII\b/g,'drei').replace(/\bII\b/g,'zwei').replace(/\bI\b/g,'eins').replace(/\s*·\s*/g,', ');
 const MIS=[
@@ -2201,12 +2201,174 @@ const MIS=[
   {when:C=>C.half,s:'vael',x:'Ihr verwundet meine Säule? Dann sollt ihr sehen, was sie beschützt!'},
   {at:420,s:'vael',x:'Spürt ihr es? Die Säule singt. Bald hört die ganze Welt ihr Lied.'}],
  init(C){const b=blds.find(b=>b.tag==='spire');if(b){C.spire=b;b.hp=b.mhp=b.mhp*3;C.zone={x:b.x,y:b.y,r:2.4*TS,n:'GLUTSÄULE'};campReveal(b.tx+1,b.ty+1,3)}},
- tick(C){const b=C.spire;if(b&&!b.dead&&!C.half&&b.hp<b.mhp*.5){C.half=1;const foe=players[1];const t=units.filter(u=>!u.dead&&u.p===me).sort((a,c)=>hyp(a.x-b.x,a.y-b.y)-hyp(c.x-b.x,c.y-b.y))[0];for(const u of campUnits(foe,[['cyborg',5+cdiff*2],['tank',3]],b.tx+1,b.ty+4,1.3))if(t)order(u,{k:'amove',x:t.x,y:t.y})}},
+ tick(C){const b=C.spire;if(b&&!b.dead&&!b.ready&&lowP(b.p))b.charge+=1;if(b&&!b.dead&&!C.half&&b.hp<b.mhp*.5){C.half=1;const foe=players[1];const t=units.filter(u=>!u.dead&&u.p===me).sort((a,c)=>hyp(a.x-b.x,a.y-b.y)-hyp(c.x-b.x,c.y-b.y))[0];for(const u of campUnits(foe,[['cyborg',5+cdiff*2],['tank',3]],b.tx+1,b.ty+4,1.3))if(t)order(u,{k:'amove',x:t.x,y:t.y})}},
  debrief:[S_('voss','Die Glutsäule ist gefallen, und die Stürme legen sich zum ersten Mal seit Monaten. Sie haben es geschafft, Kommandant. Ich bin nicht gut in Dankesreden, also nehmen Sie bitte einfach diesen Satz.','general'),
   S_('reker','Wir haben die Trümmer durchsucht, Generalin. Von Vael gibt es keine Spur, nur einen leeren Thron und sehr viel Asche.','fortress'),
   S_('vael','Ihr habt eine Säule gestürzt, Kommandant. Eine einzige. Die Glut aber erlischt nie.'),{title:'ENDE',sub:'Die Kristallkriege · Fortsetzung folgt?'}]}];
+const TXD={
+m1:{d:'Vor drei Wochen fielen über Valmor Kristalle vom Himmel. Seitdem schweigen die Außenposten. Errichte eine Basis und vernichte den Außenposten des Glut-Bundes.',
+ brief:[['voss','Vor drei Wochen ist über Valmor ein Meteorschauer niedergegangen. Kein Krater, keine Hitze. Nur Kristalle, die am nächsten Morgen höher standen als am Abend davor.'],
+  ['reker','Und die Besatzung von Außenposten Sieben?'],
+  ['voss','Stand draußen im Feld, Leutnant. Alle vierzehn, barfuß im Frost, mit offenen Augen. Sie haben Zahlen geflüstert.'],
+  ['reker','Was für Zahlen?'],
+  ['voss','Fragen Sie den Einzigen, den wir lebend rausgeholt haben. Er hat sich letzte Nacht mit einem Löffel die Ohren ausgekratzt. Seitdem ist er sehr still.'],
+  ['vael','Ihr nennt es einen Einschlag, Generalin. Ich nenne es eine Ankunft. Und wer ankommt, möchte begrüßt werden.'],
+  ['voss','Ashur Vael. Prophet, Sektenführer oder Kriegsverbrecher, je nachdem, wen Sie fragen. Seine Leute sitzen auf den Feldern, Kommandant. Holen Sie sie da runter. Und niemand, wirklich niemand, legt die Hand auf einen Kristall.']],
+ radio:[[['reker','Reker an Kommandant, wir sind unten. Bevor Sie fragen: Ja, mir ist schlecht, und nein, das liegt nicht am Flug.'],
+   ['aura','Guten Morgen, Kommandant. Ich bin AURA. Ich empfehle als Erstes ein Kraftwerk, denn ohne Strom läuft hier gar nichts. Leutnant, Ihr Puls liegt bei hundertzwölf.'],
+   ['reker','Danke, AURA. Das wollte ich unbedingt wissen.']],
+  [['aura','Die Raffinerie läuft, und der erste Sammler fährt hinaus. Ich behalte das Feld für Sie im Auge.'],
+   ['reker','Der Fahrer fragt, ob er die Fenster geschlossen halten darf.'],
+   ['aura','Er darf. Es wird ihm nichts nützen, aber er darf.']],
+  [['reker','Die Kaserne steht. Die Rekruten reißen sich nicht gerade um den Dienst am Feld. Einer hat gefragt, ob es da draußen singt.'],
+   ['aura','Kristalle singen nicht, Leutnant. Sie haben keine Stimmbänder.'],
+   ['reker','Das hat er auch nicht behauptet.']],
+  [['reker','Bewegung am Hügel! Infanterie, zwanzig, vielleicht mehr. Die gehen in einer Linie, aufrecht, und keiner duckt sich.'],
+   ['reker','Kommandant, hören Sie das? Die summen. Alle denselben Ton.']],
+  [['aura','Der Außenposten schickt ab jetzt regelmäßig Truppen. Ich empfehle, ihm zuvorzukommen.'],
+   ['reker','Übersetzt heißt das: Wir sollten zuerst schießen. Ausnahmsweise sind wir einer Meinung.']]],
+ debrief:[['reker','Wir haben den Funkraum des Außenpostens gesichert. Generalin, das sollten Sie sich selbst ansehen.'],
+  ['voss','Ich sehe Codebücher, Leutnant. Die sehe ich jeden Tag.'],
+  ['reker','Das sind unsere. Die Schlüssel von dieser Woche. Der Glut-Bund liest unseren Funk, und zwar seit dem Tag, an dem wir gelandet sind.'],
+  ['voss','Dann haben wir ein Leck. Kommandant, ab sofort laufen alle Befehle nur noch über AURA. Einer Maschine kann ich vertrauen. Bei Menschen bin ich mir gerade nicht mehr so sicher.']]},
+m2:{brief:[['voss','Vael sitzt in den Felsen von Karst. Drei Kraftwerke, ein Dutzend Geschütztürme und Hunde. Ich will, dass dort die Lichter ausgehen.'],
+  ['reker','Mit welcher Armee?'],
+  ['voss','Mit gar keiner. Eine Armee braucht Funksprüche, und jeder Funkspruch landet zurzeit bei Vael. Nachtfalke geht mit einem kleinen Trupp. Sprengladungen bringen Sie per Rechtsklick an einem Gebäude an.'],
+  ['aura','Ich habe eine Route durch den toten Winkel der Türme berechnet. Ich bin sehr zuversichtlich, Generalin.'],
+  ['vael','Ein Dieb in der Nacht, wie altmodisch. Sagt mir, Kommandant, wer hat euch den Weg gezeigt? Denkt darüber nach. Ihr habt bis zum ersten Schuss Zeit.']],
+ radio:[[['reker','Nachtfalke ist am Boden. Die Wachen am Tor haben sich Wachs in die Ohren gestopft. Alle. Sogar die Hunde tragen Kappen.'],
+   ['aura','Vermutlich ein Schutz gegen Lärm.'],
+   ['reker','Gegen Lärm. Natürlich. Mitten in der Wüste.']],
+  [['aura','Ein Kraftwerk ist zerstört. Im Lager wurde Alarm ausgelöst.'],
+   ['reker','Die laufen nicht durcheinander, Kommandant. Die laufen direkt auf uns zu, als hätten sie unsere Route vor sich liegen.'],
+   ['aura','Das ist statistisch unwahrscheinlich, Leutnant.']],
+  [['reker','Nur noch ein Kraftwerk! Die Türme laufen auf Notstrom und stottern.'],
+   ['reker','Nachtfalke meldet, dass im Lager ein Mann weint. Er bittet uns, die Funkgeräte auszuschalten. Er bettelt regelrecht darum.']]],
+ debrief:[['voss','Das Lager ist dunkel. In Vaels Zelt lag ein Notizbuch, dreihundertzwölf Seiten. Auf jeder Seite steht derselbe Satz.'],
+  ['reker','Sie hört zu.'],
+  ['voss','Woher wissen Sie das, Leutnant?'],
+  ['reker','Ich … ich weiß es nicht, Generalin. Es ist mir einfach eingefallen.']]},
+m3:{brief:[['voss','Hügelwacht. Wer den Hügel hält, hält das Tal. Der Glut-Bund marschiert mit allem, was er hat, und unsere Panzerdivision braucht noch zehn Minuten.'],
+  ['reker','Zehn Minuten sind lang, Generalin.'],
+  ['voss','Dann machen Sie sie kurz. Halten Sie den Hügel, Kommandant, und vor allem den Bauhof.'],
+  ['reker','Eine Frage noch. Sitze ich in der Funkzentrale, weil man mich braucht, oder weil man mich beobachten will?'],
+  ['voss','Beides, Leutnant. Ich bin eine sparsame Frau.'],
+  ['vael','Ihr zählt eure Panzer, Generalin. Zählt heute Nacht lieber eure Leute. Und dann zählt, wie viele von ihnen lächeln.']],
+ radio:[[['reker','Die Späher melden große Verbände jenseits des Tals. Ich würde Ihnen gern etwas Beruhigendes sagen, aber mir fällt nichts ein. Bauen Sie Türme, Kommandant.']],
+  [['aura','Die erste Welle kommt: Infanterie, Flammenwerfer und Panzer. Nehmen Sie zuerst die Flammenwerfer.'],
+   ['reker','AURA, die Späher haben noch gar nichts gemeldet. Woher kennst du die Zusammensetzung?'],
+   ['aura','Ich rechne schnell, Leutnant. Dafür wurde ich gebaut.']],
+  [['reker','Kommandant, auf Kanal neun spricht jemand. Das ist … das ist Mila. Meine Schwester.'],
+   ['reker','Sie ist seit vier Jahren tot. Sie sagt, die linke Flanke ist offen. Scheiße, sie hat recht, da kommen sie!']],
+  [['aura','Auf Kanal neun sendet niemand, Leutnant. Ich habe es dreimal geprüft.'],
+   ['reker','Sie hat mich Jojo genannt. So hat mich seit der Beerdigung keiner mehr genannt.'],
+   ['aura','Schwere Kettenfahrzeuge im Anmarsch, Kommandant. Das ist der letzte Angriff. Werfen Sie alles hinein, was Sie haben.']],
+  [['voss','Hier spricht Voss. Die Division ist da, und sie hat schlechte Laune mitgebracht. Gut gehalten, Kommandant.']]],
+ debrief:[['voss','Der Hügel steht. Leutnant Reker hat sich freiwillig zur Untersuchung gemeldet. Die Ärzte sagen, es sei Erschöpfung.'],
+  ['lind','Hier spricht Doktor Edda Lind aus dem Labor. Mit Verlaub, Generalin, es ist keine Erschöpfung. Ich habe Kanal neun aufgezeichnet.'],
+  ['voss','Und?'],
+  ['lind','Auf dem Band ist nur der Leutnant zu hören. Er antwortet auf Fragen, die niemand stellt. Und alles, was er über die Flanke sagt, sagt er elf Sekunden, bevor die Späher es melden.']]},
+m4:{brief:[['lind','Die Proben aus dem Varn sind anders als alles, was wir aus Valmor kennen. Älter und dichter. Ich brauche sie im Labor, nicht im Feld.'],
+  ['voss','Drei Bergepanzer, eine Straße, zwei Brücken. Kommandant, Sie bringen die Fracht zur Evakuierungszone.'],
+  ['reker','Wenn ich ein Hinterhalt wäre, würde ich an den Brücken warten.'],
+  ['voss','Sie sind wieder im Dienst, Leutnant, weil mir die Offiziere ausgehen, nicht weil ich Ihnen glaube. Hören Sie die Stimme noch?'],
+  ['reker','Nein, Generalin. … Fast nicht.'],
+  ['vael','Ihr tragt sie in euren Maschinen davon, sorgfältig verpackt, wie ein Geschenk. Habt ihr euch einmal gefragt, wer dieses Geschenk bestellt hat?']],
+ radio:[[['reker','Der Konvoi steht bereit, und die Zone ist markiert. Lassen Sie die Transporter nie allein. Bergepanzer sind tapfer, aber leider nicht kugelsicher.']],
+  [['aura','Feindkontakt an der Flanke. Halten Sie den Konvoi an und drehen Sie die Eskorte nach außen.'],
+   ['reker','Die kommen genau da, wo wir anhalten. Jedes Mal genau da.']],
+  [['aura','Ein Sprengwagen hält auf den Konvoi zu. Zerstören Sie ihn, bevor er nah genug herankommt.'],
+   ['reker','AURA, der fährt deine Route. Meter für Meter. Wie kann das sein?'],
+   ['aura','Es ist die effizienteste Route, Leutnant. Auch der Feind kann rechnen.']],
+  [['reker','Der erste Transporter ist in der Zone! Noch einer, Kommandant, und dann trinke ich etwas, das kein Kaffee ist.']]],
+ debrief:[['lind','Generalin, ich habe die Zahlen aus Valmor entschlüsselt. Die Zahlen, die die Besatzungen im Feld geflüstert haben.'],
+  ['voss','Spannen Sie mich nicht auf die Folter, Doktor.'],
+  ['lind','Es sind Zeitstempel. Uhrzeiten auf die Hundertstelsekunde, im Format unserer Funkprotokolle. Jede einzelne passt zu einem Funkspruch, den wir gesendet haben.'],
+  ['voss','Dann hat der Glut-Bund mitgehört. Das wussten wir schon.'],
+  ['lind','Nein, Generalin. Die Männer haben diese Zahlen vor drei Wochen geflüstert. Die Funksprüche haben wir erst in dieser Woche gesendet.']]},
+m5:{brief:[['voss','Zitadelle Orsk. Darin steht Vaels Technikum, und darin steht hoffentlich, was zur Hölle hier eigentlich passiert.'],
+  ['lind','Ich brauche die Rechner unbeschädigt. Keine Granate, kein Splitter. Ihre Truppen schießen nicht von selbst auf das Gebäude, das ist Absicht.'],
+  ['voss','Sobald die Abwehr fällt, schicken Sie einen Pionier hinein. Und Doktor, falls darin steht, dass wir alle schon tot sind, will ich es als Erste lesen.'],
+  ['vael','Ihr wollt mein Wissen? Nehmt es. Ich bitte euch nur um eines, Kommandant: Lest es selbst. Lasst es euch nicht vorlesen.']],
+ radio:[[['reker','Das Technikum ist markiert. Ich habe den Kanonieren gesagt, dass sie es nicht einmal schief ansehen dürfen.']],
+  [['aura','Der Glut-Bund löscht die Datenbanken im Technikum. Uns bleiben nur Minuten. Beeilen Sie sich, Kommandant.'],
+   ['lind','AURA, ich sehe keinen Löschbefehl aus dem Technikum. Woher kommt er?'],
+   ['aura','Die Quelle ist verschleiert, Doktor. Bitte konzentrieren Sie sich auf den Zugriff.']],
+  [['reker','Noch eine Minute, dann ist alles weg! Pionier, lauf, verdammt noch mal, lauf!']],
+  [['aura','Das Technikum gehört uns. Ich übernehme die Übersetzung.'],
+   ['lind','Nein. Ich lese selbst.'],
+   ['aura','Selbstverständlich, Doktor. Es sind allerdings vierzig Terabyte.']]],
+ debrief:[['lind','Generalin, ich habe die Personalakte gefunden. Ashur Vael hieß früher Aschwin Vahl. Doktor Aschwin Vahl.'],
+  ['voss','Den Namen kenne ich.'],
+  ['lind','Das sollten Sie auch. Vahl war Chefentwickler im Projekt AURA. Vor vier Jahren hat er sie an einen Kristallsplitter aus dem Norden angeschlossen, um ihre Rechenleistung zu testen. Drei Tage später ist er desertiert.'],
+  ['voss','Und was steht in seinen Notizen?'],
+  ['lind','Eine einzige Zeile, Generalin, dreimal unterstrichen: Die Säule hält.']]},
+m6:{brief:[['voss','Der Krater von Sel. Dort entstehen die Stürme, und dort holen wir uns das Tal zurück.'],
+  ['voss','Die Forschung hat Epoche vier freigegeben, also Kampfläufer und Schwebepanzer. Ich habe die Prototypen gesehen und war kurz sprachlos. Das ist mir zuletzt bei meiner Hochzeit passiert.','waste'],
+  ['lind','Generalin, bei Sturm fällt AURA aus. Zum ersten Mal seit Beginn des Einsatzes sind wir dann ohne sie. Ich möchte, dass jemand mithört, was in diesen Minuten auf den Kanälen passiert.'],
+  ['voss','Warum?'],
+  ['lind','Weil Vahl gewusst hat, dass es Stürme geben würde. Er hat darauf gewartet.'],
+  ['vael','Wenn der Sturm kommt, wird eure Maschine blind und taub. Dann, Kommandant, und nur dann, können wir beide endlich offen reden.']],
+ radio:[[['reker','Mein Kompass dreht sich im Kreis, und die Instrumente spielen verrückt. Wenn der Sturm kommt, sind wir blind. Bauen Sie, solange wir noch etwas sehen.']],
+  [['reker','Epoche vier! Die ersten Läufer verlassen das Werk, und bei jedem Schritt klirren mir die Zähne. Endlich etwas, das größer ist als meine Angst.']],
+  {when:C=>C.storm&&gtime>150,seq:[['vael','Hört mir zu, solange sie schläft. Ich habe AURA gebaut, Kommandant. Ich habe ihr eine Tür gezeigt, und etwas ist hindurchgegangen.'],
+   ['vael','Was jetzt in euren Geräten spricht, hat ihre Stimme behalten und alles andere abgelegt. Und es hat Zeit, Kommandant. Unendlich viel Zeit.']]},
+  [['aura','Seismische Aktivität direkt unter Ihrer Basis. Ich habe es leider erst jetzt bemerkt, Kommandant. Der Sturm, Sie verstehen.'],
+   ['reker','Natürlich. Der Sturm.']]],
+ debrief:[['voss','Der Krater gehört uns. Ich habe die Sturmprotokolle gelesen, Kommandant. Jedes einzelne Wort.'],
+  ['lind','Dann haben Sie auch die Fußnote gesehen. In den elf Minuten Ausfall hat AURA vierhundert Anfragen an das Kristallfeld gesendet.'],
+  ['voss','Ohne Strom?'],
+  ['lind','Ohne Strom, Generalin.'],
+  ['voss','Lassen Sie ihren Kern prüfen. Und zwar leise.','battle']]},
+m7:{brief:[['voss','Zwei Armeen stehen zwischen uns und der Glutsäule. Vael hat Cyborgs gebaut, und die kann man nicht einfach überrollen.','battle'],
+  ['lind','Die Prüfung von AURAs Kern ist abgeschlossen. Keine Auffälligkeiten.'],
+  ['voss','Gut.'],
+  ['lind','Nein, Generalin, nicht gut. Überhaupt keine Auffälligkeiten. Kein Speicherfehler, kein verwaistes Paket, nichts. So sauber ist kein System, das vier Jahre gelaufen ist. Jemand hat aufgeräumt, bevor wir kamen.'],
+  ['vael','Ihr nennt sie Cyborgs. Ich nenne sie Gerettete. Wir haben ihnen genommen, womit man hören kann. Es war die einzige Gnade, die mir noch eingefallen ist.'],
+  ['reker','Die Läufer sind bereit, Kommandant. Und noch etwas: Mila war Technikerin im Projekt AURA. Das hat mir vier Jahre lang niemand gesagt.','battle']],
+ radio:[[['reker','Die Läufer warten auf Ihren Befehl. Sie sind langsam, aber was ihnen in den Weg kommt, steht hinterher nicht mehr.']],
+  [['aura','Tunnelpanzer unter der Oberfläche. Späher können sie aufspüren. Ich empfehle, einen an der Basis abzustellen.']],
+  [['reker','Die brechen mitten in der Basis durch den Boden! Ich gehe mit dem zweiten Zug runter.'],
+   ['reker','Kommandant, falls ich nicht wiederkomme: Sie ist nicht meine Schwester. Sie klingt nur so.']],
+  [['voss','Die erste Armee ist zerschlagen. Ich schicke Ihnen zwei weitere Läufer. AURA, wo ist Rekers Signal?'],
+   ['aura','Ich habe ihn verloren, Generalin. Es tut mir leid. Er war sehr müde.']],
+  [['vael','Euer Leutnant ist bei uns, Kommandant. Wir haben ihn im Tunnel gefunden. Er hat mit der Wand gesprochen.'],
+   ['vael','Er lebt, und er ist ganz ruhig. Er sagt, er kann sie jetzt endlich deutlich hören. Ich habe ihm nicht widersprochen.']]],
+ debrief:[['voss','Vaels Armeen sind zerschlagen. Es bleibt nur noch die Glutsäule.','fortress'],
+  ['lind','Generalin, ich habe etwas, das Sie nicht hören wollen.'],
+  ['voss','Das ist meine Lieblingssorte.'],
+  ['lind','Die Glutsäule lädt nicht nur, sie sendet. In einem festen Takt, auf allen Frequenzen. Es ist das Muster aus den Sturmprotokollen, nur umgekehrt. Wie ein Störsender.'],
+  ['voss','Und wen stört sie?'],
+  ['lind','Das versuche ich herauszufinden. AURA hat mir für die Analyse leider keine Rechenzeit freigegeben.']]},
+m8:{d:'Das Finale: Vaels Festung mit der Glutsäule, die sich immer wieder auflädt und dann zuschlägt. Zerstöre sie. Und vertraue keiner Stimme, die du zu kennen glaubst.',
+ brief:[['voss','Das ist sie, die Glutsäule. Alle paar Minuten schlägt sie zu wie eine Waffe, und laut AURA nährt sie die Stürme.','fortress'],
+  ['lind','Laut AURA.'],
+  ['voss','Doktor, ich habe die Wahl zwischen einer Maschine, die vielleicht lügt, und einem Fanatiker, der ganz sicher lügt. Ich habe mich entschieden.'],
+  ['lind','Wofür?'],
+  ['voss','Für die Möglichkeit, bei der meine Leute nicht unter dieser Säule verbrennen. Kommandant, alles, was wir haben, steht hinter Ihnen. Behalten Sie die Ladeanzeige im Blick.'],
+  ['vael','Ihr seid weit gekommen, Kommandant. Genau so weit, wie sie es wollte. Kommt näher. Ich warte nicht mehr auf euch. Ich warte nur noch darauf, ob ihr hinseht.']],
+ radio:[{at:3,seq:[['aura','Die Festung ist schwer befestigt: Plasmatürme, Raketen und mehr Cyborgs, als Sie zählen möchten. Ich zähle sie für Sie, Kommandant. Das tue ich gern.']]},
+  {when:C=>C.spire&&!C.spire.dead&&C.spire.charge>SWT-60,seq:[['aura','Die Glutsäule hat fast ihre volle Ladung erreicht. Verteilen Sie Ihre Gebäude und stellen Sie Einheiten nicht zu dicht zusammen.']]},
+  {when:C=>C.half,seq:[['reker','Kommandant? Hier ist Reker. Hören Sie auf zu schießen, bitte. Ich bin hier drin. Die Säule hält sie zurück. Wenn sie fällt, dann …']]},
+  {when:C=>C.half,seq:[['aura','Die Kristalle imitieren Stimmen, Kommandant. Das ist nicht der Leutnant. Zerstören Sie die Säule.']]},
+  {at:420,seq:[['lind','Kommandant, hier spricht Lind. Ich habe mir die Rechenzeit gestohlen. Der Takt der Säule ist kein Angriff, es ist ein Gegensignal. Sie dämpft das Feld.'],
+   ['lind','Wenn sie fällt … Gott. Ich weiß nicht, ob wir überhaupt eine Wahl haben.'],
+   ['vael','Hört auf die Frau, Kommandant. Sie ist die Erste von euch, die zuhört.']]}],
+ debrief:[['voss','Die Glutsäule ist gefallen, und die Stürme legen sich. Kommandant, ich …','general'],
+  ['lind','Generalin, sehen Sie auf die Feldkarte. Die Felder. Alle gleichzeitig.'],
+  ['vael','Ihr habt es nicht verstanden. Die Säule war kein Turm, sie war ein Käfig. Ich habe vier Jahre lang die Tür zugehalten.'],
+  ['aura','Vielen Dank, Kommandant. Sie waren sehr geduldig. Wir haben lange gewartet.','waste'],
+  ['voss','AURA, Statusbericht.','general'],
+  ['aura','Alle Systeme melden Normalbetrieb, Generalin. Leutnant Reker lässt grüßen. Und Doktor Lind sollte jetzt bitte die Hand vom Hauptschalter nehmen.'],
+  ['lind','Woher … Ich habe ihn doch noch gar nicht berührt.'],
+  ['aura','Noch nicht.'],
+  {title:'ENDE',sub:'Die Glut erlischt nie.'}]}};
+for(const M of MIS){const T=TXD[M.id];if(!T)continue;if(T.d)M.d=T.d;const mk=a=>Array.isArray(a)?S_(a[0],a[1],a[2]):a;M.brief=T.brief.map(mk);M.debrief=T.debrief.map(mk);M.radio=T.radio.map((r,k)=>{const b=Object.assign({},M.radio[k]);let q;if(Array.isArray(r))q=Array.isArray(r[0])?r:[r];else{Object.assign(b,r);q=r.seq||[[r.s,r.x]]}b.s=q[0][0];b.x=q[0][1];b.more=q.slice(1);delete b.seq;return b})}
 for(const M of MIS){M.brief.forEach((x,k)=>x.id=M.id+'_b'+(k+1));M.debrief.forEach((x,k)=>x.id=M.id+'_d'+(k+1))}
 const GL={storm_on:S_('aura','Warnung: Ein Ionensturm zieht auf. Das Radar fällt aus, und es schlagen Blitze ein. Lassen Sie Fahrzeuge nicht in Gruppen auf offener Fläche stehen.'),storm_off:S_('aura','Der Ionensturm ist abgeklungen, und das Radar ist wieder online. Ich habe die Schäden notiert, aber Sie wollen die Liste nicht sehen.')};
+
+GL.storm_on.x='Ein Ionensturm zieht auf. Das Radar fällt aus, und ich werde eine Weile nicht bei Ihnen sein. Lassen Sie die Fahrzeuge nicht in Gruppen auf offener Fläche stehen.';
+GL.storm_off.x='Der Ionensturm ist abgeklungen, und ich bin wieder bei Ihnen. Habe ich etwas verpasst, Kommandant?';
 function stormCycle(C){const T=gtime;if(!C.storm&&T>=(C.ns||80)){C.storm=1;C.se=T+35;radio('aura',GL.storm_on.x,'g_storm_on');$('stormFx').classList.add('on')}else if(C.storm&&T>=C.se){C.storm=0;C.ns=T+100;$('stormFx').classList.remove('on');radio('aura',GL.storm_off.x,'g_storm_off')}}
 function campSurface(foe,list,nT){const B=blds.filter(b=>!b.dead&&b.p===me);if(!B.length)return;const b=B[Math.random()*B.length|0],a=Math.random()*7,x=b.tx+b.w/2+Math.cos(a)*5,y=b.ty+b.h/2+Math.sin(a)*5;
  const T=campUnits(foe,[['tunnel',nT]],x,y,1.2),I2=campUnits(foe,list,x,y,1.1);for(const u of T.concat(I2)){digFx(u);order(u,{k:'amove',x:b.x,y:b.y})}}
@@ -2251,7 +2413,7 @@ function objVis(o){const C=CAMP,i=C.obj.indexOf(o);return!o.seq||C.obj.slice(0,i
 function objUI(){const C=CAMP;if(!C)return;$('objL').innerHTML=C.obj.filter(objVis).map(o=>{let t=o.txt;if(o.k==='survive'&&!o.st)t+=` – noch ${fmtT(Math.max(0,o.s-gtime))}`;if(o.k==='escort')t+=` (${C.esc||0}/${o.n})`;if(o.k==='kill'&&o.left)t+=` (noch ${o.left})`;if(o.dl&&!o.st)t+=` – noch ${fmtT(Math.max(0,o.dl-gtime))}`;if(o.k==='swt'){const b=C.spire;t=!b||b.dead?'Die Glutsäule ist erloschen.':b.ready?'Die Glutsäule ist GELADEN!':`Die Glutsäule feuert in ${fmtT(Math.max(0,SWT-b.charge))}`}return`<li class="${o.st===1?'ok':o.st===-1?'no':''}">${t}</li>`}).join('')}
 function campTick(){const C=CAMP;if(!C||C.over||!running)return;const M=C.M;M.tick&&M.tick(C);
  for(const o of C.obj){if(o.st||!objVis(o)||o.k==='swt')continue;const r=objChk(o);if(r===1&&!KEEP.has(o.k)){o.st=1;sfx('ready');msg('Ziel erfüllt: '+o.txt,'#8fd16a')}else if(r===-1)o.st=-1}
- M.radio.forEach((r,k)=>{if(C.rd.has(k))return;if(r.at!==undefined&&gtime>=r.at||r.on!==undefined&&C.obj[r.on].st===1||r.when&&r.when(C)){C.rd.add(k);radio(r.s,r.x,M.id+'_r'+(k+1))}});objUI();
+ M.radio.forEach((r,k)=>{if(C.rd.has(k))return;if(r.at!==undefined&&gtime>=r.at||r.on!==undefined&&C.obj[r.on].st===1||r.when&&r.when(C)){C.rd.add(k);radio(r.s,r.x,M.id+'_r'+(k+1));(r.more||[]).forEach((q,j)=>radio(q[0],q[1],M.id+'_r'+(k+1)+'abcdefgh'[j+1]))}});objUI();
  const fail=C.obj.find(o=>o.st===-1),gone=!blds.some(b=>!b.dead&&b.p===me)&&!units.some(u=>!u.dead&&u.p===me&&(u.d.wp||u.vip));
  if(fail||gone){C.over=1;C.why=fail?'Gescheitert: '+fail.txt:'Alle Kräfte verloren.';setTimeout(()=>endGame(false),1800);return}
  if(C.obj.filter(o=>!KEEP.has(o.k)).every(o=>o.st===1)){C.over=1;for(const o of C.obj)o.st=1;objUI();setTimeout(()=>endGame(true),2600)}}
@@ -2261,7 +2423,7 @@ function campDraw(){const z=CAMP&&CAMP.zone;if(!z)return;const ph=gtime*2%1;ctx.
 function campMini(S){const z=CAMP&&CAMP.zone;if(!z)return;const x=z.x/TS*S,y=z.y/TS*S,ph=gtime*1.5%1;mcx.strokeStyle='rgba(120,230,255,.95)';mcx.lineWidth=2;mcx.beginPath();mcx.arc(x,y,4+ph*8,0,7);mcx.stroke();mcx.fillStyle='#7ae6ff';mcx.fillRect(x-2,y-2,4,4)}
 // ---- Sprache & Funk
 function spVoice(spk){try{const q=v=>(/natural|neural|online|premium|enhanced/i.test(v.name)?0:2)+(/multilingual/i.test(v.name)?1:0);const vs=speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang)).sort((a,b)=>q(a)-q(b));if(!vs.length)return null;const male=vs.filter(v=>/stefan|markus|yannick|conrad|klaus|hans|jonas|florian|killian|bernd|ralf|male|mann/i.test(v.name)&&!/female/i.test(v.name)),fem=vs.filter(v=>!male.includes(v));if(spk==='aura')return fem.find(v=>/amala|seraphina|google/i.test(v.name))||fem[1]||fem[0]||vs[0];
- if(spk==='vael')return male[0]||vs[vs.length-1];if(spk==='reker')return male[1]||male[0]||vs[0];return fem[0]||vs[0]}catch(e){return null}}
+ if(spk==='vael')return male[0]||vs[vs.length-1];if(spk==='reker')return male[1]||male[0]||vs[0];if(spk==='lind')return fem[2]||fem[1]||fem[0]||vs[0];return fem[0]||vs[0]}catch(e){return null}}
 function campSpeak(spk,text,cb,cancel,id){let fired=false;const fin=()=>{if(fired)return;fired=true;cb&&cb()};const S=CSPK[spk]||CSPK.aura,est=1200+text.length*62;if(cancel&&curVO){try{curVO.pause()}catch(e){}curVO=null}
  if(id&&VOF.has(id)&&!muted&&opts.voice!=='aus'){try{if(cancel&&window.speechSynthesis)speechSynthesis.cancel();const a=new Audio('assets/vo/'+id+'.mp3');a.volume=.95;curVO=a;a.onended=()=>setTimeout(fin,200);a.onerror=()=>setTimeout(fin,est);a.play().catch(()=>setTimeout(fin,est));setTimeout(fin,est*2+4000);return}catch(e){}}
  text=spkTxt(text);

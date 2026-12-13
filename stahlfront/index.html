@@ -2072,7 +2072,7 @@ const CSPK={voss:{n:'Generalin Mara Voss',img:'general',crop:[.36,.02,.28],pitch
 const CIMG={};for(const k of['general','prophet','waste','battle','fortress']){const im=new Image();im.src='assets/cine/'+k+'.jpg';CIMG[k]=im}
 const CFX={general:'holo',prophet:'glow',waste:'storm',battle:'battle',fortress:'glow'};
 const S_=(s,x,img)=>({s,x,img:img||CSPK[s].img||'waste'});
-const VOF=new Set(/*VO*/[]/*/VO*/);let curVO=null;
+const VOF=new Set(/*VO*/["m1_b1", "m1_b2", "m1_b3", "m1_b4", "m1_b5", "m1_t"]/*/VO*/);let curVO=null;
 const spkTxt=t=>t.replace(/\bIV\b/g,'vier').replace(/\bIII\b/g,'drei').replace(/\bII\b/g,'zwei').replace(/\bI\b/g,'eins').replace(/\s*·\s*/g,', ');
 const MIS=[
 {id:'m1',n:'Funkstille',akt:'Akt I',ep:1,ort:'Grenzland Valmor',typ:'Basisbau',map:'Grenzland',light:'tag',img:'general',

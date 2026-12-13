@@ -1,63 +1,92 @@
 #!/usr/bin/env python3
-"""Vertont die Kampagnenzeilen mit Gemini-TTS.
-Liest assets/vo/lines.json, schreibt assets/vo/<id>.mp3 und überspringt vorhandene Dateien.
-Der API-Schlüssel wird vom Netzwerk-Proxy als Header x-goog-api-key eingesetzt (oder per Umgebungsvariable GEMINI_API_KEY)."""
-import json, os, sys, time, base64, subprocess, urllib.request, urllib.error
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VO = os.path.join(ROOT, 'assets', 'vo')
+"""Vertont die Kampagne mit Gemini-TTS.
+
+Liest assets/vo/lines.json, speichert die unbearbeitete Aufnahme als tools/vo_raw/<id>.ogg und mischt sie
+mit tools/vo_fx.py zu assets/vo/<id>.mp3 ab. Vorhandene Rohaufnahmen werden übersprungen, deshalb kann
+das Skript nach einem Abbruch (z. B. Tageslimit) einfach erneut gestartet werden.
+
+Der API-Schlüssel wird nicht im Code gespeichert: In der Cloud-Umgebung setzt der Netzwerk-Proxy den
+Header x-goog-api-key automatisch ein; lokal kann er über die Umgebungsvariable GEMINI_API_KEY kommen.
+Aufruf:  python3 tools/gen_vo.py            (alle fehlenden Zeilen)
+         python3 tools/gen_vo.py m1_b1 m1_b2 (nur diese IDs)
+Danach:  python3 tools/vo_sync.py           (trägt die Aufnahmen im Spiel ein)
+"""
+import base64, json, os, subprocess, sys, time, urllib.error, urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import vo_fx
+
+B = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+VO = os.path.join(B, 'assets', 'vo')
+RAW = os.path.join(B, 'tools', 'vo_raw')
 API = 'https://generativelanguage.googleapis.com/v1beta'
 KEY = os.environ.get('GEMINI_API_KEY', 'proxy-injected')
-VOICE = {'voss': 'Gacrux', 'reker': 'Puck', 'vael': 'Charon', 'aura': 'Achernar', 'lind': 'Vindemiatrix'}
+MODEL = os.environ.get('TTS_MODEL', 'gemini-3.1-flash-tts-preview')  # befolgt Regieanweisungen, ohne sie vorzulesen
+VOICE = {'voss': 'Kore', 'reker': 'Fenrir', 'vael': 'Algenib', 'aura': 'Achernar', 'lind': 'Vindemiatrix'}
+# Regieanweisung in der Form "Say in a ... voice: <Text>". Das Modell spricht nur den Text nach dem Doppelpunkt.
 STYLE = {
- 'voss': 'Sprich auf Deutsch als erfahrene Generalin Mitte fünfzig über Funk: ruhig, trocken, leicht sarkastisch, mit unterdrückter Sorge. Lies genau diesen Text:',
- 'reker': 'Sprich auf Deutsch als junger Leutnant über ein Feldfunkgerät: schnell, nervös, mit Galgenhumor. Lies genau diesen Text:',
- 'vael': 'Sprich auf Deutsch als ehemaliger Wissenschaftler, der zum Propheten wurde: tief, langsam, leise, müde und eindringlich, wie jemand, der als Einziger die Wahrheit kennt, mit Pausen. Lies genau diesen Text:',
- 'aura': 'Sprich auf Deutsch als künstliche Intelligenz: freundlich, gleichmäßig, präzise, mit einem kaum hörbaren, unheimlichen Unterton. Lies genau diesen Text:',
- 'lind': 'Sprich auf Deutsch als Wissenschaftlerin Anfang vierzig in einem Labor: präzise, schnell, angespannt, mit wachsender Angst, die sie zu beherrschen versucht. Lies genau diesen Text:'}
+    'voss': 'Say in a harsh, commanding, furious voice of a battle-hardened general under fire, clipped, urgent and without any warmth',
+    'reker': 'Say in a tense, breathless, alarmed voice of a frightened young lieutenant shouting into a field radio under heavy fire',
+    'vael': 'Say in a very deep, slow, menacing voice, like an ancient evil prophet whispering a curse, calm, sinister and mystical',
+    'aura': 'Say in a calm, polite, perfectly even synthetic voice with something cold and deeply unsettling underneath',
+    'lind': 'Say in a quiet, tense, frightened but controlled voice of a scientist who has just discovered something terrible',
+}
+
 def req(url, body=None):
-    r = urllib.request.Request(url, data=json.dumps(body).encode() if body else None, headers={'Content-Type': 'application/json', 'x-goog-api-key': KEY})
-    with urllib.request.urlopen(r, timeout=180) as f: return json.load(f)
-def pick_model():
-    if os.environ.get('TTS_MODEL'): return os.environ['TTS_MODEL']
-    ms = [m['name'] for m in req(API + '/models?pageSize=200').get('models', []) if 'tts' in m['name']]
-    print('TTS-Modelle:', ms)
-    ms.sort(key=lambda n: ('lite' in n, 'pro' in n, n), reverse=False)
-    fl = [m for m in ms if 'flash' in m and 'lite' not in m]
-    return (sorted(fl)[-1] if fl else ms[-1]).split('/')[-1]
+    r = urllib.request.Request(url, data=json.dumps(body).encode() if body else None,
+                               headers={'Content-Type': 'application/json', 'x-goog-api-key': KEY})
+    with urllib.request.urlopen(r, timeout=180) as f:
+        return json.load(f)
+
 def main():
+    os.makedirs(RAW, exist_ok=True)
     lines = json.load(open(os.path.join(VO, 'lines.json'), encoding='utf-8'))
     only = set(sys.argv[1:])
-    model = pick_model(); print('Modell:', model)
+    print('Modell:', MODEL)
     done = 0
     for l in lines:
-        out = os.path.join(VO, l['id'] + '.mp3')
-        if only and l['id'] not in only: continue
-        if os.path.exists(out): continue
-        # Das TTS-Modell spricht Regieanweisungen mit; deshalb nur der reine Text. STYLE dient als Notiz für menschliche Sprecher.
-        body = {'contents': [{'parts': [{'text': l['x']}]}],
-                'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': VOICE[l['s']]}}}}}
-        for attempt in range(8):
+        if only and l['id'] not in only:
+            continue
+        raw = os.path.join(RAW, l['id'] + '.ogg')
+        if os.path.exists(raw):
+            if not os.path.exists(os.path.join(VO, l['id'] + '.mp3')):
+                vo_fx.process(l['id'], l['s'])
+            continue
+        body = {'contents': [{'parts': [{'text': STYLE[l['s']] + ': ' + l['x']}]}],
+                'generationConfig': {'responseModalities': ['AUDIO'],
+                                     'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': VOICE[l['s']]}}}}}
+        r = None
+        for attempt in range(10):
             try:
-                r = req(f'{API}/models/{model}:generateContent', body); break
+                r = req(f'{API}/models/{MODEL}:generateContent', body); break
             except urllib.error.HTTPError as e:
                 msg = e.read().decode()[:300]
-                if e.code == 429:
-                    w = 25 * (attempt + 1); print('Limit erreicht, warte', w, 's:', msg[:120]); time.sleep(w); continue
+                if e.code in (429, 500, 503):
+                    w = min(30 * (attempt + 1), 180); print('Limit/Serverfehler', e.code, '- warte', w, 's'); time.sleep(w); continue
                 print('Fehler', e.code, msg); return 1
-        else:
+        if r is None:
             print('Abbruch wegen Limit. Später erneut starten, fertige Dateien bleiben erhalten.'); return 2
-        if 'content' not in r['candidates'][0]: print('leere Antwort', l['id']); continue
+        if 'content' not in r['candidates'][0]:
+            print('leere Antwort', l['id']); continue
         part = r['candidates'][0]['content']['parts'][0]['inlineData']
         pcm = base64.b64decode(part['data'])
         rate = 24000
-        if 'rate=' in part.get('mimeType', ''): rate = int(part['mimeType'].split('rate=')[1].split(';')[0])
+        if 'rate=' in part.get('mimeType', ''):
+            rate = int(part['mimeType'].split('rate=')[1].split(';')[0])
         dur = len(pcm) / (rate * 2)
-        if dur > len(l['x']) / 7 + 4 or dur < len(l['x']) / 30:
+        # Schutz gegen mitgelesene Regieanweisungen oder abgeschnittene Antworten
+        if dur > len(l['x']) / 6 + 4 or dur < len(l['x']) / 30:
             print('Länge unplausibel, übersprungen:', l['id'], round(dur, 1), 's'); continue
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 's16le', '-ar', str(rate), '-ac', '1', '-i', '-',
-                        '-af', 'silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse',
-                        '-codec:a', 'libmp3lame', '-q:a', '4', out], input=pcm, check=True)
-        done += 1; print('ok', l['id'], l['s'], len(pcm) // (rate * 2), 's')
-        time.sleep(float(os.environ.get('TTS_PAUSE', '4')))
-    print('fertig, neu erzeugt:', done); return 0
-if __name__ == '__main__': sys.exit(main())
+                        '-af', 'silenceremove=start_periods=1:start_threshold=-50dB,areverse,'
+                               'silenceremove=start_periods=1:start_threshold=-50dB,areverse',
+                        '-codec:a', 'libopus', '-b:a', '40k', raw], input=pcm, check=True)
+        vo_fx.process(l['id'], l['s'])
+        done += 1
+        print('ok', l['id'], l['s'], round(dur, 1), 's', flush=True)
+        time.sleep(float(os.environ.get('TTS_PAUSE', '8')))
+    print('fertig, neu erzeugt:', done)
+    return 0
+
+if __name__ == '__main__':
+    sys.exit(main())

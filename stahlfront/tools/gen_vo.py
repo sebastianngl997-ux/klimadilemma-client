@@ -22,11 +22,11 @@ RAW = os.path.join(B, 'tools', 'vo_raw')
 API = 'https://generativelanguage.googleapis.com/v1beta'
 KEY = os.environ.get('GEMINI_API_KEY', 'proxy-injected')
 MODEL = os.environ.get('TTS_MODEL', 'gemini-3.1-flash-tts-preview')  # befolgt Regieanweisungen, ohne sie vorzulesen
-VOICE = {'voss': 'Kore', 'reker': 'Fenrir', 'vael': 'Algenib', 'aura': 'Achernar', 'lind': 'Vindemiatrix'}
+VOICE = {'voss': 'Kore', 'reker': 'Orus', 'vael': 'Algenib', 'aura': 'Achernar', 'lind': 'Vindemiatrix'}
 # Regieanweisung in der Form "Say in a ... voice: <Text>". Das Modell spricht nur den Text nach dem Doppelpunkt.
 STYLE = {
-    'voss': 'Say in a harsh, commanding, furious voice of a battle-hardened general under fire, clipped, urgent and without any warmth',
-    'reker': 'Say in a tense, breathless, alarmed voice of a frightened young lieutenant shouting into a field radio under heavy fire',
+    'voss': 'Say in a firm, authoritative voice of an experienced female general, urgent and decisive, with an audible undertone of worry for her soldiers',
+    'reker': 'Say in the voice of a young male lieutenant on a field radio, concerned and tense but professional and in control',
     'vael': 'Say in a very deep, slow, menacing voice, like an ancient evil prophet whispering a curse, calm, sinister and mystical',
     'aura': 'Say in a calm, polite, perfectly even synthetic voice with something cold and deeply unsettling underneath',
     'lind': 'Say in a quiet, tense, frightened but controlled voice of a scientist who has just discovered something terrible',

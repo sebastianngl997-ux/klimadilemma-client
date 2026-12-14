@@ -1833,8 +1833,9 @@ function c4U(u,dt){const b=u.o.e;if(!b||b.dead||b.p.team===u.p.team){setIdle(u);
 const VOC={},voQ=[];let voVoice=null,voBusy=false,voT=0;
 function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang));return vs.find(v=>/anna|hedda|katja|petra|helena|vicki|female|frau/i.test(v.name))||vs[0]||null}catch(e){return null}}
 if(window.speechSynthesis){voVoice=pickVoice();speechSynthesis.onvoiceschanged=()=>{voVoice=pickVoice()}}
-function say(k,t,cd=6){if(!running)return;const now=performance.now()/1000;if(VOC[k]&&now-VOC[k]<cd)return;VOC[k]=now;if(!AC||muted)return;sfx('vo');if(opts.voice==='aus'||!window.speechSynthesis)return;if(voQ.length>=2)voQ.shift();voQ.push(t);voNext()}
-function voNext(){if(voBusy&&performance.now()-voT<5000||!voQ.length)return;const t=voQ.shift();try{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(voVoice)u.voice=voVoice;u.rate=1.08;u.pitch=.8;u.volume=1;voBusy=true;voT=performance.now();u.onend=u.onerror=()=>{voBusy=false;setTimeout(voNext,150)};setTimeout(()=>speechSynthesis.speak(u),160)}catch(e){voBusy=false}}
+function say(k,t,cd=6){if(!running)return;const now=performance.now()/1000;if(VOC[k]&&now-VOC[k]<cd)return;VOC[k]=now;if(!AC||muted)return;sfx('vo');if(opts.voice==='aus')return;if(voQ.length>=2)voQ.shift();voQ.push(t);voNext()}
+const ANNID=t=>'a_'+t.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+function voNext(){if(voBusy&&performance.now()-voT<5000||!voQ.length)return;const t=voQ.shift(),aid=ANNID(t);if(VOF.has(aid)){const a=new Audio('assets/vo/'+aid+'.mp3');a.volume=.9;voBusy=true;voT=performance.now();a.onended=a.onerror=()=>{voBusy=false;setTimeout(voNext,120)};a.play().catch(()=>{voBusy=false;setTimeout(voNext,120)});return}if(!window.speechSynthesis)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(voVoice)u.voice=voVoice;u.rate=1.08;u.pitch=.8;u.volume=1;voBusy=true;voT=performance.now();u.onend=u.onerror=()=>{voBusy=false;setTimeout(voNext,150)};setTimeout(()=>speechSynthesis.speak(u),160)}catch(e){voBusy=false}}
 // ---------------- power & radar
 let wasLow=false,radWas=false,mmO=0;
 const lowP=p=>p.pw.use>p.pw.prod||p.blackT>gtime;
@@ -2072,7 +2073,7 @@ const CSPK={voss:{n:'Generalin Mara Voss',img:'general',crop:[.36,.02,.28],pitch
 const CIMG={};for(const k of['general','prophet','waste','battle','fortress']){const im=new Image();im.src='assets/cine/'+k+'.jpg';CIMG[k]=im}
 const CFX={general:'holo',prophet:'glow',waste:'storm',battle:'battle',fortress:'glow'};
 const S_=(s,x,img)=>({s,x,img:img||CSPK[s].img||'waste'});
-const VOF=new Set(/*VO*/["m1_b1", "m1_b2", "m1_b3", "m1_b4", "m1_b5", "m1_b6", "m1_b7", "m1_r1", "m1_r1b", "m1_r1c", "m1_r2", "m1_r2b", "m1_r2c", "m1_r3", "m1_r3b", "m1_r3c", "m1_r4", "m1_r4b", "m1_t"]/*/VO*/);let curVO=null;
+const VOF=new Set(/*VO*/["a_achtung_orbitalschlag", "a_agent_eingeschleust", "a_basis_wird_angegriffen", "a_bau_abgeschlossen", "a_bonuskiste", "a_bruecke_zerstoert", "a_einheit_bereit", "a_einheit_ueberrollt", "a_energie_niedrig", "a_fahrzeug_wird_angegriffen", "a_gebaeude_uebernommen", "a_gebaeude_verloren", "a_gebaeude_vom_feind_uebernommen", "a_gefecht_beginnt_viel_erfolg_kommandant", "a_gegner_ausgeschaltet", "a_infanterie_wird_angegriffen", "a_luftfahrzeug_wird_angegriffen", "a_minenfeld", "a_mission_erfuellt", "a_mission_gescheitert", "a_neue_bauoptionen_verfuegbar", "a_orbitalkanone_bereit", "a_radar_offline", "a_radar_online", "a_sammler_verloren", "a_sammler_wird_angegriffen", "a_schiff_wird_angegriffen", "a_sprengladung_gelegt", "a_stromversorgung_wiederhergestellt", "a_unzureichende_mittel", "a_verbuendeter_ausgeschaltet", "a_verteidigung_wird_angegriffen", "a_warnung_feindliche_orbitalkanone_bereit", "m1_b6", "m1_r1b", "m1_r2", "m1_r2c", "m1_r3b"]/*/VO*/);let curVO=null;
 const spkTxt=t=>t.replace(/\bIV\b/g,'vier').replace(/\bIII\b/g,'drei').replace(/\bII\b/g,'zwei').replace(/\bI\b/g,'eins').replace(/\s*·\s*/g,', ');
 const MIS=[
 {id:'m1',n:'Funkstille',akt:'Akt I',ep:1,ort:'Grenzland Valmor',typ:'Basisbau',map:'Grenzland',light:'tag',img:'general',
@@ -2446,7 +2447,7 @@ function drawPort(cv,spk){const c=cv.getContext('2d'),S=CSPK[spk],w=cv.width,h=c
 let CINE=null;const GRN=[0,1,2].map(()=>{const c=document.createElement('canvas');c.width=320;c.height=180;const x=c.getContext('2d'),d=x.createImageData(320,180);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0);return c});
 function playCine(shots,done,title){speechSynthesis&&speechSynthesis.cancel&&speechSynthesis.cancel();CINE={shots,i:-1,done,title:title||'',raf:0};$('cine').hidden=false;cineNext();CINE.raf=requestAnimationFrame(cineFrame)}
 function cineNext(){const C=CINE;if(!C)return;C.i++;if(C.i>=C.shots.length){cineEnd();return}const sh=C.shots[C.i];C.t0=performance.now()/1000;C.spDone=false;C.adv=0;C.full=false;sfx('vo');
- const txt=sh.title?sh.title+'. '+(sh.sub||''):sh.x,spk=sh.title?'aura':sh.s,my=C.i;campSpeak(spk,txt,()=>{if(CINE===C&&C.i===my)C.spDone=true},true,sh.id)}
+ const my=C.i;if(sh.title){setTimeout(()=>{if(CINE===C&&C.i===my)C.spDone=true},2600);return}const txt=sh.x,spk=sh.s;campSpeak(spk,txt,()=>{if(CINE===C&&C.i===my)C.spDone=true},true,sh.id)}
 function cineEnd(){const C=CINE;if(!C)return;cancelAnimationFrame(C.raf);CINE=null;$('cine').hidden=true;try{speechSynthesis.cancel()}catch(e){}if(curVO){try{curVO.pause()}catch(e){}curVO=null}C.done&&C.done()}
 function cineClick(){const C=CINE;if(!C)return;const sh=C.shots[C.i];if(!C.full&&!sh.title){C.full=true;return}try{speechSynthesis.cancel()}catch(e){}if(curVO){try{curVO.pause()}catch(e){}curVO=null}cineNext()}
 function wrapT(c,t,mw){const w=t.split(' '),L=[];let l='';for(const x of w){const tt=l?l+' '+x:x;if(c.measureText(tt).width>mw&&l){L.push(l);l=x}else l=tt}if(l)L.push(l);return L}

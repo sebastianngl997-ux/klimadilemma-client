@@ -1,9 +1,201 @@
 [
  {
-  "m": "Akt I · Funkstille",
-  "id": "m1_t",
-  "s": "aura",
-  "x": "Akt eins, Funkstille. Epoche eins, Grenzland Valmor"
+  "m": "Ansagen im Gefecht",
+  "id": "a_gefecht_beginnt_viel_erfolg_kommandant",
+  "s": "ann",
+  "x": "Gefecht beginnt. Viel Erfolg, Kommandant."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_bau_abgeschlossen",
+  "s": "ann",
+  "x": "Bau abgeschlossen."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_einheit_bereit",
+  "s": "ann",
+  "x": "Einheit bereit."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_neue_bauoptionen_verfuegbar",
+  "s": "ann",
+  "x": "Neue Bauoptionen verfügbar."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_unzureichende_mittel",
+  "s": "ann",
+  "x": "Unzureichende Mittel."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_energie_niedrig",
+  "s": "ann",
+  "x": "Energie niedrig."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_stromversorgung_wiederhergestellt",
+  "s": "ann",
+  "x": "Stromversorgung wiederhergestellt."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_radar_online",
+  "s": "ann",
+  "x": "Radar online."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_radar_offline",
+  "s": "ann",
+  "x": "Radar offline."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_basis_wird_angegriffen",
+  "s": "ann",
+  "x": "Basis wird angegriffen."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_verteidigung_wird_angegriffen",
+  "s": "ann",
+  "x": "Verteidigung wird angegriffen."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_sammler_wird_angegriffen",
+  "s": "ann",
+  "x": "Sammler wird angegriffen."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_fahrzeug_wird_angegriffen",
+  "s": "ann",
+  "x": "Fahrzeug wird angegriffen."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_infanterie_wird_angegriffen",
+  "s": "ann",
+  "x": "Infanterie wird angegriffen."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_schiff_wird_angegriffen",
+  "s": "ann",
+  "x": "Schiff wird angegriffen."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_luftfahrzeug_wird_angegriffen",
+  "s": "ann",
+  "x": "Luftfahrzeug wird angegriffen."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_gebaeude_verloren",
+  "s": "ann",
+  "x": "Gebäude verloren."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_sammler_verloren",
+  "s": "ann",
+  "x": "Sammler verloren."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_einheit_ueberrollt",
+  "s": "ann",
+  "x": "Einheit überrollt."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_minenfeld",
+  "s": "ann",
+  "x": "Minenfeld."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_bruecke_zerstoert",
+  "s": "ann",
+  "x": "Brücke zerstört."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_bonuskiste",
+  "s": "ann",
+  "x": "Bonuskiste."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_gebaeude_uebernommen",
+  "s": "ann",
+  "x": "Gebäude übernommen."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_gebaeude_vom_feind_uebernommen",
+  "s": "ann",
+  "x": "Gebäude vom Feind übernommen."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_sprengladung_gelegt",
+  "s": "ann",
+  "x": "Sprengladung gelegt."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_agent_eingeschleust",
+  "s": "ann",
+  "x": "Agent eingeschleust."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_orbitalkanone_bereit",
+  "s": "ann",
+  "x": "Orbitalkanone bereit."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_achtung_orbitalschlag",
+  "s": "ann",
+  "x": "Achtung. Orbitalschlag."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_warnung_feindliche_orbitalkanone_bereit",
+  "s": "ann",
+  "x": "Warnung. Feindliche Orbitalkanone bereit."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_gegner_ausgeschaltet",
+  "s": "ann",
+  "x": "Gegner ausgeschaltet."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_verbuendeter_ausgeschaltet",
+  "s": "ann",
+  "x": "Verbündeter ausgeschaltet."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_mission_erfuellt",
+  "s": "ann",
+  "x": "Mission erfüllt."
+ },
+ {
+  "m": "Ansagen im Gefecht",
+  "id": "a_mission_gescheitert",
+  "s": "ann",
+  "x": "Mission gescheitert."
  },
  {
   "m": "Akt I · Funkstille",
@@ -151,12 +343,6 @@
  },
  {
   "m": "Akt I · Nachtfalke",
-  "id": "m2_t",
-  "s": "aura",
-  "x": "Akt eins, Nachtfalke. Epoche eins, Felsen von Karst"
- },
- {
-  "m": "Akt I · Nachtfalke",
   "id": "m2_b1",
   "s": "voss",
   "x": "Vael hat sich in den Felsen von Karst ein Lager gebaut, das von einem Dutzend Geschütztürmen und abgerichteten Hunden bewacht wird. Die Türme hängen an drei Kraftwerken, und genau dort sollen die Lichter ausgehen."
@@ -256,12 +442,6 @@
   "id": "m2_d4",
   "s": "reker",
   "x": "Ich weiß es nicht, Generalin. Der Satz war einfach in meinem Kopf, als hätte ihn mir jemand ins Ohr gesagt."
- },
- {
-  "m": "Akt II · Die lange Nacht",
-  "id": "m3_t",
-  "s": "aura",
-  "x": "Akt zwei, Die lange Nacht. Epoche zwei, Hügelwacht"
  },
  {
   "m": "Akt II · Die lange Nacht",
@@ -385,12 +565,6 @@
  },
  {
   "m": "Akt II · Der Konvoi",
-  "id": "m4_t",
-  "s": "aura",
-  "x": "Akt zwei, Der Konvoi. Epoche zwei, Brückenkopf am Varn"
- },
- {
-  "m": "Akt II · Der Konvoi",
   "id": "m4_b1",
   "s": "lind",
   "x": "Die Proben aus dem Varn unterscheiden sich von allem, was wir bisher aus Valmor kennen, denn sie sind älter und um ein Vielfaches dichter. Ich muss sie im Labor untersuchen, bevor sie draußen im Feld weiterwachsen."
@@ -499,12 +673,6 @@
  },
  {
   "m": "Akt III · Das Technikum",
-  "id": "m5_t",
-  "s": "aura",
-  "x": "Akt drei, Das Technikum. Epoche drei, Zitadelle Orsk"
- },
- {
-  "m": "Akt III · Das Technikum",
   "id": "m5_b1",
   "s": "voss",
   "x": "In der Zitadelle Orsk steht Vaels Technikum, und dort finden wir hoffentlich endlich heraus, was zum Teufel hier eigentlich vor sich geht."
@@ -607,12 +775,6 @@
  },
  {
   "m": "Akt III · Ionensturm",
-  "id": "m6_t",
-  "s": "aura",
-  "x": "Akt drei, Ionensturm. Epoche drei, Krater von Sel"
- },
- {
-  "m": "Akt III · Ionensturm",
   "id": "m6_b1",
   "s": "voss",
   "x": "Im Krater von Sel entstehen die Stürme, die uns seit Wochen blind machen, und genau dort holen wir uns das Tal zurück."
@@ -712,12 +874,6 @@
   "id": "m6_d5",
   "s": "voss",
   "x": "Dann lassen Sie ihren Kern überprüfen, Doktor, und zwar so leise, dass sie es nicht bemerkt."
- },
- {
-  "m": "Akt IV · Stählerne Riesen",
-  "id": "m7_t",
-  "s": "aura",
-  "x": "Akt vier, Stählerne Riesen. Epoche vier, Kristallland"
  },
  {
   "m": "Akt IV · Stählerne Riesen",
@@ -838,12 +994,6 @@
   "id": "m7_d6",
   "s": "lind",
   "x": "Das versuche ich gerade herauszufinden, aber AURA hat mir für diese Analyse leider keine Rechenzeit freigegeben."
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_t",
-  "s": "aura",
-  "x": "Finale, Die Glutsäule. Epoche vier, Festung Ascheturm"
  },
  {
   "m": "Finale · Die Glutsäule",
@@ -970,12 +1120,6 @@
   "id": "m8_d8",
   "s": "aura",
   "x": "Noch nicht, Doktor."
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_d9",
-  "s": "aura",
-  "x": "ENDE. Die Glut erlischt nie."
  },
  {
   "m": "Allgemein",

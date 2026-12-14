@@ -392,7 +392,7 @@ body.field #tabs,body.field #grid,body.field #res,body.field #repB,body.field #s
    <p><b>Epoche IV – Zukunft</b> (nur im Zeitalter-Modus und in der Kampagne): Azur-Allianz erhält den <b>Kampfläufer</b> (zweibeiniger Koloss mit Langrohrkanone) und den <b>Schwebepanzer</b> (Railgun, fährt über Wasser). Der Glut-Bund erhält den <b>Tunnelpanzer</b> (gräbt sich bei langen Fahrten ein, unsichtbar und unangreifbar, transportiert 5 Infanteristen; Späher und Hunde spüren ihn auf) und den <b>Cyborg</b> (zäh, nicht überrollbar, heilt sich auf Kristallfeldern).</p>
    <p><b>Kampagne „Die Kristallkriege“:</b> 8 Missionen über alle vier Epochen mit Funk-Briefings und gesprochenen Funksprüchen: Basisbau, Kommando ohne Basis, Verteidigung auf Zeit, Konvoi-Eskorte, Gebäude-Übernahme, Ionensturm und eine Finalschlacht. Missionsziele stehen unten links.</p>
    <h3>9. Die Karten lesen</h3>
-   <p>Alle Karten sind gespiegelt, damit jede Startposition gleich gut ist. Jede Basis hat ein Kristallfeld direkt nebenan und ein zweites als Erweiterung. Die reichen Felder in der Mitte sind umkämpft. Wer Furten, Pässe und Krater-Zugänge kontrolliert, bestimmt, wo gekämpft wird. Auf Hochplateaus sehen Einheiten 2 Felder und schießen 1 Feld weiter, hinauf geht es nur über Rampen. Die KI weiß zu Beginn nicht, wo du bist: Sie schickt Späher und muss dich erst finden.</p>
+   <p>Alle Karten sind gespiegelt, damit jede Startposition gleich gut ist. Jede Basis hat rund um den Startpunkt freien Bauplatz. Das Hauptfeld liegt gleich dahinter an der Flanke, die Raffinerie gehört an seinen Rand. Ein zweites Feld liegt weiter draußen auf der anderen Seite und ist die erste Erweiterung, die du schützen musst. Die reichen Felder in der Mitte sind umkämpft. Wer Furten, Pässe und Krater-Zugänge kontrolliert, bestimmt, wo gekämpft wird. Auf Hochplateaus sehen Einheiten 2 Felder und schießen 1 Feld weiter, hinauf geht es nur über Rampen. Die KI weiß zu Beginn nicht, wo du bist: Sie schickt Späher und muss dich erst finden.</p>
    <h3>10. Rollensymbole: Wer kann was?</h3>
    <p>Im Baumenü und im Tooltip zeigt ein farbiges Symbol die Aufgabe jeder Einheit. So erkennst du, was du vor dir hast und was du dagegen brauchst:</p>
    <div id="roleT" class="cnt"></div>
@@ -403,6 +403,7 @@ body.field #tabs,body.field #grid,body.field #res,body.field #repB,body.field #s
    <p>Salvenwerfer, Haubitze, Fernrakete, Fernbatterie, Schlachtkreuzer und Raketenschlachtschiff schlagen aus großer Distanz zu, sind im Nahkampf aber hilflos. Flugabwehr nahe dem Ziel kann Fernraketen abfangen. U-Boote sind getaucht unsichtbar, Zerstörer und Fregatten orten sie per Sonar. Der Bergepanzer repariert Fahrzeuge im Feld.</p>
    <h3>13. Mauern, Tore und Festungsbau</h3>
    <p>Sandsäcke sind billig, Betonmauern zäh. Das <b>Tor</b> lässt nur eigene Einheiten durch. Eine gute Festung hat Schichten: außen Mauern, dahinter Flammenturm und Bunker gegen Infanterie, Geschütz und Strahlturm gegen Panzer, Gatlingflak und Raketen gegen Luft. Ganz hinten stehen Mörser, Haubitzen und Fernbatterie, denn Artillerie ist im Nahkampf blind. Der <b>Schildgenerator</b> halbiert den Schaden an Gebäuden in seiner Nähe. Fällt der Strom aus, schweigen Strahl- und Plasmatürme, und der Schild bricht zusammen.</p>
+   <p><b>Wo du bauen darfst.</b> Neue Gebäude müssen höchstens drei Felder neben einem eigenen Gebäude stehen, beim Bauhof sind es vier. Verteidigungstürme erweitern diese Zone nur um zwei Felder, Mauern, Sandsäcke, Tore, Zaunpfosten und eroberte Tech-Gebäude überhaupt nicht. Sperren selbst dürfen bis zu sechs Felder vor deinen Gebäuden stehen, damit du die Basis mit Abstand umschließen kannst, aber du kannst dich mit ihnen nicht über die Karte vorschieben. Wer zum nächsten Feld will, muss sich mit echten Gebäuden dorthin vorarbeiten, etwa mit Kraftwerk und Raffinerie. Beim Platzieren zeigt ein grüner Schleier, wo gebaut werden darf.</p>
    <h3>14. Technologiebaum</h3>
    <p>Gebäude schalten neue Technik frei. Gesperrte Einträge im Baumenü zeigen ein 🔒 mit dem fehlenden Gebäude; sobald etwas verfügbar wird, meldet das Spiel „Neu verfügbar“. Das <b>Radar</b> ist der Schlüssel zu Flugfeld, Artillerie, Agent, Minenleger und Tarnfeld, das <b>Technikum</b> zu Bombern, schweren Panzern, Schlachtschiffen, Plasma, Schild, Orbitalkanone und den Ausbauten.</p>
    <div id="techTree"></div>
@@ -642,7 +643,7 @@ function genMap(seed,type='kontinent',F={}){curType=type;curF=F;
  const isl=(cx,cy,R)=>{for(let dy=-R-3;dy<=R+3;dy++)for(let dx=-R-3;dx<=R+3;dx++){const x=Math.round(cx+dx),y=Math.round(cy+dy);if(!inB(x,y))continue;const d=hyp(dx,dy)+(n3(x*.2,y*.2)-.5)*5;if(d<R&&ter[I(x,y)]===WA)ter[I(x,y)]=n2(x*.3,y*.3)>.66?TR:GR}};
  if(type==='inseln'){const k=Math.sqrt(MW/64);for(const s of starts)isl(s[0],s[1],12*k);isl(C[0],C[1],7*k);for(const[a,b]of[[MW/2,9],[MW/2,MH-10],[9,MH/2],[MW-10,MH/2]])isl(a,b,5*k);if(MW>90){const q=MW*.27;for(const[a,b]of[[C[0]-q,C[1]-q],[C[0]+q,C[1]-q],[C[0]-q,C[1]+q],[C[0]+q,C[1]+q]])isl(a,b,4.5*k)}}
  else{const w=type==='gebirge'?1.2:type==='festung'?1.4:2,w2=type==='gebirge'?1:1.6;for(let k=0;k<RING.length;k++){const a=starts[RING[k]],b=starts[RING[(k+1)%RING.length]];if(type!=='ozean')carve(a,C,w,6);carve(a,b,w2,7)}}
- for(const s of starts)for(let dy=-8;dy<=8;dy++)for(let dx=-8;dx<=8;dx++){const x=s[0]+dx,y=s[1]+dy,d=hyp(dx,dy);if(inB(x,y)&&d<7.5+n3(x*.3,y*.3)*1.5)ter[I(x,y)]=d<3&&r()<.5?DI:GR}
+ for(const s of starts)for(let dy=-10;dy<=10;dy++)for(let dx=-10;dx<=10;dx++){const x=s[0]+dx,y=s[1]+dy,d=hyp(dx,dy);if(inB(x,y)&&d<(type==='inseln'?7.5:9)+n3(x*.3,y*.3)*1.5)ter[I(x,y)]=d<3&&r()<.5?DI:GR}
  // map-type overlays
  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const i=I(x,y),ax=Math.abs(x-cx0),ay=Math.abs(y-cy0);
   if(type==='ozean'){const dd=hyp(x-cx0,y-cy0)/(MW/2)+(n3(x*.12,y*.12)-.5)*.14;if(dd<.6)ter[i]=dd<.11?(n2(x*.3,y*.3)>.62?TR:GR):WA;else if(dd<.66&&ter[i]===RO)ter[i]=GR}
@@ -668,9 +669,11 @@ function genMap(seed,type='kontinent',F={}){curType=type;curF=F;
  for(let x=0;x<MW;x++){ter[I(x,0)]=ter[I(x,0)]===WA?WA:RO;ter[I(x,MH-1)]=ter[I(x,MH-1)]===WA?WA:RO}
  for(let y=0;y<MH;y++){ter[I(0,y)]=ter[I(0,y)]===WA?WA:RO;ter[I(MW-1,y)]=ter[I(MW-1,y)]===WA?WA:RO}
  const field=(cx,cy,rad,amt)=>{springs.push([Math.round(cx),Math.round(cy),rad,amt]);for(let dy=-rad-1;dy<=rad+1;dy++)for(let dx=-rad-1;dx<=rad+1;dx++){const x=Math.round(cx+dx),y=Math.round(cy+dy);if(!inB(x,y))continue;const d=hyp(dx,dy)+n2(x*.5,y*.5)*1.2-.5;if(d>rad)continue;const i=I(x,y);if(ter[i]!==GR&&ter[i]!==DI)ter[i]=GR;ore[i]=amt*(1-d/rad*.55)}};
- const f2=type==='inseln'?[4,6]:[14,7];
- for(const s of starts){const dx=C[0]-s[0],dy=C[1]-s[1],l=hyp(dx,dy);field(s[0]+dx/l*7.5,s[1]+dy/l*7.5,3.2,420);
-  const px=-dy/l,py=dx/l;field(s[0]+dx/l*f2[0]+px*f2[1],s[1]+dy/l*f2[0]+py*f2[1],2.8,420)}
+ // home fields: a free build zone of ~8 tiles around the start, the main field just beyond it to the side
+ // (refinery can sit at the zone's edge), the second field farther out along the other flank as the first expansion
+ const HF=type==='inseln'?[[6.5,4.5,2.8],[3,-8.5,2.6]]:type==='festung'?[[7,5.5,2.7],[3.5,-9,2.6]]:[[9,7,3.1],[5,-13,2.9]];
+ for(const s of starts){const dx=C[0]-s[0],dy=C[1]-s[1],l=hyp(dx,dy),ux=dx/l,uy=dy/l,px=-uy,py=ux;
+  for(const[a,b,rd]of HF)field(s[0]+ux*a+px*b,s[1]+uy*a+py*b,rd,420)}
  if(type!=='meerenge')field(C[0],C[1],type==='krater'?5:4,650);
  if(type!=='fluss'&&type!=='meerenge')for(const[a,b]of(MW>64?[[MW/2,12],[MW/2,MH-12]]:[[MW/2,12],[MW/2,MH-12],[12,MH/2],[MW-12,MH/2]]))field(a,b,2.8,480);
  if(MW>64){const q=MW*.27;for(const[a,b]of[[C[0]-q,C[1]-q],[C[0]+q,C[1]-q],[C[0]-q,C[1]+q],[C[0]+q,C[1]+q]])field(a,b,3,520)}
@@ -852,12 +855,16 @@ function addBld(t,p,tx,ty,anim){const d=BD[t];footDecal(tx,ty,d.w,d.h,d.water,t)
  if(t==='ref'){const dk=dock(b);const u=addUnit('harv',p,dk.x,dk.y+TS*.5);if(u){u.o={k:'harvest'};u.hs='seek'}}
  return b}
 function dock(b){return{x:(b.tx+1.5)*TS,y:(b.ty+b.h+.5)*TS}}
+// Build reach: only real buildings extend the build zone. Walls, sandbags, gates and fence posts extend nothing
+// (no wall creep), captured tech buildings neither; towers only a little. Barriers may be set farther out so a base can be ringed.
+const WALLISH=t=>t==='wall'||t==='sand'||t==='gate'||t==='lfence';
+function bReach(b,t){if(b.d.cat==='x'&&b.t!=='hq'||WALLISH(b.t))return -1;const d=BD[t],w=WALLISH(t);if(d.water)return b.d.cat==='def'?3:7;if(b.t==='hq')return w?7:4;return b.d.cat==='def'?(w?4:2):(w?6:3)}
 function canPlace(p,t,tx,ty,margin){const d=BD[t];if(tx<1||ty<1||tx+d.w>MW-1||ty+d.h>MH-1)return 0;
  MVc=0;MTeam=-1;let nw=0;for(let y=ty;y<ty+d.h;y++)for(let x=tx;x<tx+d.w;x++){const i=I(x,y);if(occ[i]||bridgeT&&bridgeT[i])return 0;if(d.water){if(ter[i]===WA)nw++;else if(ter[i]>DI)return 0}else if(ter[i]>DI)return 0}if(d.water&&nw<Math.ceil(d.w*d.h*.55))return 0;
  if(margin){for(let y=ty-1;y<=ty+d.h;y++)for(let x=tx-1;x<=tx+d.w;x++){if(!inB(x,y))return 0;if(occ[I(x,y)])return 0}
   if(t==='ref'||t==='fac'||t==='bar'){for(let x=tx;x<tx+d.w;x++)if(!walk(x,ty+d.h))return 0}}
  const x0=tx*TS,y0=ty*TS,x1=(tx+d.w)*TS,y1=(ty+d.h)*TS;for(const u of units)if(!u.dead&&!u.air&&u.x>x0-6&&u.x<x1+6&&u.y>y0-6&&u.y<y1+6)return 0;
- for(const b of blds)if(b.p===p&&!b.dead){const g=Math.max(b.tx-(tx+d.w),tx-(b.tx+b.w),b.ty-(ty+d.h),ty-(b.ty+b.h));if(g<=(d.water?7:3))return 1}
+ for(const b of blds)if(b.p===p&&!b.dead){const r=bReach(b,t);if(r<0)continue;const g=Math.max(b.tx-(tx+d.w),tx-(b.tx+b.w),b.ty-(ty+d.h),ty-(b.ty+b.h));if(g<=r)return 1}
  return 0}
 function placeB(p,t,tx,ty){const b=addBld(t,p,tx,ty,true);if(t==='sw'&&p.team!==me.team)msg(`Warnung: ${p.name} baut eine Orbitalkanone!`,'#ff8a6a');p.cnt[t]=(p.cnt[t]||0)+1;p.st.built++;if(p===me){sfx('place');}return b}
 
@@ -1235,8 +1242,10 @@ function dequeue(p,t){const c=catOf(t),q=p.q[c];if(c==='bld'||c==='def'){if(q.cu
  const li=q.list.lastIndexOf(t);if(li>=0)q.list.splice(li,1);else if(q.cur===t){p.cr+=q.paid;q.cur=null;q.paid=0;q.prog=0}}
 
 // ---------------- AI
+const sp_r=sp=>sp[2]+2.5;
 function aiSpot(p,t){const base=p.hq||blds.find(b=>!b.dead&&b.p===p);if(!base)return null;const d=BD[t];
  const en=enemyBase(p);let ox=0,oy=0;if(d.cat==='def'&&en){const a=Math.atan2(en.y-base.y,en.x-base.x);ox=Math.cos(a)*5;oy=Math.sin(a)*5}
+ if(t==='ref'){let bs=null,bd=1e9;for(const sp of springs){const k=I(sp[0],sp[1]);if(!ore[k]&&!oreTiles.some(i=>hyp(i%MW-sp[0],(i/MW|0)-sp[1])<=sp[2]))continue;const dd=hyp(sp[0]-base.tx,sp[1]-base.ty);if(dd<bd&&dd<22){bd=dd;bs=sp}}if(bs){const f=Math.min(1,Math.max(0,(bd-sp_r(bs))/bd));ox=(bs[0]-base.tx)*f;oy=(bs[1]-base.ty)*f}}
  const cx=base.tx+1+ox,cy=base.ty+1+oy;const c=[];
  for(let r=2;r<14;r++){for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;const tx=Math.round(cx+dx-d.w/2),ty=Math.round(cy+dy-d.h/2);if(canPlace(p,t,tx,ty,d.cat!=='def'))c.push([tx,ty])}if(c.length>4)break}
  if(!c.length)return null;const pk=c[Math.random()*Math.min(c.length,6)|0];return{x:pk[0],y:pk[1]}}
@@ -1619,6 +1628,7 @@ function render(){
   if(mode==='patrol'&&patPts.length){ctx.strokeStyle='rgba(255,240,150,.9)';ctx.beginPath();patPts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));if(mouse.in)ctx.lineTo(mouse.wx,mouse.wy);ctx.stroke();patPts.forEach((p,i)=>{ctx.fillStyle='#ffe98a';ctx.beginPath();ctx.arc(p.x,p.y,5,0,7);ctx.fill()})}ctx.setLineDash([])}
  // ghost
  if(placing&&mouse.in){const d=BD[placing],tx=Math.floor(mouse.wx/TS-d.w/2+.5),ty=Math.floor(mouse.wy/TS-d.h/2+.5),ok=canPlace(me,placing,tx,ty);
+  {ctx.beginPath();for(const b of blds){if(b.p!==me||b.dead)continue;const r=bReach(b,placing);if(r<0)continue;ctx.rect((b.tx-r)*TS,(b.ty-r)*TS,(b.w+2*r)*TS,(b.h+2*r)*TS)}ctx.fillStyle='rgba(120,230,90,.07)';ctx.fill('nonzero')}
   if(wallDrag){const L=dragPts(placing,wallLine(wallDrag.tx,wallDrag.ty,tx,ty));let cr=me.cr+d.cost;for(const[x,y]of L){cr-=d.cost;const bad=cr<0||!inB(x,y)||ter[I(x,y)]>DI||occ[I(x,y)];ctx.fillStyle=bad?'rgba(230,60,40,.4)':'rgba(120,230,90,.4)';ctx.fillRect(x*TS+2,y*TS+2,TS-4,TS-4)}ctx.fillStyle='#ffd';ctx.font='600 13px Saira';ctx.fillText(`${L.length} × ${d.n} · ${(L.length-1)*d.cost} Cr extra`,tx*TS,ty*TS-8)}
   {const sp=getSpr(placing,me.pc),fy=(ty+d.h)*TS;ctx.save();ctx.translate(0,fy);ctx.scale(1,1/TY);ctx.translate(0,-fy);ctx.globalAlpha=.55;ctx.drawImage(sp,tx*TS,ty*TS-PAD-(sp.ex||0));ctx.restore();ctx.globalAlpha=1}
   for(let y=ty;y<ty+d.h;y++)for(let x=tx;x<tx+d.w;x++){const bad=!inB(x,y)||(BD[placing].water?ter[I(x,y)]!==WA:ter[I(x,y)]>DI)||occ[I(x,y)];ctx.fillStyle=bad||!ok?'rgba(230,60,40,.35)':'rgba(120,230,90,.28)';ctx.fillRect(x*TS+1,y*TS+1,TS-2,TS-2)}

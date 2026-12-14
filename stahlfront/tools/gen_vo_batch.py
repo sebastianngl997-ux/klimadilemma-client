@@ -15,7 +15,7 @@ import argparse, base64, json, os, subprocess, sys, time, urllib.error, urllib.r
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vo_fx
-from gen_vo import API, KEY, VOICE, STYLE, RAW, VO
+from gen_vo import API, KEY, VOICE, STYLE, RAW, VO, voice_of
 
 VOICE = dict(VOICE, ann='Erinome')
 STYLE = dict(STYLE, ann='Say in a clear, calm, efficient female voice of a military computer announcer')
@@ -151,10 +151,10 @@ def main():
     os.makedirs(RAW, exist_ok=True)
     lines = json.load(open(os.path.join(VO, 'lines.json'), encoding='utf-8'))
     todo = [l for l in lines if not os.path.exists(os.path.join(RAW, l['id'] + '.ogg'))
-            and (not a.ids or l['id'] in a.ids) and (not a.speaker or l['s'] == a.speaker)
+            and (not a.ids or l['id'] in a.ids) and (not a.speaker or voice_of(l) == a.speaker)
             and (not a.only_radio or '_r' in l['id'] or l['s'] == 'ann')]
     by = {}
-    for l in todo: by.setdefault(l['s'], []).append(l)
+    for l in todo: by.setdefault(voice_of(l), []).append(l)
     used = 0
     for spk, ls in by.items():
         k = 0

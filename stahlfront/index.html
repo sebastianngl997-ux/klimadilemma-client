@@ -315,7 +315,7 @@ body.field #tabs,body.field #grid,body.field #res,body.field #repB,body.field #s
  <div class="mshell">
   <header class="mtop">
    <div class="logo"><div class="lg1">KOMMANDO <i>&amp;</i> KONTROLLE</div><div class="lg2">◆ KRISTALLKRIEGE ◆</div></div>
-   <nav class="tabsm"><button data-p="home" class="on">Hauptmenü</button><button data-p="camp">Kampagne</button><button data-p="setup">Gefecht</button><button data-p="guide">Handbuch</button><button data-p="keys">Steuerung</button><button data-p="addons">Erweiterungen</button></nav>
+   <nav class="tabsm"><button data-p="home" class="on">Hauptmenü</button><button data-p="camp">Kampagne</button><button data-p="setup">Gefecht</button><button data-p="guide">Handbuch</button><button data-p="keys">Steuerung</button><button data-p="addons">Einstellungen</button></nav>
   </header>
   <section id="p-camp" hidden>
    <div class="chead"><div><h2>Die Kristallkriege</h2><p>Eine Kampagne über vier Epochen: vom ersten Kristalleinschlag bis zur Glutsäule. Jede Mission bringt eine neue Herausforderung und schaltet die nächste frei.</p></div><div id="campD" class="cdiff"><span>Schwierigkeit</span><button data-d="0">Leicht</button><button data-d="1">Normal</button><button data-d="2">Schwer</button></div></div>
@@ -440,10 +440,11 @@ body.field #tabs,body.field #grid,body.field #res,body.field #repB,body.field #s
    </ul>
   </section>
   <section id="p-addons" hidden>
-   <div class="chead"><div><h2>Erweiterungen</h2><p>Hier installierst du Add-ons: neue Kampagnen, Missionen und Fortsetzungen. Installierte Erweiterungen erscheinen im Kampagnenmenü unter der Hauptkampagne. Add-ons sind Programmcode, installiere deshalb nur Dateien aus Quellen, denen du vertraust.</p></div></div>
-   <div class="adwrap"><div class="panel"><h4>Installiert</h4><div id="adI"></div></div>
+   <div class="chead"><div><h2>Einstellungen · Updates und Erweiterungen</h2><p>Hier hältst du das Spiel aktuell und installierst Add-ons: neue Kampagnen, Missionen und Fortsetzungen. Installierte Erweiterungen erscheinen im Kampagnenmenü unter der Hauptkampagne. Add-ons sind Programmcode, installiere deshalb nur Dateien aus Quellen, denen du vertraust.</p></div></div>
+   <div class="adwrap"><div class="panel"><h4>Updates</h4><p class="fdesc" id="updS">Spielversion <b id="updV"></b>.</p><p><button class="sbtn" id="updB">Nach Updates suchen</button> <button class="sbtn" id="updR" hidden>Jetzt aktualisieren</button></p><p class="fdesc" style="margin-top:12px">Neue Kampagnen, die später erscheinen, holt „Nach Updates suchen“ automatisch herein. Eigene Add-on-Dateien (.js) installierst du rechts unten mit „Add-on aus Datei installieren“, auch mehrere auf einmal und direkt vom USB-Stick. Jede Erweiterung lässt sich hier jederzeit deaktivieren oder entfernen; deine Spielstände der Hauptkampagne bleiben davon unberührt.</p></div>
+    <div class="panel"><h4>Installiert</h4><div id="adI"></div></div>
     <div class="panel"><h4>Verfügbar</h4><div id="adA"><p class="fdesc">Suche nach mitgelieferten Erweiterungen …</p></div>
-     <p style="margin-top:12px"><button class="sbtn" id="adF">Add-on aus Datei installieren …</button><input type="file" id="adFile" accept=".js,.kk,.txt" hidden></p></div></div>
+     <p style="margin-top:12px"><button class="sbtn" id="adF">Add-on aus Datei installieren …</button><input type="file" id="adFile" accept=".js,.kk,.txt" multiple hidden></p></div></div>
    <footer class="mbar"><span></span><button class="sbtn" data-go="home">Zurück</button></footer>
   </section>
   <section id="p-keys" hidden>
@@ -2671,9 +2672,9 @@ function adInstall(src,from,quiet){let got;try{got=adRun(src)}catch(e){alert('Di
  if(!got.length){const m=src.match(/id\s*:\s*['"]([^'"]+)/);if(m&&ADDONS.some(a=>a.id===m[1])){if(confirm('Dieses Add-on ist bereits geladen. Neu installieren? (Das Spiel lädt dafür neu.)')){const L=adStore().filter(r=>r.id!==m[1]);L.push({id:m[1],name:m[1],on:true,src});adSave(L);location.reload()}return}alert('Die Datei enthält kein Add-on.');return}
  const L=adStore();for(const A of got){const i=L.findIndex(r=>r.id===A.id),rec={id:A.id,name:A.name,ver:A.ver,on:true,src,from:from||''};if(i>=0)L[i]=rec;else L.push(rec)}adSave(L);if(!quiet){msg('Erweiterung installiert: '+got.map(a=>a.name).join(', '),'#8fd16a');buildAddons()}}
 // bundled campaigns marked auto:true install themselves once (unless the player removed them)
-function adAuto(){let skip=[];try{skip=JSON.parse(localStorage.getItem('kk-addons-skip')||'[]')}catch(e){}const st=adStore(),have=new Set(st.map(r=>r.id));
- fetch('addons/index.json',{cache:'no-store'}).then(r=>r.json()).then(J=>J.filter(a=>a.auto&&!skip.includes(a.id)&&(!have.has(a.id)||st.some(r=>r.id===a.id&&r.from===a.file&&r.ver!==a.version))).reduce((pr,a)=>pr.then(()=>fetch('addons/'+a.file,{cache:'no-store'}).then(r=>r.text()).then(t=>{
-  if(!have.has(a.id))return adInstall(t,a.file,1);const L=adStore(),r=L.find(x=>x.id===a.id);if(r){r.src=t;r.ver=a.version;adSave(L)}})),Promise.resolve())).then(()=>{try{buildCamp()}catch(e){}}).catch(()=>{})}
+function adAuto(manual){let skip=[];try{skip=JSON.parse(localStorage.getItem('kk-addons-skip')||'[]')}catch(e){}const st=adStore(),have=new Set(st.map(r=>r.id));let n=0;
+ return fetch('addons/index.json',{cache:'no-store'}).then(r=>r.json()).then(J=>J.filter(a=>a.auto&&!skip.includes(a.id)&&(!have.has(a.id)||st.some(r=>r.id===a.id&&r.from===a.file&&r.ver!==a.version))).reduce((pr,a)=>pr.then(()=>fetch('addons/'+a.file,{cache:'no-store'}).then(r=>r.text()).then(t=>{n++;
+  if(!have.has(a.id))return adInstall(t,a.file,1);const L=adStore(),r=L.find(x=>x.id===a.id);if(r){r.src=t;r.ver=a.version;adSave(L)}})),Promise.resolve())).then(()=>{try{buildCamp();if(manual)buildAddons()}catch(e){}return n}).catch(()=>n)}
 function buildAddons(){const L=adStore();
  $('adI').innerHTML=L.length?L.map(r=>{const A=ADDONS.find(a=>a.id===r.id);return`<div class="adr"><div><b>${esc(A?A.name:r.name)}</b> <small>${A?`Version ${esc(A.ver)}${A.author?' · '+esc(A.author):''} · ${A.n} Mission${A.n===1?'':'en'}`:r.on?'':'deaktiviert'}${r.err?` · <span class="bad">Fehler: ${esc(r.err)}</span>`:''}</small>${A&&A.desc?`<small>${esc(A.desc)}</small>`:''}</div><div><button class="sbtn" data-t="${esc(r.id)}">${r.on?'Deaktivieren':'Aktivieren'}</button> <button class="sbtn" data-x="${esc(r.id)}">Entfernen</button></div></div>`}).join(''):'<p class="fdesc">Noch keine Erweiterungen installiert.</p>';
  $('adI').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const L=adStore(),r=L.find(x=>x.id===b.dataset.t);r.on=!r.on;adSave(L);location.reload()});
@@ -2681,7 +2682,19 @@ function buildAddons(){const L=adStore();
  fetch('addons/index.json',{cache:'no-store'}).then(r=>r.json()).then(J=>{const inst=new Set(adStore().map(r=>r.id));$('adA').innerHTML=J.map(a=>`<div class="adr"><div><b>${esc(a.name)}</b> <small>Version ${esc(a.version)} · ${esc(a.desc)}</small></div><div><button class="sbtn" data-i="${esc(a.file)}" ${inst.has(a.id)?'disabled':''}>${inst.has(a.id)?'Installiert':'Installieren'}</button></div></div>`).join('')||'<p class="fdesc">Keine mitgelieferten Erweiterungen gefunden.</p>';
   $('adA').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>fetch('addons/'+b.dataset.i,{cache:'no-store'}).then(r=>r.text()).then(t=>adInstall(t,b.dataset.i)).catch(()=>alert('Download fehlgeschlagen.')))})
  .catch(()=>{$('adA').innerHTML='<p class="fdesc">Mitgelieferte Erweiterungen sind nur online abrufbar. Du kannst eine Add-on-Datei aber jederzeit direkt installieren.</p>'})}
-$('adF').onclick=()=>$('adFile').click();$('adFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>adInstall(t,f.name));e.target.value=''};
+$('adF').onclick=()=>$('adFile').click();$('adFile').onchange=e=>{const fs=[...e.target.files];fs.reduce((pr,f)=>pr.then(()=>f.text().then(t=>adInstall(t,f.name))),Promise.resolve());e.target.value=''};
+// Updates: Spielversion gegen version.json prüfen und mitgelieferte Kampagnen auffrischen
+const GAME_VER='1.5';
+function verCmp(a,b){const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
+$('updV').textContent=GAME_VER;
+$('updB').onclick=()=>{const S=$('updS');S.innerHTML='Suche nach Updates …';$('updR').hidden=true;
+ Promise.all([fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).catch(()=>null),adAuto(true)]).then(([v,n])=>{
+  const parts=[];if(!v)parts.push(`Spielversion <b>${GAME_VER}</b>. Der Update-Server ist nicht erreichbar. Das ist bei der Offline- oder USB-Version normal: Neue Spielversionen kopierst du dort einfach über die alten Dateien, neue Kampagnen installierst du unten aus einer Datei.`);
+  else if(verCmp(v.version,GAME_VER)>0){parts.push(`Neue Spielversion <b>${esc(v.version)}</b> verfügbar (installiert: ${GAME_VER}).${v.notes?' '+esc(v.notes):''}`);$('updR').hidden=false}
+  else parts.push(`Spielversion <b>${GAME_VER}</b> ist aktuell.`);
+  parts.push(n?`${n} Erweiterung${n===1?'':'en'} neu installiert oder aktualisiert. Die Änderungen wirken nach einem Neustart des Spiels.`:'Alle mitgelieferten Erweiterungen sind auf dem neuesten Stand.');
+  S.innerHTML=parts.join('<br>');if(n)$('updR').hidden=false})};
+$('updR').onclick=()=>{location.href=location.pathname+'?v='+Date.now()};
 adBoot();adAuto();
 $('campD').querySelectorAll('button').forEach(b=>b.onclick=()=>{cdiff=+b.dataset.d;csave.diff=cdiff;csaveW();buildCamp();sfx('ui')});
 $('campR').onclick=()=>{if(confirm('Kampagnen-Fortschritt wirklich zurücksetzen?')){csave={done:{},diff:cdiff};csaveW();buildCamp()}};

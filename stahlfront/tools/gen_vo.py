@@ -22,7 +22,8 @@ RAW = os.path.join(B, 'tools', 'vo_raw')
 API = 'https://generativelanguage.googleapis.com/v1beta'
 KEY = os.environ.get('GEMINI_API_KEY', 'proxy-injected')
 MODEL = os.environ.get('TTS_MODEL', 'gemini-3.1-flash-tts-preview')  # befolgt Regieanweisungen, ohne sie vorzulesen
-VOICE = {'voss': 'Kore', 'reker': 'Orus', 'vael': 'Algenib', 'aura': 'Achernar', 'lind': 'Vindemiatrix'}
+VOICE = {'voss': 'Kore', 'reker': 'Orus', 'vael': 'Algenib', 'aura': 'Achernar', 'lind': 'Vindemiatrix',
+         'aura_evil': 'Achernar', 'falk': 'Alnilam', 'oddrun': 'Pulcherrima'}
 # Regieanweisung in der Form "Say in a ... voice: <Text>". Das Modell spricht nur den Text nach dem Doppelpunkt.
 STYLE = {
     'voss': 'Say in a firm, authoritative voice of an experienced female general, urgent and decisive, with an audible undertone of worry for her soldiers',
@@ -30,7 +31,19 @@ STYLE = {
     'vael': 'Say in a very deep, slow, menacing voice, like an ancient evil prophet whispering a curse, calm, sinister and mystical',
     'aura': 'Say in a crisp, brisk, confident and cool modern AI voice, precise and slightly detached, never sleepy',
     'lind': 'Say in a quiet, tense, frightened but controlled voice of a scientist who has just discovered something terrible',
+    # AURA nach ihrem Verrat: dieselbe Stimme, aber kalt, seidig und genüsslich
+    'aura_evil': 'Say in a cold, silky, amused AI voice that is quietly menacing, intimate and unhurried, as if smiling while saying something cruel',
+    'falk': 'Say in the low, weathered, calm voice of an old submarine captain, speaking quietly so the enemy cannot hear, dry and steady under pressure',
+    'oddrun': 'Say in a hard, clipped, determined voice of a battle-scarred female rebel officer, loyal but full of doubt, tired and fierce',
 }
+
+def evil(i):
+    """AURA-Zeilen nach ihrem Verrat (Finale der Hauptkampagne und alle Erweiterungen, außer den Missionstiteln)."""
+    return i in ('m8_d4', 'm8_d6', 'm8_d8', 'm8_d9') or (i.split('_')[0] in ('nachbeben', 'schattenfront', 'ascheundeid') and not i.endswith('_t'))
+
+def voice_of(l):
+    """Sprecher-Schlüssel für Stimme, Regie und Klangkette; trennt AURAs zwei Stimmfarben."""
+    return 'aura_evil' if l['s'] == 'aura' and evil(l['id']) else l['s']
 
 def req(url, body=None):
     r = urllib.request.Request(url, data=json.dumps(body).encode() if body else None,
@@ -50,11 +63,11 @@ def main():
         raw = os.path.join(RAW, l['id'] + '.ogg')
         if os.path.exists(raw):
             if not os.path.exists(os.path.join(VO, l['id'] + '.mp3')):
-                vo_fx.process(l['id'], l['s'])
+                vo_fx.process(l['id'], voice_of(l))
             continue
-        body = {'contents': [{'parts': [{'text': STYLE[l['s']] + ': ' + l['x']}]}],
+        body = {'contents': [{'parts': [{'text': STYLE[voice_of(l)] + ': ' + l['x']}]}],
                 'generationConfig': {'responseModalities': ['AUDIO'],
-                                     'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': VOICE[l['s']]}}}}}
+                                     'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': VOICE[voice_of(l)]}}}}}
         r = None
         for attempt in range(10):
             try:
@@ -81,7 +94,7 @@ def main():
                         '-af', 'silenceremove=start_periods=1:start_threshold=-50dB,areverse,'
                                'silenceremove=start_periods=1:start_threshold=-50dB,areverse',
                         '-codec:a', 'libopus', '-b:a', '40k', raw], input=pcm, check=True)
-        vo_fx.process(l['id'], l['s'])
+        vo_fx.process(l['id'], voice_of(l))
         done += 1
         print('ok', l['id'], l['s'], round(dur, 1), 's', flush=True)
         time.sleep(float(os.environ.get('TTS_PAUSE', '8')))

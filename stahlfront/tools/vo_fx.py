@@ -31,6 +31,13 @@ VOICE = {
     # AURA: zügig, klar und modern, mit feinem digitalem Schimmer
     'aura': 'rubberband=tempo=1.22,highpass=f=140,lowpass=f=10000,equalizer=f=4200:t=q:w=1.2:g=3,'
             'aecho=0.85:0.35:7|13:0.22|0.12,acompressor=threshold=0.12:ratio=4:attack=3:release=60:makeup=2',
+    # AURA nach dem Verrat: etwas tiefer und langsamer, nah und trocken im Bass, mit kaltem metallischem Nachhall
+    'aura_evil': 'rubberband=pitch=0.93:tempo=1.08,highpass=f=80,lowpass=f=9500,equalizer=f=180:t=q:w=1:g=3,'
+                 'equalizer=f=5200:t=q:w=1.5:g=2,flanger=delay=1.5:depth=1.2:regen=-20:width=50:speed=0.15,'
+                 'aecho=0.8:0.55:11|37|83:0.32|0.2|0.12,acompressor=threshold=0.12:ratio=4:attack=3:release=80:makeup=2',
+    # U-Boot-Kapitän: enger Bordlautsprecher
+    'falk': 'rubberband=tempo=1.02,highpass=f=300,lowpass=f=3400,aecho=0.7:0.3:6:0.2,acompressor=threshold=0.1:ratio=5:attack=4:release=80:makeup=2',
+    'oddrun': 'rubberband=tempo=1.04,' + RADIO,
 }
 
 def bed(spk, dur, seed):
@@ -65,7 +72,7 @@ def process(i, spk):
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src],
                                capture_output=True, text=True, check=True).stdout.strip())
     pre, post = (0.03, 0.08) if spk == 'ann' else (0.15, 0.25)
-    tot = pre + dur / (0.94 if spk == 'vael' else 1.22 if spk == 'aura' else 1.0) + post + (0.8 if spk == 'vael' else 0)
+    tot = pre + dur / (0.94 if spk == 'vael' else 1.22 if spk == 'aura' else 1.08 if spk == 'aura_evil' else 1.0) + post + (0.8 if spk == 'vael' else 0)
     seed = zlib.crc32(i.encode())
     beds = bed(spk, tot, seed)
     fc = [f'[0:a]aresample={SR},{VOICE.get(spk, RADIO)},adelay={int(pre * 1000)},apad=whole_dur={tot:.2f}[v]']
@@ -88,7 +95,8 @@ def main():
     only = set(sys.argv[1:]); n = 0
     for l in lines:
         if only and l['id'] not in only: continue
-        if process(l['id'], l['s']): n += 1
+        from gen_vo import voice_of
+        if process(l['id'], voice_of(l)): n += 1
     print(n, 'Aufnahmen abgemischt')
 
 if __name__ == '__main__':

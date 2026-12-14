@@ -2432,15 +2432,40 @@ function campMini(S){const z=CAMP&&CAMP.zone;if(!z)return;const x=z.x/TS*S,y=z.y
 function spVoice(spk){try{const q=v=>(/natural|neural|online|premium|enhanced/i.test(v.name)?0:2)+(/multilingual/i.test(v.name)?1:0);const vs=speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang)).sort((a,b)=>q(a)-q(b));if(!vs.length)return null;const male=vs.filter(v=>/stefan|markus|yannick|conrad|klaus|hans|jonas|florian|killian|bernd|ralf|male|mann/i.test(v.name)&&!/female/i.test(v.name)),fem=vs.filter(v=>!male.includes(v));if(spk==='aura')return fem.find(v=>/amala|seraphina|google/i.test(v.name))||fem[1]||fem[0]||vs[0];
  if(spk==='vael')return male[0]||vs[vs.length-1];if(spk==='reker')return male[1]||male[0]||vs[0];if(spk==='lind')return fem[2]||fem[1]||fem[0]||vs[0];return fem[0]||vs[0]}catch(e){return null}}
 function campSpeak(spk,text,cb,cancel,id){let fired=false;const fin=()=>{if(fired)return;fired=true;cb&&cb()};const S=CSPK[spk]||CSPK.aura,est=1200+text.length*62;if(cancel&&curVO){try{curVO.pause()}catch(e){}curVO=null}
- if(id&&VOF.has(id)&&!muted&&opts.voice!=='aus'){try{if(cancel&&window.speechSynthesis)speechSynthesis.cancel();const a=new Audio('assets/vo/'+id+'.mp3');a.volume=.95;curVO=a;a.onended=()=>setTimeout(fin,200);a.onerror=()=>setTimeout(fin,est);a.play().catch(()=>setTimeout(fin,est));setTimeout(fin,est*2+4000);return}catch(e){}}
+ if(id&&VOF.has(id)&&!muted&&opts.voice!=='aus'){try{if(cancel&&window.speechSynthesis)speechSynthesis.cancel();const a=new Audio('assets/vo/'+id+'.mp3');a.volume=.95;curVO=a;voTap(a);a.onended=()=>setTimeout(fin,200);a.onerror=()=>setTimeout(fin,est);a.play().catch(()=>setTimeout(fin,est));setTimeout(fin,est*2+4000);return}catch(e){}}
  text=spkTxt(text);
  if(opts.voice==='aus'||muted||!window.speechSynthesis){setTimeout(fin,est);return}
  try{if(cancel)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';const v=spVoice(spk);if(v)u.voice=v;const nat=v&&/natural|neural|online/i.test(v.name);u.pitch=nat?1+(S.pitch-1)*.5:S.pitch;u.rate=nat?Math.min(1.05,S.rate):S.rate;u.onend=u.onerror=()=>setTimeout(fin,200);speechSynthesis.speak(u);setTimeout(fin,est*2+2500)}catch(e){setTimeout(fin,est)}}
 const RQ=[];let rBusy=false;
 function radio(spk,text,id){RQ.push([spk,text,id]);if(!rBusy)rNext()}
-function rNext(){const it=RQ.shift();if(!it||!CAMP){rBusy=false;$('radioP').hidden=true;return}rBusy=true;const[spk,text,id]=it,S=CSPK[spk],P=$('radioP');P.hidden=false;const b=P.querySelector('b');b.textContent=S.n;b.style.color=S.c;P.querySelector('p').textContent=text;drawPort(P.querySelector('canvas'),spk);sfx('vo');campSpeak(spk,text,()=>setTimeout(rNext,500),false,id)}
+function rNext(){const it=RQ.shift();if(!it||!CAMP){rBusy=false;$('radioP').hidden=true;return}rBusy=true;const[spk,text,id]=it,S=CSPK[spk],P=$('radioP');P.hidden=false;const b=P.querySelector('b');b.textContent=S.n;b.style.color=S.c;P.querySelector('p').textContent=text;RPS=spk;drawPort(P.querySelector('canvas'),spk);if(!rpRaf)rpRaf=requestAnimationFrame(rpLoop);sfx('vo');campSpeak(spk,text,()=>setTimeout(rNext,500),false,id)}
+// ---- Lebendige Porträts: Kopf neigt sich, atmet, blinzelt, Mund folgt der Stimme
+const FACE={general:{hx:.488,hy:.15,hr:.036,ey:.139,e1:.472,e2:.505,ew:.013,mx:.488,my:.207,mw:.02},
+ prophet:{hx:.505,hy:.285,hr:.05,ey:.235,e1:.478,e2:.534,ew:.02,mx:.503,my:.332,mw:.032},
+ reker:{hx:.5,hy:.31,hr:.07,ey:.318,e1:.468,e2:.53,ew:.026,mx:.5,my:.435,mw:.045},
+ lind:{hx:.432,hy:.32,hr:.068,ey:.302,e1:.386,e2:.476,ew:.03,mx:.426,my:.45,mw:.045}};
+const FOC=document.createElement('canvas');
+function fPatch(c,im,sx,sy,sw,sh,cx,cy,dw,dh,rot,fe){const w=Math.ceil(dw*1.2)+2,h=Math.ceil(dh*1.2)+2;if(w<3||h<3)return;FOC.width=w;FOC.height=h;const o=FOC.getContext('2d');o.filter=c.filter;o.save();o.translate(w/2,h/2);if(rot)o.rotate(rot);o.drawImage(im,sx,sy,sw,sh,-dw/2,-dh/2,dw,dh);o.restore();o.filter='none';
+ o.globalCompositeOperation='destination-in';o.setTransform(1,0,0,h/w,0,0);const g=o.createRadialGradient(w/2,w/2,0,w/2,w/2,dw/2);g.addColorStop(0,'#000');g.addColorStop(fe||.6,'#000');g.addColorStop(1,'rgba(0,0,0,0)');o.fillStyle=g;o.fillRect(0,0,w,w);o.setTransform(1,0,0,1,0,0);o.globalCompositeOperation='source-over';const f=c.filter;c.filter='none';c.drawImage(FOC,cx-w/2,cy-h/2);c.filter=f}
+function faceAnim(c,im,F,X,Y,S,t,lv,seed){const W=im.naturalWidth,H=im.naturalHeight,r=F.hr*W,hx=F.hx*W,hy=F.hy*H;seed=seed||0;
+ const a=Math.sin(t*.63+seed)*.03+Math.sin(t*1.7+seed*2.3)*.01+lv*.012*Math.sin(t*7.3),
+  ox=Math.sin(t*.41+seed*1.7)*r*.07+a*r*1.4,oy=Math.sin(t*1.05+seed)*r*.03+lv*r*.025,
+  ca=Math.cos(a),sa=Math.sin(a),tf=(x,y)=>{const dx=x-hx,dy=y-hy;return[X+(hx+dx*ca-dy*sa+ox)*S,Y+(hy+dx*sa+dy*ca+oy)*S]};
+ const bw=r*2.5,bh=r*3.1,[hcx,hcy]=tf(hx,hy);fPatch(c,im,hx-bw/2,hy-bh/2,bw,bh,hcx,hcy,bw*S,bh*S,a,.62);
+ // Mund: Kinn sinkt mit der Lautstärke, dunkler Spalt dazwischen
+ if(lv>.03){const mw=F.mw*W,mx=F.mx*W,my=F.my*H,op=Math.min(1,lv)*mw*.2,[mcx,mcy]=tf(mx,my);
+  const cw=mw*1.7,ch=mw*1.2,[ccx,ccy]=tf(mx,my+ch*.5);fPatch(c,im,mx-cw/2,my,cw,ch,ccx,ccy+op*S,cw*S,ch*S,a,.5);
+  c.fillStyle=`rgba(18,8,8,${Math.min(.7,lv*.9)})`;c.beginPath();c.ellipse(mcx,mcy+op*S*.5,mw*.32*S,Math.max(.5,op*S*.55),a,0,7);c.fill()}
+ // Blinzeln alle paar Sekunden, gelegentlich doppelt
+ const bp=(t+seed*1.37)%4.7,bl=bp<.14?Math.sin(bp/.14*Math.PI):bp>.45&&bp<.57&&seed%2?Math.sin((bp-.45)/.12*Math.PI):0;
+ if(bl>.05){const ew=F.ew*W,eh=ew*.7,ey=F.ey*H;c.globalAlpha=Math.min(1,bl*1.3);for(const ex of[F.e1*W,F.e2*W]){const[x,y]=tf(ex,ey);fPatch(c,im,ex-ew*.8,ey-eh*1.25,ew*1.6,eh,x,y,ew*1.6*S,eh*S*1.05,a,.45)}c.globalAlpha=1}}
+let VOAN=null,VOBUF=null,vLv=0;
+function voTap(a){try{if(!AC||AC.state!=='running')return;if(!VOAN){VOAN=AC.createAnalyser();VOAN.fftSize=512;VOBUF=new Uint8Array(512);VOAN.connect(AC.destination)}AC.createMediaElementSource(a).connect(VOAN)}catch(e){}}
+function voLevel(){let v=0;const t=performance.now()/1000;if(curVO&&!curVO.paused&&VOAN){VOAN.getByteTimeDomainData(VOBUF);let q=0;for(let i=0;i<VOBUF.length;i++){const d=(VOBUF[i]-128)/128;q+=d*d}v=Math.min(1,Math.sqrt(q/VOBUF.length)*5)}
+ else if(curVO&&!curVO.paused||window.speechSynthesis&&speechSynthesis.speaking)v=Math.max(0,Math.sin(t*11)*Math.sin(t*3.7+1))*.8;vLv+=(v-vLv)*.35;return vLv}
+let RPS=null,rpRaf=0;function rpLoop(){rpRaf=0;const P=$('radioP');if(!P||P.hidden||!RPS)return;drawPort(P.querySelector('canvas'),RPS);rpRaf=requestAnimationFrame(rpLoop)}
 function drawPort(cv,spk){const c=cv.getContext('2d'),S=CSPK[spk],w=cv.width,h=cv.height;c.fillStyle='#06090b';c.fillRect(0,0,w,h);const im=S.img&&CIMG[S.img];
- if(im&&im.naturalWidth){const[fx,fy,fw]=S.crop,sw=im.naturalWidth*fw;c.filter='contrast(1.15) saturate(.8)';c.drawImage(im,im.naturalWidth*fx,im.naturalHeight*fy,sw,sw,0,0,w,h);c.filter='none'}
+ if(im&&im.naturalWidth){const[fx,fy,fw]=S.crop,sw=im.naturalWidth*fw;c.filter='contrast(1.15) saturate(.8)';const s=w/sw,X=-im.naturalWidth*fx*s,Y=-im.naturalHeight*fy*s;c.drawImage(im,X,Y,im.naturalWidth*s,im.naturalHeight*s);if(FACE[S.img])faceAnim(c,im,FACE[S.img],X,Y,s,performance.now()/1000,voLevel(),spk.length);c.filter='none'}
  else{c.strokeStyle=S.c;c.lineWidth=2;c.beginPath();for(let x=0;x<w;x++){const y=h/2+Math.sin(x*.35)*Math.sin(x*.07+performance.now()/300)*h*.3;x?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();c.beginPath();c.arc(w/2,h/2,h*.42,0,7);c.stroke()}
  c.fillStyle='rgba(0,0,0,.28)';for(let y=0;y<h;y+=3)c.fillRect(0,y,w,1)}
 // ---- Zwischensequenzen („Funkvideos“)
@@ -2454,7 +2479,7 @@ function wrapT(c,t,mw){const w=t.split(' '),L=[];let l='';for(const x of w){cons
 function cineFrame(){const C=CINE;if(!C)return;C.raf=requestAnimationFrame(cineFrame);const cv=$('cineC'),c=cv.getContext('2d'),W2=960,H2=540,now=performance.now()/1000,sh=C.shots[C.i];if(!sh)return;const el=now-C.t0;
  c.fillStyle='#000';c.fillRect(0,0,W2,H2);const fx=sh.img?CFX[sh.img]:null;if(fx==='battle'&&Math.random()<.04)C.shk=7;C.shk=(C.shk||0)*.9;const sx=(Math.random()-.5)*C.shk,sy=(Math.random()-.5)*C.shk;
  const im=sh.img&&CIMG[sh.img];if(im&&im.naturalWidth){const p=Math.min(1,el/9),z=1.06+.14*p,dir=C.i%2?1:-1,iw=W2*z,ih=iw*im.naturalHeight/im.naturalWidth;
-  c.filter='blur(.6px) contrast(1.15) saturate(.9) brightness('+(sh.title?.4:.95)+')';c.drawImage(im,(W2-iw)/2+dir*(p-.5)*W2*.05+sx,(H2-ih)/2-(p-.5)*H2*.04+sy,iw,ih);c.filter='none'}
+  c.filter='blur(.6px) contrast(1.15) saturate(.9) brightness('+(sh.title?.4:.95)+')';const X=(W2-iw)/2+dir*(p-.5)*W2*.05+sx,Y=(H2-ih)/2-(p-.5)*H2*.04+sy;c.drawImage(im,X,Y,iw,ih);const F=!sh.title&&FACE[sh.img];if(F)faceAnim(c,im,F,X,Y,iw/im.naturalWidth,now,CSPK[sh.s]&&CSPK[sh.s].img===sh.img?voLevel():0,C.i);c.filter='none'}
  if(fx==='storm'||fx==='glow'&&sh.img==='fortress'){if(Math.random()<.025)C.fl=1;if(C.fl>.05){c.fillStyle=`rgba(200,180,255,${C.fl*.45})`;c.fillRect(0,0,W2,H2);c.strokeStyle=`rgba(235,225,255,${C.fl})`;c.lineWidth=2.5;c.beginPath();let x=200+Math.random()*560,y=0;c.moveTo(x,y);while(y<H2*.6){x+=(Math.random()-.5)*60;y+=20+Math.random()*30;c.lineTo(x,y)}c.stroke()}C.fl=(C.fl||0)*.82}
  if(fx==='battle'&&Math.random()<.05){C.bx=Math.random()*W2;C.by=H2*.4+Math.random()*H2*.4;C.bf=1}if(C.bf>.05){const g=c.createRadialGradient(C.bx,C.by,0,C.bx,C.by,180);g.addColorStop(0,`rgba(255,190,90,${C.bf*.7})`);g.addColorStop(1,'rgba(255,90,20,0)');c.fillStyle=g;c.fillRect(0,0,W2,H2);C.bf*=.88}
  if(fx==='glow'){c.fillStyle=`rgba(255,60,20,${.06+.05*Math.sin(now*2.2)})`;c.fillRect(0,0,W2,H2)}

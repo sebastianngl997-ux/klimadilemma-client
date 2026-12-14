@@ -263,6 +263,8 @@ section h3::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,
 .hb2.camp{border-color:#ff7a32;background:linear-gradient(90deg,rgba(255,122,50,.22),rgba(255,122,50,.04))}
 .chead{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-bottom:12px}.chead h2{margin:0;font:800 30px "Saira Condensed";color:#ff8a3a;letter-spacing:1px;text-transform:uppercase}.chead p{margin:4px 0 0;color:var(--mut);max-width:640px}
 .cdiff{display:flex;gap:4px;align-items:center}.cdiff span{color:var(--mut);margin-right:6px;font-size:13px;text-transform:uppercase;letter-spacing:1px}.cdiff button{background:#1a1f24;border:1px solid #3a434c;color:var(--ink);padding:6px 12px;min-height:36px}.cdiff button.on{border-color:#ff7a32;background:rgba(255,122,50,.2)}
+#campL .adh{grid-column:1/-1;margin:14px 0 2px;font:800 20px 'Saira Condensed',sans-serif;letter-spacing:.06em;color:#ffb070;text-transform:uppercase}#campL .adh small{display:block;font:500 13px Saira,sans-serif;color:var(--mut);letter-spacing:0;text-transform:none}
+.adwrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}.adr{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid #2a3138;padding:8px 0}.adr b{color:#e9e2cf}.adr small{display:block;color:var(--mut)}.adr .bad{color:#ff8a6a}
 #campL{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:10px;max-height:calc(100vh - 290px);overflow:auto;padding-right:4px}
 .cm{display:grid;grid-template-columns:120px 1fr auto;gap:12px;align-items:center;background:linear-gradient(90deg,#171b20,#11151a);border:1px solid #2e363e;padding:8px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 .cm.done{border-color:#4d7a3a}.cm.lock{opacity:.5;filter:grayscale(.8)}
@@ -313,7 +315,7 @@ body.field #tabs,body.field #grid,body.field #res,body.field #repB,body.field #s
  <div class="mshell">
   <header class="mtop">
    <div class="logo"><div class="lg1">KOMMANDO <i>&amp;</i> KONTROLLE</div><div class="lg2">◆ KRISTALLKRIEGE ◆</div></div>
-   <nav class="tabsm"><button data-p="home" class="on">Hauptmenü</button><button data-p="camp">Kampagne</button><button data-p="setup">Gefecht</button><button data-p="guide">Handbuch</button><button data-p="keys">Steuerung</button></nav>
+   <nav class="tabsm"><button data-p="home" class="on">Hauptmenü</button><button data-p="camp">Kampagne</button><button data-p="setup">Gefecht</button><button data-p="guide">Handbuch</button><button data-p="keys">Steuerung</button><button data-p="addons">Erweiterungen</button></nav>
   </header>
   <section id="p-camp" hidden>
    <div class="chead"><div><h2>Die Kristallkriege</h2><p>Eine Kampagne über vier Epochen: vom ersten Kristalleinschlag bis zur Glutsäule. Jede Mission bringt eine neue Herausforderung und schaltet die nächste frei.</p></div><div id="campD" class="cdiff"><span>Schwierigkeit</span><button data-d="0">Leicht</button><button data-d="1">Normal</button><button data-d="2">Schwer</button></div></div>
@@ -416,6 +418,10 @@ body.field #tabs,body.field #grid,body.field #res,body.field #repB,body.field #s
    <p>Auf Wasserkarten (Inselwelt, Meerenge, Seenplatte, Ozean) liegen <b>Bohrinseln</b> auf See: Wer dort als Einziger Kriegsschiffe hat, übernimmt sie und erhält 8 Credits pro Sekunde. Sie sind unzerstörbar, fallen bei Beschuss aber an niemanden zurück. Schiffe werden an der eigenen <b>Werft</b> repariert (anlegen oder Rechtsklick auf die Werft, mit Regel automatisch), das <b>Werkstattschiff</b> repariert unterwegs. Das <b>Landungsschiff</b> trägt 4 Fahrzeuge oder Infanteristen an fremde Küsten. Zerstörer und Schlachtkreuzer sehen und schießen weiter als zuvor. Der <b>Laserzaun</b> (Radar nötig): Pfosten in einer Reihe setzen (Ziehen setzt alle 5 Felder einen), solange Strom da ist, kommen nur eigene Einheiten hindurch.</p>
    <h3>20. Brücken und Teams</h3>
    <p><b>Brücken</b> verbinden Ufer und Inseln. Rechtsklick mit Kampfeinheiten zerstört sie, wer gerade darauf fährt, stürzt ab. Ein <b>Pionier</b> baut sie wieder auf (Rechtsklick auf die Trümmer). Schiffe fahren darunter durch. <b>Teams</b>: Im Menü unter Teilnehmer auf „Team …“ klicken und jedem Spieler ein Team von 1 bis 6 geben, zum Beispiel 2 gegen 2 gegen 2.</p>
+   <h3>22. Feldschlacht, Spielstände und Erweiterungen</h3>
+   <p><b>Feldschlacht</b> (Hauptmenü oder Spielmodus im Gefecht): Kein Basisbau, keine Wirtschaft. Jede Seite bekommt eine gleich wertvolle, gemischte Armee, das Startkapital bestimmt ihre Größe. Halte den Verband zusammen, nutze Anhöhen, schicke Panzerjäger gegen Panzer und Schützen gegen Infanterie und konzentriere das Feuer, statt es zu verteilen. Wer zuletzt kampffähige Truppen hat, gewinnt.</p>
+   <p><b>Autospeichern</b>: Missionen und Gefechte werden jede Spielminute automatisch gesichert. Im Hauptmenü setzt „Spielstand laden“ genau dort fort, wo du aufgehört hast, auch nach dem Schließen des Browsers.</p>
+   <p><b>Erweiterungen</b>: Unter „Erweiterungen“ installierst du neue Kampagnen und Missionen, mitgeliefert oder als Datei. Sie erscheinen im Kampagnenmenü unter der Hauptkampagne.</p>
    <h3>21. Komfort im Gefecht</h3>
    <ul>
     <li>Sammler suchen selbst das beste Feld, meiden Gefahrenzonen, fliehen bei Beschuss und stauen sich nicht an der Raffinerie.</li>
@@ -426,6 +432,13 @@ body.field #tabs,body.field #grid,body.field #res,body.field #repB,body.field #s
     <li>Keine Mogel-KI: Der Gegner bekommt kein Bonusgeld und baut nach denselben Regeln.</li>
     <li>Kein Eigenbeschuss durch Flächenwaffen.</li>
    </ul>
+  </section>
+  <section id="p-addons" hidden>
+   <div class="chead"><div><h2>Erweiterungen</h2><p>Hier installierst du Add-ons: neue Kampagnen, Missionen und Fortsetzungen. Installierte Erweiterungen erscheinen im Kampagnenmenü unter der Hauptkampagne. Add-ons sind Programmcode, installiere deshalb nur Dateien aus Quellen, denen du vertraust.</p></div></div>
+   <div class="adwrap"><div class="panel"><h4>Installiert</h4><div id="adI"></div></div>
+    <div class="panel"><h4>Verfügbar</h4><div id="adA"><p class="fdesc">Suche nach mitgelieferten Erweiterungen …</p></div>
+     <p style="margin-top:12px"><button class="sbtn" id="adF">Add-on aus Datei installieren …</button><input type="file" id="adFile" accept=".js,.kk,.txt" hidden></p></div></div>
+   <footer class="mbar"><span></span><button class="sbtn" data-go="home">Zurück</button></footer>
   </section>
   <section id="p-keys" hidden>
    <div class="keys">
@@ -2018,7 +2031,7 @@ function buildMenu(){renderSlots();renderRules();renderFilters();renderMapList()
  saveOpts()}
 try{const s=JSON.parse(localStorage.getItem('stahlfront-opts2')||'null');if(s){Object.assign(opts,s);if(!Array.isArray(opts.slots)||opts.slots.length!==6)opts.slots=defSlots();if(!MAPS[opts.map])opts.map=0;opts.flt=Object.assign({sz:'alle',pl:'alle',ty:'alle',q:''},opts.flt||{});if(!OPTS.cash.some(c=>c[0]===opts.cash))opts.cash=5000}}catch(e){opts.slots=defSlots()}
 opts.slots[0].ty='du';
-function showPage(pg){document.querySelector('.mshell').classList.toggle('compact',pg!=='home');document.querySelectorAll('.tabsm button').forEach(x=>x.classList.toggle('on',x.dataset.p===pg));for(const p of['home','setup','guide','keys','camp'])$('p-'+p).hidden=p!==pg;if(pg==='setup')buildMenu();if(pg==='camp')buildCamp()}
+function showPage(pg){document.querySelector('.mshell').classList.toggle('compact',pg!=='home');document.querySelectorAll('.tabsm button').forEach(x=>x.classList.toggle('on',x.dataset.p===pg));for(const p of['home','setup','guide','keys','camp','addons'])$('p-'+p).hidden=p!==pg;if(pg==='setup')buildMenu();if(pg==='camp')buildCamp();if(pg==='addons')buildAddons()}
 document.querySelectorAll('.tabsm button').forEach(b=>b.onclick=()=>{showPage(b.dataset.p);initAudio();sfx('ui')});
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{showPage(b.dataset.go);initAudio();sfx('ui')});
 function openMenu(){menuOpen=true;setTimeout(setAmb,0);$('menu').hidden=false;$('resumeB').hidden=!running;svMenu();showPage('home');$('tip').hidden=true}
@@ -2065,7 +2078,7 @@ function slotName(k){const sl=opts.slots[k];if(k===0)return opts.name||'Du';retu
 const SAVE_KEY='kk-autosave1';let STAT=null,STATI=null,saveT=0,SVLOAD=false;
 function statReg(){if(STAT)return STAT;const m=new Map(),seen=new Set(),R=svRoots();const walk=(o,p,d)=>{if(o===null||(typeof o!=='object'&&typeof o!=='function')||seen.has(o)||d>8)return;seen.add(o);m.set(o,p);if(typeof o==='function'||ArrayBuffer.isView(o))return;for(const k of Object.keys(o))walk(o[k],p+'|'+k,d+1)};
  for(const k in R)walk(R[k],k,0);STAT=m;STATI=new Map([...m].map(([o,p])=>[p,o]));return m}
-function svRoots(){return{BD,DEFS,PAL,FAC,MIS,MAPS,ADDM:ADDON_MIS}}
+function svRoots(){return{BD,DEFS,PAL,FAC,MIS,MAPS}}
 function b64e(u8){let s='';for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s)}
 function b64d(t,b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);const C=self[t]||Uint8Array;return new C(u.buffer,0,u.length/(C.BYTES_PER_ELEMENT||1))}
 function svEnc(root){const reg=statReg(),ids=new Map(),T=[];let lost=0;
@@ -2462,7 +2475,7 @@ function startMission(i){const M=MIS[i];initAudio();sfx('ui');
  const shots=[{id:M.id+'_t',img:'emblem',title:`${M.akt} · ${M.n}`,sub:`Epoche ${['','I','II','III','IV'][M.ep]} · ${M.ort}`}].concat(M.brief);
  playCine(shots,()=>{running=false;if(!optsBak)optsBak=JSON.stringify(opts);const mi=MAPS.findIndex(m=>m.n===M.map);
   Object.assign(opts,{adv:i===0?opts.adv:0,map:mi<0?0:mi,var:'epochen',cash:M.me.cash,fog:'voll',sw:M.foes.some(f=>f.sw)?'an':'aus',crates:'aus',beasts:'aus',tech:'an',light:M.light||'tag',thc:'karte'});
-  opts.slots=[{ty:'du',f:M.me.fac,c:0,t:1,s:-1}].concat(M.foes.map((f,k)=>({ty:['leicht','normal','schwer'][clamp(f.diff+cdiff-1,0,2)],f:f.fac,c:f.c||1,t:2,s:-1,ps:'ausgewogen'})));
+  opts.slots=[{ty:'du',f:M.me.fac,c:0,t:1,s:-1}].concat(M.foes.map((f,k)=>({ty:['leicht','normal','schwer'][clamp(f.diff+cdiff-1,0,2)],f:f.fac,c:f.c||k+1,t:f.ally?1:2,s:-1,ps:'ausgewogen'})));
   CAMP={i,M,obj:M.obj.map(o=>Object.assign({},o,{st:0})),rd:new Set(),over:0};launch(campPre)},M.n)}
 function campSpot(p,t,ci){const d=BD[t],[sx,sy]=p.start,dx=Math.sign(MW/2-sx)||1,dy=Math.sign(MH/2-sy)||1;let best=null,bs=1e9;
  for(let y=sy-13;y<=sy+13;y++)for(let x=sx-13;x<=sx+13;x++){if(!fitB(x,y,d.w,d.h,ci))continue;const cx=x+d.w/2-sx,cy=y+d.h/2-sy,r=hyp(cx,cy);let sc;
@@ -2488,7 +2501,8 @@ function objChk(o){const C=CAMP,foe=id=>players.find(p=>p.id===id);switch(o.k){
  case'escort':{const V=units.filter(u=>!u.dead&&u.vip===2&&u.p===me),z=C.zone;C.esc=V.filter(u=>hyp(u.x-z.x,u.y-z.y)<z.r).length;if(C.esc>=o.n)return 1;return V.length<o.n?-1:0}
  case'capture':{const b=C.capB;if(!b||b.dead)return -1;if(b.p===me)return 1;return o.dl&&gtime>o.dl?-1:0}
  case'swt':return 0;
- case'age':return me.age>=o.a?1:0}return 0}
+ case'age':return me.age>=o.a?1:0;
+ case'fn':return o.f(C)||0}return 0}
 function objVis(o){const C=CAMP,i=C.obj.indexOf(o);return!o.seq||C.obj.slice(0,i).every(x=>x.st===1||KEEP.has(x.k))}
 function objUI(){const C=CAMP;if(!C)return;$('objL').innerHTML=C.obj.filter(objVis).map(o=>{let t=o.txt;if(o.k==='survive'&&!o.st)t+=` – noch ${fmtT(Math.max(0,o.s-gtime))}`;if(o.k==='escort')t+=` (${C.esc||0}/${o.n})`;if(o.k==='kill'&&o.left)t+=` (noch ${o.left})`;if(o.dl&&!o.st)t+=` – noch ${fmtT(Math.max(0,o.dl-gtime))}`;if(o.k==='swt'){const b=C.spire;t=!b||b.dead?'Die Glutsäule ist erloschen.':b.ready?'Die Glutsäule ist GELADEN!':`Die Glutsäule feuert in ${fmtT(Math.max(0,SWT-b.charge))}`}return`<li class="${o.st===1?'ok':o.st===-1?'no':''}">${t}</li>`}).join('')}
 function campTick(){const C=CAMP;if(!C||C.over||!running)return;const M=C.M;M.tick&&M.tick(C);
@@ -2572,11 +2586,44 @@ $('cine').addEventListener('click',cineClick);
 function campEnd(win){const C=CAMP;running=false;setAmb();say('end',win?'Mission erfüllt':'Mission gescheitert',1);if(win){csave.done[C.M.id]=1;csaveW()}
  const show=()=>{$('end').hidden=false;svClear();$('endT').textContent=win?'Mission erfüllt':'Mission gescheitert';$('endSub').textContent=win?`${C.M.akt} · ${C.M.n} abgeschlossen.`:(C.why||'');
   const st=me.st;$('endS').innerHTML=[['Spielzeit',fmtT(gtime)],['Abschüsse',st.kills],['Verluste',st.lost],['Einheiten gebaut',st.made]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
-  $('endC').hidden=false;$('nextB').hidden=!(win&&MIS[C.i+1]);$('againB').textContent='Kampagnenmenü';sfx(win?'ready':'alert')};
+  $('endC').hidden=false;$('nextB').hidden=!(win&&MIS[C.i+1]&&MIS[C.i+1].ad===C.M.ad);$('againB').textContent='Kampagnenmenü';sfx(win?'ready':'alert')};
  if(win)setTimeout(()=>playCine(C.M.debrief,show,'Nachbesprechung'),1200);else show()}
 function buildCamp(){const done=csave.done;$('campD').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.d===cdiff));
- $('campL').innerHTML=MIS.map((M,i)=>{const open=i===0||done[MIS[i-1].id],ok=done[M.id];return`<div class="cm${open?'':' lock'}${ok?' done':''}"><div class="cimg" style="background-image:url(assets/cine/${M.img}.jpg)"><span>${i+1}</span></div><div class="ctx"><small>${M.akt} · Epoche ${['','I','II','III','IV'][M.ep]} · ${M.ort}</small><b>${M.n}</b><p>${M.d}</p><i>${M.typ}</i></div><button class="big" data-m="${i}" ${open?'':'disabled'}>${ok?'Wiederholen':open?'Starten':'🔒 Gesperrt'}</button></div>`}).join('');
+ let h='',last=null,nr=0;$('campL').innerHTML=MIS.map((M,i)=>{if(M.ad!==last){last=M.ad;nr=0;if(M.ad){const A=ADDONS.find(a=>a.id===M.ad)||{};h=`<div class="adh">Erweiterung: ${esc(A.camp||A.name||M.ad)}<small>${esc(A.desc||'')}</small></div>`}else h=''}else h='';nr++;const pv=MIS[i-1],open=nr===1||done[pv.id],ok=done[M.id];return h+`<div class="cm${open?'':' lock'}${ok?' done':''}"><div class="cimg" style="background-image:url(${CIMG[M.img]?CIMG[M.img].src:'assets/cine/'+M.img+'.jpg'})"><span>${nr}</span></div><div class="ctx"><small>${M.akt} · Epoche ${['','I','II','III','IV'][M.ep]} · ${M.ort}</small><b>${M.n}</b><p>${M.d}</p><i>${M.typ}</i></div><button class="big" data-m="${i}" ${open?'':'disabled'}>${ok?'Wiederholen':open?'Starten':'🔒 Gesperrt'}</button></div>`}).join('');
  $('campL').querySelectorAll('button[data-m]').forEach(b=>b.onclick=()=>startMission(+b.dataset.m))}
+// ---------------- Erweiterungen (Add-ons)
+// Ein Add-on ist eine JavaScript-Datei, die KK.addon({...}) aufruft. Missionen haben dasselbe Format wie die Hauptkampagne.
+const ADDONS=[];let ADCUR=null;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KK={api:1,S_,MAPS,BD,DEFS,FAC,CSPK,CIMG,
+ get players(){return players},get me(){return me},get units(){return units},get blds(){return blds},get gtime(){return gtime},get starts(){return starts},get MW(){return MW},get MH(){return MH},get TS(){return TS},get cdiff(){return cdiff},get curType(){return curType},
+ campUnits:(...a)=>campUnits(...a),campBase:(...a)=>campBase(...a),order:(...a)=>order(...a),msg:(...a)=>msg(...a),radio:(...a)=>radio(...a),reveal:(...a)=>campReveal(...a),hyp:(...a)=>hyp(...a),storm:C=>stormCycle(C),
+ speaker(id,o){CSPK[id]=Object.assign({n:id,img:null,pitch:1,rate:1,c:'#cfd6dc'},o)},
+ image(key,url){const im=new Image();im.src=url;CIMG[key]=im},
+ addon(def){if(!def||!def.id||!/^[a-z0-9_-]+$/i.test(def.id))throw new Error('Add-on braucht eine id aus Buchstaben und Ziffern');if(ADDONS.some(a=>a.id===def.id))return;
+  const A={id:def.id,name:def.name||def.id,ver:def.version||'1.0',author:def.author||'',desc:def.desc||'',camp:def.campaign||def.name||def.id,n:0};ADDONS.push(A);
+  const mk=a=>Array.isArray(a)?S_(a[0],a[1],a[2]):a;
+  for(const M0 of def.missions||[]){const M=Object.assign({akt:'',ep:1,ort:'',typ:'Mission',light:'tag',img:'general',d:'',obj:[],brief:[],debrief:[],radio:[]},M0);M.ad=def.id;if(!String(M.id).startsWith(def.id+'_'))M.id=def.id+'_'+M.id;
+   if(!MAPS.some(m=>m.n===M.map))M.map=MAPS[0].n;M.brief=M.brief.map(mk);M.debrief=M.debrief.map(mk);
+   M.radio=M.radio.map(r=>{if(Array.isArray(r))r={at:0,seq:Array.isArray(r[0])?r:[r]};const b=Object.assign({},r),q=r.seq||[[r.s,r.x]];b.s=q[0][0];b.x=q[0][1];b.more=q.slice(1);delete b.seq;return b});
+   M.brief.forEach((x,k)=>x.id=M.id+'_b'+(k+1));M.debrief.forEach((x,k)=>x.id=M.id+'_d'+(k+1));MIS.push(M);A.n++}
+  if(def.init)try{def.init(KK)}catch(e){console.warn('Add-on-Init',e)}}};
+function adStore(){try{return JSON.parse(localStorage.getItem('kk-addons')||'[]')}catch(e){return[]}}
+function adSave(L){try{localStorage.setItem('kk-addons',JSON.stringify(L))}catch(e){alert('Speicher voll: Add-on konnte nicht gesichert werden.')}}
+function adRun(src){const before=ADDONS.length;new Function('KK','"use strict";\n'+src)(KK);return ADDONS.slice(before)}
+function adBoot(){for(const r of adStore()){if(!r.on)continue;try{adRun(r.src)}catch(e){r.err=String(e.message||e);console.warn('Add-on',r.id,e)}}}
+function adInstall(src,from){let got;try{got=adRun(src)}catch(e){alert('Dieses Add-on ließ sich nicht laden:\n'+(e.message||e));return}
+ if(!got.length){const m=src.match(/id\s*:\s*['"]([^'"]+)/);if(m&&ADDONS.some(a=>a.id===m[1])){if(confirm('Dieses Add-on ist bereits geladen. Neu installieren? (Das Spiel lädt dafür neu.)')){const L=adStore().filter(r=>r.id!==m[1]);L.push({id:m[1],name:m[1],on:true,src});adSave(L);location.reload()}return}alert('Die Datei enthält kein Add-on.');return}
+ const L=adStore();for(const A of got){const i=L.findIndex(r=>r.id===A.id),rec={id:A.id,name:A.name,ver:A.ver,on:true,src,from:from||''};if(i>=0)L[i]=rec;else L.push(rec)}adSave(L);msg('Erweiterung installiert: '+got.map(a=>a.name).join(', '),'#8fd16a');buildAddons()}
+function buildAddons(){const L=adStore();
+ $('adI').innerHTML=L.length?L.map(r=>{const A=ADDONS.find(a=>a.id===r.id);return`<div class="adr"><div><b>${esc(A?A.name:r.name)}</b> <small>${A?`Version ${esc(A.ver)}${A.author?' · '+esc(A.author):''} · ${A.n} Mission${A.n===1?'':'en'}`:r.on?'':'deaktiviert'}${r.err?` · <span class="bad">Fehler: ${esc(r.err)}</span>`:''}</small>${A&&A.desc?`<small>${esc(A.desc)}</small>`:''}</div><div><button class="sbtn" data-t="${esc(r.id)}">${r.on?'Deaktivieren':'Aktivieren'}</button> <button class="sbtn" data-x="${esc(r.id)}">Entfernen</button></div></div>`}).join(''):'<p class="fdesc">Noch keine Erweiterungen installiert.</p>';
+ $('adI').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const L=adStore(),r=L.find(x=>x.id===b.dataset.t);r.on=!r.on;adSave(L);location.reload()});
+ $('adI').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(!confirm('Erweiterung entfernen? Das Spiel lädt dafür neu.'))return;adSave(adStore().filter(x=>x.id!==b.dataset.x));location.reload()});
+ fetch('addons/index.json',{cache:'no-store'}).then(r=>r.json()).then(J=>{const inst=new Set(adStore().map(r=>r.id));$('adA').innerHTML=J.map(a=>`<div class="adr"><div><b>${esc(a.name)}</b> <small>Version ${esc(a.version)} · ${esc(a.desc)}</small></div><div><button class="sbtn" data-i="${esc(a.file)}" ${inst.has(a.id)?'disabled':''}>${inst.has(a.id)?'Installiert':'Installieren'}</button></div></div>`).join('')||'<p class="fdesc">Keine mitgelieferten Erweiterungen gefunden.</p>';
+  $('adA').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>fetch('addons/'+b.dataset.i,{cache:'no-store'}).then(r=>r.text()).then(t=>adInstall(t,b.dataset.i)).catch(()=>alert('Download fehlgeschlagen.')))})
+ .catch(()=>{$('adA').innerHTML='<p class="fdesc">Mitgelieferte Erweiterungen sind nur online abrufbar. Du kannst eine Add-on-Datei aber jederzeit direkt installieren.</p>'})}
+$('adF').onclick=()=>$('adFile').click();$('adFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>adInstall(t,f.name));e.target.value=''};
+adBoot();
 $('campD').querySelectorAll('button').forEach(b=>b.onclick=()=>{cdiff=+b.dataset.d;csave.diff=cdiff;csaveW();buildCamp();sfx('ui')});
 $('campR').onclick=()=>{if(confirm('Kampagnen-Fortschritt wirklich zurücksetzen?')){csave={done:{},diff:cdiff};csaveW();buildCamp()}};
 $('nextB').onclick=()=>{$('end').hidden=true;const n=CAMP.i+1;startMission(n)};

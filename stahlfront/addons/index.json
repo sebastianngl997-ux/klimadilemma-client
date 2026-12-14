@@ -1,1 +1,3 @@
-[{"id":"nachbeben","name":"Nachbeben","version":"1.0","file":"nachbeben.js","desc":"Fortsetzung der Kristallkriege: Akt IX „Hauptschalter“"}]
+[{"id":"nachbeben","name":"Nachbeben","version":"1.0","file":"nachbeben.js","auto":true,"desc":"Fortsetzung der Kristallkriege: Akt IX „Hauptschalter“"},
+ {"id":"schattenfront","name":"Schattenfront","version":"1.0","file":"schattenfront.js","auto":true,"desc":"Azur-Kampagne gegen AURA, Akt X bis XIII: Baufahrzeug, U-Boot-Schleichfahrt, Tarnangriff, Finale im Krater"},
+ {"id":"ascheundeid","name":"Asche und Eid","version":"1.0","file":"ascheundeid.js","auto":true,"desc":"Glut-Bund-Kampagne in vier Kapiteln: wie aus Dr. Aschwin Vahl der Prophet Vael wurde"}]

@@ -2,7 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Kommando &amp; Kontrolle</title>
 <meta name="claude:search" content="Kommando & Kontrolle ist ein Echtzeit-Strategiespiel im Browser: Basis bauen, Kristalle ernten, Panzer und Infanterie produzieren und die gegnerische KI besiegen. Zwei Fraktionen, Gefechte 1 gegen 1, 1 gegen 2 oder 2 gegen 2 mit KI-Verbündetem, Kriegsnebel, Minikarte und Bau-Seitenleiste. Klassisches Basisbau-RTS mit modernen Komfortfunktionen wie Angriffsbewegung, Sammelpunkten, Bauschleifen und einem Berater mit Taktik-Tipps.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -283,6 +284,17 @@ section h3::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,
 #cine{position:fixed;inset:0;background:#000;z-index:100;display:flex;align-items:center;justify-content:center;cursor:pointer}#cine[hidden]{display:none}#cineC{width:min(100vw,177.78vh);height:min(56.25vw,100vh)}
 body.field #tabs,body.field #grid,body.field #res,body.field #repB,body.field #sellB{display:none}
 #endC{display:flex;gap:8px;justify-content:center;margin-bottom:8px}#endC[hidden]{display:none}#objP[hidden],#radioP[hidden]{display:none}
+#tbar{display:none;position:absolute;right:6px;top:50%;transform:translateY(-50%);flex-direction:column;gap:5px;z-index:6}body.touch #tbar{display:flex}
+#tbar button{width:98px;white-space:nowrap;overflow:hidden;min-height:40px;background:linear-gradient(#323a42,#1c2126);border:1px solid #4b5560;color:#e6ecf1;font:700 13px "Saira Condensed";letter-spacing:.3px;text-align:left;padding:0 7px;opacity:.9}
+#tbar button.on{border-color:#ff8a4a;background:linear-gradient(#6a3a18,#3a200e);color:#fff}
+body.touch{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.touch button,body.touch .it{touch-action:manipulation}#view,#mini{touch-action:none}
+body.touch #cmd button,body.touch #lgrp button{min-height:36px}body.touch #tools button{min-height:40px}
+.tonly{display:none}body.touch .tonly{display:inline}body.touch .monly{display:none}
+#rotHint{display:none;position:fixed;inset:0;z-index:200;background:rgba(6,8,10,.96);align-items:center;justify-content:center;text-align:center;padding:30px}
+#rotHint b{font:800 30px "Saira Condensed";color:#ffb066;letter-spacing:2px;text-transform:uppercase}#rotHint p{color:#d8dde2;font-size:17px;max-width:420px;line-height:1.4}#rotHint button{margin-top:14px;padding:12px 20px;font:700 16px "Saira Condensed";background:#2b3238;color:#e6ecf1;border:1px solid #4b5560}
+@media (orientation:portrait) and (max-width:1100px){body.touch:not(.rotok) #rotHint{display:flex}}
+@media (max-width:1180px){#app{grid-template-columns:minmax(0,1fr) 224px}#botL{width:176px}#objP,#msgs{left:188px}#tools button{font-size:12.5px;padding-left:2px;padding-right:2px}}
 </style>
 </head>
 <body>
@@ -292,13 +304,14 @@ body.field #tabs,body.field #grid,body.field #res,body.field #repB,body.field #s
   <div id="hud"><button id="menuT" class="hbig" title="Menü (Esc)">☰ MENÜ</button><button id="pauseB" class="hbig" title="Pause (P)">❚❚ PAUSE</button><span id="clock">00:00</span><span id="agev" class="hv"></span><span id="cpv" class="hv"></span><button id="armyB" title="Armee-Übersicht (Tab)">Armee</button><button id="spdB">Tempo 1×</button><button id="musB">Musik an</button><button id="muteB">Ton an</button></div>
   <div id="stormFx"></div><div id="msgs"></div><div id="objP" hidden><h4>MISSIONSZIELE</h4><ul id="objL"></ul></div><div id="radioP" hidden><canvas width="64" height="64"></canvas><div><b></b><p></p></div></div><div id="pwWarn" hidden>⚡ STROMMANGEL – Hochleistungs-Abwehr offline · Radar aus · Produktion halbiert</div><div id="pauseOv" hidden><b>PAUSIERT</b><span>P drücken oder „Weiter“ klicken</span></div>
   <div id="adv" hidden><b>Berater</b><p id="advt"></p><button id="advx">Verstanden</button></div>
-  <div id="botL"><div id="lhint"><b>BEFEHLE</b>Keine Auswahl.<br>Rahmen ziehen oder Einheit anklicken.<br><br>Tab: Armee-Übersicht<br>Strg + Zahl: Gruppe speichern</div><div id="selinfo"></div><div id="cmd" hidden></div><div id="lgrp"></div></div>
+  <div id="botL"><div id="lhint"><b>BEFEHLE</b>Keine Auswahl.<br><span class="monly">Rahmen ziehen oder Einheit anklicken.<br><br>Tab: Armee-Übersicht<br>Strg + Zahl: Gruppe speichern</span><span class="tonly">Einheit antippen wählt sie, Doppeltipp alle dieses Typs.<br>Lange drücken und ziehen: Auswahlrahmen.<br>Ziehen verschiebt die Karte, zwei Finger zoomen.<br>Mit Auswahl auf Boden oder Feind tippen: Befehl.</span></div><div id="selinfo"></div><div id="cmd" hidden></div><div id="lgrp"></div></div>
   <div id="army" hidden><div class="ah"><b>Armee-Übersicht</b><span>Tab</span><button id="armyX">Schließen</button></div>
    <div id="armyG"></div>
    <div class="aq"><button data-q="all">Alle Kämpfer</button><button data-q="idle">Untätige</button><button data-q="dmg">Beschädigte</button><button data-q="land">Boden</button><button data-q="air">Luft</button><button data-q="sea">Marine</button></div>
    <div id="armyL"></div>
    <p class="ahint">Klick auf eine Zeile wählt alle dieses Typs, Umschalt fügt hinzu, Doppelklick springt hin. Gruppen: Klick wählt, Umschalt + Klick speichert die aktuelle Auswahl als Gruppe.</p></div>
   <div id="pows"></div>
+  <div id="tbar"><button data-t="box" title="Ziehen wählt aus statt die Karte zu verschieben">⬚ Rahmen</button><button data-t="shift" title="Wie die Umschalttaste">⇧ Mehrfach</button><button data-t="desel">✕ Abwählen</button><button data-t="all" title="Alle Kämpfer auswählen">★ Alle</button><button data-t="home">⌂ Basis</button><button data-t="alert">⚑ Meldung</button><button data-t="fs">⛶ Vollbild</button></div>
  </main>
  <aside id="side">
   <div id="res"><div><small>Credits</small><b id="cr">0</b></div><div id="pw"><small>Strom</small><div class="bar"><i id="pwi"></i></div><span id="pwt"></span></div></div>
@@ -428,6 +441,10 @@ body.field #tabs,body.field #grid,body.field #res,body.field #repB,body.field #s
    <p><b>Tarnung</b> funktioniert für alle gleich: Wer feuert, wird für einige Sekunden sichtbar, und wer direkt neben einem Feind steht, ebenfalls. Späher und Kampfhunde spüren Getarnte in ihrer Nähe auf. Der <b>Tarnpanzer</b> der Allianz tarnt sich selbst. Der <b>Tarnbomber</b> fliegt unsichtbar an und zeigt sich nur beim Bombenwurf. Der <b>Schleierwagen</b> des Glut-Bunds verhüllt aufgestellt (Taste E) alle eigenen Bodentruppen im Umkreis von fünf Feldern, auch sich selbst. Ein Vorstoß im Schleier ist dann am stärksten, wenn er den ersten Schuss erst abgibt, wenn das Ziel schon in Reichweite ist.</p>
    <p><b>U-Boote</b> sind getaucht unsichtbar und zeigen sich nur beim Feuern oder ganz nah am Feind. Raketenfregatten orten sie per Sonar auf sechs Felder. Der <b>Tunnelpanzer</b> des Glut-Bunds gräbt sich auf langen Wegen ein, ist dann unsichtbar und unangreifbar und bringt fünf Infanteristen mitten in die feindliche Basis. Ingenieure im Tunnelpanzer sind der klassische Überfall auf ein Technikum oder einen Bauhof.</p>
    <p>Zwei neue Kampagnen sind dabei und installieren sich von selbst: <b>Schattenfront</b> setzt die Geschichte der Allianz gegen AURA fort, und <b>Asche und Eid</b> erzählt aus Sicht des Glut-Bunds, wie aus Dr. Aschwin Vahl der Prophet Vael wurde.</p>
+   <h3>24. Spielen auf dem Tablet</h3>
+   <p>Auf einem Tablet erkennt das Spiel den Finger von selbst und blendet am rechten Rand eine Touch-Leiste ein. <b>Antippen</b> wählt eine Einheit oder ein Gebäude, zweimal schnell hintereinander antippen wählt alle sichtbaren Einheiten dieses Typs. Hast du Einheiten gewählt, genügt ein Tipp auf den Boden, um sie dorthin zu schicken, und ein Tipp auf einen Feind, um ihn anzugreifen; das ersetzt den Rechtsklick. Ein Finger, der über die Karte <b>zieht</b>, verschiebt sie, und zwei Finger <b>zoomen</b> und schieben zugleich.</p>
+   <p>Für einen <b>Auswahlrahmen</b> hältst du den Finger einen Moment still, bis das Gerät kurz summt, und ziehst dann. Wer viel mit Rahmen arbeitet, schaltet in der Leiste „Rahmen“ ein, dann wählt jedes Ziehen aus, bis du ihn wieder ausschaltest. „Mehrfach“ wirkt wie die Umschalttaste: Antippen fügt zur Auswahl hinzu, Befehle werden angehängt, Einheiten werden fünffach in Auftrag gegeben und die Gruppenknöpfe links speichern die Auswahl. „Abwählen“ hebt die Auswahl auf oder bricht das Platzieren ab, „Alle“ wählt alle Kämpfer, „Basis“ und „Meldung“ springen zum Bauhof oder zum letzten Alarm.</p>
+   <p>Gebäude ziehst du nach dem Antippen in der Bauleiste mit dem Finger an die richtige Stelle und tippst dann auf den gewünschten Platz. Mauern und Sandsäcke legst du, indem du den Finger vom Startfeld bis zum Ende ziehst. Ein langer Druck auf ein Symbol in der Bauleiste storniert den Auftrag. Auf der Lagekarte tippst oder ziehst du, um die Ansicht zu verschieben. Alle Tastaturbefehle wie Aufstellen, Entladen oder Stopp liegen ohnehin als Knöpfe in der linken Leiste. Das Spiel ist für das Querformat gebaut; am besten startest du es über „Zum Home-Bildschirm“, dann läuft es ohne Browserleisten.</p>
    <h3>21. Komfort im Gefecht</h3>
    <ul>
     <li>Sammler suchen selbst das beste Feld, meiden Gefahrenzonen, fliehen bei Beschuss und stauen sich nicht an der Raffinerie.</li>
@@ -475,6 +492,7 @@ body.field #tabs,body.field #grid,body.field #res,body.field #repB,body.field #s
 </div>
 <div id="loadOv" hidden><div><small>Schlachtfeld wird vorbereitet</small><b></b><i></i></div></div>
 <div id="end" class="ov" hidden><div class="card"><h1 id="endT"></h1><p class="sub" id="endSub"></p><div id="endS"></div><div id="endC" hidden><button class="sbtn" id="retryB">Wiederholen</button><button class="big" id="nextB">Nächste Mission</button></div><button class="big" id="againB">Neues Gefecht</button></div></div>
+<div id="rotHint"><div><b>Bitte quer halten</b><p>Kommando &amp; Kontrolle ist für das Querformat gebaut: Lagekarte, Bauleiste und Befehle brauchen die Breite.</p><button id="rotX">Trotzdem hochkant spielen</button></div></div>
 <div id="cine" hidden><canvas id="cineC" width="960" height="540"></canvas></div>
 
 <script>
@@ -1727,7 +1745,7 @@ function drawMini(){const on=radarOn(me);mmO=clamp(mmO+(on?.035:-.05),0,1);if(mm
  if(mmO<1){const hh=(1-mmO)*120;for(const[y0,dir]of[[0,1],[240-hh,-1]]){mcx.fillStyle='#1c2016';mcx.fillRect(0,y0,240,hh);mcx.save();mcx.beginPath();mcx.rect(0,dir>0?hh-8:y0,240,8);mcx.clip();mcx.fillStyle='#e9b43c';mcx.fillRect(0,dir>0?hh-8:y0,240,8);mcx.fillStyle='#1a1a10';for(let x=-20;x<260;x+=16){mcx.beginPath();const yy=dir>0?hh-8:y0;mcx.moveTo(x,yy+8);mcx.lineTo(x+8,yy);mcx.lineTo(x+14,yy);mcx.lineTo(x+6,yy+8);mcx.fill()}mcx.restore()}}}
 let miniDrag=false;
 function miniPos(e){const r=mini.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*WX,y:(e.clientY-r.top)/r.height*WY}}
-mini.addEventListener('mousedown',e=>{if(!running||mmO<.5)return;const p=miniPos(e);if(e.button===2||(opts.ctrl==='classic'&&e.button===0&&sel.some(s=>s.kind==='u'&&s.p===me)&&false)){issue(p.x,p.y,e.shiftKey);return}miniDrag=true;centerOn(p.x,p.y)});
+mini.addEventListener('mousedown',e=>{if(!running||mmO<.5)return;const p=miniPos(e);if(e.button===2||(opts.ctrl==='classic'&&e.button===0&&sel.some(s=>s.kind==='u'&&s.p===me)&&false)){issue(p.x,p.y,SH(e));return}miniDrag=true;centerOn(p.x,p.y)});
 mini.addEventListener('mousemove',e=>{if(miniDrag)centerOn(miniPos(e).x,miniPos(e).y)});
 window.addEventListener('mouseup',()=>miniDrag=false);mini.addEventListener('contextmenu',e=>e.preventDefault());
 
@@ -1745,14 +1763,14 @@ function entAt(wx,wy){let best=null,bd=1e9;for(const u of units){if(!seen(u))con
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('mousedown',e=>{if(!running||paused)return;const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;mouse.bx=mouse.x;mouse.by=mouse.y;mouse.btn=e.button;mouse.drag=false;mouse.mx=camX;mouse.my=camY;
  const w=toW(mouse.x,mouse.y);
- if(e.button===2){if(placing||mode){placing=null;mode=null;return}if(opts.ctrl==='classic'){sel=[];return}issue(w.x,w.y,e.shiftKey);mouse.btn=-1}
+ if(e.button===2){if(placing||mode){placing=null;mode=null;return}if(opts.ctrl==='classic'){sel=[];return}issue(w.x,w.y,SH(e));mouse.btn=-1}
  if(e.button===0&&placing&&(placing==='wall'||placing==='sand'||placing==='lfence')&&ghostOK&&ghostOK.ok){wallDrag={tx:ghostOK.tx,ty:ghostOK.ty};mouse.btn=-1;return}
- if(e.button===0&&placing){if(ghostOK&&ghostOK.ok){const c=catOf(placing);placeB(me,placing,ghostOK.tx,ghostOK.ty);me.q[c].ready=null;if(!e.shiftKey)placing=null;else placing=null}else{msg('Hier kann nicht gebaut werden','#ff8a6a');sfx('err')}mouse.btn=-1}
+ if(e.button===0&&placing){if(ghostOK&&ghostOK.ok){const c=catOf(placing);placeB(me,placing,ghostOK.tx,ghostOK.ty);me.q[c].ready=null;if(!SH(e))placing=null;else placing=null}else{msg('Hier kann nicht gebaut werden','#ff8a6a');sfx('err')}mouse.btn=-1}
  if(e.button===0&&mode&&mode.startsWith('pw:')){const id=mode.slice(3);if(id==='sw')fireSW(me,w.x,w.y);else usePow(me,id,w.x,w.y);mode=null;mouse.btn=-1;e.preventDefault();return}
- if(e.button===0&&mode){const t=entAt(w.x,w.y);if(mode==='amove'){const us=sel.filter(s=>s.kind==='u'&&s.p===me);if(us.length){if(t&&t.p.team!==me.team)us.forEach(u=>order(u,{k:'attack',e:t},e.shiftKey));else groupMove(us,w.x,w.y,'amove',e.shiftKey);marks.push({x:w.x,y:w.y,l:.5,c:'#ff7a5a'});sfx('ack')}}
-  else if(mode==='mine'){const us=sel.filter(s=>s.kind==='u'&&s.p===me&&s.t==='minel');for(const u of us){[[0,0],[.9,0],[0,.9],[.9,.9]].forEach((o,i)=>order(u,{k:'move',x:w.x+o[0]*TS,y:w.y+o[1]*TS,lay:true},e.shiftKey||i>0))}if(us.length){marks.push({x:w.x,y:w.y,l:.5,c:'#e9a33a'});sfx('ack')}}
-  else if(mode==='patrol'){const us=sel.filter(s=>s.kind==='u'&&s.p===me&&s.d.wp);if(us.length){patPts.push({x:w.x,y:w.y});marks.push({x:w.x,y:w.y,l:.5,c:'#e9d36a'});sfx('ack');if(e.shiftKey){mouse.btn=-1;msg(`Wegpunkt ${patPts.length} gesetzt – weitere mit Umschalt+Klick, letzter ohne Umschalt`);return}startPatrol(us,patPts);msg(`${us.length} Einheiten patrouillieren über ${patPts.length>=2?patPts.length:2} Punkte${holdForm&&us.length>1?' – in Formation, gleiches Tempo':''}`);patPts=[]}}
-  else if(t&&t.kind==='b'&&t.p===me){if(mode==='sell')sell(t);else{t.rep=!t.rep;sfx('ui')}}if(!e.shiftKey)mode=null;mouse.btn=-1}
+ if(e.button===0&&mode){const t=entAt(w.x,w.y);if(mode==='amove'){const us=sel.filter(s=>s.kind==='u'&&s.p===me);if(us.length){if(t&&t.p.team!==me.team)us.forEach(u=>order(u,{k:'attack',e:t},SH(e)));else groupMove(us,w.x,w.y,'amove',SH(e));marks.push({x:w.x,y:w.y,l:.5,c:'#ff7a5a'});sfx('ack')}}
+  else if(mode==='mine'){const us=sel.filter(s=>s.kind==='u'&&s.p===me&&s.t==='minel');for(const u of us){[[0,0],[.9,0],[0,.9],[.9,.9]].forEach((o,i)=>order(u,{k:'move',x:w.x+o[0]*TS,y:w.y+o[1]*TS,lay:true},SH(e)||i>0))}if(us.length){marks.push({x:w.x,y:w.y,l:.5,c:'#e9a33a'});sfx('ack')}}
+  else if(mode==='patrol'){const us=sel.filter(s=>s.kind==='u'&&s.p===me&&s.d.wp);if(us.length){patPts.push({x:w.x,y:w.y});marks.push({x:w.x,y:w.y,l:.5,c:'#e9d36a'});sfx('ack');if(SH(e)){mouse.btn=-1;msg(`Wegpunkt ${patPts.length} gesetzt – weitere mit Umschalt+Klick, letzter ohne Umschalt`);return}startPatrol(us,patPts);msg(`${us.length} Einheiten patrouillieren über ${patPts.length>=2?patPts.length:2} Punkte${holdForm&&us.length>1?' – in Formation, gleiches Tempo':''}`);patPts=[]}}
+  else if(t&&t.kind==='b'&&t.p===me){if(mode==='sell')sell(t);else{t.rep=!t.rep;sfx('ui')}}if(!SH(e))mode=null;mouse.btn=-1}
  e.preventDefault()});
 window.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;mouse.in=mouse.x>=0&&mouse.y>=0&&mouse.x<W&&mouse.y<H&&e.target===cv;
  if(mouse.btn===1){camX=mouse.mx-(mouse.x-mouse.bx)/zoom;camY=mouse.my-(mouse.y-mouse.by)/zoom/TY;clampCam()}
@@ -1760,11 +1778,11 @@ window.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse
  if(running){const w=toW(mouse.x,mouse.y);mouse.wx=w.x;mouse.wy=w.y;hover=mouse.in?entAt(w.x,w.y):null;
   cv.style.cursor=placing?'copy':mode?'crosshair':hover&&hover.p.team!==me.team&&sel.some(s=>s.kind==='u'&&s.p===me)?'crosshair':hover&&hover.p===me?'pointer':'default'}});
 window.addEventListener('mouseup',e=>{if(!running){mouse.btn=-1;return}if(wallDrag&&e.button===0){const t=placing,d=BD[t];if(t&&ghostOK){const L=dragPts(t,wallLine(wallDrag.tx,wallDrag.ty,ghostOK.tx,ghostOK.ty));let n=0;for(const[x,y]of L){if(!canPlace(me,t,x,y))continue;if(n>0){if(me.cr<d.cost){msg('Nicht genug Credits für die ganze Mauer','#ff8a6a');break}me.cr-=d.cost}placeB(me,t,x,y);n++}if(n){me.q[catOf(t)].ready=null;placing=null;msg(`${n} × ${d.n} gebaut`)}else{msg('Hier kann nicht gebaut werden','#ff8a6a');sfx('err')}}wallDrag=null;mouse.btn=-1;return}if(mouse.btn===0&&e.button===0){const w=toW(mouse.x,mouse.y);
-  if(mouse.drag){const a=toW(Math.min(mouse.bx,mouse.x),Math.min(mouse.by,mouse.y)),b=toW(Math.max(mouse.bx,mouse.x),Math.max(mouse.by,mouse.y));let s=units.filter(u=>u.p===me&&u.x>=a.x&&u.x<=b.x&&u.y>=a.y&&u.y<=b.y);if(s.some(u=>u.t!=='harv'))s=s.filter(u=>u.t!=='harv');if(e.shiftKey){for(const u of s)if(!sel.includes(u))sel.push(u)}else sel=s;if(s.length)sfx('sel')}
+  if(mouse.drag){const a=toW(Math.min(mouse.bx,mouse.x),Math.min(mouse.by,mouse.y)),b=toW(Math.max(mouse.bx,mouse.x),Math.max(mouse.by,mouse.y));let s=units.filter(u=>u.p===me&&u.x>=a.x&&u.x<=b.x&&u.y>=a.y&&u.y<=b.y);if(s.some(u=>u.t!=='harv'))s=s.filter(u=>u.t!=='harv');if(SH(e)){for(const u of s)if(!sel.includes(u))sel.push(u)}else sel=s;if(s.length)sfx('sel')}
   else{const t=entAt(w.x,w.y);const own=sel.some(s=>s.kind==='u'&&s.p===me);
-   if(opts.ctrl==='classic'&&own&&(!t||t.p.team!==me.team||(t.kind==='b'&&(sel.some(s=>s.t==='eng'||s.t==='harv')&&t.p===me)))){issue(w.x,w.y,e.shiftKey)}
-   else if(t){if(t.kind==='u'&&t.p===me){const now=performance.now();if(now-lastClick.t<350&&lastClick.type===t.t){sel=units.filter(u=>u.p===me&&u.t===t.t&&onScreen(u.x,u.y,0))}else if(e.shiftKey){const i=sel.indexOf(t);i>=0?sel.splice(i,1):sel.push(t)}else sel=[t];lastClick={t:now,type:t.t};sfx('sel')}else{sel=[t];sfx('sel')}}
-   else if(!e.shiftKey)sel=[]}}
+   if(opts.ctrl==='classic'&&own&&(!t||t.p.team!==me.team||(t.kind==='b'&&(sel.some(s=>s.t==='eng'||s.t==='harv')&&t.p===me)))){issue(w.x,w.y,SH(e))}
+   else if(t){if(t.kind==='u'&&t.p===me){const now=performance.now();if(now-lastClick.t<350&&lastClick.type===t.t){sel=units.filter(u=>u.p===me&&u.t===t.t&&onScreen(u.x,u.y,0))}else if(SH(e)){const i=sel.indexOf(t);i>=0?sel.splice(i,1):sel.push(t)}else sel=[t];lastClick={t:now,type:t.t};sfx('sel')}else{sel=[t];sfx('sel')}}
+   else if(!SH(e))sel=[]}}
  mouse.btn=-1;mouse.drag=false});
 cv.addEventListener('wheel',e=>{if(!running)return;e.preventDefault();const w=toW(mouse.x,mouse.y);zoom=clamp(zoom*(e.deltaY<0?1.12:1/1.12),.5,2.2);camX=w.x-mouse.x/zoom;camY=w.y-mouse.y/zoom/TY;clampCam()},{passive:false});
 function issue(wx,wy,shift){const us=sel.filter(s=>s.kind==='u'&&s.p===me),bs=sel.filter(s=>s.kind==='b'&&s.p===me);
@@ -1805,6 +1823,61 @@ window.addEventListener('keydown',e=>{keys[e.key]=true;if(!running)return;const 
 window.addEventListener('keyup',e=>{keys[e.key]=false});
 window.addEventListener('blur',()=>{keys={};mouse.in=false});
 cv.addEventListener('mouseleave',()=>mouse.in=false);
+// ---------------- Touch / Tablet
+let shiftLatch=false,boxLatch=false,lastTouch=0,tch=null,gLP=0,gSup=0;
+function SH(e){return !!(e&&e.shiftKey)||shiftLatch}
+function touchOn(){if(!document.body.classList.contains('touch')){document.body.classList.add('touch');updTbar()}lastTouch=performance.now()}
+function fakeM(type,x,y){const r=cv.getBoundingClientRect();cv.dispatchEvent(new MouseEvent(type,{clientX:r.left+x,clientY:r.top+y,button:0,bubbles:true,cancelable:true,shiftKey:shiftLatch}))}
+function tPos(t){const r=cv.getBoundingClientRect();return{x:t.clientX-r.left,y:t.clientY-r.top}}
+function ghostAt(){if(!placing)return;const d=BD[placing],tx=Math.floor(mouse.wx/TS-d.w/2+.5),ty=Math.floor(mouse.wy/TS-d.h/2+.5);ghostOK={tx,ty,ok:canPlace(me,placing,tx,ty)}}
+const isWallT=t=>t==='wall'||t==='sand'||t==='lfence';
+function tReset(){if(tch)clearTimeout(tch.lp);tch=null;mouse.btn=-1;mouse.drag=false;wallDrag=null}
+cv.addEventListener('touchstart',e=>{e.preventDefault();touchOn();if(!running||paused)return;initAudio();
+ if(e.touches.length>=2){tReset();const a=tPos(e.touches[0]),b=tPos(e.touches[1]),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;tch={kind:'pinch',d0:Math.max(20,hyp(a.x-b.x,a.y-b.y)),z0:zoom,w:toW(mx,my)};return}
+ if(tch)return;const t0=e.changedTouches[0],p=tPos(t0);tch={id:t0.identifier,x0:p.x,y0:p.y,x:p.x,y:p.y,kind:'tap',cx:camX,cy:camY,mv:false};
+ fakeM('mousemove',p.x,p.y);
+ if(placing){ghostAt();if(isWallT(placing)&&ghostOK&&ghostOK.ok){fakeM('mousedown',p.x,p.y);tch.kind='wall'}else tch.kind='ghost';return}
+ if(mode)return;
+ if(boxLatch){fakeM('mousedown',p.x,p.y);tch.kind='box';return}
+ tch.lp=setTimeout(()=>{if(tch&&tch.kind==='tap'){tch.kind='lp';if(navigator.vibrate)navigator.vibrate(15);fakeM('mousedown',tch.x0,tch.y0);fakeM('mousemove',tch.x,tch.y)}},450)},{passive:false});
+cv.addEventListener('touchmove',e=>{e.preventDefault();if(!tch)return;
+ if(tch.kind==='pinch'){if(e.touches.length<2)return;const a=tPos(e.touches[0]),b=tPos(e.touches[1]),d=hyp(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;zoom=clamp(tch.z0*d/tch.d0,.5,2.2);camX=tch.w.x-mx/zoom;camY=tch.w.y-my/zoom/TY;clampCam();return}
+ const t=[...e.changedTouches].find(q=>q.identifier===tch.id);if(!t)return;const p=tPos(t);tch.x=p.x;tch.y=p.y;if(hyp(p.x-tch.x0,p.y-tch.y0)>12)tch.mv=true;
+ if(tch.kind!=='tap'&&tch.kind!=='pan'){fakeM('mousemove',p.x,p.y);if(tch.kind==='ghost')ghostAt();return}
+ if(tch.mv){clearTimeout(tch.lp);tch.kind='pan'}
+ if(tch.kind==='pan'){camX=tch.cx-(p.x-tch.x0)/zoom;camY=tch.cy-(p.y-tch.y0)/zoom/TY;clampCam()}},{passive:false});
+function tEnd(e){e.preventDefault();lastTouch=performance.now();if(!tch)return;
+ if(tch.kind==='pinch'){if(!e.touches.length)tch=null;return}
+ const t=[...e.changedTouches].find(q=>q.identifier===tch.id);if(!t)return;const k=tch.kind,mv=tch.mv,p={x:tch.x,y:tch.y};clearTimeout(tch.lp);tch=null;hover=null;
+ if(e.type==='touchcancel'||!running){mouse.btn=-1;mouse.drag=false;wallDrag=null;return}
+ if(k==='wall'){ghostAt();fakeM('mouseup',p.x,p.y);if(!placing)mouse.in=false;return}
+ if(k==='box'){fakeM('mouseup',p.x,p.y);mouse.in=false;return}
+ if(k==='lp'){if(mouse.drag){fakeM('mouseup',p.x,p.y);mouse.in=false;return}mouse.btn=-1;const w=toW(p.x,p.y),x=entAt(w.x,w.y);
+  if(x&&x.kind==='u'&&x.p===me){sel=units.filter(u=>u.p===me&&u.t===x.t&&onScreen(u.x,u.y,0));msg(`${sel.length} × ${x.d.n} ausgewählt`)}else{sel=[];patPts=[]}sfx('sel');mouse.in=false;return}
+ if(k==='ghost'){if(!mv){ghostAt();fakeM('mousedown',p.x,p.y);fakeM('mouseup',p.x,p.y)}if(!placing)mouse.in=false;return}
+ if(k==='pan')return;
+ if(placing||mode){fakeM('mousedown',p.x,p.y);fakeM('mouseup',p.x,p.y);if(!placing)mouse.in=false;return}
+ const w=toW(p.x,p.y),x=entAt(w.x,w.y),us=sel.filter(s=>s.kind==='u'&&s.p===me);
+ const ord=us.length&&(!x||x.p.team!==me.team||(x.kind==='b'&&x.p===me&&us.some(u=>u.t==='eng'&&x.hp<x.mhp||u.t==='harv'&&x.t==='ref'))||(x.kind==='u'&&x.p===me&&x.d.pax&&!sel.includes(x)&&us.some(u=>u.d.cat==='inf'||x.d.vcap&&u.d.cat==='veh')));
+ if(ord||(!x&&sel.some(s=>s.kind==='b'&&s.p===me&&(s.t==='bar'||s.t==='fac')))){issue(w.x,w.y,shiftLatch);mouse.in=false;return}
+ fakeM('mousedown',p.x,p.y);fakeM('mouseup',p.x,p.y);mouse.in=false}
+cv.addEventListener('touchend',tEnd,{passive:false});cv.addEventListener('touchcancel',tEnd,{passive:false});
+function miniT(e){e.preventDefault();touchOn();if(!running||mmO<.5||!e.touches.length)return;const p=miniPos(e.touches[0]);centerOn(p.x,p.y)}
+mini.addEventListener('touchstart',miniT,{passive:false});mini.addEventListener('touchmove',miniT,{passive:false});
+$('grid').addEventListener('touchstart',e=>{touchOn();const el=e.target.closest('.it');clearTimeout(gLP);if(!el||!running)return;gLP=setTimeout(()=>{dequeue(me,el.dataset.t);gSup=performance.now();if(navigator.vibrate)navigator.vibrate(15);msg('Bauauftrag storniert');sfx('ui')},550)},{passive:true});
+for(const k of['touchend','touchmove','touchcancel'])$('grid').addEventListener(k,()=>{clearTimeout(gLP);clearTimeout(window._tipT);window._tipT=setTimeout(()=>$('tip').hidden=true,1800)},{passive:true});
+function updTbar(){const b=$('tbar');if(!b)return;b.querySelector('[data-t="box"]').classList.toggle('on',boxLatch);b.querySelector('[data-t="shift"]').classList.toggle('on',shiftLatch);b.querySelector('[data-t="desel"]').textContent=placing||mode?'✕ Abbrechen':'✕ Abwählen'}
+$('tbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;initAudio();
+ if(t==='box'){boxLatch=!boxLatch;msg(boxLatch?'Rahmen-Modus: Finger ziehen wählt aus. Verschieben wieder mit dem Knopf ausschalten.':'Rahmen-Modus aus: Ziehen verschiebt die Karte.')}
+ else if(t==='shift'){shiftLatch=!shiftLatch;msg(shiftLatch?'Mehrfach an: Antippen fügt hinzu, Befehle werden angehängt, Bauaufträge ×5, Gruppenknöpfe speichern.':'Mehrfach aus')}
+ else if(t==='desel'){if(placing||mode){placing=null;mode=null;patPts=[];mouse.in=false}else{sel=[];patPts=[]}}
+ else if(t==='all'){sel=units.filter(u=>u.p===me&&u.d.wp);msg(`${sel.length} Kämpfer ausgewählt`)}
+ else if(t==='home'){if(me.hq)centerOn(me.hq.x,me.hq.y)}
+ else if(t==='alert'){if(alertPos)centerOn(alertPos.x,alertPos.y);else msg('Keine aktuelle Meldung')}
+ else if(t==='fs'){const d=document,el=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{const f=el.requestFullscreen||el.webkitRequestFullscreen;if(f)Promise.resolve(f.call(el)).catch(()=>msg('Vollbild wird von diesem Browser nicht unterstützt – über „Zum Home-Bildschirm“ startet das Spiel ohne Leisten.','#ff8a6a'));else msg('Vollbild wird von diesem Browser nicht unterstützt – über „Zum Home-Bildschirm“ startet das Spiel ohne Leisten.','#ff8a6a')}}
+ sfx('ui');updTbar();updCmd(true)});
+$('rotX').onclick=()=>document.body.classList.add('rotok');
+if(window.matchMedia&&matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');
 const SPEEDS=[.5,1,1.5,2,3];let spI=1;
 function setSpeed(d){spI=clamp(spI+d,0,SPEEDS.length-1);speed=SPEEDS[spI];$('spdB').textContent=`Tempo ${speed}×`}
 $('spdB').onclick=()=>{spI=(spI+1)%SPEEDS.length;setSpeed(0)};
@@ -1963,17 +2036,17 @@ function iconFor(t,p){const k=t+p.fac+p.ci;if(icons[k])return icons[k];const cn=
 function buildTabs(){$('tabs').innerHTML=CATS.map(([k,n])=>`<button data-c="${k}" class="${k===tab?'on':''}">${n}</button>`).join('');$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.c;buildTabs();sfx('ui')});buildGrid()}
 function buildGrid(){const items=itemsFor(me,tab);$('grid').innerHTML=items.map(t=>{const d=defOf(me,t);return`<div class="it" data-t="${t}"><img src="${iconFor(t,me)}" alt="" style="width:100%;display:block;border-radius:3px;background:radial-gradient(#4a5a3a,#262d1e)"><div class="nm">${d.n}</div><div class="cs">${d.cost}</div><div class="pr"></div><div class="bd"></div><div class="lk"></div><div class="rd">BEREIT</div></div>`}).join('');
  $('grid').querySelectorAll('.it').forEach(el=>{const t=el.dataset.t;
-  el.addEventListener('mousedown',e=>{e.preventDefault();if(!running)return;initAudio();if(e.button===2){dequeue(me,t);sfx('ui');return}
+  el.addEventListener('mousedown',e=>{e.preventDefault();if(!running)return;if(performance.now()-gSup<700)return;initAudio();if(e.button===2){dequeue(me,t);sfx('ui');return}
    const c=catOf(t),q=me.q[c];if(!reqOk(me,t)){msg('Voraussetzung fehlt: '+(defOf(me,t).req||[]).filter(r=>!me.cnt[r]).map(r=>BD[r].n).join(', ')||'Bauhof','#ff8a6a');sfx('err');return}
    if(c==='bld'||c==='def'){if(q.ready===t){placing=t;mode=null;return}if(q.cur||q.ready){msg(q.cur===t?'Wird bereits gebaut':'Bauhof ist beschäftigt','#ff8a6a');sfx('err');return}enqueue(me,t);sfx('ui')}
-   else{enqueue(me,t,e.shiftKey?5:1);sfx('ui')}});
+   else{enqueue(me,t,SH(e)?5:1);sfx('ui')}});
   el.addEventListener('contextmenu',e=>e.preventDefault());
   el.addEventListener('mouseenter',()=>showTip(el,t));el.addEventListener('mouseleave',()=>$('tip').hidden=true)})}
 function showTip(el,t){const d=defOf(me,t);let h=`<b>${d.n}</b> <span class="k">${d.cost} Credits</span>`;if(ROLE[t])h+=`<br><span class="rl">${rolesHTML(t)}</span> ${ROLE[t].map(r=>RN[r][0]).join(' · ')}`;h+=`<br>${d.tip||''}`;if(d.wp)h+=`<br><span class="k">Trifft ${hitsTxt(d)} · Reichweite ${d.r}</span>`;
  if(d.wp){const m=WP[d.wp].m,lab=['Infanterie','leichte Fahrz.','Panzer','Gebäude'];const best=lab.filter((_,i)=>m[i]>=.85),worst=lab.filter((_,i)=>m[i]<=.35);h+=`<br><span class="g">Stark gegen: ${best.join(', ')||'–'}</span><br><span class="r">Schwach gegen: ${worst.join(', ')||'–'}</span>`}
  if(d.pw)h+=`<br><span class="k">Strom: ${d.pw>0?'+':''}${d.pw}</span>`;if(opts.var==='epochen'&&AGE[t]>me.age)h+=`<br><span class="r">Ab Epoche ${['','I','II','III','IV'][AGE[t]]}</span>`;if(d.water)h+=`<br><span class="k">Platzierung auf Wasser</span>`;const miss=(d.req||[]).filter(r=>!me.cnt[r]);if(miss.length)h+=`<br><span class="r">Benötigt: ${miss.map(r=>BD[r].n).join(', ')}</span>`;if(d.dep)h+=`<br><span class="r">Muss aufgestellt werden (Taste E, ${d.dep} s), erst dann feuert sie. Aufgestellt unbeweglich.</span>`;if(d.ammo)h+=`<br><span class="k">Munition: ${d.ammo} – danach Rückkehr zum Flugfeld${d.plane?' (kann nicht schweben, landet zum Nachladen)':' oder Fahrzeugwerk'}</span>`;{const ul=unlocksOf(t);if(ul.length)h+=`<br><span class="g">Schaltet frei: ${[...new Set(ul)].join(', ')}</span>`}if(UPG[t])h+=`<br><span class="k">Ausbau mit Technikum: ${UPG[t].n} (${UPG[t].tip})</span>`;
  const tp=$('tip');tp.innerHTML=h;tp.hidden=false;const r=el.getBoundingClientRect();tp.style.left=Math.max(8,r.left-280)+'px';tp.style.top=Math.min(window.innerHeight-160,r.top)+'px'}
-function updUI(){$('cr').textContent=Math.max(0,Math.floor(me.cr));const pr=me.pw.prod,us=me.pw.use;$('pwi').style.width=clamp(pr?us/pr*100:100,0,100)+'%';$('pwi').style.background=us>pr?'#e5533a':us>pr*.85?'#e9c53a':'#8fd16a';$('pwt').textContent=`${Math.round(us)} / ${Math.round(pr)}`;$('clock').textContent=fmtT(gtime);$('agev').textContent=opts.var==='epochen'?`Epoche ${['I','II','III','IV'][me.age-1]}`:'';$('cpv').textContent=opts.var==='modern'?`Kommandopunkte ${Math.floor(me.cp)}`:'';updPows();
+function updUI(){if(document.body.classList.contains('touch'))updTbar();$('cr').textContent=Math.max(0,Math.floor(me.cr));const pr=me.pw.prod,us=me.pw.use;$('pwi').style.width=clamp(pr?us/pr*100:100,0,100)+'%';$('pwi').style.background=us>pr?'#e5533a':us>pr*.85?'#e9c53a':'#8fd16a';$('pwt').textContent=`${Math.round(us)} / ${Math.round(pr)}`;$('clock').textContent=fmtT(gtime);$('agev').textContent=opts.var==='epochen'?`Epoche ${['I','II','III','IV'][me.age-1]}`:'';$('cpv').textContent=opts.var==='modern'?`Kommandopunkte ${Math.floor(me.cp)}`:'';updPows();
  $('grid').querySelectorAll('.it').forEach(el=>{const t=el.dataset.t,c=catOf(t),q=me.q[c];{const ok=reqOk(me,t);el.classList.toggle('dis',!ok);const lk=el.querySelector('.lk');if(lk){const tx=ok?'':lockTxt(me,t);if(lk.textContent!==tx)lk.textContent=tx}}el.classList.toggle('ready',q.ready===t);const pr=el.querySelector('.pr'),bd=el.querySelector('.bd');
   pr.style.height=q.cur===t?(100-q.prog*100)+'%':'0';const n=q.list.filter(x=>x===t).length+(q.cur===t?1:0);bd.style.display=n>1||(c!=='bld'&&c!=='def'&&n)?'block':'none';bd.textContent=n});
  updCmd();updArmy();
@@ -1995,7 +2068,7 @@ function updCmd(force){updGroups();const el=$('cmd'),us=sel.filter(x=>x.kind==='
  ${rp?`<div class="cr"><span>Regel</span>${[[0,'Aus'],[.35,'Rep. < 35 %'],[.6,'Rep. < 60 %']].map(([v,n])=>B(`data-r="${v}"`,n,rl===v,'Wenn die Einheit nicht im Gefecht ist und unter diesen Wert fällt, fährt sie selbst zur Werkstatt (Flugzeuge: zum Flugfeld) und kehrt danach zu Auftrag, Patrouille oder Gruppe zurück')).join('')}</div>`:''}
  <div class="cr"><span>Verhalten</span>${Object.entries(STN).map(([k,n])=>B(`data-s="${k}"`,n,st===k,{agg:'Verfolgt Feinde weit und greift alles in Sichtweite an',def:'Erwidert Feuer, verfolgt kurz und kehrt zurück',hold:'Bewegt sich nie von selbst, feuert nur in Reichweite',pas:'Feuert nicht von selbst (nur bei Angriffsbefehl)'}[k])).join('')}</div>
  <div class="cr"><span>Formation</span>${FORMS.map(([k,n])=>B(`data-f="${k}"`,n,formation===k,k==='eigen'&&!customForm?'Noch keine eigene Formation gespeichert':'')).join('')}${B('data-c="save"','Speichern',false,'Aktuelle Aufstellung der Auswahl als eigene Formation speichern')}${B('data-c="hold"','Tempo halten',holdForm,'Alle fahren im Tempo der langsamsten Einheit')}</div>`}
-$('lgrp').addEventListener('mousedown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();const g=b.dataset.g;if(e.shiftKey){groups[g]=sel.filter(s=>s.kind==='u'&&s.p===me);msg(`Gruppe ${g} gespeichert (${groups[g].length})`);grpSig=''}else if(groups[g]&&groups[g].length){sel=groups[g].filter(u=>!u.dead);sfx('sel')}updCmd(true)});
+$('lgrp').addEventListener('mousedown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();const g=b.dataset.g;if(SH(e)){groups[g]=sel.filter(s=>s.kind==='u'&&s.p===me);msg(`Gruppe ${g} gespeichert (${groups[g].length})`);grpSig=''}else if(groups[g]&&groups[g].length){sel=groups[g].filter(u=>!u.dead);sfx('sel')}updCmd(true)});
 $('cmd').addEventListener('mousedown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();const c=b.dataset.c;
  if(c==='amove')mode='amove';else if(c==='patrol')mode='patrol';else if(c==='stop'){for(const u of sel)if(u.kind==='u'&&u.p===me){u.wq=[];u.tg=null;setIdle(u)}}else if(c==='unload'){for(const h of sel)if(h.kind==='u'&&h.p===me&&h.d.pax)unload(h)}
  else if(c==='mine')mode=mode==='mine'?null:'mine';else if(c==='deploy')toggleDeploy();else if(c==='mcv')mcvSel();else if(c==='pack'){const b=sel[0];if(b&&b.t==='hq')hqPack(b)}else if(c==='up'){const b=sel[0];if(b&&b.kind==='b')startUp(b)}else if(b.dataset.r!==undefined){const v=+b.dataset.r;for(const u of sel)if(u.kind==='u'&&u.p===me)u.rule=v;msg(v?`Regel: unter ${Math.round(v*100)} % automatisch zur Reparatur`:'Auto-Reparatur aus')}else if(c==='save')saveForm();else if(c==='hold'){holdForm=!holdForm}else if(b.dataset.s)setStance(b.dataset.s);else if(b.dataset.f){if(b.dataset.f==='eigen'&&!customForm){msg('Erst Einheiten aufstellen, auswählen und „Speichern" drücken','#ff8a6a');sfx('err');return}formation=b.dataset.f}
@@ -2008,9 +2081,9 @@ function updArmy(){const a=$('army');if(a.hidden)return;const my=units.filter(u=
  $('armyG').innerHTML=[1,2,3,4,5,6,7,8,9].map(g=>{const L=(groups[g]||[]).filter(u=>!u.dead);return`<button data-g="${g}" class="${L.length?'has':''}">${g}<small>${L.length||'–'}</small></button>`}).join('');
  $('armyL').innerHTML=order.length?order.map(t=>{const L=by[t],hp=L.reduce((s,u)=>s+u.hp/u.mhp,0)/L.length,idle=L.filter(u=>u.o.k==='idle').length,d=me.defs[t],sl=L.some(u=>sel.includes(u));return`<div class="ar${sl?' sel':''}" data-t="${t}"><img src="${iconFor(t,me)}" alt=""><span class="an">${d.n}</span><span class="ac">${L.length}</span><div class="ad">${rolesHTML(t)}<span class="hb2"><i style="width:${hp*100}%;background:${hp>.6?'#7bd65a':hp>.3?'#e9c53a':'#e5533a'}"></i></span><span>${idle} untätig</span></div></div>`}).join(''):'<p class="ahint">Noch keine Einheiten.</p>'}
 $('army').addEventListener('mousedown',e=>{e.stopPropagation();const r=e.target.closest('[data-t],[data-g],[data-q]');if(!r)return;e.preventDefault();const my=units.filter(u=>u.p===me&&!u.dead&&!u.gone);
- if(r.dataset.g){const g=r.dataset.g;if(e.shiftKey){groups[g]=sel.filter(s=>s.kind==='u'&&s.p===me);msg(`Gruppe ${g} gespeichert (${groups[g].length})`)}else{const L=(groups[g]||[]).filter(u=>!u.dead&&!u.gone);if(L.length){sel=L;const now=performance.now();if(armyClick.k==='g'+g&&now-armyClick.t<400)centerOn(L[0].x,L[0].y);armyClick={t:now,k:'g'+g}}}}
- else if(r.dataset.q){const q=r.dataset.q;const f={all:u=>u.d.wp,idle:u=>u.d.wp&&u.o.k==='idle',dmg:u=>u.hp<u.mhp*.6,land:u=>u.d.wp&&!u.air&&u.mvc!==1,air:u=>u.air,sea:u=>u.mvc===1}[q];const L=my.filter(f);if(e.shiftKey){for(const u of L)if(!sel.includes(u))sel.push(u)}else sel=L}
- else{const t=r.dataset.t,L=my.filter(u=>u.t===t);const now=performance.now();if(e.shiftKey){for(const u of L)if(!sel.includes(u))sel.push(u)}else sel=L;if(armyClick.k===t&&now-armyClick.t<400&&L.length){let cx=0,cy=0;for(const u of L){cx+=u.x;cy+=u.y}centerOn(cx/L.length,cy/L.length)}armyClick={t:now,k:t}}
+ if(r.dataset.g){const g=r.dataset.g;if(SH(e)){groups[g]=sel.filter(s=>s.kind==='u'&&s.p===me);msg(`Gruppe ${g} gespeichert (${groups[g].length})`)}else{const L=(groups[g]||[]).filter(u=>!u.dead&&!u.gone);if(L.length){sel=L;const now=performance.now();if(armyClick.k==='g'+g&&now-armyClick.t<400)centerOn(L[0].x,L[0].y);armyClick={t:now,k:'g'+g}}}}
+ else if(r.dataset.q){const q=r.dataset.q;const f={all:u=>u.d.wp,idle:u=>u.d.wp&&u.o.k==='idle',dmg:u=>u.hp<u.mhp*.6,land:u=>u.d.wp&&!u.air&&u.mvc!==1,air:u=>u.air,sea:u=>u.mvc===1}[q];const L=my.filter(f);if(SH(e)){for(const u of L)if(!sel.includes(u))sel.push(u)}else sel=L}
+ else{const t=r.dataset.t,L=my.filter(u=>u.t===t);const now=performance.now();if(SH(e)){for(const u of L)if(!sel.includes(u))sel.push(u)}else sel=L;if(armyClick.k===t&&now-armyClick.t<400&&L.length){let cx=0,cy=0;for(const u of L){cx+=u.x;cy+=u.y}centerOn(cx/L.length,cy/L.length)}armyClick={t:now,k:t}}
  armySig='';sfx('sel');updArmy();updCmd(true)});
 function buildPows(){const el=$('pows');const L=(opts.var==='modern'?POW:[]).map(p=>`<button data-id="${p.id}" title="${p.tip}">${p.n}<small></small></button>`);if(opts.var!=='klassisch')L.push(`<button data-id="sw" title="Orbitalkanone abfeuern (O)">Orbitalschlag<small></small></button>`);el.innerHTML=L.join('');
  el.querySelectorAll('button').forEach(b=>b.addEventListener('mousedown',e=>{e.preventDefault();e.stopPropagation();const id=b.dataset.id;if(b.classList.contains('dis')){sfx('err');return}mode='pw:'+id;placing=null;sfx('ui')}))}
@@ -2189,7 +2262,7 @@ function frame(now){const dt=Math.min(.1,(now-lastT)/1000);lastT=now;
  if(running&&!paused&&!menuOpen){acc+=dt*speed;let n=0;while(acc>=STEP&&n<8){tick(STEP);acc-=STEP;n++}if(n>=8)acc=0;
   updParts(dt*speed);visT-=dt;if(visT<=0){visT=.2;updVis()}
   const sp=900*dt/zoom;if(keys.ArrowLeft)camX-=sp;if(keys.ArrowRight)camX+=sp;if(keys.ArrowUp)camY-=sp;if(keys.ArrowDown)camY+=sp;
-  if(mouse.in&&mouse.btn<0&&document.hasFocus()){const m=14;if(mouse.x<m)camX-=sp;if(mouse.x>W-m)camX+=sp;if(mouse.y<m)camY-=sp;if(mouse.y>H-m)camY+=sp}clampCam();shake*=.88;if(shake<.3)shake=0}
+  if(mouse.in&&mouse.btn<0&&!tch&&performance.now()-lastTouch>1500&&document.hasFocus()){const m=14;if(mouse.x<m)camX-=sp;if(mouse.x>W-m)camX+=sp;if(mouse.y<m)camY-=sp;if(mouse.y>H-m)camY+=sp}clampCam();shake*=.88;if(shake<.3)shake=0}
  else if(!running&&terrCv&&menuOpen){camX+=dt*14;camY+=dt*6;if(camX>WX-W/zoom)camX=0;if(camY>WY-H/zoom/TY)camY=0}
  if(terrCv&&!menuOpen)render();
  uiT-=dt;if(uiT<=0&&running){uiT=.15;updUI();drawMini()}
@@ -2684,7 +2757,7 @@ function buildAddons(){const L=adStore();
  .catch(()=>{$('adA').innerHTML='<p class="fdesc">Mitgelieferte Erweiterungen sind nur online abrufbar. Du kannst eine Add-on-Datei aber jederzeit direkt installieren.</p>'})}
 $('adF').onclick=()=>$('adFile').click();$('adFile').onchange=e=>{const fs=[...e.target.files];fs.reduce((pr,f)=>pr.then(()=>f.text().then(t=>adInstall(t,f.name))),Promise.resolve());e.target.value=''};
 // Updates: Spielversion gegen version.json prüfen und mitgelieferte Kampagnen auffrischen
-const GAME_VER='1.5';
+const GAME_VER='1.6';
 function verCmp(a,b){const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
 $('updV').textContent=GAME_VER;
 $('updB').onclick=()=>{const S=$('updS');S.innerHTML='Suche nach Updates …';$('updR').hidden=true;

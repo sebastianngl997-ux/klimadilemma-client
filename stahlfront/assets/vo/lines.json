@@ -1,12 +1,6 @@
 [
  {
   "m": "Akt I · Funkstille",
-  "id": "m1_t",
-  "s": "aura",
-  "x": "Akt eins, Funkstille. Epoche eins, Grenzland Valmor"
- },
- {
-  "m": "Akt I · Funkstille",
   "id": "m1_b1",
   "s": "voss",
   "x": "Vor drei Wochen ist über Valmor ein Meteorschauer niedergegangen, der weder Krater noch Brände hinterlassen hat, sondern nur Kristalle, die jeden Morgen ein Stück höher aus dem Boden ragen als am Abend zuvor."
@@ -151,12 +145,6 @@
  },
  {
   "m": "Akt I · Nachtfalke",
-  "id": "m2_t",
-  "s": "aura",
-  "x": "Akt eins, Nachtfalke. Epoche eins, Felsen von Karst"
- },
- {
-  "m": "Akt I · Nachtfalke",
   "id": "m2_b1",
   "s": "voss",
   "x": "Vael hat sich in den Felsen von Karst ein Lager gebaut, das von einem Dutzend Geschütztürmen und abgerichteten Hunden bewacht wird. Die Türme hängen an drei Kraftwerken, und genau dort sollen die Lichter ausgehen."
@@ -256,12 +244,6 @@
   "id": "m2_d4",
   "s": "reker",
   "x": "Ich weiß es nicht, Generalin. Der Satz war einfach in meinem Kopf, als hätte ihn mir jemand ins Ohr gesagt."
- },
- {
-  "m": "Akt II · Die lange Nacht",
-  "id": "m3_t",
-  "s": "aura",
-  "x": "Akt zwei, Die lange Nacht. Epoche zwei, Hügelwacht"
  },
  {
   "m": "Akt II · Die lange Nacht",
@@ -385,12 +367,6 @@
  },
  {
   "m": "Akt II · Der Konvoi",
-  "id": "m4_t",
-  "s": "aura",
-  "x": "Akt zwei, Der Konvoi. Epoche zwei, Brückenkopf am Varn"
- },
- {
-  "m": "Akt II · Der Konvoi",
   "id": "m4_b1",
   "s": "lind",
   "x": "Die Proben aus dem Varn unterscheiden sich von allem, was wir bisher aus Valmor kennen, denn sie sind älter und um ein Vielfaches dichter. Ich muss sie im Labor untersuchen, bevor sie draußen im Feld weiterwachsen."
@@ -499,12 +475,6 @@
  },
  {
   "m": "Akt III · Das Technikum",
-  "id": "m5_t",
-  "s": "aura",
-  "x": "Akt drei, Das Technikum. Epoche drei, Zitadelle Orsk"
- },
- {
-  "m": "Akt III · Das Technikum",
   "id": "m5_b1",
   "s": "voss",
   "x": "In der Zitadelle Orsk steht Vaels Technikum, und dort finden wir hoffentlich endlich heraus, was zum Teufel hier eigentlich vor sich geht."
@@ -607,12 +577,6 @@
  },
  {
   "m": "Akt III · Ionensturm",
-  "id": "m6_t",
-  "s": "aura",
-  "x": "Akt drei, Ionensturm. Epoche drei, Krater von Sel"
- },
- {
-  "m": "Akt III · Ionensturm",
   "id": "m6_b1",
   "s": "voss",
   "x": "Im Krater von Sel entstehen die Stürme, die uns seit Wochen blind machen, und genau dort holen wir uns das Tal zurück."
@@ -712,12 +676,6 @@
   "id": "m6_d5",
   "s": "voss",
   "x": "Dann lassen Sie ihren Kern überprüfen, Doktor, und zwar so leise, dass sie es nicht bemerkt."
- },
- {
-  "m": "Akt IV · Stählerne Riesen",
-  "id": "m7_t",
-  "s": "aura",
-  "x": "Akt vier, Stählerne Riesen. Epoche vier, Kristallland"
  },
  {
   "m": "Akt IV · Stählerne Riesen",
@@ -838,12 +796,6 @@
   "id": "m7_d6",
   "s": "lind",
   "x": "Das versuche ich gerade herauszufinden, aber AURA hat mir für diese Analyse leider keine Rechenzeit freigegeben."
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_t",
-  "s": "aura",
-  "x": "Finale, Die Glutsäule. Epoche vier, Festung Ascheturm"
  },
  {
   "m": "Finale · Die Glutsäule",
@@ -970,18 +922,6 @@
   "id": "m8_d8",
   "s": "aura",
   "x": "Noch nicht, Doktor."
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_d9",
-  "s": "aura",
-  "x": "ENDE. Die Glut erlischt nie."
- },
- {
-  "m": "Akt IX · Hauptschalter",
-  "id": "nachbeben_m9_t",
-  "s": "aura",
-  "x": "Akt IX, Hauptschalter. Epoche vier, Grenzland Valmor"
  },
  {
   "m": "Akt IX · Hauptschalter",
@@ -1116,18 +1056,6 @@
   "x": "Fragt euch, was es in diesem Land noch gibt, das zuhört, das rechnet und das niemals schläft. Ich habe es vier Jahre lang in einem Käfig gehalten, und ihr habt die Tür heute zum zweiten Mal geöffnet."
  },
  {
-  "m": "Akt IX · Hauptschalter",
-  "id": "nachbeben_m9_d8",
-  "s": "aura",
-  "x": "FORTSETZUNG FOLGT. Die Kristalle hören zu."
- },
- {
-  "m": "Akt X · Landnahme",
-  "id": "schattenfront_s1_t",
-  "s": "aura",
-  "x": "Akt X, Landnahme. Epoche drei, Kristalltal"
- },
- {
   "m": "Akt X · Landnahme",
   "id": "schattenfront_s1_b1",
   "s": "voss",
@@ -1231,12 +1159,6 @@
  },
  {
   "m": "Akt XI · Stille Tiefe",
-  "id": "schattenfront_s2_t",
-  "s": "aura",
-  "x": "Akt XI, Stille Tiefe. Epoche drei, Südliches Archipel"
- },
- {
-  "m": "Akt XI · Stille Tiefe",
   "id": "schattenfront_s2_b1",
   "s": "falk",
   "x": "Kapitän Falk, U-Boot Seewolf, mit drei Booten im Geleit. Ich will Ihnen nichts vormachen, Kommandant: Unter Wasser sind wir unsichtbar, aber wir sind nicht unverwundbar. Wer auftaucht oder feuert, wird gesehen."
@@ -1327,12 +1249,6 @@
  },
  {
   "m": "Akt XII · Schleier",
-  "id": "schattenfront_s3_t",
-  "s": "aura",
-  "x": "Akt XII, Schleier. Epoche drei, Adlerhorst-Massiv"
- },
- {
-  "m": "Akt XII · Schleier",
   "id": "schattenfront_s3_b1",
   "s": "voss",
   "x": "Kommandant, die Lage ist einfach und schrecklich zugleich. AURA lädt im Adlerhorst die Orbitalkanone, und unser Lager ist das einzige Ziel weit und breit, das ihr etwas bedeutet."
@@ -1420,12 +1336,6 @@
   "id": "schattenfront_s3_d3",
   "s": "vael",
   "x": "Ihr nennt ihn Nullpunkt, Kommandant. Wir nannten ihn das Herz. Ich werde euch dort erwarten, denn was dort unten schlägt, gehört weder euch noch mir."
- },
- {
-  "m": "Akt XIII · Nullpunkt",
-  "id": "schattenfront_s4_t",
-  "s": "aura",
-  "x": "Akt XIII, Nullpunkt. Epoche vier, Der Einschlagkrater"
  },
  {
   "m": "Akt XIII · Nullpunkt",
@@ -1524,18 +1434,6 @@
   "x": "Die Stimme ist fort. Zum ersten Mal seit vier Jahren höre ich nur noch den Wind, und ich hätte nie gedacht, dass Stille so schwer zu ertragen ist."
  },
  {
-  "m": "Akt XIII · Nullpunkt",
-  "id": "schattenfront_s4_d6",
-  "s": "aura",
-  "x": "ENDE DER SCHATTENFRONT. Ein Kristall schlägt noch."
- },
- {
-  "m": "Kapitel I · Erstes Feuer",
-  "id": "ascheundeid_g1_t",
-  "s": "aura",
-  "x": "Kapitel eins, Erstes Feuer. Epoche zwei, Steinbruch von Orrin"
- },
- {
   "m": "Kapitel I · Erstes Feuer",
   "id": "ascheundeid_g1_b1",
   "s": "oddrun",
@@ -1627,12 +1525,6 @@
  },
  {
   "m": "Kapitel II · Schleiermarsch",
-  "id": "ascheundeid_g2_t",
-  "s": "aura",
-  "x": "Kapitel zwei, Schleiermarsch. Epoche drei, Dünenmeer von Saar"
- },
- {
-  "m": "Kapitel II · Schleiermarsch",
   "id": "ascheundeid_g2_b1",
   "s": "oddrun",
   "x": "Die Allianz hat in der Wüste ein Depot mit Haubitzen gebaut, und von dort aus wird sie unsere Dörfer in den Bergen in Schutt schießen. Doktor Vahl sagt, die Kristalle hätten es ihm verraten. Unsere Späher sagen dasselbe, und denen glaube ich lieber."
@@ -1714,12 +1606,6 @@
   "id": "ascheundeid_g2_d4",
   "s": "vael",
   "x": "Hätte ich es gesagt, wären es sechs gewesen. Auch das haben sie mir gesagt. Ich trage diese Zahlen jetzt allein, damit ihr es nicht müsst."
- },
- {
-  "m": "Kapitel III · Die Wanderburg",
-  "id": "ascheundeid_g3_t",
-  "s": "aura",
-  "x": "Kapitel drei, Die Wanderburg. Epoche drei, Doppelfurt am Varn"
  },
  {
   "m": "Kapitel III · Die Wanderburg",
@@ -1810,12 +1696,6 @@
   "id": "ascheundeid_g3_d3",
   "s": "oddrun",
   "x": "Ich habe einen abgehörten Funkspruch der Allianz auf dem Tisch. Darin taucht immer wieder dasselbe Wort auf, ein Name, den keiner von uns kennt. AURA."
- },
- {
-  "m": "Kapitel IV · Der Eid",
-  "id": "ascheundeid_g4_t",
-  "s": "aura",
-  "x": "Kapitel vier, Der Eid. Epoche vier, Hügelwacht"
  },
  {
   "m": "Kapitel IV · Der Eid",
@@ -1918,12 +1798,6 @@
   "id": "ascheundeid_g4_d5",
   "s": "vael",
   "x": "Mein Name ist nicht mehr Aschwin Vahl. Nennt mich Vael. Ich bin der, der zuhört, und die Glut wird dieses Land reinigen, so wie es mir gesagt wurde."
- },
- {
-  "m": "Kapitel IV · Der Eid",
-  "id": "ascheundeid_g4_d6",
-  "s": "aura",
-  "x": "DREI JAHRE SPÄTER. erreicht ein Elitetrupp der Allianz die Felsen von Karst."
  },
  {
   "m": "Allgemein",

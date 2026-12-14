@@ -279,6 +279,7 @@ section h3::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,
 #stormFx{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2.5s;background:radial-gradient(ellipse at 50% 40%,rgba(140,80,255,.05),rgba(70,20,150,.38));z-index:2}#stormFx.on{opacity:1;animation:stf 3s infinite}
 @keyframes stf{0%,100%{filter:brightness(1)}47%{filter:brightness(1)}50%{filter:brightness(2.2)}53%{filter:brightness(1)}}
 #cine{position:fixed;inset:0;background:#000;z-index:100;display:flex;align-items:center;justify-content:center;cursor:pointer}#cine[hidden]{display:none}#cineC{width:min(100vw,177.78vh);height:min(56.25vw,100vh)}
+body.field #tabs,body.field #grid,body.field #res,body.field #repB,body.field #sellB{display:none}
 #endC{display:flex;gap:8px;justify-content:center;margin-bottom:8px}#endC[hidden]{display:none}#objP[hidden],#radioP[hidden]{display:none}
 </style>
 </head>
@@ -323,8 +324,10 @@ section h3::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,
    <div class="home">
     <div class="hmenu">
      <button class="hb2 alt" id="resumeB" hidden><b>Weiterspielen</b><small>Zurück ins laufende Gefecht</small></button>
+     <button class="hb2 alt" id="loadB" hidden><b>Spielstand laden</b><small id="loadI">Automatisch gespeichert</small></button>
      <button class="hb2 camp" data-go="camp"><b>Kampagne</b><small>Die Kristallkriege: 8 Missionen mit Funk-Briefings, Epoche I bis IV</small></button>
      <button class="hb2" data-go="setup"><b>Gefecht</b><small>Karte, Gegner und Regeln selbst festlegen</small></button>
+     <button class="hb2" id="fieldB"><b>Feldschlacht</b><small>Kein Basisbau: zwei gleich starke Armeen, nur Taktik entscheidet</small></button>
      <button class="hb2" id="quickB"><b>Schnellstart</b><small>Zufällige Karte, 1 gegen 1 gegen eine normale KI</small></button>
      <button class="hb2" data-go="guide"><b>Taktik-Handbuch</b><small>Einheiten, Konter, Technologiebaum</small></button>
      <button class="hb2" data-go="keys"><b>Steuerung</b><small>Maus, Tasten, Gruppen, Formationen</small></button>
@@ -596,7 +599,7 @@ const catOf=t=>BD[t]?BD[t].cat:SPEC[t]?'bld':U[t].cat;
 let plat=null,curF={},startRing=[0,3,1,2],bridgeT=null,curType='kontinent',rigSpots=[],fenceT=null;
 let ter,ore,occ,oreTiles,springs,danger,comp,oilSpots=[],NEU=null,reveals=[];
 let units=[],blds=[],projs=[],parts=[],players=[],me=null,sel=[],groups={};
-let CAMP=null,optsBak=null,cdiff=1,csave={done:{}};
+let CAMP=null,optsBak=null,cdiff=1,csave={done:{}},FIELD=null,ADDON_MIS=[];
 let nextId=1,gtime=0,running=false,paused=false,speed=1,menuOpen=true;
 let camX=0,camY=0,zoom=1,W=0,H=0,DPR=1,shake=0;
 let vis,exp,fogCv,fogCx,fogImg,terrCv,terrCx,miniBg,TSF=1,tileCol=null;
@@ -1239,7 +1242,31 @@ function scoutSpot(p,x,y){const T=INTEL[p.team];if(!T||!T.sc.length)return null;
 function enemyBase(p){let best=null,bd=1e9;const base=p.hq||{x:p.start[0]*TS,y:p.start[1]*TS};for(const b of knownB(p)){if(b.d.water)continue;const dd=hyp(b.x-base.x,b.y-base.y);if(dd<bd){bd=dd;best=b}}
  if(best)return best;const sc=scoutSpot(p,base.x,base.y);if(sc)return sc;
  for(const b of blds){if(b.dead||b.p.team===p.team||b.p.neu||b.d.water)continue;const dd=hyp(b.x-base.x,b.y-base.y);if(dd<bd){bd=dd;best=b}}if(best&&INTEL[p.team])INTEL[p.team].kn.add(best.id);return best}
-function aiTick(p,dt){const ai=p.ai;if(ai.passive||ai.sleep&&gtime<ai.sleep)return;ai.t-=dt;if(ai.t>0)return;ai.t=ai.int;const cnt=t=>p.cnt[t]||0;aiScan(p);
+// ---------------- Feldschlacht: nur Armeen, kein Basisbau
+const FARMY=[[['tank',.24],['heavy',.12],['rocket',.14],['rifle',.12],['grena',.06],['scout',.06],['mlrs',.08],['aa',.04],['medic',.04],['mech',.04],['stank',.06]],
+ [['tank',.24],['heavy',.12],['rocket',.14],['rifle',.12],['flame',.06],['dog',.04],['scout',.06],['mlrs',.08],['mech',.04],['cyborg',.10]]];
+function fieldArmy(p,budget){const sea=curType==='inseln',sw={tank:'amph',heavy:'hovt'},T=[];
+ for(const[t0,sh]of FARMY[p.fac]){const t=sea&&sw[t0]?sw[t0]:t0,d=p.defs[t];if(d)T.push({t,sh,c:d.cost,sp:0,n:0})}
+ // Jeweils den Typ kaufen, der seinem Soll-Anteil am weitesten hinterherhinkt: so entsteht auch bei kleinem Budget ein gemischter Verband
+ let left=budget,guard=0;while(guard++<400){let best=null,bv=-1e9;for(const e of T){if(e.c>left)continue;const v=e.sh*budget-e.sp-e.c*.5;if(v>bv){bv=v;best=e}}if(!best)break;best.sp+=best.c;best.n++;left-=best.c}
+ return T.filter(e=>e.n).map(e=>[e.t,e.n])}
+function fieldSetup(){for(const p of players){p.cr=0;const mult=p.ai?[.85,1,1.15][p.ai.diff]:1;const[sx,sy]=p.start;campUnits(p,fieldArmy(p,Math.round(FIELD.b*mult)),sx,sy,1.35);if(p.ai)p.ai.int=[1.6,1.1,.8][p.ai.diff]}
+ setTimeout(()=>{if(FIELD&&running)msg('Feldschlacht: Kein Basisbau. Vernichtet die feindliche Armee!','#e9d36a')},300)}
+function fieldObj(){if(!me)return;const mine=units.filter(u=>!u.dead&&u.p===me&&u.d.wp).length,foe=units.filter(u=>!u.dead&&u.p.team!==me.team&&u.p!==NEU&&u.p.alive&&u.d.wp).length;
+ $('objP').hidden=false;$('objL').innerHTML=`<li>Vernichten Sie die feindliche Armee.</li><li>Kampfbereit: ${mine} eigene · ${foe} feindliche Einheiten</li>`}
+function fieldAI(p,dt){const ai=p.ai;ai.t-=dt;if(ai.t>0)return;ai.t=ai.int;
+ const my=units.filter(u=>!u.dead&&u.p===p&&(u.d.wp||u.t==='medic'||u.t==='mech'));if(!my.length)return;
+ const foes=units.filter(u=>!u.dead&&u.p!==NEU&&u.p.team!==p.team&&u.p.alive);if(!foes.length)return;
+ let cx=0,cy=0,n=0;for(const u of my)if(u.d.wp){cx+=u.x;cy+=u.y;n++}if(!n)return;cx/=n;cy/=n;
+ if(ai.hold===undefined)ai.hold=10+Math.random()*12-ai.diff*3;if(gtime<ai.hold)return;
+ // Ziel: der feindliche Verband, der dem eigenen Schwerpunkt am nächsten ist
+ let best=foes[0],bd=1e18;for(const f of foes){const d=(f.x-cx)**2+(f.y-cy)**2;if(d<bd){bd=d;best=f}}
+ const R=TS*6;for(const u of my){if(u.tg&&!u.tg.dead&&u.o.k!=='move')continue;const far=Math.hypot(u.x-cx,u.y-cy)>R;
+  // Nachzügler und vorgeprescht Einheiten sammeln sich erst am Schwerpunkt, Unterstützer folgen der Truppe
+  const sup=!u.d.wp,tx=far||sup?cx+(best.x-cx)*(sup?.05:.2):best.x,ty=far||sup?cy+(best.y-cy)*(sup?.05:.2):best.y;
+  if((u.o.k==='amove'||u.o.k==='move')&&Math.hypot(u.o.x-tx,u.o.y-ty)<TS*3)continue;
+  order(u,{k:sup?'move':'amove',x:tx+(Math.random()-.5)*TS*2,y:ty+(Math.random()-.5)*TS*2})}}
+function aiTick(p,dt){const ai=p.ai;if(ai.passive||ai.sleep&&gtime<ai.sleep)return;if(FIELD){fieldAI(p,dt);return}ai.t-=dt;if(ai.t>0)return;ai.t=ai.int;const cnt=t=>p.cnt[t]||0;aiScan(p);
  if(gtime>10){let ns=0;for(const u of units)if(!u.dead&&u.p===p&&u.t==='scout'){ns++;if(!u.atk&&!u.def&&u.o.k==='idle'){const sc=scoutSpot(p,u.x,u.y);if(sc)order(u,{k:'move',x:sc.x,y:sc.y})}}
   const T=INTEL[p.team];if(!ns&&T&&T.sc.length&&!knownB(p).length&&p.cnt.fac&&gtime>(ai.scT||0)&&p.cr>400&&!p.q.veh.list.includes('scout')&&p.q.veh.cur!=='scout'){ai.scT=gtime+45;p.q.veh.list.unshift('scout')}}
  for(const qn of['bld','def']){const q=p.q[qn];if(q.ready){const s=aiSpot(p,q.ready);if(s){placeB(p,q.ready,s.x,s.y);q.ready=null}else{p.cr+=defOf(p,q.ready).cost;q.ready=null}}}
@@ -1333,10 +1360,10 @@ function impact(p){p.done=true;const src=p.src&&!p.src.dead?p.src:{p:p.p,dead:tr
  if(p.splash){splash(p.tx,p.ty,p.splash,p.dmg,p.wp,src);boom(p.tx,p.ty,.7);scorch(p.tx,p.ty,.5)}
  else{const t=p.tg;if(t&&!t.dead){const near=t.kind==='b'?edist(p.tx,p.ty,t)<.4:hyp(t.x-p.tx,t.y-p.ty)<TS*.9;if(near)hit(t,p.dmg,p.wp,src)}
   parts.push({t:'flash',x:p.tx,y:p.ty,life:.12,max:.12,s:16});for(let i=0;i<4;i++)parts.push({t:'fire',x:p.tx,y:p.ty,vx:(Math.random()-.5)*50,vy:(Math.random()-.5)*50,life:.3,max:.3,s:4});parts.push({t:'smoke',x:p.tx,y:p.ty,vx:0,vy:-10,life:.9,max:.9,s:6,c:'60,58,54'});sfx('hit',p.tx,p.ty)}}
-function checkEnd(){if(CAMP)return;for(const p of players){if(!p.alive)continue;if(!blds.some(b=>b.p===p&&b.t!=='oil'&&b.t!=='rig')){p.alive=false;for(const u of units)if(u.p===p&&!u.dead){u.dead=true;boom(u.x,u.y,.5)}if(p!==me)msg(`${p.name} wurde ausgeschaltet`,'#e9d36a'),say('elim',p.team===me.team?'Verbündeter ausgeschaltet':'Gegner ausgeschaltet',2)}}
+function checkEnd(){if(CAMP)return;if(FIELD)fieldObj();for(const p of players){if(!p.alive)continue;if(FIELD?!units.some(u=>!u.dead&&u.p===p&&u.d.wp):!blds.some(b=>b.p===p&&b.t!=='oil'&&b.t!=='rig')){p.alive=false;for(const u of units)if(u.p===p&&!u.dead){u.dead=true;boom(u.x,u.y,.5)}if(p!==me)msg(`${p.name} wurde ausgeschaltet`,'#e9d36a'),say('elim',p.team===me.team?'Verbündeter ausgeschaltet':'Gegner ausgeschaltet',2)}}
  const teams=new Set(players.filter(p=>p.alive).map(p=>p.team));if(!me.alive)endGame(false);else if(teams.size<=1)endGame(true)}
-function endGame(win){if(CAMP){campEnd(win);return}say('end',win?'Mission erfüllt':'Mission gescheitert',1);running=false;setAmb();$('end').hidden=false;$('endT').textContent=win?'Sieg!':'Niederlage';$('endSub').textContent=win?'Das Schlachtfeld gehört euch. Gut kommandiert!':'Die Basis ist gefallen. Revanche?';
- const st=me.st,t=fmtT(gtime);$('endS').innerHTML=[['Spielzeit',t],['Abschüsse',st.kills],['Verluste',st.lost],['Geerntet',Math.round(st.earned)],['Gebäude gebaut',st.built],['Einheiten gebaut',st.made]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');sfx(win?'ready':'alert')}
+function endGame(win){if(CAMP){campEnd(win);return}say('end',win?'Mission erfüllt':'Mission gescheitert',1);running=false;setAmb();$('end').hidden=false;svClear();$('endT').textContent=win?'Sieg!':'Niederlage';$('endSub').textContent=win?'Das Schlachtfeld gehört euch. Gut kommandiert!':FIELD?'Deine Armee ist aufgerieben. Revanche?':'Die Basis ist gefallen. Revanche?';
+ const st=me.st,t=fmtT(gtime);$('endS').innerHTML=(FIELD?[['Spielzeit',t],['Abschüsse',st.kills],['Verluste',st.lost]]:[['Spielzeit',t],['Abschüsse',st.kills],['Verluste',st.lost],['Geerntet',Math.round(st.earned)],['Gebäude gebaut',st.built],['Einheiten gebaut',st.made]]).map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');sfx(win?'ready':'alert')}
 const fmtT=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 
 // ---------------- advisor
@@ -1931,9 +1958,9 @@ $('repB').onclick=()=>{mode=mode==='repair'?null:'repair';sfx('ui')};$('sellB').
 
 // ---------------- menu
 const MAPD={kontinent:'Offenes Gelände mit Seen und Wäldern, Wege in alle Richtungen. Der Allrounder.',fluss:'Ein breiter Fluss teilt Ost und West. Nur drei Furten führen hinüber: Wer sie hält, kontrolliert das Spiel. Schiffe können den Fluss befahren.',inseln:'Jede Basis liegt auf einer eigenen Insel. Ohne Werft, Schwimmpanzer, Luftkissenboote oder Hubschrauber gibt es keinen Sieg. Auf kleinen Inseln locken Ölquellen.',meerenge:'Ein Meeresarm trennt die Lager, nur eine schmale Landbrücke führt durch die Mitte. Land- und Seekrieg gleichzeitig.',krater:'König des Hügels: Im Krater liegen reiche Kristalle und vier Ölquellen, nur vier enge Zugänge führen hinein.',festung:'Jede Basis liegt hinter Felswällen mit zwei Toren. Gut für Verteidiger, aber wer nur mauert, verliert die Kristallfelder draußen.',gebirge:'Felsmassive und enge Pässe. Hinterhalte und Artillerie sind hier besonders stark.',seen:'Viele Seen und dichte Wälder, verschlungene Wege. Schnelle Einheiten und Schiffe im Vorteil.',ozean:'Großes Binnenmeer in der Mitte, alle Basen liegen an der Küste. Über Land führt nur der lange Weg außen herum. Wer das Meer und seine Bohrinseln beherrscht, beschießt jede Küste.'};
-const OPTS={var:[['klassisch','Klassisch'],['modern','Modern (Kommandopunkte)'],['epochen','Zeitalter (Epochen)']],cash:[[2500,'2.500'],[5000,'5.000'],[10000,'10.000'],[20000,'20.000']],sw:[['an','An'],['aus','Aus']],fog:[['voll','Verdeckt + Nebel'],['nebel','Karte bekannt, Nebel an'],['aus','Aus: alles sichtbar']],thc:[['karte','Wie die Karte'],['gras','Grasland'],['wueste','Wüste'],['winter','Winter']],light:[['tag','Tag'],['daemmerung','Dämmerung'],['nacht','Nacht']],ctrl:[['modern','Modern (Rechtsklick)'],['classic','Klassisch (Linksklick)']],adv:[[1,'An'],[0,'Aus']],voice:[['an','An'],['aus','Aus']],crates:[['an','An'],['aus','Aus']],beasts:[['aus','Aus'],['wenige','Wenige'],['viele','Viele']],tech:[['an','An'],['aus','Aus']]};
+const OPTS={var:[['klassisch','Klassisch'],['modern','Modern (Kommandopunkte)'],['epochen','Zeitalter (Epochen)'],['feld','Feldschlacht (nur Armeen)']],cash:[[2500,'2.500'],[5000,'5.000'],[10000,'10.000'],[20000,'20.000']],sw:[['an','An'],['aus','Aus']],fog:[['voll','Verdeckt + Nebel'],['nebel','Karte bekannt, Nebel an'],['aus','Aus: alles sichtbar']],thc:[['karte','Wie die Karte'],['gras','Grasland'],['wueste','Wüste'],['winter','Winter']],light:[['tag','Tag'],['daemmerung','Dämmerung'],['nacht','Nacht']],ctrl:[['modern','Modern (Rechtsklick)'],['classic','Klassisch (Linksklick)']],adv:[[1,'An'],[0,'Aus']],voice:[['an','An'],['aus','Aus']],crates:[['an','An'],['aus','Aus']],beasts:[['aus','Aus'],['wenige','Wenige'],['viele','Viele']],tech:[['an','An'],['aus','Aus']]};
 const OPTN={var:'Spielmodus',cash:'Startkapital',sw:'Superwaffen',fog:'Nebel des Krieges',thc:'Landschaft',light:'Tageszeit',ctrl:'Steuerung',adv:'Berater-Tipps',badge:'Rollen-Symbole',voice:'Sprachausgabe',crates:'Bonuskisten',beasts:'Wilde Kreaturen',tech:'Tech-Gebäude'};
-const VARD={klassisch:'Klassisch: Basis bauen, Kristalle ernten, Armee aufstellen. Keine Kommandopunkte, reine Strategie.',modern:'Modern: Abschüsse bringen Kommandopunkte für Unterstützung (Aufklärung, Artillerieschlag, Reparaturdrohnen, Luftlandung).',epochen:'Zeitalter: Ihr startet mit einfacher Technik (Schützen, Späher, Bunker). Im Bauhof erforscht ihr Epoche II und III und schaltet Panzer, Zerstörer, Hubschrauber und die Superwaffe frei.'};
+const VARD={feld:'Feldschlacht: Kein Basisbau, keine Wirtschaft. Jede Seite erhält eine gleich wertvolle, gemischte Armee (Startkapital = Wert der Armee). Es zählt nur die Führung auf dem Schlachtfeld: Gelände, Konter, Formationen und Fokusfeuer. Wer zuletzt noch kampffähige Truppen hat, gewinnt.',klassisch:'Klassisch: Basis bauen, Kristalle ernten, Armee aufstellen. Keine Kommandopunkte, reine Strategie.',modern:'Modern: Abschüsse bringen Kommandopunkte für Unterstützung (Aufklärung, Artillerieschlag, Reparaturdrohnen, Luftlandung).',epochen:'Zeitalter: Ihr startet mit einfacher Technik (Schützen, Späher, Bunker). Im Bauhof erforscht ihr Epoche II und III und schaltet Panzer, Zerstörer, Hubschrauber und die Superwaffe frei.'};
 const TYN=[['zu','– geschlossen –'],['leicht','KI leicht'],['normal','KI normal'],['schwer','KI schwer']],PSN=[['ausgewogen','Ausgewogen'],['stuermer','Stürmer'],['verteidiger','Verteidiger'],['zufall','Zufällig']],CIX=[0,1,2,3,5,6,7];
 const TIPS=['Kraftwerke sind das schwächste Glied jeder Basis: Ohne Strom feuern Türme langsamer und die Produktion bricht ein.','Auf einem Hochplateau sehen Einheiten 2 Felder weiter und schießen 1 Feld weiter. Die Rampen sind die Schlüsselstellen.','Die KI weiß zu Beginn nicht, wo du bist. Sie muss dich erst mit Spähern finden. Nutze die Zeit!','Brücken kann man zerstören. Ein Pionier repariert sie wieder.','Zwei Sammler pro Raffinerie: Wirtschaft gewinnt Kriege.','Schiffe reparieren sich an der eigenen Werft, Fahrzeuge an der Werkstatt.','Stelle Artillerie mit E auf. Erst aufgebaut feuert sie, beim Abbauen ist sie verwundbar.'];
 const o_=(v,l,cur)=>`<option value="${v}"${String(v)===String(cur)?' selected':''}>${l}</option>`;
@@ -1994,9 +2021,12 @@ opts.slots[0].ty='du';
 function showPage(pg){document.querySelector('.mshell').classList.toggle('compact',pg!=='home');document.querySelectorAll('.tabsm button').forEach(x=>x.classList.toggle('on',x.dataset.p===pg));for(const p of['home','setup','guide','keys','camp'])$('p-'+p).hidden=p!==pg;if(pg==='setup')buildMenu();if(pg==='camp')buildCamp()}
 document.querySelectorAll('.tabsm button').forEach(b=>b.onclick=()=>{showPage(b.dataset.p);initAudio();sfx('ui')});
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{showPage(b.dataset.go);initAudio();sfx('ui')});
-function openMenu(){menuOpen=true;setTimeout(setAmb,0);$('menu').hidden=false;$('resumeB').hidden=!running;showPage('home');$('tip').hidden=true}
+function openMenu(){menuOpen=true;setTimeout(setAmb,0);$('menu').hidden=false;$('resumeB').hidden=!running;svMenu();showPage('home');$('tip').hidden=true}
 function closeMenu(){menuOpen=false;$('menu').hidden=true;setAmb()}
 $('resumeB').onclick=()=>{closeMenu()};
+function svMenu(){const i=svInfo();$('loadB').hidden=!i;if(i)$('loadI').textContent=`${i.label} · Spielzeit ${fmtT(i.gtime)}`+(i.when?` · ${new Date(i.when).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}`:'')}
+$('fieldB').onclick=()=>{opts.var='feld';sfx('ui');initAudio();showPage('setup')};
+$('loadB').onclick=()=>{sfx('ui');if(running&&!confirm('Das laufende Spiel wird beendet. Gespeicherten Spielstand laden?'))return;loadSave()};svMenu();
 let starting=false;function launch(pre){if(starting)return;starting=true;initAudio();if(pre!==campPre)leaveCamp();if(pre)pre();const L=$('loadOv');L.hidden=false;L.querySelector('b').textContent=mapById(opts.map).n;setTimeout(()=>{try{newGame();closeMenu();sfx('ready')}finally{L.hidden=true;starting=false}},40)}
 $('startB').onclick=()=>launch();
 $('quickB').onclick=()=>launch(()=>{const L=MAPS.filter(M=>M.s<=104);opts.map=L[Math.random()*L.length|0].id;opts.slots=defSlots();opts.slots[0].f=opts.fac||0;saveOpts()});
@@ -2029,8 +2059,47 @@ const MAPS=[
 const mapById=id=>MAPS[id]||MAPS[0];
 function activeSlots(){const M=mapById(opts.map);return opts.slots.map((sl,k)=>Object.assign({},sl,{k})).filter(sl=>sl.k===0||sl.ty!=='zu').slice(0,M.max)}
 function slotName(k){const sl=opts.slots[k];if(k===0)return opts.name||'Du';return['','Alpha','Bravo','Charlie','Delta','Echo'][k]+' ('+({leicht:'leicht',normal:'normal',schwer:'schwer'}[sl.ty]||'KI')+')'}
-function newGame(){const M=mapById(opts.map);opts.theme=opts.thc==='karte'?M.th:opts.thc;const seed=M.seed;lastSeed=seed;allocWorld(M.s);genMap(seed,M.t,M.F);renderTerrain(seed);reveals=[];mines=[];avail=null;contacts.clear();mmAlerts.length=0;
- units=[];blds=[];projs=[];parts=[];sel=[];groups={};FG=[];armySig='';cmdSig='';gtime=0;nextId=1;timers.length=0;advDone=new Set();advOpen=false;$('adv').hidden=true;lastAlert=-99;alertPos=null;placing=null;mode=null;
+// ---------------- Spielstand: Autospeichern und Laden
+// Der ganze Objektgraph (Einheiten, Gebäude, Spieler, Kartenzustand, Kampagnenstand) wird mit seinen Querverweisen gesichert.
+// Feste Spieldaten (Gebäude- und Einheitenwerte, Missionen, Karten) werden nur als Verweis gespeichert.
+const SAVE_KEY='kk-autosave1';let STAT=null,STATI=null,saveT=0,SVLOAD=false;
+function statReg(){if(STAT)return STAT;const m=new Map(),seen=new Set(),R=svRoots();const walk=(o,p,d)=>{if(o===null||(typeof o!=='object'&&typeof o!=='function')||seen.has(o)||d>8)return;seen.add(o);m.set(o,p);if(typeof o==='function'||ArrayBuffer.isView(o))return;for(const k of Object.keys(o))walk(o[k],p+'|'+k,d+1)};
+ for(const k in R)walk(R[k],k,0);STAT=m;STATI=new Map([...m].map(([o,p])=>[p,o]));return m}
+function svRoots(){return{BD,DEFS,PAL,FAC,MIS,MAPS,ADDM:ADDON_MIS}}
+function b64e(u8){let s='';for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s)}
+function b64d(t,b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);const C=self[t]||Uint8Array;return new C(u.buffer,0,u.length/(C.BYTES_PER_ELEMENT||1))}
+function svEnc(root){const reg=statReg(),ids=new Map(),T=[];let lost=0;
+ const v=x=>{if(x===undefined)return{u:1};if(x===null||typeof x==='boolean'||typeof x==='string')return x;if(typeof x==='number')return isFinite(x)?x:{n:String(x)};
+  if(reg.has(x))return{s:reg.get(x)};if(typeof x!=='object'){lost++;return null}
+  if(typeof Node!=='undefined'&&x instanceof Node||typeof CanvasRenderingContext2D!=='undefined'&&x instanceof CanvasRenderingContext2D||typeof ImageData!=='undefined'&&x instanceof ImageData||typeof Audio!=='undefined'&&x instanceof Audio)return null;
+  if(ids.has(x))return{r:ids.get(x)};const i=T.length;ids.set(x,i);T.push(0);let e;
+  if(ArrayBuffer.isView(x))e={T:x.constructor.name,b:b64e(new Uint8Array(x.buffer,x.byteOffset,x.byteLength))};
+  else if(x instanceof Set)e={S:[...x].map(v)};else if(x instanceof Map)e={M:[...x].map(([a,b])=>[v(a),v(b)])};
+  else if(Array.isArray(x))e={A:x.map(v)};else{const o={};for(const k of Object.keys(x))o[k]=v(x[k]);e={O:o}}
+  T[i]=e;return{r:i}};
+ const r=v(root);return{r,T,lost}}
+function svDec(S){statReg();const out=S.T.map(e=>e.T?b64d(e.T,e.b):e.S?new Set():e.M?new Map():e.A?new Array(e.A.length):{});
+ const v=x=>{if(x===null||typeof x!=='object')return x;if('r'in x)return out[x.r];if('s'in x)return STATI.get(x.s);if('n'in x)return Number(x.n);return undefined};
+ S.T.forEach((e,i)=>{const o=out[i];if(e.S)e.S.forEach(q=>o.add(v(q)));else if(e.M)e.M.forEach(([a,b])=>o.set(v(a),v(b)));else if(e.A)e.A.forEach((q,j)=>{o[j]=v(q)});else if(e.O)for(const k in e.O)o[k]=v(e.O[k])});
+ return v(S.r)}
+const svGet=()=>({units,blds,players,me,NEU,mines,crates,crateT,BEAST,nests,groups,gtime,nextId,ter,ore,occ,exp,comp,oreTiles,springs,danger,bridgeT,fenceT,fenceSegs,gateT,avail,patrols,patPts,INTEL,advDone,CAMP,cdiff,reveals,oilSpots,rigSpots,FG,formation,camX,camY,zoom});
+function svSet(o){({units,blds,players,me,NEU,mines,crates,crateT,BEAST,nests,groups,gtime,nextId,ter,ore,occ,exp,comp,oreTiles,springs,danger,bridgeT,fenceT,fenceSegs,gateT,avail,patrols,patPts,INTEL,advDone,CAMP,cdiff,reveals,oilSpots,rigSpots,FG,formation,camX,camY,zoom}=o)}
+function svLabel(){return CAMP?`${CAMP.M.akt} · ${CAMP.M.n}`:FIELD?'Feldschlacht · '+mapById(opts.map).n:'Gefecht · '+mapById(opts.map).n}
+function autoSave(){saveT=gtime;if(!running||!me||!me.alive)return;try{const t0=performance.now(),g=svEnc(svGet());
+  const d=JSON.stringify({v:1,when:Date.now(),label:svLabel(),gtime,opts,optsBak,field:FIELD,g});localStorage.setItem(SAVE_KEY,d);if(g.lost)console.warn('Autosave: '+g.lost+' nicht speicherbare Werte übersprungen');
+  msg('Spielstand automatisch gespeichert','#8a9aa8');SAVEDBG={ms:performance.now()-t0,kb:d.length/1024|0}}catch(e){console.warn('Autosave fehlgeschlagen',e)}}
+let SAVEDBG=null;
+function svClear(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}}
+function svInfo(){try{const s=localStorage.getItem(SAVE_KEY);if(!s)return null;const m=s.slice(0,400).match(/"when":(\d+),"label":"([^"]*)","gtime":([\d.]+)/);return m?{when:+m[1],label:m[2],gtime:+m[3]}:{label:'Spielstand',gtime:0,when:0}}catch(e){return null}}
+function loadSave(){let S;try{S=JSON.parse(localStorage.getItem(SAVE_KEY))}catch(e){}if(!S){msg('Kein Spielstand gefunden','#ff8a6a');return}
+ initAudio();leaveCamp();opts=Object.assign(opts,S.opts);FIELD=S.field||null;document.body.classList.toggle('field',!!FIELD);const L=$('loadOv');L.hidden=false;L.querySelector('b').textContent=S.label;
+ setTimeout(()=>{try{SVLOAD=true;CAMP=null;newGame();const o=svDec(S.g);svSet(o);optsBak=S.optsBak;
+   renderTerrain(lastSeed);for(const b of blds)if(!b.dead)footDecal(b.tx,b.ty,b.w,b.h,b.d.water,b.t);sel=[];projs=[];parts=[];timers.length=0;RQ.length=0;rBusy=false;$('radioP').hidden=true;
+   if(CAMP){$('objP').hidden=false;if(CAMP.storm)$('stormFx').classList.add('on')}else $('objP').hidden=!FIELD;
+   saveT=gtime;tab='bld';buildTabs();buildPows();updVis();running=true;paused=false;closeMenu();sfx('ready');msg('Spielstand geladen: '+S.label,'#e9d36a')}
+  catch(e){console.error(e);msg('Spielstand konnte nicht geladen werden','#ff8a6a')}finally{SVLOAD=false;L.hidden=true}},40)}
+function newGame(){FIELD=!CAMP&&opts.var==='feld'?{b:opts.cash}:null;document.body.classList.toggle('field',!!FIELD);const M=mapById(opts.map);opts.theme=opts.thc==='karte'?M.th:opts.thc;const seed=M.seed;lastSeed=seed;allocWorld(M.s);genMap(seed,M.t,M.F);renderTerrain(seed);reveals=[];mines=[];avail=null;contacts.clear();mmAlerts.length=0;
+ units=[];blds=[];projs=[];parts=[];sel=[];groups={};FG=[];armySig='';cmdSig='';gtime=0;saveT=0;nextId=1;timers.length=0;advDone=new Set();advOpen=false;$('adv').hidden=true;lastAlert=-99;alertPos=null;placing=null;mode=null;
  players=[];const c=opts.cash;
  {const SL=activeSlots(),S=starts.length,fixed=new Map();for(const sl of SL)if(sl.s>=0&&sl.s<S&&![...fixed.values()].includes(sl.s))fixed.set(sl.k,sl.s);
   const used=[...fixed.values()],free=[...Array(S).keys()].filter(i=>!used.includes(i));let best=null,bs=-1;const cands=[];
@@ -2044,16 +2113,17 @@ function newGame(){const M=mapById(opts.map);opts.theme=opts.thc==='karte'?M.th:
     const ps=sl.ps==='zufall'?['ausgewogen','stuermer','verteidiger'][Math.random()*3|0]:sl.ps||'ausgewogen';pl.ai.pers=ps;if(ps==='stuermer'){pl.ai.wave=Math.max(3,pl.ai.wave-3);pl.ai.pT=.55;pl.ai.pD=.5}else if(ps==='verteidiger'){pl.ai.wave+=4;pl.ai.pT=1.6;pl.ai.pD=1.8}}
    pl.si=si;players.push(pl)}
   players.sort((a,b)=>a.id-b.id)}
- for(const p of players){if(CAMP)break;const[sx,sy]=p.start;addBld('hq',p,sx-1,sy-1,false);const dx=Math.sign(MW/2-sx),dy=Math.sign(MH/2-sy);const sp=[['rifle',2.5,0],['rifle',3,1],['rifle',2.5,2],['scout',4,-1],[curType==='inseln'?'amph':'tank',4.5,1.5]];if(curType==='inseln')sp.push(['hover',5,0]);for(const[t,a,b]of sp){MTeam=-1;MVc=MVI[(p.defs[t]&&p.defs[t].mv)||'land'];const u=addUnit(t,p,(sx+.5+dx*a+(b-1)*.6)*TS,(sy+.5+dy*(a-.5)+b*.6)*TS);if(u){const nw=nearestWalk(u.x/TS|0,u.y/TS|0);if(nw){u.x=(nw[0]+.5)*TS;u.y=(nw[1]+.5)*TS}setIdle(u)}}}
+ if(FIELD)fieldSetup();for(const p of players){if(CAMP||FIELD)break;const[sx,sy]=p.start;addBld('hq',p,sx-1,sy-1,false);const dx=Math.sign(MW/2-sx),dy=Math.sign(MH/2-sy);const sp=[['rifle',2.5,0],['rifle',3,1],['rifle',2.5,2],['scout',4,-1],[curType==='inseln'?'amph':'tank',4.5,1.5]];if(curType==='inseln')sp.push(['hover',5,0]);for(const[t,a,b]of sp){MTeam=-1;MVc=MVI[(p.defs[t]&&p.defs[t].mv)||'land'];const u=addUnit(t,p,(sx+.5+dx*a+(b-1)*.6)*TS,(sy+.5+dy*(a-.5)+b*.6)*TS);if(u){const nw=nearestWalk(u.x/TS|0,u.y/TS|0);if(nw){u.x=(nw[0]+.5)*TS;u.y=(nw[1]+.5)*TS}setIdle(u)}}}
  me=players[0];for(const p of players){p.cnt={hq:1}}
- NEU=mkPlayer(9,99,0,4,false,0,0,[0,0],'Neutral');NEU.neu=true;NEU.alive=false;for(const[x,y]of oilSpots)addBld('oil',NEU,x,y,false);findRigs();for(const[x,y]of rigSpots)addBld('rig',NEU,x,y,false);findBridges();placeTech();crates=[];crateT=45;spawnBeasts();
+ NEU=mkPlayer(9,99,0,4,false,0,0,[0,0],'Neutral');NEU.neu=true;NEU.alive=false;for(const[x,y]of oilSpots)addBld('oil',NEU,x,y,false);findRigs();for(const[x,y]of rigSpots)addBld('rig',NEU,x,y,false);findBridges();placeTech();crates=[];crateT=45;if(!FIELD)spawnBeasts();
  vis=new Uint8Array(MW*MH);exp=new Uint8Array(MW*MH);if(opts.fog!=='voll')exp.fill(1);if(CAMP)campInit();else{$('objP').hidden=true}intelInit();fogCv=document.createElement('canvas');fogCv.width=MW;fogCv.height=MH;fogCx=fogCv.getContext('2d');fogImg=fogCx.createImageData(MW,MH);
  resize();zoom=1.25;{const f=me.hq||units.find(u=>u.p===me)||{x:MW*TS/2,y:MH*TS/2};centerOn(f.x,f.y+TS)}tab='bld';buildTabs();buildPows();updVis();running=true;paused=false;$('pauseB').textContent='❚❚ PAUSE';$('pauseB').classList.remove('on');$('pauseOv').hidden=true;wasLow=false;radWas=false;mmO=0;voQ.length=0;for(const k in VOC)delete VOC[k];for(const k in lastA)delete lastA[k];$('end').hidden=true;
- setAmb();tick(0.001);if(CAMP){RQ.length=0;rBusy=false;msg(`${CAMP.M.akt} · ${CAMP.M.n}`,'#e9d36a')}else setTimeout(()=>say('start','Gefecht beginnt. Viel Erfolg, Kommandant',1),900);if(!CAMP)msg(`Gefecht beginnt: ${FAC[me.fac].n} gegen ${players.filter(p=>p.team!==me.team).map(p=>FAC[p.fac].n).join(' & ')}`,'#e9d36a')}
+ setAmb();tick(0.001);if(CAMP){RQ.length=0;rBusy=false;msg(`${CAMP.M.akt} · ${CAMP.M.n}`,'#e9d36a')}else if(!SVLOAD)setTimeout(()=>say('start','Gefecht beginnt. Viel Erfolg, Kommandant',1),900);if(!CAMP&&!SVLOAD)msg(`Gefecht beginnt: ${FAC[me.fac].n} gegen ${players.filter(p=>p.team!==me.team).map(p=>FAC[p.fac].n).join(' & ')}`,'#e9d36a')}
 
 // ---------------- loop
 let lastT=performance.now(),acc=0;const STEP=1/30;
 function frame(now){const dt=Math.min(.1,(now-lastT)/1000);lastT=now;
+ if(running&&!paused&&!menuOpen&&gtime-saveT>=60)autoSave();
  if(running&&!paused&&!menuOpen){acc+=dt*speed;let n=0;while(acc>=STEP&&n<8){tick(STEP);acc-=STEP;n++}if(n>=8)acc=0;
   updParts(dt*speed);visT-=dt;if(visT<=0){visT=.2;updVis()}
   const sp=900*dt/zoom;if(keys.ArrowLeft)camX-=sp;if(keys.ArrowRight)camX+=sp;if(keys.ArrowUp)camY-=sp;if(keys.ArrowDown)camY+=sp;
@@ -2500,7 +2570,7 @@ window.addEventListener('keydown',e=>{if(!CINE)return;e.stopImmediatePropagation
 $('cine').addEventListener('click',cineClick);
 // ---- Kampagnenmenü
 function campEnd(win){const C=CAMP;running=false;setAmb();say('end',win?'Mission erfüllt':'Mission gescheitert',1);if(win){csave.done[C.M.id]=1;csaveW()}
- const show=()=>{$('end').hidden=false;$('endT').textContent=win?'Mission erfüllt':'Mission gescheitert';$('endSub').textContent=win?`${C.M.akt} · ${C.M.n} abgeschlossen.`:(C.why||'');
+ const show=()=>{$('end').hidden=false;svClear();$('endT').textContent=win?'Mission erfüllt':'Mission gescheitert';$('endSub').textContent=win?`${C.M.akt} · ${C.M.n} abgeschlossen.`:(C.why||'');
   const st=me.st;$('endS').innerHTML=[['Spielzeit',fmtT(gtime)],['Abschüsse',st.kills],['Verluste',st.lost],['Einheiten gebaut',st.made]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
   $('endC').hidden=false;$('nextB').hidden=!(win&&MIS[C.i+1]);$('againB').textContent='Kampagnenmenü';sfx(win?'ready':'alert')};
  if(win)setTimeout(()=>playCine(C.M.debrief,show,'Nachbesprechung'),1200);else show()}

@@ -971,9 +971,22 @@ function drawFences(){const T=gtime;for(const[a,b]of fenceSegs){if(a.p.team!==me
 function drawPost(c,b){const x=b.x,y=b.y+TS*.3,on=!(b.p.pw.use>b.p.pw.prod);c.save();c.translate(0,y);c.scale(1,1/TY);c.translate(0,-y);if(b.hid)c.globalAlpha=.55;
  c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(x+4,y,11,5,0,0,7);c.fill();c.fillStyle='#3b3d35';c.fillRect(x-7,y-7,14,7);const g=c.createLinearGradient(x-4,0,x+4,0);g.addColorStop(0,'#8a8d82');g.addColorStop(1,'#4a4c44');c.fillStyle=g;c.fillRect(x-3.5,y-34,7,28);
  c.fillStyle='#2b2c26';c.fillRect(x-5,y-31,10,4);c.fillRect(x-5,y-22,10,4);c.fillStyle=on?(b.p.pc.c||'#f44'):'#444';c.shadowColor=c.fillStyle;c.shadowBlur=on?10:0;c.beginPath();c.arc(x,y-29,2.6,0,7);c.arc(x,y-20,2.6,0,7);c.fill();c.restore()}
+// Sandsackwall: einzelne, gestapelte Säcke, die sich zu Nachbarn hin fortsetzen
+function drawSand(c,b,cx,cy,N,S,E,Wn){const bags=[],H=TS/2+1,dm=b.hp<b.mhp*.5,u=TS/32,rnd=k=>{const v=Math.sin((b.tx*73+b.ty*37+k)*12.9898)*43758.5;return v-Math.floor(v)};let k=0;
+ const row=(x1,y1,x2,y2,pyr)=>{const L=Math.hypot(x2-x1,y2-y1),hz=Math.abs(x2-x1)>=Math.abs(y2-y1),st=(hz?10:7)*u,n=Math.max(1,Math.round(L/st));for(let i=0;i<=n;i++){const t=i/n,x=x1+(x2-x1)*t,y=y1+(y2-y1)*t,j=()=>(rnd(k++)-.5)*1.4*u;
+   if(hz){bags.push([x+j(),y+4*u,6.2*u,4.2*u,0]);if(!(dm&&rnd(k++)<.4)&&i<n)bags.push([x+5*u+j(),y-.5*u,6*u,4*u,1]);if(pyr&&i>0&&i<n-1)bags.push([x+5*u+j(),y-5*u,5.8*u,3.9*u,2])}
+   else{bags.push([x-3.2*u+j(),y+2*u,5*u,3.8*u,0]);bags.push([x+3.2*u+j(),y+2.6*u,5*u,3.8*u,0]);if(!(dm&&rnd(k++)<.4))bags.push([x+j(),y-1.6*u,5.4*u,3.8*u,1])}}};
+ const arms=[N&&[0,-H],S&&[0,H],E&&[H,0],Wn&&[-H,0]].filter(Boolean);
+ if(!arms.length)row(cx-12*u,cy,cx+12*u,cy,true);else for(const[dx,dy]of arms)row(cx,cy,cx+dx,cy+dy,false);
+ c.save();if(b.hid)c.globalAlpha=.55;bags.sort((p,q)=>p[1]-p[4]*2-(q[1]-q[4]*2));
+ c.fillStyle='rgba(0,0,0,.35)';for(const[x,y,rx,ry]of bags){c.beginPath();c.ellipse(x+2.5*u,y+3*u,rx+1,ry+.5,0,0,7);c.fill()}
+ bags.sort((p,q)=>p[4]-q[4]||p[1]-q[1]);
+ for(const[x,y,rx,ry,l]of bags){const g=c.createRadialGradient(x-rx*.3,y-ry*.55,.5,x,y,rx*1.15);g.addColorStop(0,l?'#c4a874':'#b39864');g.addColorStop(.55,'#8f7546');g.addColorStop(1,'#56432a');c.fillStyle=g;c.beginPath();c.ellipse(x,y,rx,ry,0,0,7);c.fill();c.strokeStyle='rgba(45,33,18,.75)';c.lineWidth=.9;c.stroke();
+  c.strokeStyle='rgba(60,45,25,.55)';c.beginPath();c.moveTo(x-rx*.2,y-ry*.75);c.quadraticCurveTo(x-rx*.05,y,x-rx*.2,y+ry*.75);c.stroke();c.fillStyle='rgba(235,215,170,.18)';c.beginPath();c.ellipse(x-rx*.3,y-ry*.4,rx*.35,ry*.25,0,0,7);c.fill()}
+ c.restore()}
 function drawWall(c,b){const W=b.t==='wall',x0=b.tx*TS,y0=b.ty*TS,cx=x0+TS/2,cy=y0+TS/2,hgt=(W?22:13)/TY,th=W?13:15;const isW=(x,y)=>{if(!inB(x,y))return false;const o=occ[I(x,y)];if(!o)return false;const e=blds.find(q=>q.id===o||(!q.dead&&q.tx===x&&q.ty===y));return e&&!e.dead&&(e.t===b.t||e.t==='gate'||(W&&e.t==='wall'))};
  const N=isW(b.tx,b.ty-1),S=isW(b.tx,b.ty+1),E=isW(b.tx+1,b.ty),Wn=isW(b.tx-1,b.ty);const segs=[[cx-th/2,cy-th/2,th,th]];if(N)segs.push([cx-th/2,y0-2,th,TS/2+2]);if(S)segs.push([cx-th/2,cy,th,TS/2+2]);if(E)segs.push([cx,cy-th/2,TS/2+2,th]);if(Wn)segs.push([x0-2,cy-th/2,TS/2+2,th]);
- c.save();if(b.hid)c.globalAlpha=.55;c.fillStyle='rgba(0,0,0,.33)';for(const[x,y,w,h]of segs)c.fillRect(x+3,y+4,w+2,h+2);
+ if(!W){drawSand(c,b,cx,cy,N,S,E,Wn);return}c.save();if(b.hid)c.globalAlpha=.55;c.fillStyle='rgba(0,0,0,.33)';for(const[x,y,w,h]of segs)c.fillRect(x+3,y+4,w+2,h+2);
  const top=W?['#b4b0a4','#9b978b']:['#b49e72','#9a845a'],side=W?'#6f6b62':'#7a6644',dm=b.hp<b.mhp*.5;
  for(const[x,y,w,h]of segs){c.fillStyle=side;c.fillRect(x,y+h-hgt*.15,w,hgt*.15+2);}
  for(const[x,y,w,h]of segs){const g=c.createLinearGradient(0,y-hgt,0,y+h-hgt);g.addColorStop(0,top[0]);g.addColorStop(1,top[1]);c.fillStyle=side;c.fillRect(x,y-hgt+h,w,hgt);c.fillStyle=g;c.fillRect(x,y-hgt,w,h)}

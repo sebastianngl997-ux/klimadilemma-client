@@ -28,9 +28,9 @@ VOICE = {
             'acompressor=threshold=0.1:ratio=5:attack=8:release=120:makeup=2,volume=1.3',
     # Ansagestimme im Gefecht: klar, nah, leicht technisch
     'ann': 'highpass=f=120,lowpass=f=8000,aecho=0.6:0.4:12:0.18,acompressor=threshold=0.1:ratio=4:attack=3:release=60:makeup=2',
-    # AURA: sauber, aber mit kaltem, leicht metallischem Schimmer
-    'aura': 'highpass=f=180,lowpass=f=7500,flanger=delay=2:depth=1.5:regen=-20:speed=0.25:width=40,'
-            'aecho=0.7:0.5:18:0.25,acompressor=threshold=0.1:ratio=4:attack=5:release=80:makeup=2',
+    # AURA: zügig, klar und modern, mit feinem digitalem Schimmer
+    'aura': 'rubberband=tempo=1.22,highpass=f=140,lowpass=f=10000,equalizer=f=4200:t=q:w=1.2:g=3,'
+            'aecho=0.85:0.35:7|13:0.22|0.12,acompressor=threshold=0.12:ratio=4:attack=3:release=60:makeup=2',
 }
 
 def bed(spk, dur, seed):
@@ -65,7 +65,7 @@ def process(i, spk):
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src],
                                capture_output=True, text=True, check=True).stdout.strip())
     pre, post = (0.03, 0.08) if spk == 'ann' else (0.15, 0.25)
-    tot = pre + dur / (0.94 if spk == 'vael' else 1.0) + post + (0.8 if spk == 'vael' else 0)
+    tot = pre + dur / (0.94 if spk == 'vael' else 1.22 if spk == 'aura' else 1.0) + post + (0.8 if spk == 'vael' else 0)
     seed = zlib.crc32(i.encode())
     beds = bed(spk, tot, seed)
     fc = [f'[0:a]aresample={SR},{VOICE.get(spk, RADIO)},adelay={int(pre * 1000)},apad=whole_dur={tot:.2f}[v]']

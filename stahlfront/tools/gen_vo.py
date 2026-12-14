@@ -28,7 +28,7 @@ STYLE = {
     'voss': 'Say in a firm, authoritative voice of an experienced female general, urgent and decisive, with an audible undertone of worry for her soldiers',
     'reker': 'Say in the voice of a young male lieutenant on a field radio, concerned and tense but professional and in control',
     'vael': 'Say in a very deep, slow, menacing voice, like an ancient evil prophet whispering a curse, calm, sinister and mystical',
-    'aura': 'Say in a calm, polite, perfectly even synthetic voice with something cold and deeply unsettling underneath',
+    'aura': 'Say in a crisp, brisk, confident and cool modern AI voice, precise and slightly detached, never sleepy',
     'lind': 'Say in a quiet, tense, frightened but controlled voice of a scientist who has just discovered something terrible',
 }
 

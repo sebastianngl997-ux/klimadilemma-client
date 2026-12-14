@@ -36,8 +36,14 @@ def frames_db(pcm, fr):
         out.append(10 * math.log10(s / fr + 1e-9) - 90.3)
     return out
 
-def split(pcm, n):
-    """Teilt PCM (16 bit mono) an den n-1 längsten Pausen; gibt Liste von PCM-Stücken zurück."""
+def split(pcm, texts):
+    """Teilt PCM (16 bit mono) in len(texts) Stücke.
+
+    Kandidaten sind alle Pausen ab 160 ms. Per dynamischer Programmierung werden die Schnitte so gewählt,
+    dass jedes Stück möglichst die Länge hat, die seine Textlänge erwarten lässt (anteilig an der Gesamtdauer),
+    wobei längere Pausen leicht bevorzugt werden. So rutscht ein Schnitt nicht in eine lange Pause mitten im Satz.
+    """
+    n = len(texts)
     fr = RATE // 50  # 20-ms-Fenster
     db = frames_db(pcm, fr)
     peak = max(db)
@@ -46,12 +52,44 @@ def split(pcm, n):
     for i, v in enumerate(db + [peak]):
         if v < thr and st is None: st = i
         if v >= thr and st is not None:
-            if st > 0 and i < len(db): runs.append((i - st, st, i))
+            if st > 0 and i < len(db): runs.append((st, i))
             st = None
-    runs = [r for r in runs if r[0] >= 8]  # mindestens 160 ms
-    if len(runs) < n - 1: return None
-    cuts = sorted(r for r in sorted(runs, reverse=True)[:n - 1])
-    pts = [0] + [((a + b) // 2) * fr * 2 for _, a, b in sorted(cuts, key=lambda r: r[1])] + [len(pcm)]
+    cand = [((a + b) / 2, (b - a) * 0.02) for a, b in runs if b - a >= 8]  # (Mitte in Frames, Pausenlänge s)
+    if len(cand) < n - 1: return None
+    total = len(db)
+    w = [len(t) + 12 for t in texts]
+    exp = [total * x / sum(w) for x in w]
+    INF = float('inf')
+    m = len(cand)
+    pos = [0.0] + [c[0] for c in cand]
+    bonus = [0.0] + [min(c[1], 1.5) for c in cand]
+    def cost(k, a, b):  # Segment k von Position a bis b (Frames)
+        return ((b - a) - exp[k]) ** 2 / exp[k] ** 2
+    # best[k][j]: Kosten, wenn Segment k (0-basiert) am Kandidaten j endet
+    best = [[INF] * (m + 1) for _ in range(n)]
+    back = [[-1] * (m + 1) for _ in range(n)]
+    for j in range(1, m + 1):
+        best[0][j] = cost(0, 0, pos[j]) - 0.15 * bonus[j]
+    for k in range(1, n - 1):
+        for j in range(k + 1, m + 1):
+            for i in range(k, j):
+                if best[k - 1][i] == INF: continue
+                c = best[k - 1][i] + cost(k, pos[i], pos[j]) - 0.15 * bonus[j]
+                if c < best[k][j]: best[k][j] = c; back[k][j] = i
+    if n == 1:
+        cuts = []
+    else:
+        fin, bj = INF, -1
+        for j in range(n - 1, m + 1):
+            if best[n - 2][j] == INF: continue
+            c = best[n - 2][j] + cost(n - 1, pos[j], total)
+            if c < fin: fin, bj = c, j
+        if bj < 0: return None
+        cuts, k, j = [], n - 2, bj
+        while k >= 0:
+            cuts.append(pos[j]); j = back[k][j]; k -= 1
+        cuts.reverse()
+    pts = [0] + [int(c) * fr * 2 for c in cuts] + [len(pcm)]
     return [pcm[pts[k]:pts[k + 1]] for k in range(n)]
 
 def plausible(seg_s, text):
@@ -88,7 +126,7 @@ def run_batch(model, spk, items, plain):
     if 'content' not in c:
         print('leere Antwort', c.get('finishReason')); return 'error'
     pcm = base64.b64decode(c['content']['parts'][0]['inlineData']['data'])
-    parts = split(pcm, len(items))
+    parts = split(pcm, [l['x'] for l in items])
     if not parts:
         print('Konnte nicht in', len(items), 'Teile schneiden'); return 'split'
     bad = [(l['id'], round(len(p) / RATE / 2, 1)) for l, p in zip(items, parts) if not plausible(len(p) / RATE / 2, l['x'])]
@@ -106,7 +144,8 @@ def main():
     ap.add_argument('--only-radio', action='store_true')
     ap.add_argument('--model', default=os.environ.get('TTS_MODEL', 'gemini-3.1-flash-tts-preview'))
     ap.add_argument('--plain', action='store_true', help='ohne Regieanweisung (für Modelle, die sie vorlesen)')
-    ap.add_argument('--chunk', type=int, default=8)
+    ap.add_argument('--chunk', type=int, default=40, help='höchstens so viele Zeilen pro Anfrage')
+    ap.add_argument('--max-chars', type=int, default=2600, help='höchstens so viele Zeichen pro Anfrage (ca. 3 Minuten Audio)')
     ap.add_argument('--max-requests', type=int, default=10)
     a = ap.parse_args()
     os.makedirs(RAW, exist_ok=True)
@@ -120,11 +159,14 @@ def main():
     for spk, ls in by.items():
         k = 0
         while k < len(ls) and used < a.max_requests:
-            chunk = ls[k:k + a.chunk]
+            chunk, c = [], 0
+            for l in ls[k:k + a.chunk]:
+                if chunk and c + len(l['x']) > a.max_chars: break
+                chunk.append(l); c += len(l['x'])
             res = run_batch(a.model, spk, chunk, a.plain); used += 1
             if res == 'quota': print('Abbruch: Tageslimit.'); return 2
             if res == 'split' and len(chunk) > 2 and a.chunk > 2:
-                a.chunk = max(2, a.chunk // 2); print('verkleinere Stapel auf', a.chunk); continue
+                a.chunk = max(2, len(chunk) // 2); print('verkleinere Stapel auf', a.chunk); continue
             k += len(chunk)
     print('Anfragen verbraucht:', used)
     return 0

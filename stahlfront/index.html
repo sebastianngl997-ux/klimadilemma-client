@@ -270,7 +270,7 @@ section h3::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,
 .cdiff{display:flex;gap:4px;align-items:center}.cdiff span{color:var(--mut);margin-right:6px;font-size:13px;text-transform:uppercase;letter-spacing:1px}.cdiff button{background:#1a1f24;border:1px solid #3a434c;color:var(--ink);padding:6px 12px;min-height:36px}.cdiff button.on{border-color:#ff7a32;background:rgba(255,122,50,.2)}
 #campL .adh{grid-column:1/-1;margin:14px 0 2px;font:800 20px 'Saira Condensed',sans-serif;letter-spacing:.06em;color:#ffb070;text-transform:uppercase}#campL .adh small{display:block;font:500 13px Saira,sans-serif;color:var(--mut);letter-spacing:0;text-transform:none}
 .adwrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}.adr{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid #2a3138;padding:8px 0}.adr b{color:#e9e2cf}.adr small{display:block;color:var(--mut)}.adr .bad{color:#ff8a6a}
-#svList{display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 290px);overflow:auto;padding-right:4px}.svr{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,rgba(40,46,54,.9),rgba(20,24,28,.7));border:1px solid #3f4852;border-left:4px solid #59636c;padding:8px 12px}.svr.full{border-left-color:#8fd16a}.svn{flex:1;display:flex;flex-direction:column}.svn b{font:700 16px 'Saira Condensed';letter-spacing:1px;color:#e9d36a}.svn span{font-size:13px;color:#b8c2cb}
+#resumeB:disabled{opacity:.42;filter:grayscale(1);cursor:default;pointer-events:none}#askOv{position:fixed;inset:0;z-index:9000;background:rgba(5,7,9,.72);display:flex;align-items:center;justify-content:center}#askOv[hidden]{display:none}#askBox{min-width:320px;max-width:520px;background:linear-gradient(180deg,#262d35,#15191e);border:1px solid #59636c;border-top:3px solid #e9d36a;padding:18px 20px;box-shadow:0 12px 40px #000}#askBox p{margin:0 0 14px;color:#dfe6ec;font-size:15px;line-height:1.45;white-space:pre-line}#askBox input{width:100%;box-sizing:border-box;margin:0 0 14px;padding:7px 9px;background:#0e1114;border:1px solid #59636c;color:#e9eef2;font-size:15px}#askBox .ab{display:flex;gap:8px;justify-content:flex-end}#askBox .sbtn.dng{border-color:#b5523e;color:#ffb3a0}#svTools{display:flex;align-items:center;gap:8px;margin:0 0 8px;flex-wrap:wrap}#svTools .mem{flex:1;min-width:180px;font-size:13px;color:#b8c2cb}#svTools .bar{height:6px;background:#2a3138;margin-top:4px}#svTools .bar i{display:block;height:100%;background:#8fd16a}#svTools .bar i.hi{background:#e0913a}.svr .sbtn{padding:5px 9px;font-size:13px}.svr.auto{border-left-color:#6a8fd1}#svList{display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 330px);overflow:auto;padding-right:4px}.svr{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,rgba(40,46,54,.9),rgba(20,24,28,.7));border:1px solid #3f4852;border-left:4px solid #59636c;padding:8px 12px}.svr.full{border-left-color:#8fd16a}.svn{flex:1;display:flex;flex-direction:column}.svn b{font:700 16px 'Saira Condensed';letter-spacing:1px;color:#e9d36a}.svn span{font-size:13px;color:#b8c2cb}
 #campL{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:10px;max-height:calc(100vh - 290px);overflow:auto;padding-right:4px}
 .cm{display:grid;grid-template-columns:120px 1fr auto;gap:12px;align-items:center;background:linear-gradient(90deg,#171b20,#11151a);border:1px solid #2e363e;padding:8px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 .cm.done{border-color:#4d7a3a}.cm.lock{opacity:.5;filter:grayscale(.8)}
@@ -343,15 +343,16 @@ body.touch #cmd button,body.touch #lgrp button{min-height:36px}body.touch #tools
    <footer class="mbar"><span></span><button class="sbtn" id="campR">Fortschritt zurücksetzen</button><button class="sbtn" data-go="home">Zurück</button></footer>
   </section>
   <section id="p-saves" hidden>
-   <div class="chead"><div><h2>Spielstände</h2><p>Acht Speicherplätze, dazu der automatische Spielstand und der Schnellspeicher (F5 speichert, F9 lädt). Gespeichert wird im Browser dieses Geräts.</p></div></div>
+   <div class="chead"><div><h2>Spielstände</h2><p>Beliebig viele Spielstände, dazu der automatische Spielstand und der Schnellspeicher (F5 speichert, F9 lädt). Gespeichert wird im Browser dieses Geräts. Über „Als Datei“ lässt sich ein Spielstand sichern oder auf einen anderen PC mitnehmen.</p></div></div>
+   <div id="svTools"></div>
    <div id="svList"></div>
-   <footer class="mbar"><span id="svHint"></span><button class="sbtn" data-go="home">Zurück</button></footer>
+   <input type="file" id="svFile" accept=".kksave,.json" hidden>
+   <footer class="mbar"><span id="svHint"></span><button class="sbtn dng" id="svAll">Alle löschen</button><button class="sbtn" data-go="home">Zurück</button></footer>
   </section>
   <section id="p-home">
    <div class="home">
     <div class="hmenu">
-     <button class="hb2 alt" id="resumeB" hidden><b>Weiterspielen</b><small>Zurück ins laufende Gefecht</small></button>
-     <button class="hb2 alt" id="loadB" hidden><b>Letzten Spielstand laden</b><small id="loadI">Automatisch gespeichert</small></button>
+     <button class="hb2 alt" id="resumeB" disabled><b>Weiterspielen</b><small id="resumeI">Noch kein Spielstand vorhanden</small></button>
      <button class="hb2 alt" id="saveMB"><b>Speichern und Laden</b><small id="saveMI">Spielstände verwalten</small></button>
      <button class="hb2 camp" data-go="camp"><b>Kampagne</b><small>Die Kristallkriege: 8 Missionen mit Funk-Briefings, Epoche I bis IV</small></button>
      <button class="hb2" data-go="setup"><b>Gefecht</b><small>Karte, Gegner und Regeln selbst festlegen</small></button>
@@ -1956,7 +1957,7 @@ function issue(wx,wy,shift,tgt){const us=sel.filter(s=>s.kind==='u'&&s.p===me),b
  if(rest.length)groupMove(rest,wx,wy,'move',shift);marks.push({x:wx,y:wy,l:.5,c:'#9fe07a'})}
 function sell(b){if(b.t==='hq'&&!confirmSell){confirmSell=true;msg('Bauhof wirklich verkaufen? Erneut klicken.','#ff8a6a');setTimeout(()=>confirmSell=false,3000);return}const v=Math.round(b.d.cost*.5*b.hp/b.mhp);b.p.cr+=v;for(let y=b.ty;y<b.ty+b.h;y++)for(let x=b.tx;x<b.tx+b.w;x++)if(occ[I(x,y)]===b.id){occ[I(x,y)]=0;gateT[I(x,y)]=0}b.dead=true;for(let i=0;i<8;i++)parts.push({t:'smoke',x:b.x+(Math.random()-.5)*b.w*TS,y:b.y+(Math.random()-.5)*b.h*TS,vx:0,vy:-10,life:1.2,max:1.2,s:8,c:'150,150,140'});if(b.p.hq===b)b.p.hq=nextHQ(b.p,b);msg(`${b.d.n} verkauft: +${v}`);sfx('ui');const i=sel.indexOf(b);if(i>=0)sel.splice(i,1)}
 let confirmSell=false,lastGroupKey={k:null,t:0};
-window.addEventListener('keydown',e=>{keys[e.key]=true;if(e.key==='F5'||e.key==='F9'){e.preventDefault();if(e.key==='F5')quickSave();else if(svInfo('kk-quick')&&(!running||confirm('Schnellspeicherstand laden? Ungespeicherter Fortschritt geht verloren.')))loadSave('kk-quick');return}if(!running)return;const k=e.key.toLowerCase();
+window.addEventListener('keydown',e=>{keys[e.key]=true;if(e.key==='F5'||e.key==='F9'){e.preventDefault();if(e.key==='F5')quickSave();else if(svInfo('kk-quick')){if(!running)loadSave('kk-quick');else ask('Schnellspeicherstand laden? Ungespeicherter Fortschritt geht verloren.',{ok:'Laden'}).then(y=>{if(y)loadSave('kk-quick')})}return}if(!running)return;const k=e.key.toLowerCase();
  if(e.key==='Escape'){patPts=[];if(placing||mode){placing=null;mode=null}else openMenu();return}
  if(menuOpen)return;
  if(/^[1-9]$/.test(e.key)){const g=e.key;if(e.ctrlKey||e.metaKey){e.preventDefault();groups[g]=sel.filter(s=>s.kind==='u'&&s.p===me);msg(`Gruppe ${g} gespeichert (${groups[g].length})`)}else if(groups[g]){groups[g]=groups[g].filter(u=>!u.dead);const now=performance.now();if(lastGroupKey.k===g&&now-lastGroupKey.t<400&&groups[g].length){const u=groups[g][0];centerOn(u.x,u.y)}sel=groups[g].slice();lastGroupKey={k:g,t:now};sfx('sel')}return}
@@ -2339,12 +2340,14 @@ opts.slots[0].ty='du';
 function showPage(pg){if(pg==='mp')setTimeout(netUI,0);document.querySelector('.mshell').classList.toggle('compact',pg!=='home');document.querySelectorAll('.tabsm button').forEach(x=>x.classList.toggle('on',x.dataset.p===pg));for(const p of['home','setup','guide','keys','camp','addons','saves','mp'])$('p-'+p).hidden=p!==pg;if(pg==='saves')svPage();if(pg==='setup')buildMenu();if(pg==='camp')buildCamp();if(pg==='addons')buildAddons()}
 document.querySelectorAll('.tabsm button').forEach(b=>b.onclick=()=>{showPage(b.dataset.p);initAudio();sfx('ui')});
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{showPage(b.dataset.go);initAudio();sfx('ui')});
-function openMenu(){menuOpen=true;setTimeout(setAmb,0);$('menu').hidden=false;$('resumeB').hidden=!running;svMenu();showPage('home');$('tip').hidden=true}
+function openMenu(){menuOpen=true;setTimeout(setAmb,0);$('menu').hidden=false;svMenu();showPage('home');$('tip').hidden=true}
 function closeMenu(){menuOpen=false;$('menu').hidden=true;setAmb()}
-$('resumeB').onclick=()=>{closeMenu()};
-function svMenu(){const i=svInfo();$('loadB').hidden=!i;if(i)$('loadI').textContent=`${i.label} · Spielzeit ${fmtT(i.gtime)}`+(i.when?` · ${new Date(i.when).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}`:'')}
+$('resumeB').onclick=()=>{sfx('ui');if(running&&me&&$('end').hidden){closeMenu();return}const L=svNewest();if(L)loadSave(L[0])};
+function svNewest(){if(typeof SAVE_KEY==='undefined')return null;const A=[[SAVE_KEY,svInfo(SAVE_KEY)],['kk-quick',svInfo('kk-quick')],...svKeys()].filter(x=>x[1]);A.sort((a,b)=>(b[1].when||0)-(a[1].when||0));return A[0]||null}
+function svMenu(){const B=$('resumeB'),I=$('resumeI');if(running&&me&&$('end').hidden){B.disabled=false;I.textContent='Zurück ins laufende Spiel';return}
+ let L=null;try{L=svNewest()}catch(e){}B.disabled=!L;I.textContent=L?`Letzter Spielstand: ${L[1].label} · Spielzeit ${fmtT(L[1].gtime)}`+(L[1].when?` · ${new Date(L[1].when).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}`:''):'Noch kein Spielstand vorhanden'}
 $('fieldB').onclick=()=>{opts.var='feld';sfx('ui');initAudio();showPage('setup')};
-$('saveMB').onclick=()=>{sfx('ui');showPage('saves')};$('loadB').onclick=()=>{sfx('ui');if(running&&!confirm('Das laufende Spiel wird beendet. Gespeicherten Spielstand laden?'))return;loadSave()};svMenu();
+$('saveMB').onclick=()=>{sfx('ui');showPage('saves')};setTimeout(svMenu,0);
 let starting=false;function launch(pre){if(starting)return;if(NET&&NET.live){msg('Erst die Mehrspieler-Partie verlassen','#ff8a6a');return}starting=true;initAudio();if(pre!==campPre)leaveCamp();if(pre)pre();const L=$('loadOv');L.hidden=false;L.querySelector('b').textContent=mapById(opts.map).n;setTimeout(()=>{try{newGame();closeMenu();sfx('ready')}finally{L.hidden=true;starting=false}},40)}
 $('startB').onclick=()=>{if(NET&&NET.host){netGo();return}if(NET&&!NET.host){msg('Als Gast startet der Gastgeber die Partie','#ff8a6a');return}launch()};
 $('quickB').onclick=()=>launch(()=>{const L=MAPS.filter(M=>M.s<=104);opts.map=L[Math.random()*L.length|0].id;opts.slots=defSlots();opts.slots[0].f=opts.fac||0;saveOpts()});
@@ -2403,14 +2406,49 @@ function svDec(S){statReg();const out=S.T.map(e=>e.T?b64d(e.T,e.b):e.S?new Set()
 const svGet=()=>({units,blds,players,me,NEU,mines,crates,crateT,BEAST,nests,groups,gtime,nextId,ter,ore,occ,exp,comp,oreTiles,springs,danger,bridgeT,fenceT,fenceSegs,gateT,avail,patrols,patPts,INTEL,advDone,CAMP,cdiff,reveals,oilSpots,rigSpots,FG,formation,camX,camY,zoom});
 function svSet(o){({units,blds,players,me,NEU,mines,crates,crateT,BEAST,nests,groups,gtime,nextId,ter,ore,occ,exp,comp,oreTiles,springs,danger,bridgeT,fenceT,fenceSegs,gateT,avail,patrols,patPts,INTEL,advDone,CAMP,cdiff,reveals,oilSpots,rigSpots,FG,formation,camX,camY,zoom}=o)}
 function svLabel(){return CAMP?`${CAMP.M.akt} · ${CAMP.M.n}`:FIELD?'Feldschlacht · '+mapById(opts.map).n:'Gefecht · '+mapById(opts.map).n}
-const SVSLOTS=[[SAVE_KEY,'Automatisch'],['kk-quick','Schnellspeicher']].concat([1,2,3,4,5,6,7,8].map(i=>['kk-save-'+i,'Platz '+i]));
-function svWrite(key,label){const g=svEnc(svGet());const d=JSON.stringify({v:1,when:Date.now(),label:String(label||svLabel()).replace(/["\\]/g,"'").slice(0,60),gtime,opts,optsBak,field:FIELD,g});localStorage.setItem(key,d);return d.length}
+function ask(text,o={}){return new Promise(res=>{let ov=$('askOv');if(!ov){ov=document.createElement('div');ov.id='askOv';ov.hidden=true;ov.innerHTML='<div id="askBox"><p></p><input hidden><div class="ab"></div></div>';document.body.appendChild(ov)}
+ const P=ov.querySelector('p'),I=ov.querySelector('input'),A=ov.querySelector('.ab');P.textContent=text;const inp=o.input!=null;I.hidden=!inp;I.value=inp?o.input:'';A.innerHTML='';
+ const done=v=>{ov.hidden=true;document.removeEventListener('keydown',kd,true);res(v)};
+ const kd=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done(o.alert?true:inp?null:false)}else if(e.key==='Enter'){e.preventDefault();e.stopPropagation();done(inp?I.value:true)}else e.stopPropagation()};
+ if(!o.alert){const n=document.createElement('button');n.className='sbtn';n.textContent=o.no||'Abbrechen';n.onclick=()=>{sfx('ui');done(inp?null:false)};A.appendChild(n)}
+ const y=document.createElement('button');y.className='sbtn'+(o.danger?' dng':'');y.textContent=o.ok||'OK';y.onclick=()=>{sfx('ui');done(inp?I.value:true)};A.appendChild(y);
+ ov.hidden=false;document.addEventListener('keydown',kd,true);setTimeout(()=>(inp?I:y).focus(),20);if(inp)I.select()})}
+const note=t=>ask(t,{alert:true});
+function svKeys(){const L=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('kk-save-'))L.push(k)}}catch(e){}
+ return L.map(k=>[k,svInfo(k)]).filter(x=>x[1]).sort((a,b)=>(b[1].when||0)-(a[1].when||0))}
+function svWrite(key,label){const g=svEnc(svGet());const d=JSON.stringify({v:1,when:Date.now(),label:svClean(label||svLabel()),gtime,opts,optsBak,field:FIELD,g});localStorage.setItem(key,d);return d.length}
+const svClean=t=>String(t).replace(/["\\]/g,"'").replace(/[\u0000-\u001f]/g,' ').trim().slice(0,60);
 function svWhen(i){return i&&i.when?new Date(i.when).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}):''}
-function svPage(){const can=running&&me&&me.alive;let h='';for(const[k,n]of SVSLOTS){const i=svInfo(k);h+=`<div class="svr${i?' full':''}"><div class="svn"><b>${n}</b><span>${i?esc(i.label)+' · Spielzeit '+fmtT(i.gtime)+' · '+svWhen(i):'leer'}</span></div>`+(can&&k!==SAVE_KEY?`<button class="sbtn" data-sv="${k}">Speichern</button>`:'')+(i?`<button class="sbtn" data-ld="${k}">Laden</button>`+(k!==SAVE_KEY?`<button class="sbtn" data-del="${k}">Löschen</button>`:''):'')+'</div>'}
- $('svList').innerHTML=h;$('svHint').textContent=can?'Das laufende Spiel kann in jeden Platz gespeichert werden.':'Zum Speichern zuerst ein Spiel starten.';
- $('svList').querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>{const k=b.dataset.sv,old=svInfo(k);if(old&&!confirm('Platz überschreiben?\n'+old.label))return;const nm=prompt('Name des Spielstands',svLabel());if(nm===null)return;try{svWrite(k,nm||svLabel());sfx('ready');msg('Gespeichert: '+(nm||svLabel()),'#e9d36a')}catch(e){alert('Speichern fehlgeschlagen: Der Browserspeicher ist voll. Bitte lösche einen alten Spielstand.')}svPage()});
- $('svList').querySelectorAll('[data-ld]').forEach(b=>b.onclick=()=>{sfx('ui');if(running&&!confirm('Das laufende Spiel wird beendet. Diesen Spielstand laden?'))return;loadSave(b.dataset.ld)});
- $('svList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm('Spielstand wirklich löschen?'))return;try{localStorage.removeItem(b.dataset.del)}catch(e){}svPage()})}
+function svMem(){let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);n+=(k.length+(localStorage.getItem(k)||'').length)}}catch(e){}return n}
+function svRename(k,nm){const S=JSON.parse(localStorage.getItem(k));S.label=svClean(nm);localStorage.setItem(k,JSON.stringify({v:S.v,when:S.when,label:S.label,gtime:S.gtime,...S}))}
+function svExport(k){const d=localStorage.getItem(k);if(!d)return;const i=svInfo(k)||{label:'Spielstand'};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d],{type:'application/json'}));
+ a.download=(i.label||'Spielstand').replace(/[^\wäöüÄÖÜß .-]+/g,'_').slice(0,50)+'.kksave';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);msg('Spielstand als Datei gesichert','#e9d36a')}
+async function svSaveNew(k){const nm=await ask('Name des Spielstands:',{input:svLabel(),ok:'Speichern'});if(nm===null)return;
+ try{svWrite(k||'kk-save-t'+Date.now(),nm||svLabel());sfx('ready');msg('Gespeichert: '+(nm||svLabel()),'#e9d36a')}catch(e){await note('Speichern fehlgeschlagen: Der Browserspeicher ist voll.\nBitte lösche alte Spielstände (oder sichere sie vorher als Datei).')}svPage()}
+function svPage(){const can=running&&me&&me.alive&&!(NET&&NET.live),LIM=5*1024*1024,used=svMem(),pc=Math.min(100,used/LIM*100);
+ $('svTools').innerHTML=(can?'<button class="sbtn" id="svNew">＋ Neuer Spielstand</button>':'')+'<button class="sbtn" id="svImp">Datei laden …</button>'+
+  `<div class="mem">Speicher belegt: ${(used/1048576).toFixed(1)} von ca. 5 MB<div class="bar"><i class="${pc>80?'hi':''}" style="width:${pc.toFixed(0)}%"></i></div></div>`;
+ const row=(k,n,i,auto)=>`<div class="svr full${auto?' auto':''}"><div class="svn"><b>${esc(n)}</b><span>${auto&&i?esc(i.label)+' · ':''}Spielzeit ${fmtT(i.gtime)} · ${svWhen(i)}</span></div>`+
+  `<button class="sbtn" data-ld="${k}">Laden</button>`+(can&&!auto?`<button class="sbtn" data-sv="${k}">Überschreiben</button>`:'')+(!auto?`<button class="sbtn" data-rn="${k}">Umbenennen</button>`:'')+
+  `<button class="sbtn" data-ex="${k}">Als Datei</button><button class="sbtn dng" data-del="${k}">Löschen</button></div>`;
+ let h='';const A=svInfo(SAVE_KEY),Q=svInfo('kk-quick');if(A)h+=row(SAVE_KEY,'Automatisch',A,1);if(Q)h+=row('kk-quick','Schnellspeicher',Q,1);
+ const L=svKeys();for(const[k,i]of L)h+=row(k,i.label||'Spielstand',i,0);
+ if(!h)h='<div class="svr"><div class="svn"><b>Noch keine Spielstände</b><span>'+(can?'Mit „Neuer Spielstand“ das laufende Spiel sichern.':'Starte ein Spiel; es wird auch automatisch gespeichert.')+'</span></div></div>';
+ $('svList').innerHTML=h;$('svAll').hidden=!(A||Q||L.length);
+ $('svHint').textContent=NET&&NET.live?'Mehrspieler-Partien lassen sich nicht speichern.':can?'Das laufende Spiel kann jederzeit gespeichert werden.':'Zum Speichern zuerst ein Spiel starten.';
+ if(can)$('svNew').onclick=()=>{sfx('ui');svSaveNew()};
+ $('svImp').onclick=()=>{sfx('ui');const f=$('svFile');f.value='';f.click()};
+ $('svFile').onchange=async e=>{const F=e.target.files[0];if(!F)return;let t='';try{t=await F.text();const S=JSON.parse(t);if(S.v!==1||!S.g)throw 0;S.when=S.when||Date.now();localStorage.setItem('kk-save-t'+Date.now(),JSON.stringify({v:1,when:S.when,label:svClean(S.label||F.name),gtime:S.gtime||0,...S}));msg('Spielstand übernommen: '+(S.label||F.name),'#e9d36a');sfx('ready')}
+  catch(err){await note(t&&err&&err.name==='QuotaExceededError'?'Kein Platz mehr im Browserspeicher. Bitte erst alte Spielstände löschen.':'Diese Datei ist kein Spielstand von Kommando & Kontrolle.')}svPage()};
+ const Q$=s=>$('svList').querySelectorAll(s);
+ Q$('[data-sv]').forEach(b=>b.onclick=async()=>{const k=b.dataset.sv,old=svInfo(k);if(!await ask('Diesen Spielstand mit dem laufenden Spiel überschreiben?\n'+(old?old.label:''),{ok:'Überschreiben',danger:1}))return;
+  try{svWrite(k,old?old.label:svLabel());sfx('ready');msg('Gespeichert: '+(old?old.label:svLabel()),'#e9d36a')}catch(e){await note('Speichern fehlgeschlagen: Der Browserspeicher ist voll.')}svPage()});
+ Q$('[data-ld]').forEach(b=>b.onclick=async()=>{sfx('ui');if(running&&!await ask('Das laufende Spiel wird beendet. Diesen Spielstand laden?',{ok:'Laden'}))return;loadSave(b.dataset.ld)});
+ Q$('[data-rn]').forEach(b=>b.onclick=async()=>{const k=b.dataset.rn,i=svInfo(k);const nm=await ask('Neuer Name:',{input:i?i.label:'',ok:'Umbenennen'});if(!nm)return;try{svRename(k,nm)}catch(e){await note('Umbenennen fehlgeschlagen: Speicher voll.')}svPage()});
+ Q$('[data-ex]').forEach(b=>b.onclick=()=>{sfx('ui');svExport(b.dataset.ex)});
+ Q$('[data-del]').forEach(b=>b.onclick=async()=>{const i=svInfo(b.dataset.del);if(!await ask('Spielstand wirklich löschen?\n'+(i?i.label:''),{ok:'Löschen',danger:1}))return;try{localStorage.removeItem(b.dataset.del)}catch(e){}sfx('ui');svPage();svMenu()});
+ $('svAll').onclick=async()=>{if(!await ask('Alle Spielstände löschen, auch den automatischen und den Schnellspeicher?\nKampagnen-Fortschritt und Einstellungen bleiben erhalten.',{ok:'Alle löschen',danger:1}))return;
+  for(const k of[SAVE_KEY,'kk-quick',...svKeys().map(x=>x[0])])try{localStorage.removeItem(k)}catch(e){}sfx('ui');svPage();svMenu()}}
 function quickSave(){if(!running||!me||!me.alive)return;try{svWrite('kk-quick');msg('Schnell gespeichert (F9 lädt)','#e9d36a');sfx('ui')}catch(e){msg('Speichern fehlgeschlagen: Speicher voll','#ff8a6a')}}
 function autoSave(){saveT=gtime;if(!running||!me||!me.alive)return;try{const t0=performance.now(),g=svEnc(svGet());
   const d=JSON.stringify({v:1,when:Date.now(),label:svLabel(),gtime,opts,optsBak,field:FIELD,g});localStorage.setItem(SAVE_KEY,d);if(g.lost)console.warn('Autosave: '+g.lost+' nicht speicherbare Werte übersprungen');
@@ -2420,11 +2458,11 @@ function svClear(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}}
 function svInfo(key){try{const s=localStorage.getItem(key||SAVE_KEY);if(!s)return null;const m=s.slice(0,400).match(/"when":(\d+),"label":"([^"]*)","gtime":([\d.]+)/);return m?{when:+m[1],label:m[2],gtime:+m[3]}:{label:'Spielstand',gtime:0,when:0}}catch(e){return null}}
 function loadSave(key){let S;try{S=JSON.parse(localStorage.getItem(key||SAVE_KEY))}catch(e){}if(!S){msg('Kein Spielstand gefunden','#ff8a6a');return}
  initAudio();leaveCamp();opts=Object.assign(opts,S.opts);FIELD=S.field||null;document.body.classList.toggle('field',!!FIELD);const L=$('loadOv');L.hidden=false;L.querySelector('b').textContent=S.label;
- setTimeout(()=>{try{SVLOAD=true;CAMP=null;newGame();const o=svDec(S.g);svSet(o);optsBak=S.optsBak;
+ setTimeout(()=>{try{SVLOAD=true;CAMP=null;newGame();const o=svDec(S.g);if(!o||!o.me||!o.players||!o.players.length||!o.ter)throw new Error('Spielstand unvollständig');svSet(o);optsBak=S.optsBak;
    renderTerrain(lastSeed);for(const b of blds)if(!b.dead)footDecal(b.tx,b.ty,b.w,b.h,b.d.water,b.t);sel=[];projs=[];parts=[];timers.length=0;RQ.length=0;rBusy=false;$('radioP').hidden=true;
    if(CAMP){$('objP').hidden=false;if(CAMP.storm)$('stormFx').classList.add('on')}else $('objP').hidden=!FIELD;
    saveT=gtime;tab='bld';buildTabs();buildPows();updVis();running=true;paused=false;closeMenu();sfx('ready');msg('Spielstand geladen: '+S.label,'#e9d36a')}
-  catch(e){console.error(e);msg('Spielstand konnte nicht geladen werden','#ff8a6a')}finally{SVLOAD=false;L.hidden=true}},40)}
+  catch(e){console.error(e);running=false;openMenu();note('Dieser Spielstand ließ sich nicht laden. Er stammt vermutlich aus einer älteren Spielversion oder ist beschädigt. Du kannst ihn unter „Speichern und Laden“ löschen.')}finally{SVLOAD=false;L.hidden=true}},40)}
 function newGame(seed){SRS=seed!=null?seed|0:_MR()*4294967296|0;SIM++;try{newGameCore()}finally{SIM--}}
 function newGameCore(){FIELD=!CAMP&&opts.var==='feld'?{b:opts.cash}:null;document.body.classList.toggle('field',!!FIELD);const M=mapById(opts.map);opts.theme=opts.thc==='karte'?M.th:opts.thc;const seed=M.seed;lastSeed=seed;allocWorld(M.s);genMap(seed,M.t,M.F);renderTerrain(seed);reveals=[];mines=[];avail=null;contacts.clear();mmAlerts.length=0;
  units=[];blds=[];projs=[];parts=[];sel=[];groups={};FG=[];armySig='';cmdSig='';gtime=0;saveT=0;nextId=1;timers.length=0;advDone=new Set();advOpen=false;$('adv').hidden=true;lastAlert=-99;alertPos=null;placing=null;mode=null;
@@ -2945,11 +2983,11 @@ const KK={api:1,S_,MAPS,BD,DEFS,FAC,CSPK,CIMG,
    M.brief.forEach((x,k)=>x.id=M.id+'_b'+(k+1));M.debrief.forEach((x,k)=>x.id=M.id+'_d'+(k+1));MIS.push(M);A.n++}
   if(def.init)try{def.init(KK)}catch(e){console.warn('Add-on-Init',e)}}};
 function adStore(){try{return JSON.parse(localStorage.getItem('kk-addons')||'[]')}catch(e){return[]}}
-function adSave(L){try{localStorage.setItem('kk-addons',JSON.stringify(L))}catch(e){alert('Speicher voll: Add-on konnte nicht gesichert werden.')}}
+function adSave(L){try{localStorage.setItem('kk-addons',JSON.stringify(L))}catch(e){note('Speicher voll: Add-on konnte nicht gesichert werden.')}}
 function adRun(src){const before=ADDONS.length;new Function('KK','"use strict";\n'+src)(KK);return ADDONS.slice(before)}
 function adBoot(){for(const r of adStore()){if(!r.on)continue;try{adRun(r.src)}catch(e){r.err=String(e.message||e);console.warn('Add-on',r.id,e)}}}
-function adInstall(src,from,quiet){let got;try{got=adRun(src)}catch(e){alert('Dieses Add-on ließ sich nicht laden:\n'+(e.message||e));return}
- if(!got.length){const m=src.match(/id\s*:\s*['"]([^'"]+)/);if(m&&ADDONS.some(a=>a.id===m[1])){if(confirm('Dieses Add-on ist bereits geladen. Neu installieren? (Das Spiel lädt dafür neu.)')){const L=adStore().filter(r=>r.id!==m[1]);L.push({id:m[1],name:m[1],on:true,src});adSave(L);location.reload()}return}alert('Die Datei enthält kein Add-on.');return}
+function adInstall(src,from,quiet){let got;try{got=adRun(src)}catch(e){note('Dieses Add-on ließ sich nicht laden:\n'+(e.message||e));return}
+ if(!got.length){const m=src.match(/id\s*:\s*['"]([^'"]+)/);if(m&&ADDONS.some(a=>a.id===m[1])){ask('Dieses Add-on ist bereits geladen. Neu installieren? (Das Spiel lädt dafür neu.)',{ok:'Neu installieren'}).then(y=>{if(!y)return;const L=adStore().filter(r=>r.id!==m[1]);L.push({id:m[1],name:m[1],on:true,src});adSave(L);location.reload()});return}note('Die Datei enthält kein Add-on.');return}
  const L=adStore();for(const A of got){const i=L.findIndex(r=>r.id===A.id),rec={id:A.id,name:A.name,ver:A.ver,on:true,src,from:from||''};if(i>=0)L[i]=rec;else L.push(rec)}adSave(L);if(!quiet){msg('Erweiterung installiert: '+got.map(a=>a.name).join(', '),'#8fd16a');buildAddons()}}
 // bundled campaigns marked auto:true install themselves once (unless the player removed them)
 function adAuto(manual){let skip=[];try{skip=JSON.parse(localStorage.getItem('kk-addons-skip')||'[]')}catch(e){}const st=adStore(),have=new Set(st.map(r=>r.id));let n=0;
@@ -2958,9 +2996,9 @@ function adAuto(manual){let skip=[];try{skip=JSON.parse(localStorage.getItem('kk
 function buildAddons(){const L=adStore();
  $('adI').innerHTML=L.length?L.map(r=>{const A=ADDONS.find(a=>a.id===r.id);return`<div class="adr"><div><b>${esc(A?A.name:r.name)}</b> <small>${A?`Version ${esc(A.ver)}${A.author?' · '+esc(A.author):''} · ${A.n} Mission${A.n===1?'':'en'}`:r.on?'':'deaktiviert'}${r.err?` · <span class="bad">Fehler: ${esc(r.err)}</span>`:''}</small>${A&&A.desc?`<small>${esc(A.desc)}</small>`:''}</div><div><button class="sbtn" data-t="${esc(r.id)}">${r.on?'Deaktivieren':'Aktivieren'}</button> <button class="sbtn" data-x="${esc(r.id)}">Entfernen</button></div></div>`}).join(''):'<p class="fdesc">Noch keine Erweiterungen installiert.</p>';
  $('adI').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const L=adStore(),r=L.find(x=>x.id===b.dataset.t);r.on=!r.on;adSave(L);location.reload()});
- $('adI').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(!confirm('Erweiterung entfernen? Das Spiel lädt dafür neu.'))return;adSave(adStore().filter(x=>x.id!==b.dataset.x));try{const k=JSON.parse(localStorage.getItem('kk-addons-skip')||'[]');k.push(b.dataset.x);localStorage.setItem('kk-addons-skip',JSON.stringify(k))}catch(e){}location.reload()});
+ $('adI').querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{if(!await ask('Erweiterung entfernen? Das Spiel lädt dafür neu.',{ok:'Entfernen',danger:1}))return;adSave(adStore().filter(x=>x.id!==b.dataset.x));try{const k=JSON.parse(localStorage.getItem('kk-addons-skip')||'[]');k.push(b.dataset.x);localStorage.setItem('kk-addons-skip',JSON.stringify(k))}catch(e){}location.reload()});
  fetch('addons/index.json',{cache:'no-store'}).then(r=>r.json()).then(J=>{const inst=new Set(adStore().map(r=>r.id));$('adA').innerHTML=J.map(a=>`<div class="adr"><div><b>${esc(a.name)}</b> <small>Version ${esc(a.version)} · ${esc(a.desc)}</small></div><div><button class="sbtn" data-i="${esc(a.file)}" ${inst.has(a.id)?'disabled':''}>${inst.has(a.id)?'Installiert':'Installieren'}</button></div></div>`).join('')||'<p class="fdesc">Keine mitgelieferten Erweiterungen gefunden.</p>';
-  $('adA').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>fetch('addons/'+b.dataset.i,{cache:'no-store'}).then(r=>r.text()).then(t=>adInstall(t,b.dataset.i)).catch(()=>alert('Download fehlgeschlagen.')))})
+  $('adA').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>fetch('addons/'+b.dataset.i,{cache:'no-store'}).then(r=>r.text()).then(t=>adInstall(t,b.dataset.i)).catch(()=>note('Download fehlgeschlagen.')))})
  .catch(()=>{$('adA').innerHTML='<p class="fdesc">Mitgelieferte Erweiterungen sind nur online abrufbar. Du kannst eine Add-on-Datei aber jederzeit direkt installieren.</p>'})}
 $('adF').onclick=()=>$('adFile').click();$('adFile').onchange=e=>{const fs=[...e.target.files];fs.reduce((pr,f)=>pr.then(()=>f.text().then(t=>adInstall(t,f.name))),Promise.resolve());e.target.value=''};
 // Updates: Spielversion gegen version.json prüfen und mitgelieferte Kampagnen auffrischen
@@ -2977,7 +3015,7 @@ $('updB').onclick=()=>{const S=$('updS');S.innerHTML='Suche nach Updates …';$(
 $('updR').onclick=()=>{location.href=location.pathname+'?v='+Date.now()};
 adBoot();adAuto();
 $('campD').querySelectorAll('button').forEach(b=>b.onclick=()=>{cdiff=+b.dataset.d;csave.diff=cdiff;csaveW();buildCamp();sfx('ui')});
-$('campR').onclick=()=>{if(confirm('Kampagnen-Fortschritt wirklich zurücksetzen?')){csave={done:{},diff:cdiff};csaveW();buildCamp()}};
+$('campR').onclick=async()=>{if(await ask('Kampagnen-Fortschritt wirklich zurücksetzen?',{ok:'Zurücksetzen',danger:1})){csave={done:{},diff:cdiff};csaveW();buildCamp()}};
 $('nextB').onclick=()=>{$('end').hidden=true;const n=CAMP.i+1;startMission(n)};
 $('retryB').onclick=()=>{$('end').hidden=true;startMission(CAMP.i)};
 // ==== NETZ: Befehle und Lockstep ====

@@ -45,6 +45,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
 #tools button{background:var(--pan2);border:1px solid #11140d;border-radius:4px;padding:7px 2px;font-size:12.5px;min-height:38px}
 #tools button.on{background:var(--acc);color:#fff}
+#tools button i{display:block;font-style:normal;font-size:19px;line-height:1;margin-bottom:2px}#tools button{min-height:46px!important;padding-top:4px!important}
 #msgs{position:absolute;left:208px;top:44px;display:flex;flex-direction:column;gap:3px;pointer-events:none;max-width:60%}
 #msgs div{background:rgba(15,18,12,.78);border-left:3px solid var(--acc);padding:3px 10px;font-weight:600;font-size:14.5px;transition:opacity .6s;border-radius:0 3px 3px 0}
 #hud{position:absolute;left:0;right:0;top:0;height:34px;display:flex;align-items:center;gap:8px;padding:0 10px;background:linear-gradient(rgba(10,12,8,.75),rgba(10,12,8,0));pointer-events:none}
@@ -315,11 +316,11 @@ body.touch #cmd button,body.touch #lgrp button{min-height:36px}body.touch #tools
  </main>
  <aside id="side">
   <div id="res"><div><small>Credits</small><b id="cr">0</b></div><div id="pw"><small>Strom</small><div class="bar"><i id="pwi"></i></div><span id="pwt"></span></div></div>
+  <div id="tools"><button id="repB" title="Reparieren (R): Gebäude anklicken"><i>🔧</i>Reparieren</button><button id="sellB" title="Verkaufen (X): Gebäude anklicken"><i>$</i>Verkaufen</button><button id="pwrB" title="Strom an/aus (N): Abwehr, Radar und Spezialgebäude abschalten, um Strom zu sparen"><i>⏻</i>Strom</button></div>
   <canvas id="mini" width="240" height="240"></canvas>
   <nav id="tabs"></nav>
   <div id="grid"></div>
-  <div id="tools"><button id="repB" title="Gebäude reparieren (R)">Reparieren</button><button id="sellB" title="Gebäude verkaufen (X)">Verkaufen</button><button id="menuB" title="Menü (Esc)">Menü</button></div>
- </aside>
+   </aside>
 </div>
 <div id="tip" hidden></div>
 
@@ -445,6 +446,10 @@ body.touch #cmd button,body.touch #lgrp button{min-height:36px}body.touch #tools
    <p>Auf einem Tablet erkennt das Spiel den Finger von selbst und blendet am rechten Rand eine Touch-Leiste ein. <b>Antippen</b> wählt eine Einheit oder ein Gebäude, zweimal schnell hintereinander antippen wählt alle sichtbaren Einheiten dieses Typs. Hast du Einheiten gewählt, genügt ein Tipp auf den Boden, um sie dorthin zu schicken, und ein Tipp auf einen Feind, um ihn anzugreifen; das ersetzt den Rechtsklick. Ein Finger, der über die Karte <b>zieht</b>, verschiebt sie, und zwei Finger <b>zoomen</b> und schieben zugleich.</p>
    <p>Für einen <b>Auswahlrahmen</b> hältst du den Finger einen Moment still, bis das Gerät kurz summt, und ziehst dann. Wer viel mit Rahmen arbeitet, schaltet in der Leiste „Rahmen“ ein, dann wählt jedes Ziehen aus, bis du ihn wieder ausschaltest. „Mehrfach“ wirkt wie die Umschalttaste: Antippen fügt zur Auswahl hinzu, Befehle werden angehängt, Einheiten werden fünffach in Auftrag gegeben und die Gruppenknöpfe links speichern die Auswahl. „Abwählen“ hebt die Auswahl auf oder bricht das Platzieren ab, „Alle“ wählt alle Kämpfer, „Basis“ und „Meldung“ springen zum Bauhof oder zum letzten Alarm.</p>
    <p>Gebäude ziehst du nach dem Antippen in der Bauleiste mit dem Finger an die richtige Stelle und tippst dann auf den gewünschten Platz. Mauern und Sandsäcke legst du, indem du den Finger vom Startfeld bis zum Ende ziehst. Ein langer Druck auf ein Symbol in der Bauleiste storniert den Auftrag. Auf der Lagekarte tippst oder ziehst du, um die Ansicht zu verschieben. Alle Tastaturbefehle wie Aufstellen, Entladen oder Stopp liegen ohnehin als Knöpfe in der linken Leiste. Das Spiel ist für das Querformat gebaut; am besten startest du es über „Zum Home-Bildschirm“, dann läuft es ohne Browserleisten.</p>
+   <h3>25. Reparieren, Verkaufen, Strom und Raffinerien</h3>
+   <p>Oben in der Seitenleiste, direkt unter Credits und Strom, liegen drei Symbole wie bei den klassischen Echtzeit-Strategiespielen: <b>🔧 Reparieren</b> (Taste R), <b>$ Verkaufen</b> (Taste X) und <b>⏻ Strom</b> (Taste N). Du wählst ein Symbol und klickst danach auf das Gebäude. Hältst du dabei Umschalt gedrückt, bleibt der Modus für weitere Gebäude aktiv.</p>
+   <p>Mit <b>Strom</b> schaltest du Abwehranlagen, Radar, Lückengenerator, Schild, Werkstatt, Werft und Superwaffe vorübergehend ab. Sie verbrauchen dann keinen Strom mehr, arbeiten aber auch nicht: Ein abgeschaltetes Geschütz schießt nicht, ein abgeschaltetes Radar zeigt keine Lagekarte. So rettest du bei Strommangel die Produktion, bis ein neues Kraftwerk steht. Abgeschaltete Gebäude erscheinen dunkler und tragen ein gelbes Ein-Aus-Zeichen.</p>
+   <p>Übernimmt ein Pionier eine gegnerische <b>Raffinerie</b>, gehört dir auch der Sammler, der gerade dort entlädt, und du erbeutest ein Viertel der gegnerischen Credits, höchstens 2000. Umgekehrt gilt das natürlich auch für den Feind.</p>
    <h3>21. Komfort im Gefecht</h3>
    <ul>
     <li>Sammler suchen selbst das beste Feld, meiden Gefahrenzonen, fliehen bei Beschuss und stauen sich nicht an der Raffinerie.</li>
@@ -479,7 +484,7 @@ body.touch #cmd button,body.touch #lgrp button{min-height:36px}body.touch #tools
     <div><kbd>O</kbd></div><div>Orbitalkanone abfeuern (wenn bereit)</div>
     <div><kbd>Q</kbd></div><div>Alle Kampfeinheiten auswählen</div>
     <div><kbd>Strg</kbd> + <kbd>1</kbd>–<kbd>9</kbd></div><div>Kontrollgruppe speichern, Zahl wählt sie, zweimal drücken springt hin</div>
-    <div><kbd>R</kbd> / <kbd>X</kbd></div><div>Reparier- / Verkaufsmodus</div>
+    <div><kbd>R</kbd> / <kbd>X</kbd> / <kbd>N</kbd></div><div>Reparier-, Verkaufs- und Strommodus (auch über die drei Symbole oben in der Seitenleiste). Mit Umschalt bleibt der Modus aktiv.</div>
     <div><kbd>H</kbd> / <kbd>Leertaste</kbd></div><div>Zum Bauhof / zur letzten Meldung springen</div>
     <div>Pfeiltasten, Bildrand, Mittelklick ziehen</div><div>Karte scrollen. Mausrad zoomt</div>
     <div><kbd>+</kbd> / <kbd>-</kbd></div><div>Spieltempo</div>
@@ -711,6 +716,9 @@ function genMap(seed,type='kontinent',F={}){curType=type;curF=F;
  const reach=new Uint8Array(MW*MH),st=starts.map(s=>I(s[0],s[1]));st.forEach(i=>reach[i]=1);
  while(st.length){const i=st.pop(),x=i%MW,y=i/MW|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(walkT(nx,ny)&&!reach[I(nx,ny)]){reach[I(nx,ny)]=1;st.push(I(nx,ny))}}}
  for(let i=0;i<MW*MH;i++){if(!reach[i])ore[i]=0;if(ore[i]>0)oreTiles.push(i)}
+ // kleine, ringsum von Fels eingeschlossene Wiesen sehen begehbar aus, sind aber unerreichbar: mit Fels auffüllen
+ {const cc=new Int8Array(MW*MH);for(let i=0;i<MW*MH;i++){if(cc[i]||ter[i]>DI)continue;const L=[i],st=[i];cc[i]=1;let wet=false;while(st.length){const j=st.pop(),x=j%MW,y=j/MW|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(!inB(nx,ny))continue;const k=I(nx,ny);if(ter[k]===WA)wet=true;if(!cc[k]&&ter[k]<=DI){cc[k]=1;st.push(k);L.push(k)}}}
+  if(L.length<40&&!wet)for(const k of L){ter[k]=RO;if(typeof ore!=='undefined'&&ore)ore[k]=0}}}
  comp=new Int16Array(MW*MH).fill(-1);let cid=0;for(let i=0;i<MW*MH;i++){if(comp[i]>=0||ter[i]>DI)continue;const s2=[i];comp[i]=cid;while(s2.length){const j=s2.pop(),x=j%MW,y=j/MW|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(inB(nx,ny)){const k=I(nx,ny);if(comp[k]<0&&ter[k]<=DI){comp[k]=cid;s2.push(k)}}}}cid++}
  oilSpots=[];const cand=type==='krater'?[[cx0-4.5,cy0-4.5],[cx0+3.5,cy0+3.5],[cx0+3.5,cy0-4.5],[cx0-4.5,cy0+3.5]]:type==='meerenge'?[[cx0-.5,11],[cx0-.5,MH-14],[13,cy0-6],[MW-15,cy0+5]]:type==='inseln'?[[MW/2-1,8],[MW/2-1,MH-11],[8,MH/2-1],[MW-11,MH/2-1]]:[[MW/2+6,10],[MW/2-8,MH-12],[10,MH/2-8],[MW-12,MH/2+6]];
  const RS0=reachSet();for(const[cx,cy]of cand){let done=false;for(let rr2=0;rr2<7&&!done;rr2++)for(let dy=-rr2;dy<=rr2&&!done;dy++)for(let dx=-rr2;dx<=rr2&&!done;dx++){const x=Math.round(cx+dx),y=Math.round(cy+dy);let ok=x>1&&y>1&&x<MW-3&&y<MH-3;for(let j=0;j<2&&ok;j++)for(let k=0;k<2&&ok;k++){const i=I(x+k,y+j);if(ter[i]>DI||ore[i]>0||RS0.size&&!RS0.has(comp[i]))ok=false}if(ok&&!oilSpots.some(o=>Math.abs(o[0]-x)<3&&Math.abs(o[1]-y)<3)){oilSpots.push([x,y]);done=true}}}
@@ -820,7 +828,11 @@ function renderTerrain(seed){
   if(t===RO&&r()<.35&&!(plat&&plat[I(x,y)]===1)){const bx=x*TS+r()*TS,by=y*TS+r()*TS,s=5+r()*9;c.fillStyle='rgba(0,0,0,.28)';ell(c,bx+3,by+3,s,s*.7);c.fill();const g=c.createRadialGradient(bx-s*.3,by-s*.3,1,bx,by,s);g.addColorStop(0,'#b9b6aa');g.addColorStop(1,'#5c5a52');c.fillStyle=g;ell(c,bx,by,s,s*.75);c.fill()}
   if(t===GR&&r()<.18){c.fillStyle=r()<.5?TH.fl[0]:TH.fl[1];for(let k=0;k<4;k++){c.beginPath();c.arc(x*TS+r()*TS,y*TS+r()*TS,1+r()*1.4,0,7);c.fill()}}}
  const TRI=IMG[{gras:'obj_tree',winter:'obj_pine',wueste:'obj_palm'}[opts.theme]||'obj_tree'],RKI=IMG.obj_rock;
- if(RKI)for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(ter[I(x,y)]===RO&&r()<(plat&&plat[I(x,y)]===1?.06:.22)){const w=TS*(.7+r()*.6),h=w*RKI.height/RKI.width,bx=x*TS+TS/2+(r()-.5)*TS*.5,by=y*TS+TS*.7;c.fillStyle='rgba(0,0,0,.3)';ell(c,bx+4,by,w*.45,w*.2);c.fill();c.drawImage(RKI,bx-w/2,by-h/TY*.85,w,h/TY)}
+ // Felsfelder sind unpassierbar: Rand deutlich markieren und dicht mit Brocken besetzen, damit keine "unsichtbaren Wände" entstehen
+ const RF=(x,y)=>inB(x,y)&&ter[I(x,y)]===RO&&!(plat&&plat[I(x,y)]===1),OPEN=(x,y)=>inB(x,y)&&ter[I(x,y)]<=DI;
+ for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(!RF(x,y))continue;const X=x*TS,Y=y*TS;c.fillStyle='rgba(40,38,34,.28)';c.fillRect(X,Y,TS,TS);
+  c.strokeStyle='rgba(20,18,15,.7)';c.lineWidth=3;for(const[dx,dy,x0,y0,x1,y1]of[[0,-1,0,0,1,0],[0,1,0,1,1,1],[-1,0,0,0,0,1],[1,0,1,0,1,1]])if(OPEN(x+dx,y+dy)){c.beginPath();c.moveTo(X+x0*TS,Y+y0*TS);for(let k=1;k<=4;k++){const t=k/4;c.lineTo(X+(x0+(x1-x0)*t)*TS+(dx?0:(r()-.5)*3)+dx*(r()*3),Y+(y0+(y1-y0)*t)*TS+(dy?0:(r()-.5)*3)+dy*(r()*3))}c.stroke()}}
+ if(RKI)for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const edge=RF(x,y)&&(OPEN(x-1,y)||OPEN(x+1,y)||OPEN(x,y-1)||OPEN(x,y+1));if(ter[I(x,y)]===RO&&(edge||r()<(plat&&plat[I(x,y)]===1?.06:.6))){const w=TS*(.7+r()*.6),h=w*RKI.height/RKI.width,bx=x*TS+TS/2+(r()-.5)*TS*.5,by=y*TS+TS*.7;c.fillStyle='rgba(0,0,0,.3)';ell(c,bx+4,by,w*.45,w*.2);c.fill();c.drawImage(RKI,bx-w/2,by-h/TY*.85,w,h/TY)}}
  if(TRI){const L=[];for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(ter[I(x,y)]===TR)for(let k=0;k<2;k++)L.push([x*TS+8+r()*24,y*TS+14+r()*24,TS*(1+r()*.45)]);L.sort((a,b)=>a[1]-b[1]);for(const[tx,ty,w]of L){c.fillStyle='rgba(0,0,0,.32)';ell(c,tx+w*.18,ty+2,w*.42,w*.2);c.fill()}for(const[tx,ty,w]of L){const h=w*TRI.height/TRI.width/TY;c.drawImage(TRI,tx-w/2,ty-h*.92,w,h)}}
  else{for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(ter[I(x,y)]===TR){c.fillStyle='rgba(0,0,0,.3)';for(let k=0;k<2;k++){ell(c,x*TS+12+k*14+8,y*TS+14+k*10+8,15,11);c.fill()}}
  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(ter[I(x,y)]===TR){for(let k=0;k<3;k++){const tx=x*TS+6+r()*28,ty=y*TS+6+r()*28,s=9+r()*7;const g=c.createRadialGradient(tx-s*.35,ty-s*.4,1,tx,ty,s);const hue=r();g.addColorStop(0,hue<.3?TH.tr[0]:TH.tr[1]);g.addColorStop(.7,TH.tr[2]);g.addColorStop(1,TH.tr[3]);c.fillStyle=g;c.beginPath();for(let a=0;a<9;a++){const an=a/9*2*PI,rr2=s*(.82+r()*.25);c.lineTo(tx+Math.cos(an)*rr2,ty+Math.sin(an)*rr2)}c.closePath();c.fill();if(TH.snow){c.fillStyle='rgba(250,252,255,.8)';c.beginPath();c.arc(tx-s*.3,ty-s*.35,s*.38,0,7);c.fill()}}}}
@@ -983,7 +995,7 @@ function fire(src,tg,mx,my){if(src.under)return;const d=src.d,w=WP[d.wp];let dmg
  else if(w.pt==='flame'){for(let i=0;i<9;i++){const f=i/9;parts.push({t:'fire',x:lerp(mx,tx,f),y:lerp(my,ty,f),vx:(Math.random()-.5)*20,vy:(Math.random()-.5)*20-10,life:.35+f*.3,max:.35+f*.3,s:4+f*8})}splash(tx,ty,d.splash,dmg,d.wp,src)}
  else{const n=d.salvo||1,sc=w.pt==='arc'?TS*.5:n>1?TS*1.1:0;for(let i=0;i<n;i++){const go=()=>projs.push({x:mx,y:my,sx:mx,sy:my,tx:tx+(Math.random()-.5)*sc,ty:ty+(Math.random()-.5)*sc,tg,src,p:src.p,dmg,wp:d.wp,spd:w.spd*TS,pt:w.pt,splash:d.splash||0,f:0,z:0});if(i)setTimeoutG(go,i*.13);else go()}}}
 function splash(x,y,r,dmg,wp,src){const team=src.p.team;nearU(x,y,r*TS,e=>{if(e.p.team===team||e.air||e.p.neu)return;const f=1-hyp(e.x-x,e.y-y)/(r*TS+e.d.rad*TS)*.5;hit(e,dmg*clamp(f,.4,1),wp,src)});for(const b of blds)if(!b.dead&&b.p.team!==team&&!b.p.neu&&edist(x,y,b)<r*.6)hit(b,dmg,wp,src)}
-function shieldOf(e){for(const g of blds)if(g.t==='gen'&&!g.dead&&g.build>=1&&g.p.team===e.p.team&&g.p.pw.use<=g.p.pw.prod&&edist(g.x,g.y,e)<g.d.shield)return g;return null}
+function shieldOf(e){for(const g of blds)if(g.t==='gen'&&!g.dead&&!g.off&&g.build>=1&&g.p.team===e.p.team&&g.p.pw.use<=g.p.pw.prod&&edist(g.x,g.y,e)<g.d.shield)return g;return null}
 function hit(e,dmg,wp,src){if(e.dead||e.under)return;if(e.kind==='b'&&!e.p.neu&&shieldOf(e)){dmg*=.5;if(Math.random()<.3)parts.push({t:'spark',x:e.x+(Math.random()-.5)*e.w*TS*.7,y:e.y-8+(Math.random()-.5)*e.h*TS*.5,vx:0,vy:0,life:.3,max:.3,s:6,sh:1})}const m=WP[wp].m[ARM[e.d.arm]];e.hp-=dmg*m/(e.kind==='u'?(1+.1*e.vet)*(e.armB||1):1);e.hitT=gtime;if(src&&!src.dead)e.lastAtk=src;
  alertP(e);if(e.hp<=0){if(e.d.bridge){breakBridge(e)}else if(e.d.rig){const o=e.p;e.hp=e.mhp;e.capP=0;e.p=NEU;e.tg=null;if(o===me)msg('Bohrinsel zusammengeschossen – sie ist wieder neutral','#ff8a6a')}else kill(e,src)}}
 let lastAlert=-99,alertPos=null;
@@ -1068,7 +1080,7 @@ function layMine(u){if(!(u.mines>0)){if(u.p===me&&gtime-(u.mmT||-99)>5){u.mmT=gt
 function updMines(){for(let i=mines.length-1;i>=0;i--){const m=mines[i];if(gtime<m.arm)continue;let tr=null;
   nearU(m.x,m.y,TS*.6,v=>{if(!tr&&!v.dead&&!v.air&&v.p.team!==m.p.team&&!v.p.neu&&v.mvc!==1&&hyp(v.x-m.x,v.y-m.y)<TS*.55)tr=v});
   if(!tr)continue;mines.splice(i,1);boom(m.x,m.y,1.1);splash(m.x,m.y,1.1,220,'shell',{p:m.p,dead:true});if(tr.p===me)msg('Mine! Eine Einheit ist auf ein Minenfeld gefahren','#ff8a6a'),say('mine','Minenfeld',8)}}
-function updCloak(){const gens=blds.filter(g=>g.t==='gap'&&!g.dead&&g.build>=1&&g.p.pw.use<=g.p.pw.prod);for(const v of units)if(!v.dead&&v.d.veil&&v.dep>=1)gens.push({p:v.p,x:v.x,y:v.y,d:{cloak:v.d.veil},u:1});
+function updCloak(){const gens=blds.filter(g=>g.t==='gap'&&!g.dead&&!g.off&&g.build>=1&&g.p.pw.use<=g.p.pw.prod);for(const v of units)if(!v.dead&&v.d.veil&&v.dep>=1)gens.push({p:v.p,x:v.x,y:v.y,d:{cloak:v.d.veil},u:1});
  const near=(e,r)=>{let f=false;nearU(e.x,e.y,r*TS,v=>{if(!f&&!v.dead&&v.p.team!==e.p.team&&!v.p.neu&&!v.air&&hyp(v.x-e.x,v.y-e.y)<r*TS)f=true});return f};
  const dB=blds.filter(b=>b.det&&!b.dead&&b.build>=1),det=(x,y,team)=>{let f=false;nearU(x,y,6*TS,v=>{if(!f&&!v.dead&&v.d.det&&v.p.team!==team&&!v.p.neu&&hyp(v.x-x,v.y-y)<v.d.det*TS)f=true});if(!f)for(const b of dB)if(b.p.team!==team&&hyp(b.x-x,b.y-y)<b.det*TS){f=true;break}return f};
  const inGap=e=>gens.some(g=>g.p.team===e.p.team&&(g.u&&e.kind==='u'?hyp(g.x-e.x,g.y-e.y)/TS:edist(g.x,g.y,e))<g.d.cloak);
@@ -1238,7 +1250,7 @@ function harv(u,dt){const o=u.o,cap=u.d.cap;
 function eng(u,dt){const o=u.o;if(o.k!=='capture'){return}const b=o.e;if(b.dead||(b.p===u.p&&b.hp>=b.mhp)||b.d.bridge&&!b.broken&&b.hp>=b.mhp){setIdle(u);return}
  const dd=edist(u.x,u.y,b);if(dd>.7){u.capT=0;if(!u.path||gtime-u.chaseT>2){u.chaseT=gtime;const q=b.d.bridge?bEnd(b,u):b;pathTo(u,q.x,q.y)}return}
  u.path=null;u.capT+=dt;if(Math.random()<.2)parts.push({t:'spark',x:u.x,y:u.y,vx:0,vy:0,life:.15,max:.15,s:3});
- if(u.capT>=4){if(b.d.bridge){repairBridge(b);if(u.p===me)msg('Brücke wieder aufgebaut','#8fd16a')}else if(b.p===u.p){b.hp=b.mhp;if(u.p===me)msg(`${b.d.n} vollständig repariert`)}else{const old=b.p;if(b.dockU)b.dockU=null;if(old.hq===b)old.hq=null;b.p=u.p;b.rally=null;b.rep=false;if(u.p===me)msg(`${b.d.n} übernommen!`,'#8fd16a'),say('cap','Gebäude übernommen',4);else if(old===me)msg(`${b.d.n} wurde vom Feind übernommen!`,'#ff8a6a'),say('capl','Gebäude vom Feind übernommen',4);if(!u.p.hq&&b.t==='hq')u.p.hq=b}
+ if(u.capT>=4){if(b.d.bridge){repairBridge(b);if(u.p===me)msg('Brücke wieder aufgebaut','#8fd16a')}else if(b.p===u.p){b.hp=b.mhp;if(u.p===me)msg(`${b.d.n} vollständig repariert`)}else{const old=b.p;const hv=b.dockU&&!b.dockU.dead&&b.dockU.p===old?b.dockU:null;if(hv){const f=hv.hp/hv.mhp;hv.p=u.p;hv.d=u.p.defs[hv.t]||hv.d;hv.mhp=hv.d.hp;hv.hp=hv.mhp*f;hv.tg=null;sel=sel.filter(x=>x!==hv)}else b.dockU=null;let loot=0;if(b.t==='ref'&&!old.neu&&old.cr>0){loot=Math.min(Math.round(old.cr*.25),2000);old.cr-=loot;u.p.cr+=loot;u.p.st.earned+=loot}if(old.hq===b)old.hq=null;b.off=false;b.p=u.p;b.rally=null;b.rep=false;if(u.p===me)msg(`${b.d.n} übernommen!`+(hv?' Der angedockte Sammler gehört jetzt Ihnen.':'')+(loot?` Beute: ${loot} Credits.`:''),'#8fd16a'),say('cap','Gebäude übernommen',4);else if(old===me&&(hv||loot))msg(`Verloren: ${hv?'ein Sammler':''}${hv&&loot?' und ':''}${loot?loot+' Credits':''}`,'#ff8a6a');else if(old===me)msg(`${b.d.n} wurde vom Feind übernommen!`,'#ff8a6a'),say('capl','Gebäude vom Feind übernommen',4);if(!u.p.hq&&b.t==='hq')u.p.hq=b}
   u.dead=true;const si=sel.indexOf(u);if(si>=0)sel.splice(si,1)}}
 function board(u){const h=u.o.e;if(h.dead||h.pax.length>=h.d.cap||h.p!==u.p){setIdle(u);return}const dd=hyp(h.x-u.x,h.y-u.y);if(dd<TS*1.5){h.pax.push(u);u.gone=true;const i=sel.indexOf(u);if(i>=0)sel.splice(i,1);if(u.p===me)sfx('unit');return}if(!u.path||gtime-u.chaseT>1.5){u.chaseT=gtime;pathTo(u,h.x,h.y)}}
 function unload(h){if(!h.pax.length)return;MVc=0;MTeam=-1;const tx=h.x/TS|0,ty=h.y/TS|0;let n=0;for(let r=0;r<4&&h.pax.length;r++)for(let dy=-r;dy<=r&&h.pax.length;dy++)for(let dx=-r;dx<=r&&h.pax.length;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;if(walk(tx+dx,ty+dy)){const u=h.pax.shift();u.gone=false;u.x=(tx+dx+.5)*TS;u.y=(ty+dy+.5)*TS;setIdle(u);units.push(u);n++}}if(h.p===me){msg(n?`${n} Einheiten abgesetzt`:'Kein Land in der Nähe zum Entladen','#e9d36a');sfx(n?'unit':'err')}}
@@ -1249,7 +1261,7 @@ function medic(u,dt){let best=null,bd=6;nearU(u.x,u.y,6*TS,v=>{if(v.p.team!==u.p
 
 // ---------------- buildings
 function updBld(b,dt){const d=b.d,p=b.p;if(b.build<1)b.build=Math.min(1,b.build+dt/1.4);if(b.upT!==undefined){const g=upOf(b);b.upT+=dt/g.t;if(b.upT>=1){b.upT=undefined;b.up=1;if(b.d.cat==='def'){b.d={...b.d,r:b.d.r*1.15};b.mhp*=1.5;b.hp*=1.5}if(p===me){msg(`${b.d.n}: ${g.n} fertig`,'#8fd16a');sfx('ready')}}}
- const low=p.pw.use>p.pw.prod;
+ const low=p.pw.use>p.pw.prod||b.off;
  if(b.c4T&&gtime>=b.c4T){b.c4T=0;boom(b.x,b.y,2.4);scorch(b.x,b.y,1.4);kill(b,b.c4s);return}
  if(d.rig){b.cs=(b.cs||0)-dt;if(b.cs<=0){b.cs=.5;const tm=new Map();nearU(b.x,b.y,5*TS,v=>{if(!v.dead&&v.d.cat==='sea'&&!v.p.neu&&edist(v.x,v.y,b)<4)tm.set(v.p.team,v.p)});
   if(tm.size===1){const[team,pl]=[...tm][0];if(b.p.team!==team){b.capP=(b.capP||0)+.5;if(b.capP>=5){const old=b.p;b.p=pl;b.capP=0;if(pl===me){msg('Bohrinsel erobert: +8 Credits pro Sekunde','#8fd16a');sfx('ready')}else if(old===me){msg('Bohrinsel verloren!','#ff8a6a');sfx('alert')}}}else b.capP=0}else b.capP=Math.max(0,(b.capP||0)-.5)}
@@ -1407,7 +1419,7 @@ function updPatrols(){patrols=patrols.filter(G=>{const m=G.m.filter(u=>!u.dead&&
 function tick(dt){gtime+=dt;if(FG.length)updForms(dt);if((gtime*2|0)!==((gtime-dt)*2|0))updPatrols();if((gtime*4|0)!==((gtime-dt)*4|0)){updCloak();updFences();crateCheck();if(CAMP&&CAMP.storm&&Math.random()<.55)stormStrike()}if((gtime|0)!==((gtime-dt)|0)){updRules();checkUnlocks();pwCheck();techTick();beastTick();crateTick();if(CAMP)campTick()}if((gtime/5|0)!==((gtime-dt)/5|0))for(const p of players)if(p.alive&&p.ai&&!p.ai.passive&&!(p.ai.sleep&&gtime<p.ai.sleep))aiExtra(p);updMines();
  for(let i=timers.length-1;i>=0;i--)if(timers[i].t<=gtime){timers[i].f();timers.splice(i,1)}
  for(const p of NEU?players.concat(NEU):players){p.cnt={};p.pw.prod=0;p.pw.use=0}
- for(const b of blds){if(b.dead)continue;const p=b.p;p.cnt[b.t]=(p.cnt[b.t]||0)+1;if(b.up)p.cnt[b.t+'+']=(p.cnt[b.t+'+']||0)+1;if(b.d.pw>0)p.pw.prod+=b.d.pw*(b.t==='pow'?(.5+.5*b.hp/b.mhp):1)*(b.up?1.75:1);else p.pw.use-=b.d.pw}
+ for(const b of blds){if(b.dead)continue;const p=b.p;p.cnt[b.t]=(p.cnt[b.t]||0)+1;if(b.up)p.cnt[b.t+'+']=(p.cnt[b.t+'+']||0)+1;if(b.d.pw>0)p.pw.prod+=b.d.pw*(b.t==='pow'?(.5+.5*b.hp/b.mhp):1)*(b.up?1.75:1);else if(!b.off)p.pw.use-=b.d.pw}
  for(const p of players)if(p.blackT>gtime)p.pw.prod=0;
  rebuildBk();
  for(const p of players)if(p.alive){prod(p,dt);if(p.ai)aiTick(p,dt)}
@@ -1437,7 +1449,7 @@ const fmtT=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s
 // ---------------- advisor
 const HINTS=[
 {id:'a',w:()=>gtime>3,t:'Willkommen, Kommandant! Baue zuerst ein Kraftwerk (Seitenleiste, Bauten), dann eine Raffinerie. Wirtschaft gewinnt Kriege.'},
-{id:'p',w:()=>me.pw.use>me.pw.prod,t:'Strommangel! Produktion halbiert, Radar-Lagekarte aus, Hochleistungs-Abwehr (Plasma, Strahl, Fernbatterie, Schild, Tarnfeld, Laserzaun) offline, normale Geschütze feuern langsamer. Baue ein Kraftwerk oder verkaufe einen Verbraucher.'},
+{id:'p',w:()=>me.pw.use>me.pw.prod,t:'Strommangel! Produktion halbiert, Radar-Lagekarte aus, Hochleistungs-Abwehr (Plasma, Strahl, Fernbatterie, Schild, Tarnfeld, Laserzaun) offline, normale Geschütze feuern langsamer. Baue ein Kraftwerk, verkaufe einen Verbraucher oder schalte Abwehr und Radar über das Strom-Symbol oben rechts vorübergehend ab.'},
 {id:'r',w:()=>gtime>75&&!me.cnt.ref,t:'Ohne Raffinerie kein Einkommen. Sie bringt sofort einen Sammler mit.'},
 {id:'h',w:()=>me.cnt.ref&&gtime>170&&units.filter(u=>u.p===me&&u.t==='harv').length<me.cnt.ref*2,t:'Zwei Sammler pro Raffinerie sind ideal. Baue im Fahrzeugwerk einen weiteren Sammler.'},
 {id:'b',w:()=>me.cr>3500&&gtime>150,t:'Geld auf dem Konto kämpft nicht. Ein zweites Fahrzeugwerk oder eine zweite Kaserne beschleunigt deine Produktion deutlich.'},
@@ -1532,7 +1544,7 @@ function getSpr(t,pc){const k=t+pc.c+opts.theme;if(spr[k])return spr[k];const d=
   const tm=document.createElement('canvas');tm.width=Math.ceil(ww);tm.height=Math.ceil(hh);const tx=tm.getContext('2d');tx.drawImage(im,0,0,ww,hh);const D=(THEMES[opts.theme]||THEMES.gras).d;tx.globalCompositeOperation='source-atop';const g=tx.createLinearGradient(0,hh*.72,0,hh);g.addColorStop(0,`rgba(${D},0)`);g.addColorStop(1,`rgba(${D},.38)`);tx.fillStyle=g;tx.fillRect(0,0,ww,hh);
   x.globalAlpha=.42;x.drawImage(shadowOf('bld_'+t),ox+3,oy+4,ww+16*ww/im.width,hh+16*hh/im.height);x.globalAlpha=1;{const by=EX+PAD+H+3,g2=x.createRadialGradient(W/2+10,by,4,W/2+10,by,W*.62);g2.addColorStop(0,'rgba(0,0,0,.42)');g2.addColorStop(1,'rgba(0,0,0,0)');x.save();x.translate(0,by);x.scale(1,.28);x.translate(0,-by);x.fillStyle=g2;x.fillRect(0,by-W,W+20,W*2);x.restore()}x.drawImage(tm,ox,oy);return spr[k]=cn}
 cn.width=d.w*TS+20;cn.height=d.h*TS+PAD+20;bArt(cn.getContext('2d'),t,pc,d.w*TS,d.h*TS);return spr[k]=cn}
-function drawBld(c,b){if(b.t==='wall'||b.t==='sand'){drawWall(c,b);return}if(b.d.rig){drawRig(c,b);return}if(b.d.bridge)return;if(b.t==='lfence'){drawPost(c,b);return}if(b.d.rig){c.fillStyle='#55574e';c.fillRect(b.tx*TS+3,b.ty*TS+6,b.w*TS-6,b.h*TS-8);c.fillStyle='#3a3b35';for(const[ox,oy]of[[6,b.h*TS-4],[b.w*TS-10,b.h*TS-4]])c.fillRect(b.tx*TS+ox,b.ty*TS+oy,4,6);if(b.capP>0){c.fillStyle='#e9d36a';c.fillRect(b.tx*TS+4,b.ty*TS+2,(b.w*TS-8)*b.capP/5,3)}}const fy=(b.ty+b.h)*TS;c.save();if(b.hid)c.globalAlpha=.55;c.translate(0,fy);c.scale(1,1/TY);c.translate(0,-fy);drawBld0(c,b);if(b.p===me&&(b.up||b.upT!==undefined)){const x=b.tx*TS+4,y=(b.ty+b.h)*TS-6;if(b.up){c.fillStyle='#e9d36a';c.font='bold 13px sans-serif';c.fillText('★',x,y)}else{c.fillStyle='rgba(0,0,0,.6)';c.fillRect(x,y-4,b.w*TS-8,4);c.fillStyle='#e9d36a';c.fillRect(x,y-4,(b.w*TS-8)*b.upT,4)}}c.restore()}
+function drawBld(c,b){if(b.t==='wall'||b.t==='sand'){drawWall(c,b);return}if(b.d.rig){drawRig(c,b);return}if(b.d.bridge)return;if(b.t==='lfence'){drawPost(c,b);return}if(b.d.rig){c.fillStyle='#55574e';c.fillRect(b.tx*TS+3,b.ty*TS+6,b.w*TS-6,b.h*TS-8);c.fillStyle='#3a3b35';for(const[ox,oy]of[[6,b.h*TS-4],[b.w*TS-10,b.h*TS-4]])c.fillRect(b.tx*TS+ox,b.ty*TS+oy,4,6);if(b.capP>0){c.fillStyle='#e9d36a';c.fillRect(b.tx*TS+4,b.ty*TS+2,(b.w*TS-8)*b.capP/5,3)}}const fy=(b.ty+b.h)*TS;c.save();if(b.hid)c.globalAlpha=.55;c.translate(0,fy);c.scale(1,1/TY);c.translate(0,-fy);if(b.off)c.filter='brightness(.55) saturate(.4)';drawBld0(c,b);c.filter='none';if(b.off&&(b.p===me||b.p.team===me.team)){const ix=b.x,iy=b.ty*TS+b.h*TS*.35;c.fillStyle='rgba(0,0,0,.65)';c.beginPath();c.arc(ix,iy,10,0,7);c.fill();c.strokeStyle='#e9d36a';c.lineWidth=2;c.beginPath();c.arc(ix,iy,5.5,-1.1,4.25);c.stroke();c.beginPath();c.moveTo(ix,iy-8);c.lineTo(ix,iy-1);c.stroke()}if(b.p===me&&(b.up||b.upT!==undefined)){const x=b.tx*TS+4,y=(b.ty+b.h)*TS-6;if(b.up){c.fillStyle='#e9d36a';c.font='bold 13px sans-serif';c.fillText('★',x,y)}else{c.fillStyle='rgba(0,0,0,.6)';c.fillRect(x,y-4,b.w*TS-8,4);c.fillStyle='#e9d36a';c.fillRect(x,y-4,(b.w*TS-8)*b.upT,4)}}c.restore()}
 function drawBld0(c,b){const s=getSpr(b.t,b.p.pc),x=b.tx*TS,y0=b.ty*TS-PAD,y=y0-(s.ex||0);
  if(b.build<1){const hh=s.height*b.build;c.globalAlpha=.25;c.drawImage(s,x,y);c.globalAlpha=1;c.drawImage(s,0,s.height-hh,s.width,hh,x,y+s.height-hh,s.width,hh);c.strokeStyle='rgba(233,211,106,.8)';c.lineWidth=1;for(let i=0;i<3;i++){const yy=y+s.height-hh+i*6;c.beginPath();c.moveTo(x,yy);c.lineTo(x+b.w*TS,yy);c.stroke()}return}
  c.drawImage(s,x,y);{const y=y0;const pc=b.p.pc,T=gtime,low=b.p.pw.use>b.p.pw.prod;
@@ -1704,7 +1716,7 @@ function render(){
   ctx.fillStyle='rgba(12,14,10,.88)';ctx.fillRect(bx,by,w,lines*16+8);ctx.strokeStyle=e.p.team===me.team?'#6a7a50':e.p.neu?'#888':'#b0453a';ctx.lineWidth=1;ctx.strokeRect(bx+.5,by+.5,w-1,lines*16+7);
   ctx.fillStyle=e.p.team===me.team?'#f4f0c8':e.p.neu?'#ddd':'#ffb0a0';ctx.font='700 14px "Saira Condensed",sans-serif';ctx.fillText(ttl,bx+8,by+16);let yy=by+16;ctx.font='12px Saira,sans-serif';
   if(l2){yy+=16;rs.forEach((r,i)=>badge(ctx,r,bx+14+i*18,yy-4,7));ctx.fillStyle='#d8d8c8';ctx.fillText(l2,bx+8+rs.length*18,yy)}if(l3){yy+=16;ctx.fillStyle='#a8b090';ctx.fillText(l3,bx+8,yy)}}
- if(mode){ctx.fillStyle='rgba(15,18,12,.8)';ctx.fillRect(W/2-110,40,220,26);ctx.fillStyle='#ffd';ctx.font='600 14px Saira';ctx.textAlign='center';ctx.fillText(mode==='amove'?'Angriffsbewegung: Ziel wählen':mode==='patrol'?(patPts.length?`Patrouille: ${patPts.length} Punkt(e) – weiter mit Umschalt`:'Patrouille: Umschalt+Klick = Wegpunkt'):mode==='sell'?'Verkaufen: Gebäude anklicken':mode.startsWith('pw:')?pName(mode.slice(3))+': Ziel wählen':'Reparieren: Gebäude anklicken',W/2,58);ctx.textAlign='start'}}
+ if(mode){ctx.fillStyle='rgba(15,18,12,.8)';ctx.fillRect(W/2-110,40,220,26);ctx.fillStyle='#ffd';ctx.font='600 14px Saira';ctx.textAlign='center';ctx.fillText(mode==='amove'?'Angriffsbewegung: Ziel wählen':mode==='patrol'?(patPts.length?`Patrouille: ${patPts.length} Punkt(e) – weiter mit Umschalt`:'Patrouille: Umschalt+Klick = Wegpunkt'):mode==='sell'?'Verkaufen: Gebäude anklicken':mode==='power'?'Strom: Gebäude an- oder abschalten':mode.startsWith('pw:')?pName(mode.slice(3))+': Ziel wählen':'Reparieren: Gebäude anklicken',W/2,58);ctx.textAlign='start'}}
 const marks=[];let ghostOK=null;
 const glow={};function mkGlow(k,r,g,b){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const gr=x.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,`rgba(${r},${g},${b},1)`);gr.addColorStop(.3,`rgba(${r},${g},${b},.42)`);gr.addColorStop(1,`rgba(${r},${g},${b},0)`);x.fillStyle=gr;x.fillRect(0,0,128,128);glow[k]=c}
 mkGlow('w',255,196,120);mkGlow('o',255,118,36);mkGlow('b',110,200,255);mkGlow('y',255,244,210);mkGlow('r',255,60,40);
@@ -1770,7 +1782,7 @@ cv.addEventListener('mousedown',e=>{if(!running||paused)return;const r=cv.getBou
  if(e.button===0&&mode){const t=entAt(w.x,w.y);if(mode==='amove'){const us=sel.filter(s=>s.kind==='u'&&s.p===me);if(us.length){if(t&&t.p.team!==me.team)us.forEach(u=>order(u,{k:'attack',e:t},SH(e)));else groupMove(us,w.x,w.y,'amove',SH(e));marks.push({x:w.x,y:w.y,l:.5,c:'#ff7a5a'});sfx('ack')}}
   else if(mode==='mine'){const us=sel.filter(s=>s.kind==='u'&&s.p===me&&s.t==='minel');for(const u of us){[[0,0],[.9,0],[0,.9],[.9,.9]].forEach((o,i)=>order(u,{k:'move',x:w.x+o[0]*TS,y:w.y+o[1]*TS,lay:true},SH(e)||i>0))}if(us.length){marks.push({x:w.x,y:w.y,l:.5,c:'#e9a33a'});sfx('ack')}}
   else if(mode==='patrol'){const us=sel.filter(s=>s.kind==='u'&&s.p===me&&s.d.wp);if(us.length){patPts.push({x:w.x,y:w.y});marks.push({x:w.x,y:w.y,l:.5,c:'#e9d36a'});sfx('ack');if(SH(e)){mouse.btn=-1;msg(`Wegpunkt ${patPts.length} gesetzt – weitere mit Umschalt+Klick, letzter ohne Umschalt`);return}startPatrol(us,patPts);msg(`${us.length} Einheiten patrouillieren über ${patPts.length>=2?patPts.length:2} Punkte${holdForm&&us.length>1?' – in Formation, gleiches Tempo':''}`);patPts=[]}}
-  else if(t&&t.kind==='b'&&t.p===me){if(mode==='sell')sell(t);else{t.rep=!t.rep;sfx('ui')}}if(!SH(e))mode=null;mouse.btn=-1}
+  else if(t&&t.kind==='b'&&t.p===me){if(mode==='sell')sell(t);else if(mode==='power')togOff(t);else{t.rep=!t.rep;sfx('ui')}}if(!SH(e))mode=null;mouse.btn=-1}
  e.preventDefault()});
 window.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;mouse.in=mouse.x>=0&&mouse.y>=0&&mouse.x<W&&mouse.y<H&&e.target===cv;
  if(mouse.btn===1){camX=mouse.mx-(mouse.x-mouse.bx)/zoom;camY=mouse.my-(mouse.y-mouse.by)/zoom/TY;clampCam()}
@@ -1804,6 +1816,7 @@ window.addEventListener('keydown',e=>{keys[e.key]=true;if(!running)return;const 
  if(k==='a'){if(sel.some(s=>s.kind==='u'&&s.p===me))mode='amove'}
  else if(k==='s'){for(const u of sel)if(u.kind==='u'&&u.p===me){u.wq=[];u.tg=null;setIdle(u);if(u.t==='harv'){u.o={k:'idle',hx:u.x,hy:u.y};u.it=-30}}}
  else if(k==='x')mode=mode==='sell'?null:'sell';
+ else if(k==='n'){const b=sel.find(s=>s.kind==='b'&&s.p===me);if(b)togOff(b);else mode=mode==='power'?null:'power'}
  else if(k==='d'){for(const h of sel)if(h.kind==='u'&&h.p===me&&h.d.pax)unload(h)}
  else if(k==='t'){if(sel.some(s=>s.kind==='u'&&s.p===me))mode='patrol'}
  else if(k==='v'){const us=sel.filter(s=>s.kind==='u'&&s.p===me);if(us.length){const L=['agg','def','hold','pas'],i=(L.indexOf(us[0].stance||'def')+1)%4;setStance(L[i])}}
@@ -1957,10 +1970,12 @@ setInterval(()=>{try{musicTick()}catch(e){}},120);
 // ---------------- Tech-Gebäude, Kisten, Kreaturen, Spezialeinheiten
 // Zusammenhangskomponenten, die groß genug sind, um kein eingeschlossenes Loch im Gelände zu sein
 function reachSet(){const S=new Set();if(typeof comp==='undefined'||!comp)return S;const n=new Map();for(let i=0;i<comp.length;i++){const c=comp[i];if(c>=0)n.set(c,(n.get(c)||0)+1)}for(const[c,k]of n)if(k>=60)S.add(c);return S}
+function canOff(b){return b&&b.d.pw<0&&b.build>=1&&(b.d.cat==='def'||['rad','gen','gap','sw','rep','yard','mshop','hosp'].includes(b.t))}
+function togOff(b){if(!canOff(b)){msg('Dieses Gebäude kann nicht abgeschaltet werden','#ff8a6a');sfx('err');return}b.off=!b.off;sfx('ui');msg(`${b.d.n} ${b.off?'abgeschaltet: spart '+(-b.d.pw)+' Strom':'wieder eingeschaltet'}`,b.off?'#e9d36a':'#8fd16a')}
 function freeSpot(cx,cy,w,h,R=7){const RS=reachSet();for(let r=0;r<R;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;const x=Math.round(cx+dx),y=Math.round(cy+dy);let ok=x>1&&y>1&&x+w<MW-1&&y+h<MH-1;for(let j=0;j<h&&ok;j++)for(let k=0;k<w&&ok;k++){const i=I(x+k,y+j);if(ter[i]>DI||ore[i]>0||occ[i]||plat&&plat[i]===1||bridgeT&&bridgeT[i]||RS.size&&!RS.has(comp[i]))ok=false}if(ok)return[x,y]}return null}
 function placeTech(){if(opts.tech!=='an')return;const H=[[MW/2-1,MH*.3],[MW/2-1,MH*.7-1]],M=[[MW*.3,MH/2-1],[MW*.7-1,MH/2-1]];for(const[t,L]of[['hosp',H],['mshop',M]])for(const[x,y]of L){const s=freeSpot(x,y,2,2,9);if(s&&!players.some(p=>hyp(p.start[0]-s[0],p.start[1]-s[1])<12))addBld(t,NEU,s[0],s[1],false)}}
 function techTick(){for(const u of units)if(!u.dead&&u.t==='cyborg'&&u.hp<u.mhp&&ore[I(clamp(u.x/TS|0,0,MW-1),clamp(u.y/TS|0,0,MH-1))]>0){u.hp=Math.min(u.mhp,u.hp+u.mhp*.04);if(Math.random()<.4)parts.push({t:'heal',x:u.x,y:u.y-8,vx:0,vy:-14,life:.7,max:.7,s:4})}
-const H=new Set(),M=new Set();for(const b of blds){if(b.dead||b.p.neu)continue;if(b.t==='hosp')H.add(b.p);else if(b.t==='mshop')M.add(b.p)}if(!H.size&&!M.size)return;
+const H=new Set(),M=new Set();for(const b of blds){if(b.dead||b.p.neu||b.off)continue;if(b.t==='hosp')H.add(b.p);else if(b.t==='mshop')M.add(b.p)}if(!H.size&&!M.size)return;
  for(const u of units){if(u.dead||u.hp>=u.mhp)continue;const inf=u.d.cat==='inf';if(inf&&H.has(u.p)||!inf&&!u.d.beast&&M.has(u.p)){u.hp=Math.min(u.mhp,u.hp+u.mhp*(inf?.03:.02));if(Math.random()<.3&&onScreen(u.x,u.y))parts.push({t:'heal',x:u.x,y:u.y-8,vx:0,vy:-14,life:.7,max:.7,s:4})}}}
 let crates=[],crateT=45;
 function crateTick(){if(opts.crates!=='an'||gtime<crateT)return;crateT=gtime+30+Math.random()*25;if(crates.length>=2+players.length)return;
@@ -2006,8 +2021,8 @@ function voNext(){if(voBusy&&performance.now()-voT<5000||!voQ.length)return;cons
 // ---------------- power & radar
 let wasLow=false,radWas=false,mmO=0;
 const lowP=p=>p.pw.use>p.pw.prod||p.blackT>gtime;
-const offl=b=>b.d.cat==='def'&&(b.d.pw||0)<=-40&&lowP(b.p);
-const radarOn=p=>(p.cnt.rad||0)>0&&!lowP(p)&&!(CAMP&&CAMP.storm);
+const offl=b=>b.off||b.d.cat==='def'&&(b.d.pw||0)<=-40&&lowP(b.p);
+const radarOn=p=>blds.some(b=>b.p===p&&b.t==='rad'&&!b.dead&&!b.off&&b.build>=1)&&!lowP(p)&&!(CAMP&&CAMP.storm);
 function pwCheck(){if(!me)return;const low=lowP(me);if(low!==wasLow){wasLow=low;if(low){msg('Strommangel! Plasma-, Strahl-, Fernbatterie, Schild und Tarnfeld offline, Radar aus, Produktion halbiert. Baue Kraftwerke oder verkaufe Verbraucher.','#ff6a4a');sfx('pdown'),say('pw','Energie niedrig',8)}else if(gtime>3){msg('Stromversorgung wiederhergestellt','#8fd16a');sfx('pup'),say('pw2','Stromversorgung wiederhergestellt',5)}}
  const r=radarOn(me);if(r!==radWas){radWas=r;if(gtime>1){if(r){sfx('radon'),say('rad','Radar online',3)}else{sfx('radoff'),say('rad','Radar offline',3)}}}
  $('pwWarn').hidden=!low;$('pw').classList.toggle('low',low)}
@@ -2052,11 +2067,11 @@ function updUI(){if(document.body.classList.contains('touch'))updTbar();$('cr').
  $('grid').querySelectorAll('.it').forEach(el=>{const t=el.dataset.t,c=catOf(t),q=me.q[c];{const ok=reqOk(me,t);el.classList.toggle('dis',!ok);const lk=el.querySelector('.lk');if(lk){const tx=ok?'':lockTxt(me,t);if(lk.textContent!==tx)lk.textContent=tx}}el.classList.toggle('ready',q.ready===t);const pr=el.querySelector('.pr'),bd=el.querySelector('.bd');
   pr.style.height=q.cur===t?(100-q.prog*100)+'%':'0';const n=q.list.filter(x=>x===t).length+(q.cur===t?1:0);bd.style.display=n>1||(c!=='bld'&&c!=='def'&&n)?'block':'none';bd.textContent=n});
  updCmd();updArmy();
- $('repB').classList.toggle('on',mode==='repair');$('sellB').classList.toggle('on',mode==='sell');
+ $('repB').classList.toggle('on',mode==='repair');$('sellB').classList.toggle('on',mode==='sell');$('pwrB').classList.toggle('on',mode==='power');
  const si=$('selinfo');if(!sel.length){si.style.display='none'}else{si.style.display='block';
   if(sel.length===1){const e=sel[0],d=e.d;const own=e.p===me;let h=`<b>${d.n}</b> <span class="rl">${rolesHTML(e.t)}</span> <span style="color:${e.p.pc.c}">■</span> ${own?'':e.p.name}<div class="row"><span>Zustand ${Math.ceil(e.hp)}/${Math.round(e.mhp)}</span>`;
    if(e.kind==='u'){if(e.vet)h+=`<span>Rang ${e.vet}</span>`;if(d.ammo)h+=`<span>Munition ${e.ammo}/${d.ammo}${e.landed?' · gelandet':''}</span>`;if(e.rule)h+=`<span>Auto-Reparatur unter ${Math.round(e.rule*100)} %</span>`;if(d.dep)h+=`<span>${e.depS==='on'?'aufgestellt':e.depS==='dep'?'stellt sich auf …':e.depS==='pack'?'baut ab …':'fahrbereit – zum Feuern aufstellen (E)'}</span>`;if(d.mines)h+=`<span>Minen ${e.mines}/${d.mines}</span>`;if(e.kills)h+=`<span>${e.kills} Abschüsse</span>`;if(d.pax)h+=`<span>An Bord ${e.pax.length}/5 · D: Entladen</span>`;if(e.t==='sub')h+=`<span>${e.revd?'Aufgetaucht/entdeckt':'Getaucht (unsichtbar)'}</span>`;if(e.t==='harv')h+=`<span>Ladung ${Math.round(e.cargo)}/${d.cap}</span>`;if(d.wp)h+=`<span>${WP[d.wp].n}, Reichweite ${d.r}, trifft ${hitsTxt(d)}</span>`;if(own)h+=`<span>Verhalten: ${STN[e.stance||'def']}</span>`;const ok=e.o.pat?'Patrouilliert':{idle:'Bereit',move:'Bewegt sich',amove:'Rückt vor',attack:'Greift an',harvest:'Erntet',capture:'Übernimmt',board:'Steigt ein'}[e.o.k];h+=`<span>${ok}</span>`}
-   else{if(d.pw)h+=`<span>Strom ${d.pw>0?'+':''}${d.pw}</span>`;if(own&&(e.t==='bar'||e.t==='fac'))h+=`<span>Rechtsklick: Sammelpunkt</span>`;if(own)h+=`<span>R: Reparieren · X: Verkaufen</span>`}
+   else{if(d.pw)h+=`<span>Strom ${d.pw>0?'+':''}${d.pw}</span>`;if(own&&(e.t==='bar'||e.t==='fac'))h+=`<span>Rechtsklick: Sammelpunkt</span>`;if(own)h+=`<span>R: Reparieren · X: Verkaufen${canOff(e)?' · N: Strom '+(e.off?'an':'aus'):''}</span>`}
    si.innerHTML=h+'</div>'}
   else{const c={};for(const e of sel)c[e.d.n]=(c[e.d.n]||0)+1;si.innerHTML=`<b>${sel.length} ausgewählt</b><div class="row">${Object.entries(c).map(([n,k])=>`<span>${k}× ${n}</span>`).join('')}</div>`}}}
 const STN={agg:'Aggressiv',def:'Verteidigen',hold:'Stellung halten',pas:'Passiv'};
@@ -2091,7 +2106,7 @@ function buildPows(){const el=$('pows');const L=(opts.var==='modern'?POW:[]).map
  el.querySelectorAll('button').forEach(b=>b.addEventListener('mousedown',e=>{e.preventDefault();e.stopPropagation();const id=b.dataset.id;if(b.classList.contains('dis')){sfx('err');return}mode='pw:'+id;placing=null;sfx('ui')}))}
 function updPows(){$('pows').querySelectorAll('button').forEach(b=>{const id=b.dataset.id,sm=b.querySelector('small');if(id==='sw'){const s=blds.find(x=>x.p===me&&x.t==='sw');b.style.display=s?'':'none';if(s){sm.textContent=s.ready?'BEREIT':Math.floor(s.charge/SWT*100)+' %';b.classList.toggle('dis',!s.ready);b.classList.toggle('rdy',s.ready)}return}
  const p=POW.find(q=>q.id===id),cd=(me.cpd[id]||0)-gtime;sm.textContent=cd>0?`${Math.ceil(cd)} s`:`${p.c} KP`;const ok=cd<=0&&me.cp>=p.c;b.classList.toggle('dis',!ok);b.classList.toggle('rdy',ok)})}
-$('repB').onclick=()=>{mode=mode==='repair'?null:'repair';sfx('ui')};$('sellB').onclick=()=>{mode=mode==='sell'?null:'sell';sfx('ui')};$('menuB').onclick=()=>openMenu();
+$('repB').onclick=()=>{mode=mode==='repair'?null:'repair';sfx('ui')};$('sellB').onclick=()=>{mode=mode==='sell'?null:'sell';sfx('ui')};$('pwrB').onclick=()=>{mode=mode==='power'?null:'power';sfx('ui')};
 
 // ---------------- menu
 const MAPD={kontinent:'Offenes Gelände mit Seen und Wäldern, Wege in alle Richtungen. Der Allrounder.',fluss:'Ein breiter Fluss teilt Ost und West. Nur drei Furten führen hinüber: Wer sie hält, kontrolliert das Spiel. Schiffe können den Fluss befahren.',inseln:'Jede Basis liegt auf einer eigenen Insel. Ohne Werft, Schwimmpanzer, Luftkissenboote oder Hubschrauber gibt es keinen Sieg. Auf kleinen Inseln locken Ölquellen.',meerenge:'Ein Meeresarm trennt die Lager, nur eine schmale Landbrücke führt durch die Mitte. Land- und Seekrieg gleichzeitig.',krater:'König des Hügels: Im Krater liegen reiche Kristalle und vier Ölquellen, nur vier enge Zugänge führen hinein.',festung:'Jede Basis liegt hinter Felswällen mit zwei Toren. Gut für Verteidiger, aber wer nur mauert, verliert die Kristallfelder draußen.',gebirge:'Felsmassive und enge Pässe. Hinterhalte und Artillerie sind hier besonders stark.',seen:'Viele Seen und dichte Wälder, verschlungene Wege. Schnelle Einheiten und Schiffe im Vorteil.',ozean:'Großes Binnenmeer in der Mitte, alle Basen liegen an der Küste. Über Land führt nur der lange Weg außen herum. Wer das Meer und seine Bohrinseln beherrscht, beschießt jede Küste.'};
@@ -2759,7 +2774,7 @@ function buildAddons(){const L=adStore();
  .catch(()=>{$('adA').innerHTML='<p class="fdesc">Mitgelieferte Erweiterungen sind nur online abrufbar. Du kannst eine Add-on-Datei aber jederzeit direkt installieren.</p>'})}
 $('adF').onclick=()=>$('adFile').click();$('adFile').onchange=e=>{const fs=[...e.target.files];fs.reduce((pr,f)=>pr.then(()=>f.text().then(t=>adInstall(t,f.name))),Promise.resolve());e.target.value=''};
 // Updates: Spielversion gegen version.json prüfen und mitgelieferte Kampagnen auffrischen
-const GAME_VER='1.6.1';
+const GAME_VER='1.7';
 function verCmp(a,b){const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
 $('updV').textContent=GAME_VER;
 $('updB').onclick=()=>{const S=$('updS');S.innerHTML='Suche nach Updates …';$('updR').hidden=true;

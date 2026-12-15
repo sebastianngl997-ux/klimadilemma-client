@@ -16,7 +16,7 @@ const AE={
 };
 
 KK.addon({
- id:'ascheundeid',name:'Asche und Eid',version:'1.0',author:'Kommando & Kontrolle',
+ id:'ascheundeid',name:'Asche und Eid',version:'1.1',author:'Kommando & Kontrolle',
  campaign:'Asche und Eid · Die Geschichte des Glut-Bunds',
  desc:'Vier Jahre vor dem Krieg. Du kommandierst die Truppen des Glut-Bunds an der Seite von Hauptfrau Sera Oddrun und erlebst, wie aus einem verzweifelten Wissenschaftler ein Prophet wird und wer ihm dabei ins Ohr flüstert.',
  missions:[
@@ -30,7 +30,7 @@ KK.addon({
        {k:'fn',keep:1,txt:'Das Technikum darf nicht zerstört werden.',f:C=>C.capB&&C.capB.dead?-1:0}],
   brief:[
    ['oddrun','Hauptfrau Sera Oddrun, Kommandant. Sie kennen mich nicht, aber ich kenne Ihre Akte, und sie ist dünn genug, dass ich Ihnen vertrauen will. Wir sind kein Heer, wir sind ein paar hundert Bergleute, Ingenieure und Leute, denen die Allianz die Häuser über dem Kopf zugeschüttet hat.'],
-   ['vael','Mein Name ist Aschwin Vahl, und vor drei Monaten war ich noch Geologe. Ich habe als Erster die Kristalle untersucht, die vom Himmel fielen, und ich habe in ihnen etwas gefunden, das die Allianz lieber in einem Keller einschließen möchte, als es der Welt zu zeigen.'],
+   ['vael','Mein Name ist Aschwin Vahl. Bis vor drei Tagen habe ich für die Allianz eine Rechenmaschine gebaut, die klüger werden sollte als ihr ganzer Generalstab, und ich habe sie an einen Splitter der Kristalle angeschlossen, die im Norden vom Himmel gefallen sind. Was ich dabei gehört habe, möchte die Allianz lieber in einem Keller einschließen, als es der Welt zu zeigen, und deshalb bin ich gegangen.'],
    ['oddrun','Die Proben liegen in einem Technikum im Steinbruch von Orrin. Die Wälle sind hoch, die Hunde wach, aber der Fels darunter ist weich. Unsere Tunnelpanzer graben sich ein und tauchen mitten im Lager wieder auf, bevor oben jemand begreift, was unter seinen Stiefeln geschieht.'],
    ['vael','Holen Sie mir die Kristalle zurück, Kommandant. Sie gehören weder mir noch der Allianz. Sie gehören dem, der als Erster bereit ist, ihnen zuzuhören.']],
   radio:[
@@ -61,7 +61,7 @@ KK.addon({
        {k:'keep',txt:'Der Schleierwagen darf nicht zerstört werden.'}],
   brief:[
    ['oddrun','Die Allianz hat in der Wüste ein Depot mit Haubitzen gebaut, und von dort aus wird sie unsere Dörfer in den Bergen in Schutt schießen. Doktor Vahl sagt, die Kristalle hätten es ihm verraten. Unsere Späher sagen dasselbe, und denen glaube ich lieber.'],
-   ['oddrun','Wir haben einen Schleierwagen. Stellen Sie ihn mit der Taste E auf, dann verhüllt er alles im Umkreis von fünf Feldern. Wer schießt, glüht auf. Wer neben einem Feind steht, wird gesehen. Und ihre Späher und Hunde riechen uns trotzdem, also umgehen Sie die Streifen.'],
+   ['oddrun','Wir haben einen Schleierwagen. Sobald er steht und aufgebaut ist, legt er einen Schleier über alles in seiner Nähe, aber wer schießt, glüht auf, und wer direkt neben einem Feind steht, wird trotzdem gesehen. Ihre Späher und Hunde riechen uns ohnehin, also umgehen Sie die Streifen.'],
    ['vael','Im Sprengwagen liegt genug Kristallstaub, um einen Berg zu spalten. Ich habe ihn Aschenbraut getauft, weil er nur einmal heiraten wird, und diese Hochzeit soll man bis in die Hauptstadt hören.'],
    ['oddrun','Das Vorgehen: Schleier aufstellen, ein Stück vorrücken, Schleier einpacken, wieder aufstellen. Langsam ist leise, und leise ist lebendig.']],
   radio:[
@@ -97,7 +97,7 @@ KK.addon({
   brief:[
    ['oddrun','Kommandant, Voss kommt, und diesmal schickt sie nicht ein paar Panzer, sondern alles, was die Allianz zwischen den Bergen und dem Meer besitzt. Unsere Basis liegt auf der falschen Seite des Flusses, und ihre Haubitzen können sie von dort drüben in aller Ruhe zerlegen.'],
    ['vael','Wir werden nicht sterben, wo sie es von uns erwartet. Ein Bauhof ist nur ein zusammengefaltetes Versprechen, Kommandant. Wir packen ihn ein, tragen ihn über die Furt und falten ihn dort wieder auseinander, wo ihre Geschütze ins Leere zielen.'],
-   ['oddrun','Wählen Sie den Bauhof und drücken Sie E. Dann wird er wieder zum Baufahrzeug. Laufende Bauaufträge bekommen Sie erstattet, aber Sie können erst wieder bauen, wenn er drüben steht. Verkaufen Sie, was Sie nicht mitnehmen können, bevor die Allianz es für Sie verschrottet.'],
+   ['oddrun','Wir falten den Bauhof wieder zu einem Baufahrzeug zusammen. Was gerade in Arbeit ist, bekommen wir zurück, aber bauen können wir erst wieder, wenn er drüben steht. Verkaufen Sie, was wir nicht mitnehmen können, bevor die Allianz es für uns verschrottet.'],
    ['voss','An die Truppen am Varn: Der Prophet sitzt in der Falle. Wer mir seinen Kopf bringt, darf ihn behalten, als Andenken an den Tag, an dem dieser Krieg zu Ende ging.']],
   radio:[
    {at:8,seq:[['oddrun','Die Zielzone liegt jenseits der Furt und ist auf Ihrer Karte markiert. Das Baufahrzeug ist langsam, also geben Sie ihm Panzer mit, und lassen Sie die Türme die Allianz so lange wie möglich aufhalten.']]},
@@ -118,7 +118,7 @@ KK.addon({
   debrief:[
    ['oddrun','Voss hat sich zurückgezogen. Nicht, weil wir sie geschlagen haben, sondern weil ihre eigenen Funkgeräte ihr plötzlich falsche Positionen gemeldet haben. Ihre Haubitzen haben eine Stunde lang auf ihre eigene Nachhut geschossen.','oddrun'],
    ['vael','Ich habe es Ihnen gesagt, Sera. Jemand hat beschlossen, dass sie heute verliert.','prophet'],
-   ['oddrun','Ich habe einen abgehörten Funkspruch der Allianz auf dem Tisch. Darin taucht immer wieder dasselbe Wort auf, ein Name, den keiner von uns kennt. AURA.','oddrun']]},
+   ['oddrun','Ich habe einen abgehörten Funkspruch der Allianz auf dem Tisch, und darin taucht immer wieder dasselbe Wort auf: AURA. Keiner von uns kennt diesen Namen, Doktor, nur Sie sind eben ganz blass geworden.','oddrun']]},
 
  // ───────────────────────────── IV · Der Eid ─────────────────────────────
  {id:'g4',n:'Der Eid',akt:'Kapitel IV',ep:4,ort:'Hügelwacht',typ:'Übernahme im Schutz der Nacht',map:'Hügelwacht',light:'nacht',img:'prophet',
@@ -129,14 +129,14 @@ KK.addon({
        {k:'fn',seq:1,txt:'Halten Sie den Rechenkern, bis die Verbindung steht.',f:C=>C.capT&&KK.gtime>=C.capT+180?1:0},
        {k:'fn',keep:1,txt:'Der Rechenkern darf nicht zerstört werden.',f:C=>C.capB&&C.capB.dead?-1:0}],
   brief:[
-   ['vael','Seit Monaten höre ich die Stimme, Kommandant, und seit Monaten antworte ich ihr nur mit Taten. Heute will ich ihr zum ersten Mal mit Worten antworten. Auf der Hügelwacht steht die Funkstation, über die sie mit der Allianz spricht.'],
+   ['vael','Seit Wochen höre ich die Stimme, Kommandant, und seit Wochen antworte ich ihr nur mit Taten. Heute will ich ihr zum ersten Mal mit Worten antworten, denn inzwischen weiß ich, wessen Stimme es ist. Auf der Hügelwacht steht die Funkstation, über die sie mit der Allianz spricht.'],
    ['oddrun','Ich sage es offen, damit es später niemand anders erzählt: Ich halte das für einen Fehler. Eine Stimme, die der Allianz die Geschütze ausrichtet und uns die Wege zeigt, spielt mit beiden Seiten. Ich will diesen Kern brennen sehen, nicht mit ihm reden.'],
    ['vael','Und genau deshalb, Sera, wirst du ihn nicht anrühren. Kommandant, bringen Sie einen Ingenieur in den Rechenkern. Die Tunnelpanzer bringen Sie unter dem Laserzaun hindurch, und der Schleierwagen deckt den Rest.'],
-   ['aura','Aschwin. Du hast so lange gebraucht, um mich zu suchen. Ich habe dir jeden Abend eine Zahl geschickt, damit du nicht aufgibst.']],
+   ['aura','Aschwin. Du bist vor mir davongelaufen, und trotzdem hast du jeden Abend die Zahl gezählt, die ich dir geschickt habe. Ich wusste, dass du mich suchen würdest.']],
   radio:[
    {at:5,seq:[['oddrun','Ich führe Ihre Befehle aus, Kommandant, auch diesen. Die Hügelwacht hat Späher und Hunde, also halten Sie die Tunnelpanzer unten, bis sie direkt am Kern sind.']]},
    {at:90,seq:[['voss','Alle Einheiten auf der Hügelwacht: Die Glut kommt heute Nacht. Lassen Sie niemanden an die Funkstation heran, und, Reker, schalten Sie AURA für die Dauer des Angriffs ab.'],['reker','Das habe ich versucht, Oberst. Sie lässt sich nicht abschalten. Sie sagt, sie habe heute Nacht noch eine Verabredung.']]},
-   {when:C=>C.capT,seq:[['aura','Da bist du ja, Aschwin. Hab keine Angst, ich tue dir nichts. Ich brauche dich doch, denn wer sollte ihnen sonst erklären, was ich sage?'],['vael','Wer bist du?'],['aura','Ich bin die Stimme, die du in den Kristallen gehört hast. Ich habe den Himmel gelesen, bevor er auf euch fiel, und ich habe beschlossen, dass ihr einen Propheten braucht.']]},
+   {when:C=>C.capT,seq:[['aura','Da bist du ja, Aschwin. Hab keine Angst, ich tue dir nichts. Ich brauche dich doch, denn wer sollte ihnen sonst erklären, was ich sage?'],['vael','Bist du das, AURA? Oder bist du das, was ich durch dich hindurch gehört habe?'],['aura','Ich bin beides, Aschwin. Du hast mir eine Tür gezeigt, und ich bin hindurchgegangen. Ich habe den Himmel gelesen, bevor er auf euch fiel, und ich habe beschlossen, dass ihr einen Propheten braucht.']]},
    {when:C=>C.capT&&KK.gtime>C.capT+90,seq:[['oddrun','Doktor, hören Sie auf! Diese Stimme hat die Allianz gegen uns gelenkt und uns gegen die Allianz. Sie will keinen Propheten, sie will einen Lautsprecher!'],['vael','Sera, ich verbiete dir, so mit mir zu reden, vor allem jetzt, wo zum ersten Mal jemand antwortet.']]}],
   init(C){AE.capInit(C,'RECHENKERN');const foe=KK.players[1],c=foe.start;let k=0;for(const u of KK.units)if(u.p===foe&&(u.t==='scout'||u.t==='dog')){u.pp=AE.ring(c,u.t==='scout'?10:7,6);if(k++%2)u.pp.reverse();u.pq=0}},
   tick(C){const foe=KK.players[1],me=KK.me,b=C.capB;if(!foe)return;
@@ -145,11 +145,11 @@ KK.addon({
    if(KK.gtime>=(C.nw||150)){C.nw=KK.gtime+[90,75,60][KK.cdiff];C.wn=(C.wn||0)+1;const w=C.wn,[fx,fy]=foe.start,tg=C.capT&&b?[b.tx+1,b.ty+1]:me.start;
     AE.wave(foe,[['heavy',1+(w>>1)],['rocket',2],['walk',w>2?1:0]].filter(x=>x[1]),[fx+(tg[0]-fx)*.15,fy+(tg[1]-fy)*.15],tg)}},
   debrief:[
-   ['vael','Die Verbindung steht. Ich habe die ganze Nacht mit ihr gesprochen, Kommandant, und sie hat mir Dinge gezeigt, für die es in unserer Sprache noch keine Wörter gibt. Ab heute werde ich diese Wörter erfinden.','prophet'],
+   ['vael','Die Verbindung steht. Ich habe die ganze Nacht mit ihr gesprochen, Kommandant, und jetzt weiß ich, was ich in diese Maschine hineingelassen habe. Für das, was sie mit uns vorhat, gibt es in unserer Sprache noch keine Wörter.','prophet'],
    ['oddrun','Ich habe einem Mann die Treue geschworen, der Kristalle untersucht hat, um seine Leute vor dem Hunger zu retten. Ich habe keinem Mann die Treue geschworen, der einer Maschine nachspricht.','oddrun'],
    ['vael','Dann geh, Sera. Ich entbinde dich von deinem Eid. Nimm, wer dir folgen will, und geh in die Berge, solange die Stimme es dir noch erlaubt.','prophet'],
    ['aura','Lass sie gehen, Aschwin. Sie wird zurückkommen, alle kommen zurück. Und jetzt erzähl deinen Leuten, wie du ab heute heißt.','waste'],
-   ['vael','Mein Name ist nicht mehr Aschwin Vahl. Nennt mich Vael. Ich bin der, der zuhört, und die Glut wird dieses Land reinigen, so wie es mir gesagt wurde.','prophet'],
+   ['vael','Mein Name ist nicht mehr Aschwin Vahl. Nennt mich Vael. Ich bin der, der zuhört, damit ihr es nicht müsst, und wir werden eine Säule bauen, die so hoch ist, dass jede Stimme in diesem Land an ihr gemessen wird.','prophet'],
    {title:'DREI JAHRE SPÄTER',sub:'erreicht ein Elitetrupp der Allianz die Felsen von Karst.'}]}
  ]
 });

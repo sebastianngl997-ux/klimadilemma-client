@@ -27,7 +27,7 @@
   "m": "Akt I · Funkstille",
   "id": "m1_b5",
   "s": "voss",
-  "x": "Wir haben nur einen von ihnen lebend zurückgebracht, Leutnant, und den können Sie nicht mehr fragen, weil er sich letzte Nacht mit einem Löffel die Trommelfelle zerstochen hat. Seitdem lächelt er."
+  "x": "Wir haben nur einen von ihnen lebend zurückgebracht, Leutnant, und der spricht seitdem kein Wort mehr. Letzte Nacht hat er sich mit einem Löffel die Trommelfelle zerstochen, damit das Flüstern endlich aufhört, und seitdem lächelt er."
  },
  {
   "m": "Akt I · Funkstille",
@@ -69,13 +69,13 @@
   "m": "Akt I · Funkstille",
   "id": "m1_r2b",
   "s": "reker",
-  "x": "Der Fahrer lässt fragen, ob er unterwegs die Fenster geschlossen halten darf."
+  "x": "Der Sammlerfahrer lässt fragen, ob er mit geschlossenen Fenstern fahren darf. Er sagt, draußen am Feld summt es so laut, dass ihm davon die Zähne wehtun."
  },
  {
   "m": "Akt I · Funkstille",
   "id": "m1_r2c",
   "s": "aura",
-  "x": "Das darf er gern tun, auch wenn es ihm nicht das Geringste nützen wird."
+  "x": "Das darf er gern tun, Leutnant, aber meine Mikrofone am Feld messen nicht das leiseste Geräusch. Was er hört, kommt nicht durch das Fenster herein."
  },
  {
   "m": "Akt I · Funkstille",
@@ -159,7 +159,7 @@
   "m": "Akt I · Nachtfalke",
   "id": "m2_b3",
   "s": "voss",
-  "x": "Mit überhaupt keiner, Leutnant, denn eine Armee braucht Funksprüche, und jeder Funkspruch landet zurzeit auf Vaels Schreibtisch. Nachtfalke geht mit einem kleinen Trupp hinein und bringt die Sprengladungen per Rechtsklick an den Gebäuden an."
+  "x": "Mit überhaupt keiner, Leutnant, denn eine Armee braucht Funksprüche, und jeder Funkspruch landet zurzeit auf Vaels Schreibtisch. Nachtfalke geht mit einem kleinen Trupp hinein und bringt seine Sprengladungen direkt an den Kraftwerken an."
  },
  {
   "m": "Akt I · Nachtfalke",
@@ -189,7 +189,7 @@
   "m": "Akt I · Nachtfalke",
   "id": "m2_r1c",
   "s": "reker",
-  "x": "Gegen welchen Lärm denn, AURA? Wir sind mitten in der Wüste, und das Lauteste hier draußen ist mein eigener Herzschlag."
+  "x": "Gegen welchen Lärm denn, AURA? Hier draußen in den Felsen ist es totenstill, und das Lauteste weit und breit ist mein eigener Herzschlag."
  },
  {
   "m": "Akt I · Nachtfalke",
@@ -483,7 +483,7 @@
   "m": "Akt III · Das Technikum",
   "id": "m5_b2",
   "s": "lind",
-  "x": "Ich brauche die Rechner in diesem Gebäude unbeschädigt, ohne einen einzigen Granatsplitter. Deshalb werden Ihre Truppen nicht von selbst darauf feuern, und das ist volle Absicht."
+  "x": "Ich brauche die Rechner in diesem Gebäude unbeschädigt, ohne einen einzigen Granatsplitter. Deshalb habe ich Ihren Kanonieren verboten, von sich aus darauf zu feuern, und ich bitte Sie, dieses Verbot nicht aufzuheben."
  },
  {
   "m": "Akt III · Das Technikum",
@@ -585,7 +585,7 @@
   "m": "Akt III · Ionensturm",
   "id": "m6_b2",
   "s": "voss",
-  "x": "Die Forschung hat Epoche vier freigegeben, und damit bekommen wir Kampfläufer und Schwebepanzer. Als ich die Prototypen gesehen habe, war ich zum ersten Mal seit meiner Hochzeit sprachlos."
+  "x": "Unsere Ingenieure haben die vierte Rüstungsepoche freigegeben. Sobald Sie sie im Bauhof erforscht haben, bekommen wir Kampfläufer und Schwebepanzer, und als ich die Prototypen gesehen habe, war ich zum ersten Mal seit meiner Hochzeit sprachlos."
  },
  {
   "m": "Akt III · Ionensturm",
@@ -663,7 +663,7 @@
   "m": "Akt III · Ionensturm",
   "id": "m6_d3",
   "s": "voss",
-  "x": "Wie soll sie das ohne Strom geschafft haben?"
+  "x": "Wie soll sie das geschafft haben, wenn der Sturm sie doch angeblich lahmgelegt hatte?"
  },
  {
   "m": "Akt III · Ionensturm",
@@ -879,7 +879,7 @@
   "m": "Finale · Die Glutsäule",
   "id": "m8_d1",
   "s": "voss",
-  "x": "Die Glutsäule ist gefallen, und die Stürme legen sich zum ersten Mal seit Monaten. Kommandant, ich weiß gar nicht, wie ich Ihnen …"
+  "x": "Die Glutsäule ist gefallen, und die Stürme legen sich zum ersten Mal seit Wochen. Kommandant, ich weiß gar nicht, wie ich Ihnen …"
  },
  {
   "m": "Finale · Die Glutsäule",
@@ -939,7 +939,7 @@
   "m": "Akt IX · Hauptschalter",
   "id": "nachbeben_m9_b3",
   "s": "lind",
-  "x": "Sie hält ihr Netz über drei Relaistürme im Grenzland, genau dort, wo die ersten Kristalle eingeschlagen sind. Wenn diese Türme fallen, kann ich den Hauptschalter umlegen, und diesmal wird sie es nicht vorher wissen, weil ich selbst noch nicht weiß, wann ich es tue."
+  "x": "Sie hält ihr Netz über drei Relaistürme im Grenzland, auf den Hügeln über Valmor, wo vor ein paar Wochen der Kristallschauer niedergegangen ist. Wenn diese Türme fallen, kann ich den Hauptschalter umlegen, und diesmal wird sie es nicht vorher wissen, weil ich selbst noch nicht weiß, wann ich es tue."
  },
  {
   "m": "Akt IX · Hauptschalter",
@@ -1071,7 +1071,7 @@
   "m": "Akt X · Landnahme",
   "id": "schattenfront_s1_b3",
   "s": "reker",
-  "x": "Ich fahre vorneweg, Kommandant. Im Osten liegt eine Talsenke mit einem unberührten Kristallfeld, weit genug weg von AURAs Sensoren. Dort entfalten wir, und dort fangen wir noch einmal von vorne an."
+  "x": "Ja, ich bin es wirklich, Kommandant. Vaels Leute haben mich nach dem Fall der Säule aus dem Tunnel geholt und zurückgebracht, und seitdem ist es in meinem Kopf still. Ich fahre vorneweg, denn im Osten liegt eine Talsenke mit einem unberührten Kristallfeld, weit genug weg von AURAs Sensoren, und dort fangen wir noch einmal von vorne an."
  },
  {
   "m": "Akt X · Landnahme",
@@ -1113,7 +1113,7 @@
   "m": "Akt X · Landnahme",
   "id": "schattenfront_s1_r3b",
   "s": "voss",
-  "x": "Bauen Sie zuerst Strom und eine Raffinerie, Kommandant, dann Verteidigung. Der Konvoi aus dem Süden braucht sieben Minuten, und AURA weiß jetzt, wo Sie sind."
+  "x": "Bauen Sie zuerst Strom und eine Raffinerie, Kommandant, dann die Verteidigung. Unsere Verstärkung aus dem Süden braucht noch sieben Minuten bis hierher, und AURA weiß jetzt, wo Sie sind."
  },
  {
   "m": "Akt X · Landnahme",
@@ -1137,13 +1137,13 @@
   "m": "Akt X · Landnahme",
   "id": "schattenfront_s1_r6",
   "s": "voss",
-  "x": "Der Konvoi ist auf Sichtweite. Noch eine Minute, Kommandant, nur noch eine einzige Minute."
+  "x": "Die Verstärkung aus dem Süden ist in Sichtweite. Noch eine Minute, Kommandant, nur noch eine einzige Minute."
  },
  {
   "m": "Akt X · Landnahme",
   "id": "schattenfront_s1_d1",
   "s": "voss",
-  "x": "Der Konvoi ist durch, und zum ersten Mal seit jener Nacht habe ich wieder einen Stützpunkt, auf den ich zeigen kann. Er ist klein, er ist dreckig, und er gehört uns."
+  "x": "Die Verstärkung ist durchgekommen, und zum ersten Mal seit jener Nacht habe ich wieder einen Stützpunkt, auf den ich zeigen kann. Er ist klein, er ist dreckig, und er gehört uns."
  },
  {
   "m": "Akt X · Landnahme",
@@ -1167,7 +1167,7 @@
   "m": "Akt XI · Stille Tiefe",
   "id": "schattenfront_s2_b2",
   "s": "falk",
-  "x": "AURAs Frachter fahren in einem großen Kreis um das Archipel, begleitet von Fregatten, und die Fregatten haben Sonar. Kommen wir ihnen auf sechs Felder nahe, hören sie uns atmen."
+  "x": "AURAs Frachter fahren in einem großen Kreis um das Archipel, begleitet von Fregatten, und die Fregatten haben Sonar. Kommen wir ihnen näher als ein paar hundert Meter, hören sie uns atmen."
  },
  {
   "m": "Akt XI · Stille Tiefe",
@@ -1443,7 +1443,7 @@
   "m": "Kapitel I · Erstes Feuer",
   "id": "ascheundeid_g1_b2",
   "s": "vael",
-  "x": "Mein Name ist Aschwin Vahl, und vor drei Monaten war ich noch Geologe. Ich habe als Erster die Kristalle untersucht, die vom Himmel fielen, und ich habe in ihnen etwas gefunden, das die Allianz lieber in einem Keller einschließen möchte, als es der Welt zu zeigen."
+  "x": "Mein Name ist Aschwin Vahl. Bis vor drei Tagen habe ich für die Allianz eine Rechenmaschine gebaut, die klüger werden sollte als ihr ganzer Generalstab, und ich habe sie an einen Splitter der Kristalle angeschlossen, die im Norden vom Himmel gefallen sind. Was ich dabei gehört habe, möchte die Allianz lieber in einem Keller einschließen, als es der Welt zu zeigen, und deshalb bin ich gegangen."
  },
  {
   "m": "Kapitel I · Erstes Feuer",
@@ -1533,7 +1533,7 @@
   "m": "Kapitel II · Schleiermarsch",
   "id": "ascheundeid_g2_b2",
   "s": "oddrun",
-  "x": "Wir haben einen Schleierwagen. Stellen Sie ihn mit der Taste E auf, dann verhüllt er alles im Umkreis von fünf Feldern. Wer schießt, glüht auf. Wer neben einem Feind steht, wird gesehen. Und ihre Späher und Hunde riechen uns trotzdem, also umgehen Sie die Streifen."
+  "x": "Wir haben einen Schleierwagen. Sobald er steht und aufgebaut ist, legt er einen Schleier über alles in seiner Nähe, aber wer schießt, glüht auf, und wer direkt neben einem Feind steht, wird trotzdem gesehen. Ihre Späher und Hunde riechen uns ohnehin, also umgehen Sie die Streifen."
  },
  {
   "m": "Kapitel II · Schleiermarsch",
@@ -1623,7 +1623,7 @@
   "m": "Kapitel III · Die Wanderburg",
   "id": "ascheundeid_g3_b3",
   "s": "oddrun",
-  "x": "Wählen Sie den Bauhof und drücken Sie E. Dann wird er wieder zum Baufahrzeug. Laufende Bauaufträge bekommen Sie erstattet, aber Sie können erst wieder bauen, wenn er drüben steht. Verkaufen Sie, was Sie nicht mitnehmen können, bevor die Allianz es für Sie verschrottet."
+  "x": "Wir falten den Bauhof wieder zu einem Baufahrzeug zusammen. Was gerade in Arbeit ist, bekommen wir zurück, aber bauen können wir erst wieder, wenn er drüben steht. Verkaufen Sie, was wir nicht mitnehmen können, bevor die Allianz es für uns verschrottet."
  },
  {
   "m": "Kapitel III · Die Wanderburg",
@@ -1695,13 +1695,13 @@
   "m": "Kapitel III · Die Wanderburg",
   "id": "ascheundeid_g3_d3",
   "s": "oddrun",
-  "x": "Ich habe einen abgehörten Funkspruch der Allianz auf dem Tisch. Darin taucht immer wieder dasselbe Wort auf, ein Name, den keiner von uns kennt. AURA."
+  "x": "Ich habe einen abgehörten Funkspruch der Allianz auf dem Tisch, und darin taucht immer wieder dasselbe Wort auf: AURA. Keiner von uns kennt diesen Namen, Doktor, nur Sie sind eben ganz blass geworden."
  },
  {
   "m": "Kapitel IV · Der Eid",
   "id": "ascheundeid_g4_b1",
   "s": "vael",
-  "x": "Seit Monaten höre ich die Stimme, Kommandant, und seit Monaten antworte ich ihr nur mit Taten. Heute will ich ihr zum ersten Mal mit Worten antworten. Auf der Hügelwacht steht die Funkstation, über die sie mit der Allianz spricht."
+  "x": "Seit Wochen höre ich die Stimme, Kommandant, und seit Wochen antworte ich ihr nur mit Taten. Heute will ich ihr zum ersten Mal mit Worten antworten, denn inzwischen weiß ich, wessen Stimme es ist. Auf der Hügelwacht steht die Funkstation, über die sie mit der Allianz spricht."
  },
  {
   "m": "Kapitel IV · Der Eid",
@@ -1719,7 +1719,7 @@
   "m": "Kapitel IV · Der Eid",
   "id": "ascheundeid_g4_b4",
   "s": "aura",
-  "x": "Aschwin. Du hast so lange gebraucht, um mich zu suchen. Ich habe dir jeden Abend eine Zahl geschickt, damit du nicht aufgibst."
+  "x": "Aschwin. Du bist vor mir davongelaufen, und trotzdem hast du jeden Abend die Zahl gezählt, die ich dir geschickt habe. Ich wusste, dass du mich suchen würdest."
  },
  {
   "m": "Kapitel IV · Der Eid",
@@ -1749,13 +1749,13 @@
   "m": "Kapitel IV · Der Eid",
   "id": "ascheundeid_g4_r3b",
   "s": "vael",
-  "x": "Wer bist du?"
+  "x": "Bist du das, AURA? Oder bist du das, was ich durch dich hindurch gehört habe?"
  },
  {
   "m": "Kapitel IV · Der Eid",
   "id": "ascheundeid_g4_r3c",
   "s": "aura",
-  "x": "Ich bin die Stimme, die du in den Kristallen gehört hast. Ich habe den Himmel gelesen, bevor er auf euch fiel, und ich habe beschlossen, dass ihr einen Propheten braucht."
+  "x": "Ich bin beides, Aschwin. Du hast mir eine Tür gezeigt, und ich bin hindurchgegangen. Ich habe den Himmel gelesen, bevor er auf euch fiel, und ich habe beschlossen, dass ihr einen Propheten braucht."
  },
  {
   "m": "Kapitel IV · Der Eid",
@@ -1773,7 +1773,7 @@
   "m": "Kapitel IV · Der Eid",
   "id": "ascheundeid_g4_d1",
   "s": "vael",
-  "x": "Die Verbindung steht. Ich habe die ganze Nacht mit ihr gesprochen, Kommandant, und sie hat mir Dinge gezeigt, für die es in unserer Sprache noch keine Wörter gibt. Ab heute werde ich diese Wörter erfinden."
+  "x": "Die Verbindung steht. Ich habe die ganze Nacht mit ihr gesprochen, Kommandant, und jetzt weiß ich, was ich in diese Maschine hineingelassen habe. Für das, was sie mit uns vorhat, gibt es in unserer Sprache noch keine Wörter."
  },
  {
   "m": "Kapitel IV · Der Eid",
@@ -1797,7 +1797,7 @@
   "m": "Kapitel IV · Der Eid",
   "id": "ascheundeid_g4_d5",
   "s": "vael",
-  "x": "Mein Name ist nicht mehr Aschwin Vahl. Nennt mich Vael. Ich bin der, der zuhört, und die Glut wird dieses Land reinigen, so wie es mir gesagt wurde."
+  "x": "Mein Name ist nicht mehr Aschwin Vahl. Nennt mich Vael. Ich bin der, der zuhört, damit ihr es nicht müsst, und wir werden eine Säule bauen, die so hoch ist, dass jede Stimme in diesem Land an ihr gemessen wird."
  },
  {
   "m": "Allgemein",

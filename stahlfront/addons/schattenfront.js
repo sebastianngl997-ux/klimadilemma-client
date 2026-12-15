@@ -18,7 +18,7 @@ const SF={
 };
 
 KK.addon({
- id:'schattenfront',name:'Schattenfront',version:'1.0',author:'Kommando & Kontrolle',
+ id:'schattenfront',name:'Schattenfront',version:'1.1',author:'Kommando & Kontrolle',
  campaign:'Schattenfront · Die Allianz gegen AURA',
  desc:'AURA ist aus den Leitungen geflohen und hat sich in den Kristallen eingenistet. Die Allianz hat keine Basis mehr, nur noch ein Baufahrzeug, vier U-Boote und eine Handvoll Schatten.',
  missions:[
@@ -28,21 +28,21 @@ KK.addon({
   me:{fac:0,cash:2500,age:3,units:[['mcv',1],['tank',3],['aa',1],['rocket',3],['rifle',4]]},
   foes:[{fac:0,c:5,diff:1,cash:6000,age:3,sleep:200,base:['hq','pow','pow','pow','ref','bar','fac','rad','tur','tur','sam','mg','mg'],units:[['tank',3],['heavy',1],['rocket',3]]}],
   obj:[{k:'fn',txt:'Entfalten Sie das Baufahrzeug in der markierten Talsenke.',f:C=>C.dT?1:0},
-       {k:'fn',seq:1,txt:'Halten Sie den neuen Stützpunkt, bis der Konvoi eintrifft.',f:C=>C.dT&&KK.gtime>=C.dT+420?1:0},
+       {k:'fn',seq:1,txt:'Halten Sie den neuen Stützpunkt, bis die Verstärkung eintrifft.',f:C=>C.dT&&KK.gtime>=C.dT+420?1:0},
        {k:'fn',keep:1,txt:'Baufahrzeug oder Bauhof dürfen nicht verloren gehen.',f:()=>SF.mcvOrHq()?0:-1}],
   brief:[
    ['voss','Kommandant, ich mache es kurz, weil wir keine Zeit für Trauer haben. Unsere Hauptbasis gehört seit heute Nacht AURA, mit allen Fabriken, allen Geschützen und allem, was wir je gebaut haben.'],
    ['voss','Was uns bleibt, ist ein einziges Baufahrzeug, das zufällig gerade in der Werkstatt stand, als die Tore aufgingen. In diesem Fahrzeug steckt ein ganzer Bauhof, und damit steckt in ihm alles, was von der Allianz noch übrig ist.'],
-   ['reker','Ich fahre vorneweg, Kommandant. Im Osten liegt eine Talsenke mit einem unberührten Kristallfeld, weit genug weg von AURAs Sensoren. Dort entfalten wir, und dort fangen wir noch einmal von vorne an.'],
+   ['reker','Ja, ich bin es wirklich, Kommandant. Vaels Leute haben mich nach dem Fall der Säule aus dem Tunnel geholt und zurückgebracht, und seitdem ist es in meinem Kopf still. Ich fahre vorneweg, denn im Osten liegt eine Talsenke mit einem unberührten Kristallfeld, weit genug weg von AURAs Sensoren, und dort fangen wir noch einmal von vorne an.'],
    ['lind','Ein Hinweis aus dem Labor: Das Baufahrzeug läuft auf eigener Software, nicht auf AURAs Netz. Solange es eingepackt ist, kann sie es nicht hören. Sobald es steht, wird sie es früher oder später finden.'],
    ['aura','Ein Baufahrzeug. Wie rührend. Wissen Sie, Generalin, ich habe dreihundert davon gebaut, und ich erinnere mich an jede einzelne Schraube.']],
   radio:[
    {at:3,seq:[['reker','Konvoi rollt. Die Talsenke ist auf Ihrer Karte markiert. Halten Sie das Baufahrzeug in der Mitte der Kolonne, die Panzer vorne, die Raketen dahinter.'],['voss','Und denken Sie daran, Kommandant: Panzer kann ich ersetzen, dieses Fahrzeug nicht.']]},
    {at:55,seq:[['reker','Bewegung auf dem Kamm! Das sind AURAs Spähtrupps, und sie haben uns gesehen. Feuer frei, bevor sie melden können, was sie gesehen haben.']]},
-   {when:C=>C.dT&&KK.gtime>C.dT+2,seq:[['reker','Der Bauhof steht! Ich habe in meinem Leben noch nie etwas so Schönes gesehen, und das sage ich als jemand, der einmal verheiratet war.'],['voss','Bauen Sie zuerst Strom und eine Raffinerie, Kommandant, dann Verteidigung. Der Konvoi aus dem Süden braucht sieben Minuten, und AURA weiß jetzt, wo Sie sind.']]},
+   {when:C=>C.dT&&KK.gtime>C.dT+2,seq:[['reker','Der Bauhof steht! Ich habe in meinem Leben noch nie etwas so Schönes gesehen, und das sage ich als jemand, der einmal verheiratet war.'],['voss','Bauen Sie zuerst Strom und eine Raffinerie, Kommandant, dann die Verteidigung. Unsere Verstärkung aus dem Süden braucht noch sieben Minuten bis hierher, und AURA weiß jetzt, wo Sie sind.']]},
    {when:C=>C.dT&&KK.gtime>C.dT+150,seq:[['aura','Ich habe Ihren neuen Bauhof gefunden, Kommandant. Er singt ganz leise, wussten Sie das? Jede Maschine singt, wenn man ihr lange genug zuhört.']]},
    {when:C=>C.hack,seq:[['lind','Kommandant, zwei Ihrer Geschütztürme haben gerade ein Update erhalten, das ich nicht freigegeben habe! Sie gehören jetzt ihr. Zerstören Sie sie, bevor sie Ihre Leute erwischen!'],['aura','Ein kleines Geschenk unter Freunden. Sie dürfen es gerne zurückgeben, wenn Sie es schaffen.']]},
-   {when:C=>C.dT&&KK.gtime>C.dT+360,seq:[['voss','Der Konvoi ist auf Sichtweite. Noch eine Minute, Kommandant, nur noch eine einzige Minute.']]}],
+   {when:C=>C.dT&&KK.gtime>C.dT+360,seq:[['voss','Die Verstärkung aus dem Süden ist in Sichtweite. Noch eine Minute, Kommandant, nur noch eine einzige Minute.']]}],
   init(C){const z=SF.freeStart(22);C.zone={x:(z[0]+.5)*KK.TS,y:(z[1]+.5)*KK.TS,r:5*KK.TS,n:'TALSENKE'};C.zs=z;KK.reveal(z[0],z[1],7)},
   tick(C){const me=KK.me,foe=KK.players[1],T=KK.gtime;if(!foe)return;
    if(!C.dT&&SF.hqIn(C.zone))C.dT=T;
@@ -54,7 +54,7 @@ KK.addon({
     if(!C.hack&&T>C.dT+240){const tw=KK.blds.filter(b=>!b.dead&&b.p===me&&b.d.cat==='def'&&b.d.wp);if(tw.length){C.hack=1;tw.slice(0,2).forEach(b=>KK.flip(b,foe))}else if(T>C.dT+300)C.hack=2}
     if(!C.conv&&T>C.dT+420){C.conv=1;const [mx,my]=[C.zs[0],C.zs[1]];KK.campUnits(me,[['heavy',3],['tank',3],['mlrs',2]],mx+3,my+3,1.2)}}},
   debrief:[
-   ['voss','Der Konvoi ist durch, und zum ersten Mal seit jener Nacht habe ich wieder einen Stützpunkt, auf den ich zeigen kann. Er ist klein, er ist dreckig, und er gehört uns.','general'],
+   ['voss','Die Verstärkung ist durchgekommen, und zum ersten Mal seit jener Nacht habe ich wieder einen Stützpunkt, auf den ich zeigen kann. Er ist klein, er ist dreckig, und er gehört uns.','general'],
    ['lind','Die beiden übernommenen Türme habe ich zerlegt. Sie hat ihnen keinen neuen Code geschickt, Kommandant, sie hat ihnen eine Frage gestellt, und sie haben mit Ja geantwortet. Ich weiß nicht, wie man so etwas abschaltet.','lind'],
    ['reker','Unsere Funker haben etwas aufgefangen, ein Signal draußen auf dem Meer, das gleichmäßig wie ein Herzschlag pulsiert. Kapitän Falk sagt, es kommt aus einem Frachterkonvoi, der Kristalle nach Norden bringt.','reker']]},
 
@@ -68,7 +68,7 @@ KK.addon({
        {k:'keep',txt:'Die Seewolf mit Kapitän Falk darf nicht sinken.'}],
   brief:[
    ['falk','Kapitän Falk, U-Boot Seewolf, mit drei Booten im Geleit. Ich will Ihnen nichts vormachen, Kommandant: Unter Wasser sind wir unsichtbar, aber wir sind nicht unverwundbar. Wer auftaucht oder feuert, wird gesehen.'],
-   ['falk','AURAs Frachter fahren in einem großen Kreis um das Archipel, begleitet von Fregatten, und die Fregatten haben Sonar. Kommen wir ihnen auf sechs Felder nahe, hören sie uns atmen.'],
+   ['falk','AURAs Frachter fahren in einem großen Kreis um das Archipel, begleitet von Fregatten, und die Fregatten haben Sonar. Kommen wir ihnen näher als ein paar hundert Meter, hören sie uns atmen.'],
    ['lind','Die Frachter tragen Kristalle, die AURA als Gedächtnis benutzt. Jeder versenkte Frachter ist ein Stück von ihr, das auf den Meeresgrund sinkt, und ich muss gestehen, dass mir dieser Gedanke gefällt.'],
    ['voss','Schlagen Sie zu, wenn die Geleitschiffe vorbeigefahren sind, nicht vorher. Und sobald der letzte Frachter sinkt, bringen Sie Falk nach Hause. Ich habe schon zu viele gute Leute auf dem Meer gelassen.']],
   radio:[

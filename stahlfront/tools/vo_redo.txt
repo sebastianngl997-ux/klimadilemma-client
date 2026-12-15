@@ -5,8 +5,6 @@ m1_r1
 m1_r1b
 m1_r1c
 m1_r2
-m1_r2b
-m1_r2c
 m1_r3
 m1_r3b
 m1_r3c
@@ -16,7 +14,6 @@ m1_r5
 m1_r5b
 m2_r1
 m2_r1b
-m2_r1c
 m2_r2
 m2_r2b
 m2_r2c
@@ -50,7 +47,6 @@ m6_r1
 m6_r2
 m6_r4
 m6_r4b
-m6_d3
 m7_b3
 m7_r1
 m7_r2

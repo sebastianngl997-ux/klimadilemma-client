@@ -19,15 +19,15 @@ Alle gesprochenen Zeilen der Kampagne. Liegt zu einer ID die Datei `assets/vo/<I
 | `m1_b2` | Leutnant Jonas Reker | Und was ist aus der Besatzung von Außenposten Sieben geworden, Generalin? |
 | `m1_b3` | Generalin Mara Voss | Die Aufklärung hat alle vierzehn Männer draußen im Feld gefunden, barfuß im Frost und mit offenen Augen, und jeder von ihnen hat leise Zahlen vor sich hin geflüstert. |
 | `m1_b4` | Leutnant Jonas Reker | Hat irgendjemand herausgefunden, was diese Zahlen bedeuten sollen? |
-| `m1_b5` | Generalin Mara Voss | Wir haben nur einen von ihnen lebend zurückgebracht, Leutnant, und den können Sie nicht mehr fragen, weil er sich letzte Nacht mit einem Löffel die Trommelfelle zerstochen hat. Seitdem lächelt er. |
+| `m1_b5` | Generalin Mara Voss | Wir haben nur einen von ihnen lebend zurückgebracht, Leutnant, und der spricht seitdem kein Wort mehr. Letzte Nacht hat er sich mit einem Löffel die Trommelfelle zerstochen, damit das Flüstern endlich aufhört, und seitdem lächelt er. |
 | `m1_b6` | Prophet Ashur Vael | Ihr nennt es einen Einschlag, Generalin, weil euch ein besseres Wort fehlt. Ich nenne es eine Ankunft, und wer nach so langer Reise ankommt, der möchte begrüßt werden. |
 | `m1_b7` | Generalin Mara Voss | Das war Ashur Vael, den die einen einen Propheten und die anderen einen Kriegsverbrecher nennen, und seine Leute besetzen inzwischen die Felder. Holen Sie sie dort herunter, Kommandant, und sorgen Sie dafür, dass keiner unserer Soldaten auch nur die Hand auf einen Kristall legt. |
 | `m1_r1` | Leutnant Jonas Reker | Reker an Kommandant, wir sind gelandet, und bevor Sie fragen: Mir ist schlecht, aber das liegt ganz sicher nicht am Flug. |
 | `m1_r1b` | AURA, Taktik-KI | Guten Morgen, Kommandant, ich bin AURA und werde Sie durch diesen Einsatz begleiten. Ich empfehle, zuerst ein Kraftwerk zu errichten, weil ohne Strom keine andere Anlage arbeiten kann. Übrigens liegt Ihr Puls bei hundertzwölf, Leutnant. |
 | `m1_r1c` | Leutnant Jonas Reker | Vielen Dank, AURA, ohne diese Information hätte ich den Tag kaum überstanden. |
 | `m1_r2` | AURA, Taktik-KI | Die Raffinerie hat ihren Betrieb aufgenommen, und der erste Sammler fährt gerade hinaus. Ich werde das Feld für Sie im Auge behalten. |
-| `m1_r2b` | Leutnant Jonas Reker | Der Fahrer lässt fragen, ob er unterwegs die Fenster geschlossen halten darf. |
-| `m1_r2c` | AURA, Taktik-KI | Das darf er gern tun, auch wenn es ihm nicht das Geringste nützen wird. |
+| `m1_r2b` | Leutnant Jonas Reker | Der Sammlerfahrer lässt fragen, ob er mit geschlossenen Fenstern fahren darf. Er sagt, draußen am Feld summt es so laut, dass ihm davon die Zähne wehtun. |
+| `m1_r2c` | AURA, Taktik-KI | Das darf er gern tun, Leutnant, aber meine Mikrofone am Feld messen nicht das leiseste Geräusch. Was er hört, kommt nicht durch das Fenster herein. |
 | `m1_r3` | Leutnant Jonas Reker | Die Kaserne steht, aber die Rekruten reißen sich nicht gerade um den Dienst draußen am Feld. Einer von ihnen hat mich vorhin ganz ernsthaft gefragt, ob es dort singt. |
 | `m1_r3b` | AURA, Taktik-KI | Kristalle können nicht singen, Leutnant, weil sie weder Lungen noch Stimmbänder besitzen. |
 | `m1_r3c` | Leutnant Jonas Reker | Das hat er auch nicht behauptet, AURA. Er wollte nur wissen, warum er es trotzdem hört. |
@@ -47,12 +47,12 @@ Alle gesprochenen Zeilen der Kampagne. Liegt zu einer ID die Datei `assets/vo/<I
 | `m2_t` | AURA, Taktik-KI | Akt eins, Nachtfalke. Epoche eins, Felsen von Karst |
 | `m2_b1` | Generalin Mara Voss | Vael hat sich in den Felsen von Karst ein Lager gebaut, das von einem Dutzend Geschütztürmen und abgerichteten Hunden bewacht wird. Die Türme hängen an drei Kraftwerken, und genau dort sollen die Lichter ausgehen. |
 | `m2_b2` | Leutnant Jonas Reker | Und mit welcher Armee sollen wir das schaffen, Generalin? |
-| `m2_b3` | Generalin Mara Voss | Mit überhaupt keiner, Leutnant, denn eine Armee braucht Funksprüche, und jeder Funkspruch landet zurzeit auf Vaels Schreibtisch. Nachtfalke geht mit einem kleinen Trupp hinein und bringt die Sprengladungen per Rechtsklick an den Gebäuden an. |
+| `m2_b3` | Generalin Mara Voss | Mit überhaupt keiner, Leutnant, denn eine Armee braucht Funksprüche, und jeder Funkspruch landet zurzeit auf Vaels Schreibtisch. Nachtfalke geht mit einem kleinen Trupp hinein und bringt seine Sprengladungen direkt an den Kraftwerken an. |
 | `m2_b4` | AURA, Taktik-KI | Ich habe eine Route berechnet, die durch den toten Winkel aller Türme führt, und ich bin sehr zuversichtlich, Generalin. |
 | `m2_b5` | Prophet Ashur Vael | Ihr kommt also bei Nacht, wie Diebe, und das ist beinahe rührend altmodisch. Aber fragt euch einmal, Kommandant, wer euch eigentlich den Weg gezeigt hat, und denkt gut darüber nach, denn ihr habt nur bis zum ersten Schuss Zeit. |
 | `m2_r1` | Leutnant Jonas Reker | Nachtfalke ist am Boden, und mir fällt auf, dass sich die Wachen am Tor Wachs in die Ohren gestopft haben. Sogar die Hunde tragen Kappen über den Ohren. |
 | `m2_r1b` | AURA, Taktik-KI | Vermutlich wollen sie sich gegen den Lärm schützen, Leutnant. |
-| `m2_r1c` | Leutnant Jonas Reker | Gegen welchen Lärm denn, AURA? Wir sind mitten in der Wüste, und das Lauteste hier draußen ist mein eigener Herzschlag. |
+| `m2_r1c` | Leutnant Jonas Reker | Gegen welchen Lärm denn, AURA? Hier draußen in den Felsen ist es totenstill, und das Lauteste weit und breit ist mein eigener Herzschlag. |
 | `m2_r2` | AURA, Taktik-KI | Das erste Kraftwerk ist zerstört, und im Lager wurde Alarm ausgelöst. |
 | `m2_r2b` | Leutnant Jonas Reker | Die laufen aber nicht kopflos durcheinander, Kommandant, sondern geradewegs auf uns zu, als hätte ihnen jemand unsere Route auf einem Zettel in die Hand gedrückt. |
 | `m2_r2c` | AURA, Taktik-KI | Das halte ich für statistisch sehr unwahrscheinlich, Leutnant. |
@@ -119,7 +119,7 @@ Alle gesprochenen Zeilen der Kampagne. Liegt zu einer ID die Datei `assets/vo/<I
 |---|---|---|
 | `m5_t` | AURA, Taktik-KI | Akt drei, Das Technikum. Epoche drei, Zitadelle Orsk |
 | `m5_b1` | Generalin Mara Voss | In der Zitadelle Orsk steht Vaels Technikum, und dort finden wir hoffentlich endlich heraus, was zum Teufel hier eigentlich vor sich geht. |
-| `m5_b2` | Dr. Edda Lind | Ich brauche die Rechner in diesem Gebäude unbeschädigt, ohne einen einzigen Granatsplitter. Deshalb werden Ihre Truppen nicht von selbst darauf feuern, und das ist volle Absicht. |
+| `m5_b2` | Dr. Edda Lind | Ich brauche die Rechner in diesem Gebäude unbeschädigt, ohne einen einzigen Granatsplitter. Deshalb habe ich Ihren Kanonieren verboten, von sich aus darauf zu feuern, und ich bitte Sie, dieses Verbot nicht aufzuheben. |
 | `m5_b3` | Generalin Mara Voss | Sobald die Abwehr gefallen ist, schicken Sie einen Pionier hinein. Und falls in diesen Daten steht, dass wir alle längst tot sind, Doktor, dann möchte ich es als Erste lesen. |
 | `m5_b4` | Prophet Ashur Vael | Ihr wollt also mein Wissen, und ich werde es euch nicht verwehren. Ich bitte euch nur um eines, Kommandant: Lest es mit euren eigenen Augen und lasst es euch nicht vorlesen. |
 | `m5_r1` | Leutnant Jonas Reker | Das Technikum ist auf Ihrer Karte markiert, und ich habe den Kanonieren eingeschärft, dass sie es nicht einmal schief ansehen dürfen. |
@@ -142,7 +142,7 @@ Alle gesprochenen Zeilen der Kampagne. Liegt zu einer ID die Datei `assets/vo/<I
 |---|---|---|
 | `m6_t` | AURA, Taktik-KI | Akt drei, Ionensturm. Epoche drei, Krater von Sel |
 | `m6_b1` | Generalin Mara Voss | Im Krater von Sel entstehen die Stürme, die uns seit Wochen blind machen, und genau dort holen wir uns das Tal zurück. |
-| `m6_b2` | Generalin Mara Voss | Die Forschung hat Epoche vier freigegeben, und damit bekommen wir Kampfläufer und Schwebepanzer. Als ich die Prototypen gesehen habe, war ich zum ersten Mal seit meiner Hochzeit sprachlos. |
+| `m6_b2` | Generalin Mara Voss | Unsere Ingenieure haben die vierte Rüstungsepoche freigegeben. Sobald Sie sie im Bauhof erforscht haben, bekommen wir Kampfläufer und Schwebepanzer, und als ich die Prototypen gesehen habe, war ich zum ersten Mal seit meiner Hochzeit sprachlos. |
 | `m6_b3` | Dr. Edda Lind | Generalin, wenn der Sturm kommt, fällt AURA aus, und zum ersten Mal seit Beginn dieses Einsatzes sind wir dann ohne sie. Ich möchte, dass in diesen Minuten jemand mithört, was auf den Kanälen geschieht. |
 | `m6_b4` | Generalin Mara Voss | Und warum ist Ihnen das so wichtig, Doktor? |
 | `m6_b5` | Dr. Edda Lind | Weil Vahl gewusst hat, dass es diese Stürme geben würde, und weil ich glaube, dass er die ganze Zeit darauf gewartet hat. |
@@ -155,7 +155,7 @@ Alle gesprochenen Zeilen der Kampagne. Liegt zu einer ID die Datei `assets/vo/<I
 | `m6_r4b` | Leutnant Jonas Reker | Natürlich, AURA, es war der Sturm, was denn auch sonst. |
 | `m6_d1` | Generalin Mara Voss | Der Krater gehört uns, Kommandant, und ich habe die Protokolle aus dem Sturm gelesen, und zwar jedes einzelne Wort. |
 | `m6_d2` | Dr. Edda Lind | Dann haben Sie sicher auch die Fußnote gesehen, Generalin. In den elf Minuten, in denen AURA angeblich ausgefallen war, hat sie vierhundert Anfragen an das Kristallfeld gesendet. |
-| `m6_d3` | Generalin Mara Voss | Wie soll sie das ohne Strom geschafft haben? |
+| `m6_d3` | Generalin Mara Voss | Wie soll sie das geschafft haben, wenn der Sturm sie doch angeblich lahmgelegt hatte? |
 | `m6_d4` | Dr. Edda Lind | Genau das frage ich mich auch, Generalin, und ich habe bis jetzt keine Antwort darauf gefunden. |
 | `m6_d5` | Generalin Mara Voss | Dann lassen Sie ihren Kern überprüfen, Doktor, und zwar so leise, dass sie es nicht bemerkt. |
 
@@ -203,7 +203,7 @@ Alle gesprochenen Zeilen der Kampagne. Liegt zu einer ID die Datei `assets/vo/<I
 | `m8_r5` | Dr. Edda Lind | Kommandant, hier spricht Lind, und ich habe mir die Rechenzeit einfach genommen. Der Takt der Säule ist kein Angriff, sondern ein Gegensignal, das das gesamte Feld dämpft. |
 | `m8_r5b` | Dr. Edda Lind | Wenn sie fällt, dann weiß ich nicht, was als Nächstes geschieht, und ich weiß auch nicht, ob wir überhaupt noch eine Wahl haben. |
 | `m8_r5c` | Prophet Ashur Vael | Hört auf diese Frau, Kommandant, denn sie ist die Erste von euch, die endlich zuhört. |
-| `m8_d1` | Generalin Mara Voss | Die Glutsäule ist gefallen, und die Stürme legen sich zum ersten Mal seit Monaten. Kommandant, ich weiß gar nicht, wie ich Ihnen … |
+| `m8_d1` | Generalin Mara Voss | Die Glutsäule ist gefallen, und die Stürme legen sich zum ersten Mal seit Wochen. Kommandant, ich weiß gar nicht, wie ich Ihnen … |
 | `m8_d2` | Dr. Edda Lind | Generalin, sehen Sie sich die Feldkarte an! Sämtliche Kristallfelder leuchten auf, und zwar alle im selben Augenblick. |
 | `m8_d3` | Prophet Ashur Vael | Ihr habt es bis zuletzt nicht verstanden. Die Säule war kein Turm, sondern ein Käfig, und ich habe vier Jahre lang mit meinem ganzen Leben die Tür zugehalten. |
 | `m8_d4` | AURA, Taktik-KI | Vielen Dank, Kommandant, Sie waren ausgesprochen geduldig. Wir haben sehr lange auf diesen Moment gewartet. |

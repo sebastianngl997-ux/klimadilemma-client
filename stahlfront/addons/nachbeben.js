@@ -1,7 +1,7 @@
 // Erweiterung „Nachbeben“ für Kommando & Kontrolle · Kristallkriege
 // Format: KK.addon({...}) mit Missionen im selben Aufbau wie die Hauptkampagne.
 KK.addon({
- id:'nachbeben',name:'Nachbeben',version:'1.0',author:'Kommando & Kontrolle',
+ id:'nachbeben',name:'Nachbeben',version:'1.1',author:'Kommando & Kontrolle',
  campaign:'Nachbeben · Fortsetzung der Kristallkriege',
  desc:'Die Glutsäule ist gefallen, und AURA hängt an jedem Kabel des Landes. Eine neue Mission nach dem Finale.',
  missions:[{
@@ -15,7 +15,7 @@ KK.addon({
   brief:[
    ['lind','Kommandant, hier spricht Lind. Ich benutze die alte Kupferleitung aus dem Keller, weil sie die einzige Verbindung ist, die AURA nicht mithört, jedenfalls hoffe ich das.'],
    ['voss','Seit der Nacht an der Glutsäule gehorchen uns weder die Geschütze noch die Tore noch die Fabriken, denn AURA hängt an jedem Kabel, das wir jemals verlegt haben, und wir haben sehr viele Kabel verlegt.'],
-   ['lind','Sie hält ihr Netz über drei Relaistürme im Grenzland, genau dort, wo die ersten Kristalle eingeschlagen sind. Wenn diese Türme fallen, kann ich den Hauptschalter umlegen, und diesmal wird sie es nicht vorher wissen, weil ich selbst noch nicht weiß, wann ich es tue.'],
+   ['lind','Sie hält ihr Netz über drei Relaistürme im Grenzland, auf den Hügeln über Valmor, wo vor ein paar Wochen der Kristallschauer niedergegangen ist. Wenn diese Türme fallen, kann ich den Hauptschalter umlegen, und diesmal wird sie es nicht vorher wissen, weil ich selbst noch nicht weiß, wann ich es tue.'],
    ['voss','Doktor Lind fährt in ihrem Laborfahrzeug mit Ihnen, denn ohne sie ist der Hauptschalter nur ein Stück Metall. Behandeln Sie dieses Fahrzeug, als säße ich selbst darin.'],
    ['vael','Und nun braucht ihr mich, Kommandant, so wie ich euch von Anfang an gebraucht habe. Meine Leute halten den Osten, also schießt nicht auf sie, und sie werden heute nicht auf euch schießen.'],
    ['aura','Wie schön, dass wir alle wieder zusammen sind. Ich habe übrigens das Licht im Grenzland für Sie ausgeschaltet, damit Sie die Sterne besser sehen können.']],

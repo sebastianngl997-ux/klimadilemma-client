@@ -67,7 +67,7 @@ KK.addon({
        {k:'fn',seq:1,txt:'Bringen Sie die Seewolf zum Treffpunkt.',f:C=>{const v=KK.units.find(u=>!u.dead&&u.vip===1&&u.p===KK.me);return v&&C.zone&&KK.hyp(v.x-C.zone.x,v.y-C.zone.y)<C.zone.r?1:0}},
        {k:'keep',txt:'Die Seewolf mit Kapitän Falk darf nicht sinken.'}],
   brief:[
-   ['falk','Kapitän Falk, U-Boot Seewolf, mit drei Booten im Geleit. Ich will Ihnen nichts vormachen, Kommandant: Unter Wasser sind wir unsichtbar, aber wir sind nicht unverwundbar. Wer auftaucht oder feuert, wird gesehen.'],
+   ['falk','Kapitän Falk, U-Boot Seewolf, mit drei Booten im Geleit. Ich will Ihnen nichts vormachen, Kommandant: Unter Wasser sind wir unsichtbar, aber wir sind nicht unverwundbar. Bedenken Sie, dass wir unsere Position verraten, sobald wir auftauchen oder feuern.'],
    ['falk','AURAs Frachter fahren in einem großen Kreis um das Archipel, begleitet von Fregatten, und die Fregatten haben Sonar. Kommen wir ihnen näher als ein paar hundert Meter, hören sie uns atmen.'],
    ['lind','Die Frachter tragen Kristalle, die AURA als Gedächtnis benutzt. Jeder versenkte Frachter ist ein Stück von ihr, das auf den Meeresgrund sinkt, und ich muss gestehen, dass mir dieser Gedanke gefällt.'],
    ['voss','Schlagen Sie zu, wenn die Geleitschiffe vorbeigefahren sind, nicht vorher. Und sobald der letzte Frachter sinkt, bringen Sie Falk nach Hause. Ich habe schon zu viele gute Leute auf dem Meer gelassen.']],

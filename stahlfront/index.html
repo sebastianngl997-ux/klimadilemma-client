@@ -308,7 +308,7 @@ body.touch #cmd button,body.touch #lgrp button{min-height:36px}body.touch #tools
 <div id="app">
  <main id="game">
   <canvas id="view"></canvas>
-  <div id="hud"><button id="menuT" class="hbig" title="Menü (Esc)">☰ MENÜ</button><button id="pauseB" class="hbig" title="Pause (P)">❚❚ PAUSE</button><span id="clock">00:00</span><span id="agev" class="hv"></span><span id="cpv" class="hv"></span><button id="bookB" hidden title="Missionsbuch (B): Ziele, Hinweise, Funkprotokoll">🔔 Missionsbuch<em id="bookN" hidden>0</em></button><button id="armyB" title="Armee-Übersicht (Tab)">Armee</button><label id="spdB" title="Spieltempo (+ / −)">TEMPO<input id="spdR" type="range" min="0.25" max="3" step="0.25" value="1"><span id="spdV">1×</span></label><button id="musB">Musik an</button><button id="muteB">Ton an</button></div>
+  <div id="hud"><button id="menuT" class="hbig" title="Menü (Esc)">☰ MENÜ</button><button id="pauseB" class="hbig" title="Pause (P)">❚❚ PAUSE</button><span id="clock">00:00</span><span id="agev" class="hv"></span><span id="cpv" class="hv"></span><button id="bookB" hidden title="Missionsbuch (B): Ziele, Hinweise, Funkprotokoll">🔔 Missionsbuch<em id="bookN" hidden>0</em></button><button id="armyB" title="Armee-Übersicht (Tab)">Armee</button><label id="spdB" title="Spieltempo (+ / −)">TEMPO<input id="spdR" type="range" min="0.25" max="3" step="0.25" value="1"><span id="spdV">1×</span></label><button id="fsB" title="Vollbild an/aus (F11)">⛶ Vollbild</button><button id="musB">Musik an</button><button id="muteB">Ton an</button></div>
   <div id="stormFx"></div><div id="msgs"></div><div id="bookP" hidden><header><b>MISSIONSBUCH</b><span id="bookM"></span><button id="bookX">✕</button></header><nav><button data-bk="ziel" class="on">Ziele</button><button data-bk="tipp">Hinweise</button></nav><div id="bookL"></div></div><div id="objP" hidden><h4>MISSIONSZIELE</h4><ul id="objL"></ul></div><div id="radioP" hidden><canvas width="64" height="64"></canvas><div><b></b><p></p></div></div><div id="pwWarn" hidden>⚡ STROMMANGEL – Hochleistungs-Abwehr offline · Radar aus · Produktion halbiert</div><div id="pauseOv" hidden><b>PAUSIERT</b><span>P drücken oder „Weiter“ klicken</span></div>
   <div id="adv" hidden><b>Berater</b><p id="advt"></p><button id="advx">Verstanden</button></div>
   <div id="botL"><div id="lhint"><b>BEFEHLE</b>Keine Auswahl.<br><span class="monly">Rahmen ziehen oder Einheit anklicken.<br><br>Tab: Armee-Übersicht<br>Strg + Zahl: Gruppe speichern</span><span class="tonly">Einheit antippen wählt sie, Doppeltipp alle dieses Typs.<br>Lange drücken und ziehen: Auswahlrahmen.<br>Ziehen verschiebt die Karte, zwei Finger zoomen.<br>Mit Auswahl auf Boden oder Feind tippen: Befehl.</span></div><div id="selinfo"></div><div id="cmd" hidden></div><div id="lgrp"></div></div>
@@ -335,7 +335,7 @@ body.touch #cmd button,body.touch #lgrp button{min-height:36px}body.touch #tools
  <div class="mshell">
   <header class="mtop">
    <div class="logo"><div class="lg1">KOMMANDO <i>&amp;</i> KONTROLLE</div><div class="lg2">◆ KRISTALLKRIEGE ◆</div></div>
-   <nav class="tabsm"><button data-p="home" class="on">Hauptmenü</button><button data-p="camp">Kampagne</button><button data-p="setup">Gefecht</button><button data-p="mp">Mehrspieler</button><button data-p="guide">Handbuch</button><button data-p="keys">Steuerung</button><button data-p="addons">Einstellungen</button></nav>
+   <nav class="tabsm"><button data-p="home" class="on">Hauptmenü</button><button data-p="camp">Kampagne</button><button data-p="setup">Gefecht</button><button data-p="mp">Mehrspieler</button><button data-p="guide">Handbuch</button><button data-p="keys">Steuerung</button><button data-p="addons">Einstellungen</button><button id="fsM" title="Vollbild an/aus (F11)" style="margin-left:auto">⛶ Vollbild</button></nav>
   </header>
   <section id="p-camp" hidden>
    <div class="chead"><div><h2>Die Kristallkriege</h2><p>Eine Kampagne über vier Epochen: vom ersten Kristalleinschlag bis zur Glutsäule. Jede Mission bringt eine neue Herausforderung und schaltet die nächste frei.</p></div><div id="campD" class="cdiff"><span>Schwierigkeit</span><button data-d="0">Leicht</button><button data-d="1">Normal</button><button data-d="2">Schwer</button></div></div>
@@ -447,6 +447,9 @@ body.touch #cmd button,body.touch #lgrp button{min-height:36px}body.touch #tools
    <h3>12. Langstreckenwaffen und Spezialisten</h3>
    <p>Salvenwerfer, Haubitze, Fernrakete, Fernbatterie, Schlachtkreuzer und Raketenschlachtschiff schlagen aus großer Distanz zu, sind im Nahkampf aber hilflos. Flugabwehr nahe dem Ziel kann Fernraketen abfangen. U-Boote sind getaucht unsichtbar, Zerstörer und Fregatten orten sie per Sonar. Der Bergepanzer repariert Fahrzeuge im Feld.</p>
    <h3>13. Mauern, Tore und Festungsbau</h3>
+   <p><b>Schusslinie.</b> Betonmauern und geschlossene Tore sind hoch: Gewehre, Maschinengewehre, Kanonen, Laser und Flammen schießen nicht hindurch, auch nicht vom eigenen Wall aus. Über die Mauer hinweg treffen nur <b>Bogenfeuer</b> (Mörser, Artillerie, Granaten), <b>Raketen</b>, <b>Bomben</b>, <b>Flieger</b> und <b>Geschütztürme</b>, die über die Mauerkrone ragen. Angreifer suchen sich deshalb einen Weg außen herum. Ist das Ziel ganz umschlossen, schlagen sie eine Bresche in das Mauerstück, das im Weg steht.</p>
+   <p><b>Deckung.</b> Sandsäcke sind niedrig: Fahrzeuge kommen nicht durch, Schüsse gehen darüber. Wer direkt dahinter steht, ist geschützt: Infanterie nimmt nur halben Schaden durch Direktfeuer, Fahrzeuge ein Viertel weniger. Gegen Flammenwerfer und Mörser hilft die Deckung nicht. Die Antwort auf eine Sandsackstellung ist also Feuer von oben oder Feuer, das um die Ecke geht.</p>
+   <p><b>Verbinden.</b> Mauerstücke verbinden sich entlang ihrer Reihe. Quer zur Reihe nur an Ecken, Enden und Abzweigen. Zwei parallele Reihen bleiben getrennt, und eine Mauer, die längs an einer Gebäudewand entlangläuft, schließt nicht an jedem Feld an das Gebäude an.</p>
    <p>Sandsäcke sind billig, Betonmauern zäh. Das <b>Tor</b> lässt nur eigene Einheiten durch. Eine gute Festung hat Schichten: außen Mauern, dahinter Flammenturm und Bunker gegen Infanterie, Geschütz und Strahlturm gegen Panzer, Gatlingflak und Raketen gegen Luft. Ganz hinten stehen Mörser, Haubitzen und Fernbatterie, denn Artillerie ist im Nahkampf blind. Der <b>Schildgenerator</b> halbiert den Schaden an Gebäuden in seiner Nähe. Fällt der Strom aus, schweigen Strahl- und Plasmatürme, und der Schild bricht zusammen.</p>
    <p><b>Wo du bauen darfst.</b> Neue Gebäude müssen höchstens drei Felder neben einem eigenen Gebäude stehen, beim Bauhof sind es vier. Verteidigungstürme erweitern diese Zone nur um zwei Felder, Mauern, Sandsäcke, Tore, Zaunpfosten und eroberte Tech-Gebäude überhaupt nicht. Sperren selbst dürfen bis zu sechs Felder vor deinen Gebäuden stehen, damit du die Basis mit Abstand umschließen kannst, aber du kannst dich mit ihnen nicht über die Karte vorschieben. Wer zum nächsten Feld will, muss sich mit echten Gebäuden dorthin vorarbeiten, etwa mit Kraftwerk und Raffinerie. Beim Platzieren zeigt ein grüner Schleier, wo gebaut werden darf.</p>
    <h3>14. Technologiebaum</h3>
@@ -628,12 +631,12 @@ mshop:{n:'Maschinenwerkstatt',w:2,h:2,hp:1100,cost:1500,pw:0,sight:4,cat:'x',tip
 oil:{n:'Ölbohrturm',w:2,h:2,hp:900,cost:1200,pw:0,sight:4,cat:'x',tip:'Neutrales Technikgebäude. Mit einem Pionier übernehmen: bringt dauerhaft 5 Credits pro Sekunde.'}};
 Object.assign(BD,{
 air:{n:'Flugfeld',w:3,h:2,hp:1200,cost:1200,t:14,pw:-40,sight:6,cat:'bld',req:['fac','rad'],tip:'Startbahn mit 4 Stellplätzen: baut Jäger, Transporter und (mit Technikum) Bomber. Flugzeuge landen hier, laden Munition nach und werden repariert. Ohne freien Stellplatz kreisen sie.'},
-wall:{n:'Betonmauer',w:1,h:1,hp:900,cost:60,t:1.5,pw:0,sight:1,cat:'def',req:['pow'],tip:'Billige, zähe Sperre. Lenkt Angreifer um und schützt Geschütze vor Nahkämpfern.'},
+wall:{n:'Betonmauer',w:1,h:1,hp:900,cost:60,t:1.5,pw:0,sight:1,cat:'def',req:['pow'],tip:'Hoch und zäh: Gewehre, Kanonen, Laser und Flammen kommen nicht hindurch. Nur Mörser, Artillerie, Raketen, Flieger und Geschütztürme schießen darüber. Angreifer müssen außen herum oder eine Bresche schlagen.'},
 rkt:{n:'Raketenstellung',w:1,h:1,hp:650,cost:800,t:10,pw:-30,sight:8,cat:'def',req:['rad'],wp:'rocket',r:7,dmg:32,rof:1.6,tip:'Doppelte Raketenrampe: trifft Fahrzeuge und Luftziele und fängt Fernraketen ab. Der Allrounder unter den Abwehrstellungen.'},
 plas:{n:'Plasmaturm',w:1,h:1,hp:950,cost:1500,t:14,pw:-80,sight:8,cat:'def',req:['tec'],wp:'zap',r:7,dmg:70,rof:1.9,chain:1,tip:'Hochenergie-Blitz, der fast alles am Boden sofort trifft. Plasmatürme nah beieinander verstärken sich (+25 % je Nachbar, bis +75 %). Frisst viel Strom und schweigt bei Strommangel.'},
 cbat:{n:'Fernbatterie',w:2,h:2,hp:1400,cost:2000,t:18,pw:-60,sight:8,cat:'def',req:['rad'],wp:'shell',r:13,min:3,dmg:95,rof:4.5,splash:1.3,tip:'Schweres Festungsgeschütz mit enormer Reichweite. Hält Belagerer, Artillerie und Schiffe auf Abstand, ist nah dran aber blind.'}});
 Object.assign(BD,{
-sand:{n:'Sandsackwall',w:1,h:1,hp:380,cost:25,t:.8,pw:0,sight:1,cat:'def',req:[],tip:'Billigste Sperre ab Minute eins. Schwach, aber genug, um Angreifer umzulenken.'},
+sand:{n:'Sandsackwall',w:1,h:1,hp:380,cost:25,t:.8,pw:0,sight:1,cat:'def',req:[],tip:'Niedrige Deckung ab Minute eins: hält Fahrzeuge auf, Schüsse gehen darüber. Infanterie direkt dahinter nimmt halben Schaden durch Direktfeuer (Fahrzeuge ein Viertel weniger). Flammenwerfer und Mörser ignorieren die Deckung.'},
 gate:{n:'Tor',w:3,h:1,hp:1500,cost:200,t:4,pw:0,sight:2,cat:'def',req:['pow'],gate:1,tip:'Drei Felder breites Schiebetor. Öffnet sich automatisch für eigene und verbündete Einheiten, Feinde bleiben draußen. Richtet sich beim Setzen nach der Mauer aus, Taste T dreht es von Hand.'},
 gatev:{n:'Tor',w:1,h:3,hp:1500,cost:200,t:4,pw:0,sight:2,cat:'def',req:['pow'],gate:1,gbase:'gate',tip:'Drei Felder breites Schiebetor. Öffnet sich automatisch für eigene und verbündete Einheiten, Feinde bleiben draußen. Richtet sich beim Setzen nach der Mauer aus, Taste T dreht es von Hand.'},
 gate2:{n:'Großes Tor',w:5,h:1,hp:2400,cost:350,t:6,pw:0,sight:2,cat:'def',req:['fac'],gate:2,tip:'Fünf Felder breites Schwerlasttor mit Portalkran für große Panzerverbände. Öffnet sich nur für eigene und verbündete Einheiten. Taste T dreht es beim Setzen.'},
@@ -682,7 +685,7 @@ const catOf=t=>BD[t]?BD[t].cat:SPEC[t]?'bld':U[t].cat;
 
 // ---------------- state
 let plat=null,curF={},startRing=[0,3,1,2],bridgeT=null,curType='kontinent',rigSpots=[],fenceT=null;
-let ter,ore,occ,oreTiles,springs,danger,comp,oilSpots=[],NEU=null,reveals=[];
+let TOBJ=[],TOG=new Map();let ter,ore,occ,oreTiles,springs,danger,comp,oilSpots=[],NEU=null,reveals=[];
 let units=[],blds=[],projs=[],parts=[],players=[],me=null,sel=[],groups={};
 let CAMP=null,optsBak=null,cdiff=1,csave={done:{}},FIELD=null,ADDON_MIS=[];
 let nextId=1,gtime=0,running=false,paused=false,speed=1,menuOpen=true;
@@ -888,8 +891,11 @@ function renderTerrain(seed){
  const RF=(x,y)=>inB(x,y)&&ter[I(x,y)]===RO&&!(plat&&plat[I(x,y)]===1),OPEN=(x,y)=>inB(x,y)&&ter[I(x,y)]<=DI;
  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(!RF(x,y))continue;const X=x*TS,Y=y*TS;c.fillStyle='rgba(40,38,34,.28)';c.fillRect(X,Y,TS,TS);
   c.strokeStyle='rgba(20,18,15,.7)';c.lineWidth=3;for(const[dx,dy,x0,y0,x1,y1]of[[0,-1,0,0,1,0],[0,1,0,1,1,1],[-1,0,0,0,0,1],[1,0,1,0,1,1]])if(OPEN(x+dx,y+dy)){c.beginPath();c.moveTo(X+x0*TS,Y+y0*TS);for(let k=1;k<=4;k++){const t=k/4;c.lineTo(X+(x0+(x1-x0)*t)*TS+(dx?0:(r()-.5)*3)+dx*(r()*3),Y+(y0+(y1-y0)*t)*TS+(dy?0:(r()-.5)*3)+dy*(r()*3))}c.stroke()}}
- if(RKI)for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const edge=RF(x,y)&&(OPEN(x-1,y)||OPEN(x+1,y)||OPEN(x,y-1)||OPEN(x,y+1));if(ter[I(x,y)]===RO&&(edge||r()<(plat&&plat[I(x,y)]===1?.06:.6))){const w=TS*(.7+r()*.6),h=w*RKI.height/RKI.width,bx=x*TS+TS/2+(r()-.5)*TS*.5,by=y*TS+TS*.7;c.fillStyle='rgba(0,0,0,.3)';ell(c,bx+4,by,w*.45,w*.2);c.fill();c.drawImage(RKI,bx-w/2,by-h/TY*.85,w,h/TY)}}
- if(TRI){const L=[];for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(ter[I(x,y)]===TR)for(let k=0;k<2;k++)L.push([x*TS+8+r()*24,y*TS+14+r()*24,TS*(1+r()*.45)]);L.sort((a,b)=>a[1]-b[1]);for(const[tx,ty,w]of L){c.fillStyle='rgba(0,0,0,.32)';ell(c,tx+w*.18,ty+2,w*.42,w*.2);c.fill()}for(const[tx,ty,w]of L){const h=w*TRI.height/TRI.width/TY;c.drawImage(TRI,tx-w/2,ty-h*.92,w,h)}}
+ // Gelände-Objekte (Bäume, Felsbrocken) werden NICHT ins Bodenbild gemalt, sondern als Objekte mit Tiefe gezeichnet:
+ // Was weiter vorn (südlicher) steht, verdeckt, was dahinter steht. Bäume lassen sich fällen, Felsen bleiben Hindernisse.
+ TOBJ=[];TOG=new Map();const addO=(k,x,y,bx,by,w,im)=>{const o={k,ti:I(x,y),x:bx,y:by,w,im};TOBJ.push(o);let L=TOG.get(o.ti);if(!L)TOG.set(o.ti,L=[]);L.push(o)};
+ if(RKI)for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const edge=RF(x,y)&&(OPEN(x-1,y)||OPEN(x+1,y)||OPEN(x,y-1)||OPEN(x,y+1));if(ter[I(x,y)]===RO&&(edge||r()<(plat&&plat[I(x,y)]===1?.06:.6))){const w=TS*(.7+r()*.6),bx=x*TS+TS/2+(r()-.5)*TS*.5,by=y*TS+TS*.7;addO('rock',x,y,bx,by,w,RKI)}}
+ if(TRI){for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(ter[I(x,y)]===TR)for(let k=0;k<2;k++){const tx=x*TS+8+r()*24,ty=y*TS+14+r()*24,w=TS*(1+r()*.45);addO('tree',x,y,tx,ty,w,TRI)}}
  else{for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(ter[I(x,y)]===TR){c.fillStyle='rgba(0,0,0,.3)';for(let k=0;k<2;k++){ell(c,x*TS+12+k*14+8,y*TS+14+k*10+8,15,11);c.fill()}}
  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(ter[I(x,y)]===TR){for(let k=0;k<3;k++){const tx=x*TS+6+r()*28,ty=y*TS+6+r()*28,s=9+r()*7;const g=c.createRadialGradient(tx-s*.35,ty-s*.4,1,tx,ty,s);const hue=r();g.addColorStop(0,hue<.3?TH.tr[0]:TH.tr[1]);g.addColorStop(.7,TH.tr[2]);g.addColorStop(1,TH.tr[3]);c.fillStyle=g;c.beginPath();for(let a=0;a<9;a++){const an=a/9*2*PI,rr2=s*(.82+r()*.25);c.lineTo(tx+Math.cos(an)*rr2,ty+Math.sin(an)*rr2)}c.closePath();c.fill();if(TH.snow){c.fillStyle='rgba(250,252,255,.8)';c.beginPath();c.arc(tx-s*.3,ty-s*.35,s*.38,0,7);c.fill()}}}}
  for(const i of oreTiles){const x=i%MW,y=i/MW|0,rich=hyp(x-MW/2,y-MH/2)<4.5;const cx=x*TS+TS/2,cy=y*TS+TS/2,g=c.createRadialGradient(cx,cy,2,cx,cy,TS*.95);g.addColorStop(0,rich?'rgba(20,70,90,.42)':'rgba(70,58,14,.42)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(cx-TS,cy-TS,TS*2,TS*2)}
@@ -945,8 +951,13 @@ function footDecal(tx,ty,w,h,water,t){if(!terrCx||water)return;if(t==='wall'||t=
   c.restore()}
  for(let i=0;i<W*H/40;i++){const v=rn();terrCx.fillStyle=v<.5?`rgba(30,26,20,${.12+rn()*.15})`:`rgba(${Math.min(255,D[0]+60)},${Math.min(255,D[1]+55)},${Math.min(255,D[2]+50)},${.18+rn()*.2})`;terrCx.fillRect(tx*TS-6+rn()*(W+12),ty*TS-6+rn()*(H+12),1+rn()*1.6,1+rn()*1.4)}}
 // Mauer/Sandsack: nur ein scharfer, schmaler Kontaktstreifen im Boden statt eines weichen Erdhofs
+// Bäume auf der Baufläche werden gefällt: Feld wird frei, die Baum-Objekte verschwinden, ein paar Späne fliegen
+function fellTrees(tx,ty,w,h){for(let y=ty;y<ty+h;y++)for(let x=tx;x<tx+w;x++){if(!inB(x,y))continue;const i=I(x,y);if(ter[i]!==TR)continue;ter[i]=GR;
+  const L=TOG.get(i);if(L){for(const o of L){const k=TOBJ.indexOf(o);if(k>=0)TOBJ.splice(k,1);if(running&&!SVLOAD)viewOnly(()=>{for(let n=0;n<5;n++)parts.push({t:'debris',x:o.x,y:o.y,vx:(Math.random()-.5)*60,vy:(Math.random()-.5)*40,z:4,vz:60+Math.random()*60,life:1.2,col:'#5a4630',s:2})})()}TOG.delete(i)}
+  if(terrCx){const c=terrCx;c.save();c.fillStyle='rgba(70,56,36,.35)';c.beginPath();c.ellipse(x*TS+TS/2,y*TS+TS/2,TS*.32,TS*.24,0,0,7);c.fill();c.restore()}
+  if(miniBg){const m=miniBg.getContext('2d'),S=240/MW;m.fillStyle='rgb('+(THEMES[opts.theme]||THEMES.gras).d.join(',')+')';m.fillRect(x*S,y*S,Math.ceil(S),Math.ceil(S))}}}
 function wallDecal(tx,ty,t){const c=terrCx,x=tx*TS,y=ty*TS;c.save();c.fillStyle=t==='lfence'?'rgba(30,28,22,.22)':'rgba(38,32,22,.26)';c.beginPath();c.ellipse(x+TS/2,y+TS/2+2,TS*.36,TS*.3,0,0,7);c.fill();c.restore()}
-function addBld(t,p,tx,ty,anim){const d=BD[t];footDecal(tx,ty,d.w,d.h,d.water,t);const b={id:nextId++,kind:'b',t,d,p,tx,ty,w:d.w,h:d.h,x:(tx+d.w/2)*TS,y:(ty+d.h/2)*TS,hp:d.hp,mhp:d.hp,build:anim?0:1,rally:null,rep:false,cd:0,tur:Math.PI/2,tg:null,scan:0,hitT:-99,dockU:null,smk:0,charge:0,ready:false};
+function addBld(t,p,tx,ty,anim){const d=BD[t];if(!d.water)fellTrees(tx,ty,d.w,d.h);footDecal(tx,ty,d.w,d.h,d.water,t);const b={id:nextId++,kind:'b',t,d,p,tx,ty,w:d.w,h:d.h,x:(tx+d.w/2)*TS,y:(ty+d.h/2)*TS,hp:d.hp,mhp:d.hp,build:anim?0:1,rally:null,rep:false,cd:0,tur:Math.PI/2,tg:null,scan:0,hitT:-99,dockU:null,smk:0,charge:0,ready:false};
  for(let y=ty;y<ty+d.h;y++)for(let x=tx;x<tx+d.w;x++){occ[I(x,y)]=b.id;ore[I(x,y)]=0;if(d.gate||t==='rep')gateT[I(x,y)]=p.team+1}
  blds.push(b);if(t==='hq'&&!p.hq)p.hq=b;
  if(t==='ref'){const dk=dock(b);const u=addUnit('harv',p,dk.x,dk.y+TS*.5);if(u){u.o={k:'harvest'};u.hs='seek'}}
@@ -957,7 +968,7 @@ function dock(b){return{x:(b.tx+1.5)*TS,y:(b.ty+b.h+.5)*TS}}
 const WALLISH=t=>t==='wall'||t==='sand'||!!(BD[t]&&BD[t].gate)||t==='lfence';
 function bReach(b,t){if(b.d.cat==='x'&&b.t!=='hq'||WALLISH(b.t))return -1;const d=BD[t],w=WALLISH(t),df=!w&&d.cat==='def';if(d.water)return b.d.cat==='def'?3:7;if(b.t==='hq')return w?7:df?6:4;return b.d.cat==='def'?(w?4:df?3:2):(w?6:df?5:3)}
 function canPlace(p,t,tx,ty,margin){const d=BD[t];if(tx<1||ty<1||tx+d.w>MW-1||ty+d.h>MH-1)return 0;
- MVc=0;MTeam=-1;let nw=0;for(let y=ty;y<ty+d.h;y++)for(let x=tx;x<tx+d.w;x++){const i=I(x,y);if(occ[i]||bridgeT&&bridgeT[i])return 0;if(d.water){if(ter[i]===WA)nw++;else if(ter[i]>DI)return 0}else if(ter[i]>DI)return 0}if(d.water&&nw<Math.ceil(d.w*d.h*.55))return 0;
+ MVc=0;MTeam=-1;let nw=0;for(let y=ty;y<ty+d.h;y++)for(let x=tx;x<tx+d.w;x++){const i=I(x,y);if(occ[i]||bridgeT&&bridgeT[i])return 0;if(d.water){if(ter[i]===WA)nw++;else if(ter[i]>DI)return 0}else if(ter[i]>DI&&ter[i]!==TR)return 0}/* Bäume werden beim Bauen gefällt */if(d.water&&nw<Math.ceil(d.w*d.h*.55))return 0;
  if(margin){for(let y=ty-1;y<=ty+d.h;y++)for(let x=tx-1;x<=tx+d.w;x++){if(!inB(x,y))return 0;if(occ[I(x,y)])return 0}
   if(t==='ref'||t==='fac'||t==='bar'){for(let x=tx;x<tx+d.w;x++)if(!walk(x,ty+d.h))return 0}}
  const x0=tx*TS,y0=ty*TS,x1=(tx+d.w)*TS,y1=(ty+d.h)*TS;for(const u of units)if(!u.dead&&!u.air&&u.x>x0-6&&u.x<x1+6&&u.y>y0-6&&u.y<y1+6)return 0;
@@ -975,11 +986,11 @@ function reqOk(p,t){const d=defOf(p,t);if(!d)return false;if((d.cat==='bld'||d.c
  return(d.req||[]).every(r=>p.cnt[r]>0)}
 
 // ---------------- orders
-function setIdle(u){u.o={k:'idle',hx:u.x,hy:u.y};u.path=null;u.chasing=false}
+function setIdle(u){const po=u.o;if(po&&(po.k==='amove'||po.k==='attack')&&u.kind==='u'&&!u.air&&u.d.wp){const tx=po.k==='amove'?po.x:po.e&&!po.e.dead?po.e.x:null,ty=po.k==='amove'?po.y:po.e?po.e.y:0;if(tx!=null&&hyp(u.x-tx,u.y-ty)>TS*2.5){u.wallOK=gtime;u.resume={k:'amove',x:tx,y:ty};u.scan=0}}u.o={k:'idle',hx:u.x,hy:u.y};u.path=null;u.chasing=false}
 function pathTo(u,x,y){MVc=u.mvc;MTeam=u.p.team;if(u.air){u.path=[{x:clamp(x,TS,WX-TS),y:clamp(y,TS,WY-TS)}];u.pi=0;u.stk=0;u.pt=0;return true}const sx=u.x/TS|0,sy=u.y/TS|0,gx=clamp(x/TS|0,0,MW-1),gy=clamp(y/TS|0,0,MH-1);const p=findPath(sx,sy,gx,gy);if(!p||!p.length){u.path=null;return false}
  const pts=p.map(i=>({x:(i%MW+.5)*TS,y:((i/MW|0)+.5)*TS}));const li=p[p.length-1];if(li===I(gx,gy)&&freeAt(x,y,4))pts[pts.length-1]={x,y};if(pts.length>1)pts.shift();
  u.path=pts;u.pi=0;u.stk=0;u.pt=0;u.px=u.x;u.py=u.y;return true}
-function order(u,o,shift){if(u.d.dep&&u.dep>0&&!o.sys){if(u.depS==='on'&&o.k==='attack'&&distTo(u,o.e)<=u.d.r){u.o=o;u.tg=o.e;return}if(u.p.ai&&u.tg&&!u.tg.dead&&distTo(u,u.tg)<=u.d.r)return;u.pend=o;u.depS='pack';u.tg=null;return}if(u.d.ammo){if(u.ammo<=0&&(o.k==='attack'||o.k==='amove')){u.rr={o,wq:[]};if(!u.landed&&u.o.k!=='rearm')goRearm(u);else if(u.p===me)msg(`${u.d.n} lädt noch nach – startet danach automatisch`);return}if(u.landed)takeoff(u)}if(u.rrK&&!o.sys){u.rr=null;u.rrK=null}if(shift&&(u.o.k==='move'||u.o.k==='amove')&&(o.k==='move'||o.k==='amove')){u.wq.push(o);return}
+function order(u,o,shift){if(!o.sys)u.resume=null;if(u.d.dep&&u.dep>0&&!o.sys){if(u.depS==='on'&&o.k==='attack'&&distTo(u,o.e)<=u.d.r){u.o=o;u.tg=o.e;return}if(u.p.ai&&u.tg&&!u.tg.dead&&distTo(u,u.tg)<=u.d.r)return;u.pend=o;u.depS='pack';u.tg=null;return}if(u.d.ammo){if(u.ammo<=0&&(o.k==='attack'||o.k==='amove')){u.rr={o,wq:[]};if(!u.landed&&u.o.k!=='rearm')goRearm(u);else if(u.p===me)msg(`${u.d.n} lädt noch nach – startet danach automatisch`);return}if(u.landed)takeoff(u)}if(u.rrK&&!o.sys){u.rr=null;u.rrK=null}if(shift&&(u.o.k==='move'||u.o.k==='amove')&&(o.k==='move'||o.k==='amove')){u.wq.push(o);return}
  u.wq=[];u.o=o;u.chasing=false;u.fs=0;u.fg=null;if(o.k==='move'){u.tg=null}
  if(o.k==='move'||o.k==='amove')pathTo(u,o.x,o.y);else if(o.k==='attack'||o.k==='capture'||o.k==='infil'||o.k==='c4'||o.k==='demo'){u.tg=o.e;pathTo(u,o.e.x,o.e.y)}else u.path=null;
  if(u.t==='harv'&&o.k==='harvest'){u.hs=u.cargo>=u.d.cap?'ret':'seek';u.pref=o.tx!==undefined?I(o.tx,o.ty):null}}
@@ -1036,9 +1047,28 @@ function groupMove(us,wx,wy,k,shift,pat){let cx=0,cy=0;for(const u of us){cx+=u.
  if(slots&&holdForm&&!shift&&!pat)formMarch(us,cx,cy,wx,wy,k,tgt,slots)}
 
 // ---------------- combat
+// ---- Mauern im Kampf ----
+// Betonmauern (und geschlossene Tore) sind hoch: Direktfeuer (MG, Kanone, Laser, Flamme …) kommt nicht hindurch.
+// Bogenfeuer (Mörser, Artillerie, Granaten), Raketen, Bomben, Luftziele/-schützen und erhöhte Geschütztürme schießen darüber.
+// Sandsäcke sind niedrig: sie blockieren nur Fahrzeuge, geben aber Deckung gegen Direktfeuer (nicht gegen Flammen und Bogenfeuer).
+const OVERW={arc:1,drop:1,rocket:1,torp:1};
+let WG=null,WGt=-1;
+function wallGrid(){if(WGt===gtime&&WG)return WG;WGt=gtime;if(!WG||WG.length!==MW*MH)WG=new Uint8Array(MW*MH);else WG.fill(0);
+ for(const b of blds){if(b.dead)continue;const k=b.t==='wall'?1:b.t==='sand'?2:b.d.gate&&(b.og||0)<.5?1:0;if(!k)continue;for(let y=b.ty;y<b.ty+b.h;y++)for(let x=b.tx;x<b.tx+b.w;x++)WG[I(x,y)]=k}return WG}
+const tower=e=>e.kind==='b'&&!!e.d.wp&&e.t!=='wall'&&e.t!=='sand';
+function losOK(src,tg){const w=WP[src.d.wp];if(!w||OVERW[w.pt]||src.air||tg.air||tower(src)||tower(tg))return true;
+ const g=wallGrid(),x0=src.x/TS,y0=src.y/TS,x1=tg.x/TS,y1=tg.y/TS,n=Math.ceil(Math.hypot(x1-x0,y1-y0)*2.5);if(n<2)return true;
+ const sxi=x0|0,syi=y0|0;for(let i=1;i<n;i++){const t=i/n,x=(x0+(x1-x0)*t)|0,y=(y0+(y1-y0)*t)|0;if(x===sxi&&y===syi)continue;
+  if(tg.kind==='b'&&x>=tg.tx&&x<tg.tx+tg.w&&y>=tg.ty&&y<tg.ty+tg.h)continue;if(inB(x,y)&&g[I(x,y)]===1){LOSB=I(x,y);return false}}return true}
+let LOSB=-1;
+function blkWall(i){const x=i%MW,y=i/MW|0;return blds.find(b=>!b.dead&&(b.t==='wall'||b.d.gate)&&x>=b.tx&&x<b.tx+b.w&&y>=b.ty&&y<b.ty+b.h)}
+// Deckung: steht das Ziel direkt hinter Sandsack/Mauer (vom Schützen aus gesehen), trifft Direktfeuer schlechter
+function coverM(e,src,wp){if(e.kind!=='u'||e.air||!src||e.d.cat==='sea')return 1;const pt=WP[wp].pt;if(pt!=='hit'&&pt!=='shell'&&pt!=='rail'&&pt!=='zap'&&pt!=='ray')return 1;
+ const a=Math.atan2(src.y-e.y,src.x-e.x),g=wallGrid();let best=0;for(const da of[0,-.6,.6]){const x=(e.x+Math.cos(a+da)*TS*.85)/TS|0,y=(e.y+Math.sin(a+da)*TS*.85)/TS|0;if(inB(x,y)&&g[I(x,y)])best=1}
+ if(!best||hyp(src.x-e.x,src.y-e.y)<TS*1.6)return 1;return e.d.cat==='inf'?.5:.75}
 function findTarget(u,range,wp,minR){let best=null,bs=0;const W=WP[wp];
- nearU(u.x,u.y,range*TS,e=>{if(!enemy(u,e)||!canHit(u,e))return;const dd=hyp(e.x-u.x,e.y-u.y)/TS;if(dd>range+e.d.rad*.5||(minR&&dd<minR))return;const s=W.m[ARM[e.d.arm]]*3/(dd+2)*(e.d.wp?1.4:1)*(e.t==='harv'?.8:1);if(s>bs){bs=s;best=e}});
- for(const b of blds){if(b.dead||b.hid||b.d.bridge||b.noAuto||!enemy(u,b)||W.only)continue;const dd=edist(u.x,u.y,b);if(dd>range||(minR&&dd<minR))continue;const s=W.m[3]/(dd+2)*(b.d.wp?2.2:.55);if(s>bs){bs=s;best=b}}
+ nearU(u.x,u.y,range*TS,e=>{if(!enemy(u,e)||!canHit(u,e)||!losOK(u,e))return;const dd=hyp(e.x-u.x,e.y-u.y)/TS;if(dd>range+e.d.rad*.5||(minR&&dd<minR))return;const s=W.m[ARM[e.d.arm]]*3/(dd+2)*(e.d.wp?1.4:1)*(e.t==='harv'?.8:1);if(s>bs){bs=s;best=e}});
+ const wallsOK=u.kind!=='u'||gtime-(u.wallOK||-99)<12;for(const b of blds){if(b.dead||b.hid||b.d.bridge||b.noAuto||!enemy(u,b)||W.only)continue;const wl=b.t==='wall'||b.t==='sand'||b.d.gate;if(wl&&!wallsOK)continue;const dd=edist(u.x,u.y,b);if(dd>range||(minR&&dd<minR))continue;if(u.kind==='u'&&!losOK(u,b))continue;const s=W.m[3]/(dd+2)*(b.d.wp?2.2:.55);if(s>bs){bs=s;best=b}}
  return best}
 function vetM(e){return 1+.15*(e.vet||0)}
 function fire(src,tg,mx,my){if(src.under)return;const d=src.d,w=WP[d.wp];let dmg=d.dmg*(src.fpB||1)*(src.kind==='u'?vetM(src):1)*(1+.1*((src.p.age||1)-1));
@@ -1054,7 +1084,7 @@ function fire(src,tg,mx,my){if(src.under)return;const d=src.d,w=WP[d.wp];let dmg
  else{const n=d.salvo||1,sc=w.pt==='arc'?TS*.5:n>1?TS*1.1:0;for(let i=0;i<n;i++){const go=()=>projs.push({x:mx,y:my,sx:mx,sy:my,tx:tx+(Math.random()-.5)*sc,ty:ty+(Math.random()-.5)*sc,tg,src,p:src.p,dmg,wp:d.wp,spd:w.spd*TS,pt:w.pt,splash:d.splash||0,f:0,z:0});if(i)setTimeoutG(go,i*.13);else go()}}}
 function splash(x,y,r,dmg,wp,src){const team=src.p.team;nearU(x,y,r*TS,e=>{if(e.p.team===team||e.air||e.p.neu)return;const f=1-hyp(e.x-x,e.y-y)/(r*TS+e.d.rad*TS)*.5;hit(e,dmg*clamp(f,.4,1),wp,src)});for(const b of blds)if(!b.dead&&b.p.team!==team&&!b.p.neu&&edist(x,y,b)<r*.6)hit(b,dmg,wp,src)}
 function shieldOf(e){for(const g of blds)if(g.t==='gen'&&!g.dead&&!g.off&&g.build>=1&&g.p.team===e.p.team&&g.p.pw.use<=g.p.pw.prod&&edist(g.x,g.y,e)<g.d.shield)return g;return null}
-function hit(e,dmg,wp,src){if(e.dead||e.under)return;if(e.kind==='b'&&!e.p.neu&&shieldOf(e)){dmg*=.5;if(Math.random()<.3)parts.push({t:'spark',x:e.x+(Math.random()-.5)*e.w*TS*.7,y:e.y-8+(Math.random()-.5)*e.h*TS*.5,vx:0,vy:0,life:.3,max:.3,s:6,sh:1})}const m=WP[wp].m[ARM[e.d.arm]];e.hp-=dmg*m/(e.kind==='u'?(1+.1*e.vet)*(e.armB||1):1);e.hitT=gtime;if(src&&!src.dead)e.lastAtk=src;
+function hit(e,dmg,wp,src){if(e.dead||e.under)return;if(e.kind==='b'&&!e.p.neu&&shieldOf(e)){dmg*=.5;if(Math.random()<.3)parts.push({t:'spark',x:e.x+(Math.random()-.5)*e.w*TS*.7,y:e.y-8+(Math.random()-.5)*e.h*TS*.5,vx:0,vy:0,life:.3,max:.3,s:6,sh:1})}const m=WP[wp].m[ARM[e.d.arm]]*coverM(e,src,wp);e.hp-=dmg*m/(e.kind==='u'?(1+.1*e.vet)*(e.armB||1):1);e.hitT=gtime;if(src&&!src.dead)e.lastAtk=src;
  alertP(e);if(e.hp<=0){if(e.d.bridge){breakBridge(e)}else if(e.d.rig){const o=e.p;e.hp=e.mhp;e.capP=0;e.p=NEU;e.tg=null;if(o===me)msg('Bohrinsel zusammengeschossen – sie ist wieder neutral','#ff8a6a')}else kill(e,src)}}
 let lastAlert=-99,alertPos=null;
 function alertP(e){const p=e.p;p.alertT=gtime;p.alertX=e.x;p.alertY=e.y;if(p.team===me.team&&!mmAlerts.some(a=>gtime-a.t<4&&hyp(a.x-e.x,a.y-e.y)<6*TS))mmAlerts.push({x:e.x,y:e.y,t:gtime});if(p===me||p.team===me.team&&false)return void0(e)}
@@ -1100,7 +1130,7 @@ function drawPost(c,b){const x=b.x,y=b.y+TS*.3,on=!(b.p.pw.use>b.p.pw.prod)&&!b.
  c.fillStyle='#4a4c44';c.fillRect(x-3,y-46,6,4);c.strokeStyle='#1e1f1b';c.lineWidth=1;c.beginPath();c.moveTo(x+1.5,y-46);c.lineTo(x+1.5,y-54);c.stroke();
  c.fillStyle=on&&Math.sin(T*4+b.id)>0?'#ffb0a0':'#442';c.beginPath();c.arc(x+1.5,y-54,1.3,0,7);c.fill();c.restore()}
 // Sandsackwall: einzelne, gestapelte Säcke, die sich zu Nachbarn hin fortsetzen
-function drawSand(c,b,cx,cy,N,S,E,Wn,nb){const bags=[],H=TS/2+1,bx=k=>nb&&nb[k]===2?4:0,dm=b.hp<b.mhp*.5,u=TS/32,rnd=k=>{const v=Math.sin((b.tx*73+b.ty*37+k)*12.9898)*43758.5;return v-Math.floor(v)};let k=0;
+function drawSand(c,b,cx,cy,N,S,E,Wn,nb){const bags=[],H=TS/2+1,bx=k=>wbx(b,nb,k,9),dm=b.hp<b.mhp*.5,u=TS/32,rnd=k=>{const v=Math.sin((b.tx*73+b.ty*37+k)*12.9898)*43758.5;return v-Math.floor(v)};let k=0;
  const row=(x1,y1,x2,y2,pyr)=>{const L=Math.hypot(x2-x1,y2-y1),hz=Math.abs(x2-x1)>=Math.abs(y2-y1),st=(hz?10:7)*u,n=Math.max(1,Math.round(L/st));for(let i=0;i<=n;i++){const t=i/n,x=x1+(x2-x1)*t,y=y1+(y2-y1)*t,j=()=>(rnd(k++)-.5)*1.4*u;
    if(hz){bags.push([x+j(),y+4*u,6.2*u,4.2*u,0]);if(!(dm&&rnd(k++)<.4)&&i<n)bags.push([x+5*u+j(),y-.5*u,6*u,4*u,1]);if(pyr&&i>0&&i<n-1)bags.push([x+5*u+j(),y-5*u,5.8*u,3.9*u,2])}
    else{bags.push([x-3.2*u+j(),y+2*u,5*u,3.8*u,0]);bags.push([x+3.2*u+j(),y+2.6*u,5*u,3.8*u,0]);if(!(dm&&rnd(k++)<.4))bags.push([x+j(),y-1.6*u,5.4*u,3.8*u,1])}}};
@@ -1176,7 +1206,7 @@ function drawDepot(c,b){const x0=b.tx*TS,y0=b.ty*TS,W=b.w*TS,H=b.h*TS,cx=x0+W/2,
  c.restore()}
 
 // Betonmauer: Segmente mit Fugen, an jedem Feld ein höherer Pfeiler mit Abdeckung
-function drawConc(c,b,x0,y0,cx,cy,N,S,E,Wn,nb){const bx=k=>nb&&nb[k]===2?5:0;const hg=22/TY,th=13,pw=17,T=['#bbb6a8','#9d998c'],SD='#6d695f',dm=b.hp<b.mhp*.5;c.save();if(b.hid)c.globalAlpha=.55;
+function drawConc(c,b,x0,y0,cx,cy,N,S,E,Wn,nb){const bx=k=>wbx(b,nb,k,5);const hg=22/TY,th=13,pw=17,T=['#bbb6a8','#9d998c'],SD='#6d695f',dm=b.hp<b.mhp*.5;c.save();if(b.hid)c.globalAlpha=.55;
  {const sh=(x,y,w,h)=>{const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'rgba(10,9,6,.42)');g.addColorStop(1,'rgba(10,9,6,0)');c.fillStyle=g;c.fillRect(x,y,w,h)};
   // schmaler Kontaktschatten direkt an der Mauerunterkante, durchgehend über Pfeiler und Arme
   const l=Wn?x0-bx(3):cx-pw/2,r=E?x0+TS+bx(2):cx+pw/2;sh(l+2,cy+th/2-1,r-l,5);sh(cx-pw/2+2,cy+pw/2-1,pw,5);if(S){c.fillStyle='rgba(10,9,6,.28)';c.fillRect(cx+th/2,cy,3,TS/2+bx(1))}if(N){c.fillStyle='rgba(10,9,6,.28)';c.fillRect(cx+th/2,y0-bx(0),3,TS/2)}}
@@ -1190,10 +1220,22 @@ function drawConc(c,b,x0,y0,cx,cy,N,S,E,Wn,nb){const bx=k=>nb&&nb[k]===2?5:0;con
  c.restore()}
 // Mauer-/Sandsack-Verbund: verbindet sich mit Mauern, Sandsäcken, Toren UND angrenzenden Gebäuden (Anschluss bis an die Wand).
 // Jedes Stück wird einmal scharf (2-fach) vorgezeichnet und danach nur noch als Bild gesetzt.
-function wallNb(b){const now=performance.now();if(b._nbT&&now-b._nbT<400)return b._nb;b._nbT=now;const at=(x,y)=>{if(!inB(x,y))return 0;const o=occ[I(x,y)];if(!o)return 0;const e=blds.find(q=>q.id===o||(!q.dead&&q.tx<=x&&x<q.tx+q.w&&q.ty<=y&&y<q.ty+q.h));if(!e||e.dead||e===b)return 0;
-  if(e.t==='wall'||e.t==='sand'||e.d.gate)return 1;if(e.t==='lfence'||e.d.bridge)return 0;return e.p.team===b.p.team?2:0};
- return b._nb=[at(b.tx,b.ty-1),at(b.tx,b.ty+1),at(b.tx+1,b.ty),at(b.tx-1,b.ty)]}
-function drawWall(c,b){const nb=wallNb(b),dm=b.hp<b.mhp*.5,key=b.t+nb.join('')+(dm?'d':'')+(b.hid?'h':'')+opts.theme+(opts.gfx||'');
+// Anschluss an Gebäude: k=0 Gebäude nördlich (Mauer steht davor) -> endet an der Gebäudeunterkante,
+// k=1 Gebäude südlich (Mauer dahinter) und k=2/3 seitlich -> reicht unter das Gebäudebild, das sie verdeckt (Zeichenreihenfolge über zk)
+function wbx(b,nb,k,front){if(!nb||nb[k]!==2)return 0;if(k===0)return -front;if(k===1)return 12;return (b._nbi?b._nbi[k]:4)+4}
+// Verbindungslogik wie bei Stronghold/AoE: Ein Stück verbindet sich entlang seiner Flucht. Quer dazu nur, wenn es selbst
+// oder der Nachbar in diese Richtung läuft (Ecke, Ende, Abzweig). Parallele Reihen und Mauern längs einer Gebäudewand bleiben getrennt.
+function wallAt(x,y,self){if(!inB(x,y))return null;const o=occ[I(x,y)];if(!o)return null;const e=blds.find(q=>q.id===o||(!q.dead&&q.tx<=x&&x<q.tx+q.w&&q.ty<=y&&y<q.ty+q.h));return e&&!e.dead&&e!==self?e:null}
+function wallKind(e,b){if(!e)return 0;if(e.t==='wall'||e.t==='sand'||e.d.gate)return 1;if(e.t==='lfence'||e.d.bridge)return 0;return e.p.team===b.p.team?2:0}
+function wallRaw(b){const x=b.tx,y=b.ty,E=[wallAt(x,y-1,b),wallAt(x,y+1,b),wallAt(x+1,y,b),wallAt(x-1,y,b)];return{E,k:E.map(e=>wallKind(e,b))}}
+function wallRuns(e,hz){if(e.d.gate)return(e.w>=e.h)===hz;const r=wallRaw(e).k;return hz?(r[2]===1||r[3]===1):(r[0]===1||r[1]===1)}
+function wallNb(b){const now=performance.now();if(b._nbT&&now-b._nbT<400)return b._nb;b._nbT=now;
+ const{E,k}=wallRaw(b),hasH=k[2]===1||k[3]===1,hasV=k[0]===1||k[1]===1;
+ const nb=k.map((v,i)=>{if(!v)return 0;const vert=i<2,cross=vert?hasH:hasV;if(!cross)return v;if(v===2)return 0;return wallRuns(E[i],!vert)?0:v});
+ if(!nb.some(v=>v))for(let i=0;i<4;i++)if(k[i]===1){nb[i]=1}
+ const inset=e=>{const s=getSpr(e.t,e.p.pc);return s&&s.ww?Math.max(0,(e.w*TS-s.ww)/2):4};b._nbi=nb.map((v,i)=>v===2?Math.round(inset(E[i])):0);
+ return b._nb=nb}
+function drawWall(c,b){const nb=wallNb(b),dm=b.hp<b.mhp*.5,key=b.t+nb.join('')+(b._nbi||[]).join(',')+(dm?'d':'')+(b.hid?'h':'')+opts.theme+(opts.gfx||'');
  const x0=b.tx*TS,y0=b.ty*TS,K=2;let W=b._wc;
  if(!W||W.key!==key){const cv=W&&W.cv||document.createElement('canvas');cv.width=2*TS*K;cv.height=2.5*TS*K;const o=cv.getContext('2d');o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,cv.width,cv.height);o.setTransform(K,0,0,K,-(x0-TS/2)*K,-(y0-TS)*K);try{drawWallRaw(o,b,nb)}catch(e){console.warn(e)}W=b._wc={key,cv}}
  c.drawImage(W.cv,x0-TS/2,y0-TS,2*TS,2.5*TS)}
@@ -1333,13 +1375,15 @@ function updUnit(u,dt){const d=u.d;MVc=u.mvc;MTeam=u.p.team;if(u.cd>0)u.cd-=dt;u
  const ev=plat&&!u.air&&plat[I(clamp(u.x/TS|0,0,MW-1),clamp(u.y/TS|0,0,MH-1))]===2?1:0;u.elev=ev;
  if(d.wp){
   if(u.tg&&(u.tg.dead||!enemy(u,u.tg)))u.tg=null;
-  if(o.k==='attack'){if(o.e.dead){u.tg=null;if(u.wq.length)nextWq(u);else setIdle(u)}else if(!canHit(u,o.e)){u.tg=null;setIdle(u)}else u.tg=o.e}
+  if(o.k==='attack'){if(o.e.dead){u.tg=null;if(u.wq.length)nextWq(u);else setIdle(u)}else if(!canHit(u,o.e)){u.tg=null;setIdle(u)}else if(!(u.tg&&u.tg!==o.e&&!u.tg.dead&&(u.tg.t==='wall'||u.tg.d.gate)&&gtime-(u.wallOK||-99)<12))u.tg=o.e}
   else if(u.stance==='pas'&&o.k!=='amove'){u.tg=null}
   else{u.scan-=dt;if(u.scan<=0){u.scan=.35+Math.random()*.2;
    const R=o.k==='move'||u.stance==='hold'?d.r:o.k==='idle'?Math.max(d.r,d.sight-.5)+(u.stance==='agg'?3:0):d.sight;
    if(!u.tg||distTo(u,u.tg)>R+1){u.tg=findTarget(u,R,d.wp,d.min)}
    if(!u.tg&&o.k!=='move'&&u.lastAtk&&!u.lastAtk.dead&&canHit(u,u.lastAtk)&&gtime-u.hitT<4&&distTo(u,u.lastAtk)<d.r+4)u.tg=u.lastAtk}}
-  if(u.tg){const dd=distTo(u,u.tg),inR=dd<=d.r+ev&&(!d.min||dd>=d.min);
+  if(u.tg){const dd=distTo(u,u.tg),rr=dd<=d.r+ev&&(!d.min||dd>=d.min),lo=!rr||losOK(u,u.tg),inR=rr&&lo;
+   // Schusslinie durch Mauer versperrt: erst außen herum versuchen; nach 5 s gezielt das störende Mauerstück brechen
+   if(rr&&!lo){u.blkT=(u.blkT||0)+dt;if(u.blkT>5){u.blkT=0;const w=blkWall(LOSB);if(w&&enemy(u,w)&&canHit(u,w)){u.tg=w;u.wallOK=gtime}}}else u.blkT=0;
    if(inR){if(o.k!=='move'){u.hold=true;if(u.chasing){u.chasing=false;u.path=null}}aim(u,u.tg,dt)}
    else{if(d.turret)u.tur=turnTo(u.tur,u.ang,3*dt);
     if(o.k==='idle'&&u.stance==='hold'){}
@@ -1349,8 +1393,9 @@ function updUnit(u,dt){const d=u.d;MVc=u.mvc;MTeam=u.p.team;if(u.cd>0)u.cd-=dt;u
      else if(d.min&&dd<d.min){/* too close: back off */if(gtime-u.chaseT>1){u.chaseT=gtime;const a=Math.atan2(u.y-u.tg.y,u.x-u.tg.x);pathTo(u,u.x+Math.cos(a)*TS*2,u.y+Math.sin(a)*TS*2);u.chasing=true}}
      else if(gtime-u.chaseT>1||!u.path){u.chaseT=gtime;u.chasing=true;pathTo(u,u.tg.x,u.tg.y)}}}}
   else{if(d.turret)u.tur=turnTo(u.tur,u.ang,3*dt);
-   if(u.chasing){u.chasing=false;if(o.k==='amove')pathTo(u,o.x,o.y);else if(o.k==='idle')pathTo(u,o.hx,o.hy);else u.path=null}
-   else if(o.k==='amove'&&!u.path&&gtime-u.chaseT>1){u.chaseT=gtime;if(!pathTo(u,o.x,o.y))setIdle(u)}}}
+   if(u.resume&&o.k==='idle'&&gtime-(u.wallOK||0)>1.5&&gtime-(u.resT||-9)>3){u.resT=gtime;const r=u.resume;u.resume=null;u.o=r;u.chasing=false;if(!pathTo(u,r.x,r.y))setIdle(u)}
+   else if(u.chasing){u.chasing=false;if(o.k==='amove')pathTo(u,o.x,o.y);else if(o.k==='idle')pathTo(u,o.hx,o.hy);else u.path=null}
+   else if(o.k==='amove'&&!u.path&&gtime-u.chaseT>1){u.chaseT=gtime;if(!pathTo(u,o.x,o.y)){if(gtime-(u.wallOK||-99)>12){u.wallOK=gtime;u.scan=0}else setIdle(u)}}}}
  else if(o.k==='attack'){setIdle(u)}
  move(u,dt)}
 function aim(u,tg,dt){const d=u.d,a=Math.atan2(tg.y-u.y,tg.x-u.x);let ok;
@@ -1698,7 +1743,7 @@ function bArt(c,t,pc,W,H){c.save();c.translate(0,PAD);
 function getSpr(t,pc){const k=t+pc.c+opts.theme;if(spr[k])return spr[k];const d=BD[t],cn=document.createElement('canvas');
  if(IMG['bld_'+t]){const W=d.w*TS,H=d.h*TS,EX=36;cn.width=W+20;cn.height=H+PAD+20+EX;cn.ex=EX;const x=cn.getContext('2d'),im=tinted('bld_'+t,pc);const SF={laser:.62,plas:.8,gen:.8,sw:.86,rad:.9,oil:.94,gate:1.02}[t]||(d.w===1?.98:.93);let ww=W*SF,hh=im.height*ww/im.width;const mh=H*(d.w===1?1.55:1.1)+PAD+EX*(d.w===1?.6:.45);if(hh>mh){hh=mh;ww=im.width*hh/im.height}const ox=(W-ww)/2,oy=EX+PAD+H+3-hh;
   const tm=document.createElement('canvas');tm.width=Math.ceil(ww);tm.height=Math.ceil(hh);const tx=tm.getContext('2d');tx.drawImage(im,0,0,ww,hh);const D=(THEMES[opts.theme]||THEMES.gras).d;tx.globalCompositeOperation='source-atop';const g=tx.createLinearGradient(0,hh*.72,0,hh);g.addColorStop(0,`rgba(${D},0)`);g.addColorStop(1,`rgba(${D},.38)`);tx.fillStyle=g;tx.fillRect(0,0,ww,hh);{let sd=t.length*977+ww|0;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};for(let i=0;i<70;i++){const e=rn()*3|0,f=rn();const px=e===0?f*ww:e===1?rn()*5:ww-rn()*5,py=e===0?hh-rn()*6:hh*(.62+.38*f);tx.fillStyle=`rgba(${D[0]*.9|0},${D[1]*.88|0},${D[2]*.82|0},${.3+rn()*.45})`;tx.beginPath();tx.ellipse(px,py,2+rn()*5,1.5+rn()*3,rn()*3,0,7);tx.fill()}}
-  x.globalAlpha=.42;x.drawImage(shadowOf('bld_'+t),ox+3,oy+4,ww+16*ww/im.width,hh+16*hh/im.height);x.globalAlpha=1;{const by=EX+PAD+H+3,g2=x.createRadialGradient(W/2+10,by,4,W/2+10,by,W*.62);g2.addColorStop(0,'rgba(0,0,0,.42)');g2.addColorStop(1,'rgba(0,0,0,0)');x.save();x.translate(0,by);x.scale(1,.28);x.translate(0,-by);x.fillStyle=g2;x.fillRect(0,by-W,W+20,W*2);x.restore()}x.drawImage(tm,ox,oy);return spr[k]=cn}
+  x.globalAlpha=.42;x.drawImage(shadowOf('bld_'+t),ox+3,oy+4,ww+16*ww/im.width,hh+16*hh/im.height);x.globalAlpha=1;{const by=EX+PAD+H+3,g2=x.createRadialGradient(W/2+10,by,4,W/2+10,by,W*.62);g2.addColorStop(0,'rgba(0,0,0,.42)');g2.addColorStop(1,'rgba(0,0,0,0)');x.save();x.translate(0,by);x.scale(1,.28);x.translate(0,-by);x.fillStyle=g2;x.fillRect(0,by-W,W+20,W*2);x.restore()}x.drawImage(tm,ox,oy);cn.ww=ww;return spr[k]=cn}
 cn.width=d.w*TS+20;cn.height=d.h*TS+PAD+20;bArt(cn.getContext('2d'),t,pc,d.w*TS,d.h*TS);return spr[k]=cn}
 function drawBld(c,b){if(b.t==='wall'||b.t==='sand'){drawWall(c,b);return}if(b.d.gate){drawGate(c,b);return}if(b.t==='rep'&&b.build>=1){drawDepot(c,b);return}if(b.d.rig){drawRig(c,b);return}if(b.d.bridge)return;if(b.t==='lfence'){drawPost(c,b);return}if(b.d.rig){c.fillStyle='#55574e';c.fillRect(b.tx*TS+3,b.ty*TS+6,b.w*TS-6,b.h*TS-8);c.fillStyle='#3a3b35';for(const[ox,oy]of[[6,b.h*TS-4],[b.w*TS-10,b.h*TS-4]])c.fillRect(b.tx*TS+ox,b.ty*TS+oy,4,6);if(b.capP>0){c.fillStyle='#e9d36a';c.fillRect(b.tx*TS+4,b.ty*TS+2,(b.w*TS-8)*b.capP/5,3)}}const fy=(b.ty+b.h)*TS;c.save();if(b.hid)c.globalAlpha=.55;c.translate(0,fy);c.scale(1,1/TY);c.translate(0,-fy);if(b.off)c.filter='brightness(.55) saturate(.4)';drawBld0(c,b);c.filter='none';if(b.off&&(b.p===me||b.p.team===me.team)){const ix=b.x,iy=b.ty*TS+b.h*TS*.35;c.fillStyle='rgba(0,0,0,.65)';c.beginPath();c.arc(ix,iy,10,0,7);c.fill();c.strokeStyle='#e9d36a';c.lineWidth=2;c.beginPath();c.arc(ix,iy,5.5,-1.1,4.25);c.stroke();c.beginPath();c.moveTo(ix,iy-8);c.lineTo(ix,iy-1);c.stroke()}if(b.p===me&&(b.up||b.upT!==undefined)){const x=b.tx*TS+4,y=(b.ty+b.h)*TS-6;if(b.up){c.fillStyle='#e9d36a';c.font='bold 13px sans-serif';c.fillText('★',x,y)}else{c.fillStyle='rgba(0,0,0,.6)';c.fillRect(x,y-4,b.w*TS-8,4);c.fillStyle='#e9d36a';c.fillRect(x,y-4,(b.w*TS-8)*b.upT,4)}}c.restore()}
 function drawBld0(c,b){const s=getSpr(b.t,b.p.pc),x=b.tx*TS,y0=b.ty*TS-PAD,y=y0-(s.ex||0);
@@ -1825,8 +1870,10 @@ function renderCore(){
   if(e.kind==='u'&&(e.o.k==='move'||e.o.k==='amove')&&e.path){ctx.strokeStyle=e.o.k==='amove'?'rgba(255,120,90,.45)':'rgba(140,230,120,.4)';ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.o.x,e.o.y);for(const w of e.wq)ctx.lineTo(w.x,w.y);ctx.stroke()}}
  // entities
  const list=[];for(const b of blds)if(onScreen(b.x,b.y,b.w*TS)&&seen(b))list.push(b);for(const u of units)if(onScreen(u.x,u.y)&&seen(u))list.push(u);
- const zk=e=>e.kind==='b'?(e.t==='rep'&&e.build>=1?e.ty*TS+TS*.3:(e.ty+e.h)*TS-TS*.3):e.y+(e.air?1e5:0);list.sort((a,b)=>zk(a)-zk(b));
- for(const e of list){if(e.kind==='b'){if(sel.includes(e)){ctx.strokeStyle='#d8f0c0';ctx.lineWidth=2;const x0=e.tx*TS,y0=e.ty*TS,x1=x0+e.w*TS,y1=y0+e.h*TS,k=8;ctx.beginPath();for(const[cx,cy,dx,dy]of[[x0,y0,1,1],[x1,y0,-1,1],[x0,y1,1,-1],[x1,y1,-1,-1]]){ctx.moveTo(cx+dx*k,cy);ctx.lineTo(cx,cy);ctx.lineTo(cx,cy+dy*k)}ctx.stroke()}drawBld(ctx,e)}
+ {const oy0=Math.max(0,ty0-1),oy1=Math.min(MH-1,ty1+3),ox0=Math.max(0,tx0-1),ox1=Math.min(MW-1,tx1+1);
+  for(let y=oy0;y<=oy1;y++)for(let x=ox0;x<=ox1;x++){const L=TOG.get(I(x,y));if(!L)continue;if(exp&&!exp[I(x,y)])continue;for(const o of L){ctx.fillStyle=o.k==='tree'?'rgba(0,0,0,.32)':'rgba(0,0,0,.3)';if(o.k==='tree')ell(ctx,o.x+o.w*.18,o.y+2,o.w*.42,o.w*.2);else ell(ctx,o.x+4,o.y,o.w*.45,o.w*.2);ctx.fill();list.push(o)}}}
+ const zk=e=>e.kind==='b'?(e.t==='wall'||e.t==='sand'?e.ty*TS+1:e.t==='rep'&&e.build>=1?e.ty*TS+TS*.3:(e.ty+e.h)*TS-TS*.3):e.k?e.y:e.y+(e.air?1e5:0);list.sort((a,b)=>zk(a)-zk(b));
+ for(const e of list){if(e.k){const im=e.im,h=e.w*im.height/im.width/TY;ctx.drawImage(im,e.x-e.w/2,e.y-h*(e.k==='tree'?.92:.85),e.w,h);continue}if(e.kind==='b'){if(sel.includes(e)){ctx.strokeStyle='#d8f0c0';ctx.lineWidth=2;const x0=e.tx*TS,y0=e.ty*TS,x1=x0+e.w*TS,y1=y0+e.h*TS,k=8;ctx.beginPath();for(const[cx,cy,dx,dy]of[[x0,y0,1,1],[x1,y0,-1,1],[x0,y1,1,-1],[x1,y1,-1,-1]]){ctx.moveTo(cx+dx*k,cy);ctx.lineTo(cx,cy);ctx.lineTo(cx,cy+dy*k)}ctx.stroke()}drawBld(ctx,e)}
   else{ctx.save();ctx.translate(e.x,e.y);if(sel.includes(e)){const r=Math.max(9,e.d.rad*TS*.95),k=r*.45,oy=e.air?-14:0;ctx.strokeStyle='rgba(150,255,130,.95)';ctx.lineWidth=1.6;ctx.beginPath();for(const[sx,sy]of[[-1,-1],[1,-1],[-1,1],[1,1]]){ctx.moveTo(sx*r,oy+sy*r-sy*k);ctx.lineTo(sx*r,oy+sy*r);ctx.lineTo(sx*r-sx*k,oy+sy*r)}ctx.stroke();ctx.fillStyle='rgba(150,255,130,.08)';ell(ctx,0,2,r*.9,r*.6);ctx.fill()}
    const rc=e.t==='bm'||e.t==='mship'?(gtime-e.fireT<2.5?1:0):Math.max(0,.18-(gtime-e.fireT))*16;if(e.dep>0){ctx.strokeStyle='#23241b';ctx.lineWidth=2.6;for(let k=0;k<4;k++){const a=e.ang+Math.PI/4+k*Math.PI/2,L=7+9*e.dep;ctx.beginPath();ctx.moveTo(Math.cos(a)*6,Math.sin(a)*6);ctx.lineTo(Math.cos(a)*L,Math.sin(a)*L);ctx.stroke();ctx.fillStyle='#3a3b2c';ctx.fillRect(Math.cos(a)*L-2,Math.sin(a)*L-2,4,4)}}if(e.under){ctx.fillStyle='rgba(92,72,46,.85)';ell(ctx,0,0,e.d.rad*TS*1.1,e.d.rad*TS*.7);ctx.fill();ctx.fillStyle='rgba(140,115,80,.7)';ell(ctx,-2,-2,e.d.rad*TS*.7,e.d.rad*TS*.4);ctx.fill();ctx.restore();continue}if(e.t==='sub'&&!e.revd||e.hid)ctx.globalAlpha=.5;if(e.d.cat==='inf')ctx.scale(1.4,1.4);drawU(ctx,e.t,e.p.pc,e.ang,e.tur,e.trk,e.cargo/(e.d.cap||1),e.air||e.t==='hover'?gtime:e.ph,e.moving,rc);ctx.globalAlpha=1;ctx.restore()}}
  // projectiles
@@ -1903,7 +1950,7 @@ function lighting(list){const L=LT[opts.light]||LT.tag,nf=L.n;
  for(const p of parts){if(!onScreen(p.x,p.y,80))continue;const f=p.life/p.max;
   if(p.t==='flash')light('y',p.x,p.y,p.s*3.2,f*(.5+nf*.5));else if(p.t==='fire')light('o',p.x,p.y,p.s*2.6,f*(.18+nf*.3));else if(p.t==='beam')light('b',p.x,p.y,160,f);else if(p.t==='tracer')light('y',p.x2,p.y2,10,f*.4);else if(p.t==='zap')light('b',p.x2,p.y2,46,f);else if(p.t==='ray'){light('o',p.x2,p.y2,70,f);light('o',p.x,p.y,40,f)}}
  for(const p of projs)if(onScreen(p.x,p.y))light(p.pt==='rocket'?'o':'w',p.x,p.y-(p.z||0),p.pt==='rocket'?22:12,.5);
- for(const e of list){if(e.kind==='b'){if(e.build<1)continue;if(nf>.3)light('w',e.x,(e.ty+e.h)*TS-4,e.w*TS*.75,nf*.38);if(e.hp<e.mhp*.25)light('o',e.x,e.y,e.w*TS*.7,.35);if(e.t==='sw'&&e.ready)light('b',e.x,e.y-20,90,.6+.3*Math.sin(gtime*6));if(e.t==='tec')light('b',e.x,e.ty*TS+18,50,.35)}
+ for(const e of list){if(e.k)continue;if(e.kind==='b'){if(e.build<1)continue;if(nf>.3)light('w',e.x,(e.ty+e.h)*TS-4,e.w*TS*.75,nf*.38);if(e.hp<e.mhp*.25)light('o',e.x,e.y,e.w*TS*.7,.35);if(e.t==='sw'&&e.ready)light('b',e.x,e.y-20,90,.6+.3*Math.sin(gtime*6));if(e.t==='tec')light('b',e.x,e.ty*TS+18,50,.35)}
   else if(nf>.3&&(e.d.cat==='veh'||e.d.cat==='sea')){const a=e.ang,o=e.d.rad*TS;light('y',e.x+Math.cos(a)*(o+14),e.y+Math.sin(a)*(o+14)-(e.air?14:0),20+o*.4,nf*.32)}}
  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}
 function updParts(dt){for(const p of parts){p.life-=dt;p.x+=(p.vx||0)*dt;p.y+=(p.vy||0)*dt;if(p.t==='debris'){p.z+=p.vz*dt;p.vz-=300*dt;if(p.z<0){p.z=0;p.vx*=.5;p.vy*=.5;p.vz=0}}if(p.t==='smoke'){p.vx*=.98;p.vy*=.98}}parts=parts.filter(p=>p.life>0);if(parts.length>2200)parts.splice(0,parts.length-2200)}
@@ -2065,8 +2112,14 @@ $('tbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  else if(t==='all'){sel=units.filter(u=>u.p===me&&u.d.wp);msg(`${sel.length} Kämpfer ausgewählt`)}
  else if(t==='home'){if(me.hq)centerOn(me.hq.x,me.hq.y)}
  else if(t==='alert'){if(alertPos)centerOn(alertPos.x,alertPos.y);else msg('Keine aktuelle Meldung')}
- else if(t==='fs'){const d=document,el=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{const f=el.requestFullscreen||el.webkitRequestFullscreen;if(f)Promise.resolve(f.call(el)).catch(()=>msg('Vollbild wird von diesem Browser nicht unterstützt – über „Zum Home-Bildschirm“ startet das Spiel ohne Leisten.','#ff8a6a'));else msg('Vollbild wird von diesem Browser nicht unterstützt – über „Zum Home-Bildschirm“ startet das Spiel ohne Leisten.','#ff8a6a')}}
+ else if(t==='fs'){toggleFS()}
  sfx('ui');updTbar();updCmd(true)});
+function isFS(){const d=document;return !!(d.fullscreenElement||d.webkitFullscreenElement)}
+function toggleFS(){const d=document,el=d.documentElement;if(isFS()){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}const f=el.requestFullscreen||el.webkitRequestFullscreen;
+ if(!f){msg('Vollbild wird hier nicht unterstützt – im Browser F11 drücken.','#ff8a6a');return}Promise.resolve(f.call(el,{navigationUI:'hide'})).catch(()=>msg('Vollbild ist in dieser Ansicht gesperrt – im Browser F11 drücken oder das PC-Programm nutzen.','#ff8a6a'))}
+function fsShow(){for(const id of['fsB','fsM']){const b=$(id);if(b)b.textContent=isFS()?'⛶ Fenster':'⛶ Vollbild'}}
+document.addEventListener('fullscreenchange',fsShow);document.addEventListener('webkitfullscreenchange',fsShow);
+$('fsB').onclick=$('fsM').onclick=e=>{e.stopPropagation();sfx('ui');toggleFS()};
 $('rotX').onclick=()=>document.body.classList.add('rotok');
 if(window.matchMedia&&matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');
 function spdShow(){$('spdR').value=speed;$('spdV').textContent=(Math.round(speed*100)/100).toString().replace('.',',')+'×'}
@@ -2367,8 +2420,8 @@ function buildMenu(){renderSlots();renderRules();renderFilters();renderMapList()
  saveOpts()}
 try{const s=JSON.parse(localStorage.getItem('stahlfront-opts2')||'null');if(s){Object.assign(opts,s);if(!Array.isArray(opts.slots)||opts.slots.length!==6)opts.slots=defSlots();if(!MAPS[opts.map])opts.map=0;opts.flt=Object.assign({sz:'alle',pl:'alle',ty:'alle',q:''},opts.flt||{});if(!OPTS.cash.some(c=>c[0]===opts.cash))opts.cash=5000}}catch(e){opts.slots=defSlots()}
 opts.slots[0].ty='du';
-function showPage(pg){if(pg==='mp')setTimeout(netUI,0);document.querySelector('.mshell').classList.toggle('compact',pg!=='home');document.querySelectorAll('.tabsm button').forEach(x=>x.classList.toggle('on',x.dataset.p===pg));for(const p of['home','setup','guide','keys','camp','addons','saves','mp'])$('p-'+p).hidden=p!==pg;if(pg==='saves')svPage();if(pg==='setup')buildMenu();if(pg==='camp')buildCamp();if(pg==='addons')buildAddons()}
-document.querySelectorAll('.tabsm button').forEach(b=>b.onclick=()=>{showPage(b.dataset.p);initAudio();sfx('ui')});
+function showPage(pg){if(pg==='mp')setTimeout(netUI,0);document.querySelector('.mshell').classList.toggle('compact',pg!=='home');document.querySelectorAll('.tabsm button[data-p]').forEach(x=>x.classList.toggle('on',x.dataset.p===pg));for(const p of['home','setup','guide','keys','camp','addons','saves','mp'])$('p-'+p).hidden=p!==pg;if(pg==='saves')svPage();if(pg==='setup')buildMenu();if(pg==='camp')buildCamp();if(pg==='addons')buildAddons()}
+document.querySelectorAll('.tabsm button[data-p]').forEach(b=>b.onclick=()=>{showPage(b.dataset.p);initAudio();sfx('ui')});
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{showPage(b.dataset.go);initAudio();sfx('ui')});
 function openMenu(){menuOpen=true;setTimeout(setAmb,0);$('menu').hidden=false;svMenu();showPage('home');$('tip').hidden=true}
 function closeMenu(){menuOpen=false;$('menu').hidden=true;setAmb()}

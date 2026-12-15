@@ -713,7 +713,7 @@ function genMap(seed,type='kontinent',F={}){curType=type;curF=F;
  for(let i=0;i<MW*MH;i++){if(!reach[i])ore[i]=0;if(ore[i]>0)oreTiles.push(i)}
  comp=new Int16Array(MW*MH).fill(-1);let cid=0;for(let i=0;i<MW*MH;i++){if(comp[i]>=0||ter[i]>DI)continue;const s2=[i];comp[i]=cid;while(s2.length){const j=s2.pop(),x=j%MW,y=j/MW|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(inB(nx,ny)){const k=I(nx,ny);if(comp[k]<0&&ter[k]<=DI){comp[k]=cid;s2.push(k)}}}}cid++}
  oilSpots=[];const cand=type==='krater'?[[cx0-4.5,cy0-4.5],[cx0+3.5,cy0+3.5],[cx0+3.5,cy0-4.5],[cx0-4.5,cy0+3.5]]:type==='meerenge'?[[cx0-.5,11],[cx0-.5,MH-14],[13,cy0-6],[MW-15,cy0+5]]:type==='inseln'?[[MW/2-1,8],[MW/2-1,MH-11],[8,MH/2-1],[MW-11,MH/2-1]]:[[MW/2+6,10],[MW/2-8,MH-12],[10,MH/2-8],[MW-12,MH/2+6]];
- for(const[cx,cy]of cand){let done=false;for(let rr2=0;rr2<7&&!done;rr2++)for(let dy=-rr2;dy<=rr2&&!done;dy++)for(let dx=-rr2;dx<=rr2&&!done;dx++){const x=Math.round(cx+dx),y=Math.round(cy+dy);let ok=x>1&&y>1&&x<MW-3&&y<MH-3;for(let j=0;j<2&&ok;j++)for(let k=0;k<2&&ok;k++){const i=I(x+k,y+j);if(ter[i]>DI||ore[i]>0)ok=false}if(ok&&!oilSpots.some(o=>Math.abs(o[0]-x)<3&&Math.abs(o[1]-y)<3)){oilSpots.push([x,y]);done=true}}}
+ const RS0=reachSet();for(const[cx,cy]of cand){let done=false;for(let rr2=0;rr2<7&&!done;rr2++)for(let dy=-rr2;dy<=rr2&&!done;dy++)for(let dx=-rr2;dx<=rr2&&!done;dx++){const x=Math.round(cx+dx),y=Math.round(cy+dy);let ok=x>1&&y>1&&x<MW-3&&y<MH-3;for(let j=0;j<2&&ok;j++)for(let k=0;k<2&&ok;k++){const i=I(x+k,y+j);if(ter[i]>DI||ore[i]>0||RS0.size&&!RS0.has(comp[i]))ok=false}if(ok&&!oilSpots.some(o=>Math.abs(o[0]-x)<3&&Math.abs(o[1]-y)<3)){oilSpots.push([x,y]);done=true}}}
 }
 function recomputeComp(){comp=new Int16Array(MW*MH).fill(-1);let cid=0;const ok=k=>ter[k]<=DI||bridgeT&&bridgeT[k]===1;for(let i=0;i<MW*MH;i++){if(comp[i]>=0||!ok(i))continue;const s2=[i];comp[i]=cid;while(s2.length){const j=s2.pop(),x=j%MW,y=j/MW|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(inB(nx,ny)){const k=I(nx,ny);if(comp[k]<0&&ok(k)){comp[k]=cid;s2.push(k)}}}}cid++}}
 function findBridges(){bridgeT=new Uint8Array(MW*MH);const H=MW/2,maxL=Math.max(8,Math.round(MW*.24));const land=(x,y)=>inB(x,y)&&ter[I(x,y)]<=DI&&!occ[I(x,y)];const cand=[];
@@ -1955,7 +1955,9 @@ setInterval(()=>{try{musicTick()}catch(e){}},120);
 
 // ---------------- messages
 // ---------------- Tech-Gebäude, Kisten, Kreaturen, Spezialeinheiten
-function freeSpot(cx,cy,w,h,R=7){for(let r=0;r<R;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;const x=Math.round(cx+dx),y=Math.round(cy+dy);let ok=x>1&&y>1&&x+w<MW-1&&y+h<MH-1;for(let j=0;j<h&&ok;j++)for(let k=0;k<w&&ok;k++){const i=I(x+k,y+j);if(ter[i]>DI||ore[i]>0||occ[i]||plat&&plat[i]===1||bridgeT&&bridgeT[i])ok=false}if(ok)return[x,y]}return null}
+// Zusammenhangskomponenten, die groß genug sind, um kein eingeschlossenes Loch im Gelände zu sein
+function reachSet(){const S=new Set();if(typeof comp==='undefined'||!comp)return S;const n=new Map();for(let i=0;i<comp.length;i++){const c=comp[i];if(c>=0)n.set(c,(n.get(c)||0)+1)}for(const[c,k]of n)if(k>=60)S.add(c);return S}
+function freeSpot(cx,cy,w,h,R=7){const RS=reachSet();for(let r=0;r<R;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;const x=Math.round(cx+dx),y=Math.round(cy+dy);let ok=x>1&&y>1&&x+w<MW-1&&y+h<MH-1;for(let j=0;j<h&&ok;j++)for(let k=0;k<w&&ok;k++){const i=I(x+k,y+j);if(ter[i]>DI||ore[i]>0||occ[i]||plat&&plat[i]===1||bridgeT&&bridgeT[i]||RS.size&&!RS.has(comp[i]))ok=false}if(ok)return[x,y]}return null}
 function placeTech(){if(opts.tech!=='an')return;const H=[[MW/2-1,MH*.3],[MW/2-1,MH*.7-1]],M=[[MW*.3,MH/2-1],[MW*.7-1,MH/2-1]];for(const[t,L]of[['hosp',H],['mshop',M]])for(const[x,y]of L){const s=freeSpot(x,y,2,2,9);if(s&&!players.some(p=>hyp(p.start[0]-s[0],p.start[1]-s[1])<12))addBld(t,NEU,s[0],s[1],false)}}
 function techTick(){for(const u of units)if(!u.dead&&u.t==='cyborg'&&u.hp<u.mhp&&ore[I(clamp(u.x/TS|0,0,MW-1),clamp(u.y/TS|0,0,MH-1))]>0){u.hp=Math.min(u.mhp,u.hp+u.mhp*.04);if(Math.random()<.4)parts.push({t:'heal',x:u.x,y:u.y-8,vx:0,vy:-14,life:.7,max:.7,s:4})}
 const H=new Set(),M=new Set();for(const b of blds){if(b.dead||b.p.neu)continue;if(b.t==='hosp')H.add(b.p);else if(b.t==='mshop')M.add(b.p)}if(!H.size&&!M.size)return;
@@ -2757,7 +2759,7 @@ function buildAddons(){const L=adStore();
  .catch(()=>{$('adA').innerHTML='<p class="fdesc">Mitgelieferte Erweiterungen sind nur online abrufbar. Du kannst eine Add-on-Datei aber jederzeit direkt installieren.</p>'})}
 $('adF').onclick=()=>$('adFile').click();$('adFile').onchange=e=>{const fs=[...e.target.files];fs.reduce((pr,f)=>pr.then(()=>f.text().then(t=>adInstall(t,f.name))),Promise.resolve());e.target.value=''};
 // Updates: Spielversion gegen version.json prüfen und mitgelieferte Kampagnen auffrischen
-const GAME_VER='1.6';
+const GAME_VER='1.6.1';
 function verCmp(a,b){const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
 $('updV').textContent=GAME_VER;
 $('updB').onclick=()=>{const S=$('updS');S.innerHTML='Suche nach Updates …';$('updR').hidden=true;

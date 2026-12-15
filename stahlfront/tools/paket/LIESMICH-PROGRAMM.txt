@@ -1,0 +1,32 @@
+KOMMANDO & KONTROLLE: KRISTALLKRIEGE
+====================================
+
+Eigenständiges PC-Spiel. Keine Installation nötig, läuft auch direkt vom USB-Stick.
+
+STARTEN
+1. ZIP-Datei entpacken (Rechtsklick > "Alle extrahieren"), z. B. auf den USB-Stick oder nach C:\Spiele.
+2. Im Ordner "KommandoKontrolle" doppelt auf  KommandoKontrolle.exe  klicken.
+   Falls Windows "Der Computer wurde durch Windows geschützt" meldet: "Weitere Informationen" > "Trotzdem ausführen".
+   (Das Programm ist nicht bei Microsoft signiert; die Meldung erscheint deshalb beim ersten Start.)
+3. F11 schaltet Vollbild an und aus.
+
+SPIELSTÄNDE
+Liegen im Ordner "Spielstaende" neben dem Programm. Wer den ganzen Ordner auf den USB-Stick kopiert,
+nimmt Spielstände und Kampagnen-Fortschritt mit. Einzelne Stände lassen sich im Spiel unter
+"Speichern und Laden" auch als Datei sichern.
+
+ZUSAMMEN SPIELEN IM HEIMNETZ (LAN)
+1. Beide PCs im selben Heimnetz, auf beiden das Programm starten.
+2. Beim ersten Start fragt Windows evtl. nach einer Freigabe ("Windows-Sicherheitswarnung"):
+   Häkchen bei "Private Netzwerke" setzen und "Zugriff zulassen". Sonst findet der andere PC das Spiel nicht.
+3. Gastgeber: "Mehrspieler" > im Abschnitt "Im Heimnetz" > "Spiel eröffnen". Das Spiel zeigt eine Adresse
+   wie 192.168.178.23:8765.
+4. Mitspieler: "Mehrspieler" > diese Adresse eintragen > "Beitreten".
+
+ZUSAMMEN SPIELEN ÜBER DAS INTERNET
+Siehe NETLIFY-ANLEITUNG.txt (einmalig einrichten). Danach unter "Mehrspieler" > "Über das Internet"
+die Netlify-Adresse eintragen, Spiel eröffnen und den Raumcode an den Mitspieler geben.
+
+STEUERUNG (KURZ)
+Linke Maustaste: auswählen und Befehle geben, Rahmen ziehen für mehrere Einheiten.
+P: Pause, B: Missionsbuch, Strg+Zahl: Gruppe speichern, Esc: Menü, F11: Vollbild.

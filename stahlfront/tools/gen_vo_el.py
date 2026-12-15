@@ -32,7 +32,7 @@ MODEL = os.environ.get('EL_MODEL', 'eleven_v4')
 VOICE = {'voss': 'jutj2ETedFmOc8if2Wj0', 'oddrun': 'fqQYNKYETHDZi21JDi2G', 'reker': 'o6vXyWWsbwNipdz7ZHUF',
          'aura': 'lQd3btL6Nxb4J1Hc82tz', 'aura_evil': 'lQd3btL6Nxb4J1Hc82tz', 'lind': 'evHll0U1ThQqGbXvM4bW',
          'vael': 'RO5iwA17l3yATcQv7adK', 'falk': 'Acdt6WVTNoJvoE0WIw9M',
-         'ann': os.environ.get('EL_ANN_VOICE', '')}  # Ansagestimme der Gefechtsansagen
+         'ann': os.environ.get('EL_ANN_VOICE', 'lQd3btL6Nxb4J1Hc82tz')}  # Gefechtsansagen: AURAs Stimme
 DIRS = ('Osten', 'Westen', 'Norden', 'Süden', 'Nordosten', 'Nordwesten', 'Südosten', 'Südwesten')
 
 def base_id(i):

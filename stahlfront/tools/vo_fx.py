@@ -21,8 +21,8 @@ VOICE = {
     'voss': 'rubberband=tempo=1.03,' + RADIO,
     'reker': 'rubberband=tempo=1.04,' + RADIO,
     'lind': RADIO,
-    # Vael: deutlich tiefer, gedoppelt, mit Hall; klingt eher aus dem Inneren eines Raumes als aus dem Funkgerät
-    'vael': 'rubberband=pitch=0.78:tempo=0.94,highpass=f=55,lowpass=f=5200,'
+    # Vael: (ElevenLabs-Stimme ist schon tief) nur leicht tiefer, gedoppelt, mit Hall; klingt eher aus dem Inneren eines Raumes als aus dem Funkgerät
+    'vael': 'rubberband=pitch=0.95:tempo=0.97,highpass=f=55,lowpass=f=5200,'
             'chorus=0.6:0.9:45|70:0.45|0.35:0.3|0.5:1.5|2.1,'
             'aecho=0.8:0.75:110|290|520:0.4|0.28|0.18,'
             'acompressor=threshold=0.1:ratio=5:attack=8:release=120:makeup=2,volume=1.3',
@@ -72,7 +72,7 @@ def process(i, spk):
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src],
                                capture_output=True, text=True, check=True).stdout.strip())
     pre, post = (0.03, 0.08) if spk == 'ann' else (0.15, 0.25)
-    tot = pre + dur / (0.94 if spk == 'vael' else 1.22 if spk == 'aura' else 1.08 if spk == 'aura_evil' else 1.0) + post + (0.8 if spk == 'vael' else 0)
+    tot = pre + dur / (0.97 if spk == 'vael' else 1.22 if spk == 'aura' else 1.08 if spk == 'aura_evil' else 1.0) + post + (0.8 if spk == 'vael' else 0)
     seed = zlib.crc32(i.encode())
     beds = bed(spk, tot, seed)
     fc = [f'[0:a]aresample={SR},{VOICE.get(spk, RADIO)},adelay={int(pre * 1000)},apad=whole_dur={tot:.2f}[v]']

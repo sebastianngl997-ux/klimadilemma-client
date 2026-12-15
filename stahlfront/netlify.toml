@@ -1,0 +1,32 @@
+# Netlify: Ordner einfach unter https://app.netlify.com/drop hineinziehen. Kein Build nötig.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+
+# Spielseite, Updateprüfung und Offline-Speicher immer frisch laden
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/version.json"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/addons/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# Bilder und Sprachaufnahmen lange zwischenspeichern
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

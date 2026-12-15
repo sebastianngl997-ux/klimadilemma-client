@@ -1,0 +1,33 @@
+KOMMANDO & KONTROLLE: KRISTALLKRIEGE
+====================================
+
+Echtzeit-Strategie im Browser. Kein Installationsprogramm nötig, nichts wird ins System geschrieben.
+
+SPIELEN AUF DEM PC (OHNE INTERNET)
+1. ZIP-Datei entpacken (Rechtsklick > "Alle extrahieren"). Nicht direkt aus der ZIP starten.
+2. Windows: Doppelklick auf "Spielen (Windows).bat".
+   Es öffnet sich ein schwarzes Fenster (kleiner Server, nur auf diesem PC) und danach der Browser
+   mit dem Spiel. Das schwarze Fenster offen lassen, solange gespielt wird.
+   Falls Windows "Der Computer wurde durch Windows geschützt" meldet: "Weitere Informationen" > "Trotzdem ausführen".
+3. Mac/Linux: Terminal im Ordner öffnen und  sh spielen-mac-linux.sh  ausführen (benötigt python3).
+4. Als App mit eigenem Symbol: Im Browser (Chrome oder Edge) oben in der Adressleiste auf das Symbol
+   "App installieren" klicken. Das Spiel startet danach wie ein Programm aus dem Startmenü.
+
+Bitte nicht einfach index.html doppelklicken: Browser sperren dann Teamfarben, Symbole und Erweiterungen.
+
+ONLINE STELLEN (NETLIFY, KOSTENLOS)
+1. https://app.netlify.com/drop öffnen und (kostenlos) anmelden.
+2. Den entpackten Ordner "KommandoKontrolle" auf die Seite ziehen. Fertig: Netlify zeigt eine Adresse
+   wie https://irgendein-name.netlify.app, die man verschicken kann.
+3. Wer die Adresse öffnet, kann sofort spielen und das Spiel über "App installieren" dauerhaft
+   einrichten. Nach dem ersten Laden läuft es auch ohne Internet.
+4. Updates: Neue Spielversion wieder auf dieselbe Netlify-Seite ziehen (Deploys > "Drag and drop").
+   Das Spiel meldet Spielern dann selbst, dass eine neue Version da ist.
+
+SPIELSTÄNDE
+Spielstände liegen im Browser auf dem jeweiligen Gerät. Online-Adresse und lokale Version haben
+getrennte Spielstände.
+
+STEUERUNG (KURZ)
+Linke Maustaste: auswählen und Befehle geben, Rahmen ziehen für mehrere Einheiten.
+P: Pause, B: Missionsbuch, Strg+Zahl: Gruppe speichern, Esc: Menü.

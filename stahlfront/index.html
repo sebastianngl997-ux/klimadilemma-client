@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Kommando &amp; Kontrolle</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="theme-color" content="#1d2119">
 <meta name="claude:search" content="Kommando & Kontrolle ist ein Echtzeit-Strategiespiel im Browser: Basis bauen, Kristalle ernten, Panzer und Infanterie produzieren und die gegnerische KI besiegen. Zwei Fraktionen, Gefechte 1 gegen 1, 1 gegen 2 oder 2 gegen 2 mit KI-Verbündetem, Kriegsnebel, Minikarte und Bau-Seitenleiste. Klassisches Basisbau-RTS mit modernen Komfortfunktionen wie Angriffsbewegung, Sammelpunkten, Bauschleifen und einem Berater mit Taktik-Tipps.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap" rel="stylesheet">
@@ -2841,7 +2842,7 @@ function faceAnim(c,im,F,X,Y,S,t,lv,seed){const W=im.naturalWidth,H=im.naturalHe
  const bp=(t+seed*1.37)%4.7,bl=bp<.14?Math.sin(bp/.14*Math.PI):bp>.45&&bp<.57&&seed%2?Math.sin((bp-.45)/.12*Math.PI):0;
  if(bl>.05){const ew=F.ew*W,eh=ew*.7,ey=F.ey*H;c.globalAlpha=Math.min(1,bl*1.3);for(const ex of[F.e1*W,F.e2*W]){const[x,y]=tf(ex,ey);fPatch(c,im,ex-ew*.8,ey-eh*1.25,ew*1.6,eh,x,y,ew*1.6*S,eh*S*1.05,0,.45)}c.globalAlpha=1}}
 let VOAN=null,VOBUF=null,vLv=0;
-function voTap(a){try{if(!AC||AC.state!=='running')return;if(!VOAN){VOAN=AC.createAnalyser();VOAN.fftSize=512;VOBUF=new Uint8Array(512);VOAN.connect(AC.destination)}AC.createMediaElementSource(a).connect(VOAN)}catch(e){}}
+function voTap(a){try{if(!AC||AC.state!=='running'||location.protocol==='file:')return;if(!VOAN){VOAN=AC.createAnalyser();VOAN.fftSize=512;VOBUF=new Uint8Array(512);VOAN.connect(AC.destination)}AC.createMediaElementSource(a).connect(VOAN)}catch(e){}}
 function voLevel(){let v=0;const t=performance.now()/1000;if(curVO&&!curVO.paused&&VOAN){VOAN.getByteTimeDomainData(VOBUF);let q=0;for(let i=0;i<VOBUF.length;i++){const d=(VOBUF[i]-128)/128;q+=d*d}v=Math.min(1,Math.sqrt(q/VOBUF.length)*5)}
  else if(curVO&&!curVO.paused||window.speechSynthesis&&speechSynthesis.speaking)v=Math.max(0,Math.sin(t*11)*Math.sin(t*3.7+1))*.8;vLv+=(v-vLv)*.35;return vLv}
 let RPS=null,rpRaf=0;function rpLoop(){rpRaf=0;const P=$('radioP');if(!P||P.hidden||!RPS)return;drawPort(P.querySelector('canvas'),RPS);rpRaf=requestAnimationFrame(rpLoop)}
@@ -2933,7 +2934,7 @@ function buildAddons(){const L=adStore();
  .catch(()=>{$('adA').innerHTML='<p class="fdesc">Mitgelieferte Erweiterungen sind nur online abrufbar. Du kannst eine Add-on-Datei aber jederzeit direkt installieren.</p>'})}
 $('adF').onclick=()=>$('adFile').click();$('adFile').onchange=e=>{const fs=[...e.target.files];fs.reduce((pr,f)=>pr.then(()=>f.text().then(t=>adInstall(t,f.name))),Promise.resolve());e.target.value=''};
 // Updates: Spielversion gegen version.json prüfen und mitgelieferte Kampagnen auffrischen
-const GAME_VER='1.9';
+const GAME_VER='2.0';
 function verCmp(a,b){const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
 $('updV').textContent=GAME_VER;
 $('updB').onclick=()=>{const S=$('updS');S.innerHTML='Suche nach Updates …';$('updR').hidden=true;
@@ -2951,6 +2952,11 @@ $('nextB').onclick=()=>{$('end').hidden=true;const n=CAMP.i+1;startMission(n)};
 $('retryB').onclick=()=>{$('end').hidden=true;startMission(CAMP.i)};
 
 }
+
+// Installierbare Web-App: Offline-Speicher nur auf einem echten Webserver und nicht eingebettet (z. B. in einer Vorschau)
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{});
+// Direkt als Datei geöffnet: Browser sperren dort Bilddaten und Add-ons, deshalb auf die Startdatei hinweisen
+if(location.protocol==='file:'){const d=document.createElement('div');d.id='fileWarn';d.innerHTML='<b>Bitte über die Startdatei spielen</b><br>Direkt als Datei geöffnet fehlen Teamfarben, Symbole und Erweiterungen. Starte das Spiel mit <i>Spielen (Windows).bat</i> bzw. <i>spielen-mac-linux.sh</i> aus demselben Ordner oder nutze die Online-Version. <button>Trotzdem spielen</button>';d.style.cssText='position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:99999;max-width:620px;background:#2b3124;border:2px solid #ff5a36;padding:14px 18px;font-size:15px;line-height:1.45;box-shadow:0 8px 30px rgba(0,0,0,.6)';d.querySelector('button').style.cssText='display:block;margin-top:10px;padding:6px 14px;background:#ff5a36;border:0;color:#fff';d.querySelector('button').onclick=()=>d.remove();document.body.appendChild(d)}
 </script>
 </body>
 </html>

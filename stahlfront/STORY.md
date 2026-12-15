@@ -23,6 +23,10 @@
 1. Ganze, fließende Sätze, keine Stakkato-Fetzen.
 2. Jede Szene enthält einen Widerspruch oder eine offene Frage, die später beantwortet wird.
 3. Niemand erklärt die Kristalle vollständig – Figuren widersprechen sich.
+5. Stil wie ein Romanautor, nicht wie ein Lehrbuch: Sätze verbinden statt aneinanderreihen (zwar … aber, jedoch, denn, allerdings, inzwischen, übrigens), natürliche Füllwörter erlaubt. Schlecht: „Zum Abschleppen gebaut, nicht für ein Gefecht.“ Gut: „Sie wurden zwar zum Abschleppen gebaut, für ein echtes Gefecht taugen sie jedoch kaum.“
+6. Aber: keine Erklär-Anhängsel. Endet ein Satz stark, kommt danach nichts mehr, was der Spieler sich selbst denken kann. Beispiel: „Dann haben wir ein Leck, und bis ich weiß, wer es ist, läuft jeder Befehl über AURA.“ – ohne „Eine Maschine kann man überprüfen …“.
+7. Hinweise auf AURAs Lügen müssen für den Spieler nachvollziehbar sein (z. B. „Der Glut-Bund funkt nicht, weil alle taub sind – was hast du also abgehört?“), keine Andeutungen, deren Bezug nur der Autor kennt.
+8. Funk dosiert militärisch: Rufnamen (Spieler „Anker“, Gefechtsstand „Adler“, Kommandotrupp „Nachtfalke“), Betriebsworte kommen/verstanden/Ende, Feindmeldungen mit Stärke und Richtung. Besprechungen bleiben menschlich.
 4. Richtungsangaben im Funk **nur** über Platzhalter `{dir:schlüssel}` (siehe unten), nie fest geschrieben, weil Karten zufällig sind.
 
 ## Richtungen im Funk

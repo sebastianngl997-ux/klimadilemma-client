@@ -13,6 +13,7 @@ Aufruf:  python3 tools/gen_vo_el.py m1            (alle Zeilen, deren ID mit m1_
          python3 tools/gen_vo_el.py m1_b1 m1_b2   (genau diese IDs)
          python3 tools/gen_vo_el.py --dry m1      (nur zählen, was es kosten würde)
          python3 tools/gen_vo_el.py --neu m1_b1   (auch bereits erzeugte Zeilen neu aufnehmen)
+         python3 tools/gen_vo_el.py ansagen       (alle Gefechtsansagen wie „Basis wird angegriffen“)
 Danach:  python3 tools/vo_sync.py
 """
 import json, os, subprocess, sys, time, urllib.error, urllib.request
@@ -30,7 +31,8 @@ MODEL = os.environ.get('EL_MODEL', 'eleven_v4')
 # Stimmen aus dem Stimmcasting (Voice Design v3, im Konto gespeichert)
 VOICE = {'voss': 'jutj2ETedFmOc8if2Wj0', 'oddrun': 'fqQYNKYETHDZi21JDi2G', 'reker': 'o6vXyWWsbwNipdz7ZHUF',
          'aura': 'lQd3btL6Nxb4J1Hc82tz', 'aura_evil': 'lQd3btL6Nxb4J1Hc82tz', 'lind': 'evHll0U1ThQqGbXvM4bW',
-         'vael': 'RO5iwA17l3yATcQv7adK', 'falk': 'Acdt6WVTNoJvoE0WIw9M'}
+         'vael': 'RO5iwA17l3yATcQv7adK', 'falk': 'Acdt6WVTNoJvoE0WIw9M',
+         'ann': os.environ.get('EL_ANN_VOICE', '')}  # Ansagestimme der Gefechtsansagen
 DIRS = ('Osten', 'Westen', 'Norden', 'Süden', 'Nordosten', 'Nordwesten', 'Südosten', 'Südwesten')
 
 def base_id(i):
@@ -38,6 +40,20 @@ def base_id(i):
         if i.endswith('_' + d):
             return i[:-len(d) - 1]
     return i
+
+def ansagen():
+    """Gefechtsansagen aus dem Spiel, mit derselben Dateikennung wie ANNID() in index.html.
+    Gefunden werden alle Texte in say(...)-Aufrufen sowie die Angriffsmeldungen, die schon eine Aufnahme haben."""
+    import re
+    src = open(os.path.join(B, 'index.html'), encoding='utf-8').read()
+    def aid(t):
+        t = t.lower().replace('ä', 'ae').replace('ö', 'oe').replace('ü', 'ue').replace('ß', 'ss')
+        return 'a_' + re.sub(r'[^a-z0-9]+', '_', t).strip('_')
+    have = {f[:-4] for f in os.listdir(VO) if f.startswith('a_')}
+    calls = ' '.join(re.findall(r"say\('\w+',[^)]*\)", src))
+    T = set(re.findall(r"'([A-ZÄÖÜ][^']+)'", calls))
+    T |= {t for t in re.findall(r"'([A-ZÄÖÜ][a-zäöüß][^'\n]{2,60})'", src) if aid(t) in have}
+    return [{'m': 'Ansagen', 'id': aid(t), 's': 'ann', 'x': t if t.endswith('.') else t + '.'} for t in sorted(T)]
 
 def tts(vid, text, prev):
     body = {'text': text, 'model_id': MODEL, 'language_code': 'de',
@@ -54,11 +70,15 @@ def main():
     dry, neu = '--dry' in args, '--neu' in args
     sel = [a for a in args if not a.startswith('--')]
     lines = json.load(open(os.path.join(VO, 'lines.json'), encoding='utf-8'))
+    if 'ansagen' in sel:
+        lines, sel = ansagen(), []
+        regie_ann = ''  # Ansagestimme ist schon sachlich; Tags kosten hier nur Zeichen
     regie = json.load(open(os.path.join(B, 'tools', 'vo_regie.json'), encoding='utf-8'))
     done = set(json.load(open(DONE))) if os.path.exists(DONE) else set()
     pick = [l for l in lines if any(l['id'] == s or l['id'].startswith(s + '_') for s in sel)] if sel else lines
+    regie_ann = locals().get('regie_ann', '')
     todo = [l for l in pick if neu or l['id'] not in done]
-    cost = sum(len(regie.get(base_id(l['id']), '')) + 1 + len(l['x']) for l in todo)
+    cost = sum(len(regie_ann or regie.get(base_id(l['id']), '')) + 1 + len(l['x']) for l in todo)
     print(f'{len(todo)} Zeilen, ca. {cost} Zeichen/Credits, Modell {MODEL}')
     if dry:
         return 0
@@ -69,7 +89,7 @@ def main():
         prev['_last'], prev['_m'] = l['x'], l['m']
     for l in todo:
         v = voice_of(l)
-        tag = regie.get(base_id(l['id']), '')
+        tag = '' if v == 'ann' else regie.get(base_id(l['id']), '')
         text = (tag + ' ' + l['x']).strip()
         for attempt in range(5):
             try:

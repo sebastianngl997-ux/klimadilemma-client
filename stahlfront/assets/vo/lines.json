@@ -1,1964 +1,2468 @@
 [
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_b1",
-  "s": "voss",
-  "x": "Vor drei Wochen ist über dem Grenzland Valmor ein Meteorschauer niedergegangen. Er hat keine Krater und keine Brände hinterlassen, nur Kristalle, die seitdem jede Nacht ein Stück höher aus dem Boden wachsen, und seit derselben Nacht meldet sich Außenposten Sieben nicht mehr."
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_b2",
-  "s": "reker",
-  "x": "Ich war vor einem halben Jahr dort stationiert, Generalin. Vierzehn Mann, ein Funkmast und sehr viel Langeweile. Was hat die Aufklärung gefunden?"
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_b3",
-  "s": "voss",
-  "x": "Die vierzehn Männer standen draußen im Kristallfeld, barfuß im Frost, und jeder von ihnen hat leise Zahlen vor sich hin gesprochen. Keiner hat reagiert, als man ihn ansprach, und keiner hat sich gewehrt, als man ihn fortgetragen hat."
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_b4",
-  "s": "reker",
-  "x": "Und wo sind sie jetzt?"
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_b5",
-  "s": "voss",
-  "x": "Dreizehn sind in der ersten Nacht im Lazarett gestorben, ohne dass die Ärzte eine Ursache gefunden hätten. Der vierzehnte hat sich mit einem Löffel die Trommelfelle durchstoßen, und seitdem schläft er zum ersten Mal ruhig. Er sagt, er habe zu viel gehört, und mehr sagt er nicht."
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_b6",
-  "s": "vael",
-  "x": "Ihr nennt es einen Einschlag, Generalin, weil ihr glaubt, dass Dinge nur fallen können. In diesen Kristallen hallt alles nach, was an diesem Ort je gesagt worden ist, und auch das, was hier noch gesagt werden wird. Wer zu lange hinhört, verliert den Faden, an dem er durch seine eigene Zeit geht."
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_b7",
-  "s": "voss",
-  "x": "Das war Ashur Vael. Seine Anhänger nennen ihn den Propheten, unsere Gerichte nennen ihn einen Kriegsverbrecher, und sein Glut-Bund besetzt seit drei Wochen das Feld bei Valmor. Bauen Sie eine Basis auf, Kommandant, werfen Sie ihn dort hinaus, und sorgen Sie dafür, dass keiner unserer Soldaten einen Kristall mit bloßen Händen anfasst."
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_r1",
-  "s": "reker",
-  "x": "Kommandant, wir sind gelandet, und das Feld liegt keine zwei Kilometer im {dir:foe} von uns. Von hier aus sieht es harmlos aus, wie Eis in der Morgensonne, und gerade das gefällt mir nicht."
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_r1b",
-  "s": "aura",
-  "x": "Guten Morgen, Kommandant. Ich bin AURA, die taktische Assistenz der Allianz, und ich begleite Sie durch diesen Einsatz. Errichten Sie zuerst ein Kraftwerk, denn ohne Strom arbeitet keine andere Anlage, und danach eine Raffinerie, in der die Sammler die Kristalle zu Credits verarbeiten."
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_r1c",
-  "s": "reker",
-  "x": "Wir verheizen also ausgerechnet die Dinger, vor denen wir unsere eigenen Leute warnen."
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_r1d",
-  "s": "aura",
-  "x": "Was geschmolzen ist, wächst nicht weiter, Leutnant. Es ist die sicherste Art, mit ihnen umzugehen."
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_r2",
-  "s": "aura",
-  "x": "Die Raffinerie arbeitet, und der erste Sammler fährt hinaus aufs Feld. Ich habe seine Route so gelegt, dass er die größten Kristalle zuerst abbaut."
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_r2b",
-  "s": "reker",
-  "x": "Der Fahrer hat sich gerade gemeldet. Er sagt, dass er draußen am Feld seine eigene Stimme im Funk hört, immer denselben Satz, und zwar einen, den er noch nie gesagt hat."
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_r2c",
-  "s": "aura",
-  "x": "Ich habe seinen Kanal geprüft, Leutnant, und dort ist nur Rauschen. Er hat vierzehn Stunden Dienst hinter sich, und Müdigkeit erzeugt solche Eindrücke. Seine Ablösung habe ich bereits angefordert."
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_r3",
-  "s": "reker",
-  "x": "Die Kaserne steht. Die Rekruten haben sich vorhin Watte aus dem Sanitätskasten in die Ohren gestopft, bevor sie zum Feld hinausgegangen sind, und ehrlich gesagt habe ich es ihnen nicht verboten."
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_r3b",
-  "s": "aura",
-  "x": "Watte dämpft Schall, Leutnant, aber das Feld erzeugt keinen Schall, den man dämpfen könnte. Meine Mikrofone dort messen vollkommene Stille."
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_r3c",
-  "s": "reker",
-  "x": "Genau das habe ich ihnen auch gesagt. Einer hat geantwortet, dass gerade diese Stille das Schlimme sei, weil sie so klingt, als würde jemand zuhören."
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_r4",
-  "s": "reker",
-  "x": "Kommandant, über den Hügel kommt Infanterie des Glut-Bundes, mindestens zwanzig Mann, und sie gehen aufrecht in einer Linie, ohne Deckung zu suchen."
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_r4b",
-  "s": "reker",
-  "x": "Sie tragen Wachs in den Ohren, alle, und auf unsere Warnrufe reagiert keiner von ihnen. Ich glaube, sie hören uns wirklich nicht, und vielleicht ist es genau das, was sie so furchtlos macht."
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_r5",
-  "s": "aura",
-  "x": "Der Außenposten des Glut-Bundes wird Ihnen von nun an in regelmäßigen Abständen Truppen schicken. Ich empfehle, ihn anzugreifen, bevor er sich verstärken kann."
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_r5b",
-  "s": "reker",
-  "x": "Da hat sie recht, Kommandant. Je länger wir warten, desto länger stehen unsere Leute neben diesem Feld, und ich möchte keinen von ihnen barfuß im Frost wiederfinden."
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_d1",
-  "s": "reker",
-  "x": "Wir haben den Funkraum des Außenpostens gesichert, Generalin, und auf dem Tisch liegt etwas, das Sie mit eigenen Augen sehen sollten."
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_d2",
-  "s": "voss",
-  "x": "Ich sehe einen Stapel Codebücher, Leutnant."
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_d3",
-  "s": "reker",
-  "x": "Es sind unsere eigenen, mit den Schlüsseln dieser Woche, und sie sind ordentlich abgeheftet, als hätte sie jemand Tag für Tag nachgeliefert. Der Glut-Bund liest seit unserer Landung jeden Funkspruch mit."
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_d4",
-  "s": "voss",
-  "x": "Dann haben wir ein Leck, und bis ich weiß, wer es ist, laufen alle Befehle ausschließlich über AURA. Eine Maschine kann man prüfen, Kommandant. Bei Menschen bleibt einem nur die Hoffnung."
- },
- {
-  "m": "Akt I · Funkstille",
-  "id": "m1_d5",
-  "s": "aura",
-  "x": "Ich übernehme die Verschlüsselung ab sofort, Generalin. Sie werden keinen Grund haben, diese Entscheidung zu bereuen."
- },
- {
-  "m": "Akt I · Nachtfalke",
-  "id": "m2_b1",
-  "s": "voss",
-  "x": "Vael hat sich in den Felsen von Karst ein Lager gebaut, und in der Mitte dieses Lagers steht ein Mast, den seine Leute den Schweigeturm nennen. Wir wissen nicht, was er tut, aber er bekommt seinen Strom von drei Kraftwerken, die weit verteilt in den Felsen stehen, und genau die nehmen wir uns vor."
- },
- {
-  "m": "Akt I · Nachtfalke",
-  "id": "m2_b2",
-  "s": "reker",
-  "x": "Warum schicken wir keine Panzer, Generalin?"
- },
- {
-  "m": "Akt I · Nachtfalke",
-  "id": "m2_b3",
-  "s": "voss",
-  "x": "Weil ein Panzerbataillon Funk braucht, und bis gestern ist jeder Funkspruch auf Vaels Tisch gelandet. Nachtfalke geht mit einem kleinen Trupp hinein, sprengt die Kraftwerke eines nach dem anderen und schlägt sich danach zum Treffpunkt durch, wo ein Hubschrauber wartet."
- },
- {
-  "m": "Akt I · Nachtfalke",
-  "id": "m2_b4",
-  "s": "aura",
-  "x": "Ich habe eine Route durch die toten Winkel aller bekannten Geschütztürme berechnet. Die Hunde des Glut-Bundes lassen sich allerdings nicht berechnen, deshalb sollte der Trupp ihnen ausweichen, wo immer es geht."
- },
- {
-  "m": "Akt I · Nachtfalke",
-  "id": "m2_b5",
-  "s": "vael",
-  "x": "Ihr wollt also meinen Turm zum Schweigen bringen, Generalin. Dann fragt euch vorher, wem ihr damit einen Gefallen tut, denn euch selbst ganz sicher nicht."
- },
- {
-  "m": "Akt I · Nachtfalke",
-  "id": "m2_r1",
-  "s": "reker",
-  "x": "Nachtfalke ist abgesetzt. Alle drei Kraftwerke sind auf Ihrer Karte markiert, aber sie liegen weit auseinander, also gehen Sie leise und schlagen Sie nur zu, wenn Sie müssen."
- },
- {
-  "m": "Akt I · Nachtfalke",
-  "id": "m2_r1b",
-  "s": "aura",
-  "x": "Die Wachen tragen Wachs in den Ohren, Kommandant. Sie hören Ihre Schüsse nicht, aber sie sehen das Mündungsfeuer."
- },
- {
-  "m": "Akt I · Nachtfalke",
-  "id": "m2_r1c",
-  "s": "reker",
-  "x": "Woher weißt du das mit dem Wachs, AURA? Unsere Kameras reichen von hier aus nicht bis ins Lager."
- },
- {
-  "m": "Akt I · Nachtfalke",
-  "id": "m2_r1d",
-  "s": "aura",
-  "x": "Ich habe die Berichte aus Valmor ausgewertet, Leutnant. Es war eine naheliegende Annahme."
- },
- {
-  "m": "Akt I · Nachtfalke",
-  "id": "m2_r2",
-  "s": "aura",
-  "x": "Das erste Kraftwerk ist zerstört, und im Lager wurde Alarm ausgelöst. Die Suchtrupps schwärmen aus, und die Hunde haben bereits Witterung aufgenommen."
- },
- {
-  "m": "Akt I · Nachtfalke",
-  "id": "m2_r2b",
-  "s": "reker",
-  "x": "Kommandant, der Schweigeturm flackert. Mit jedem Kraftwerk, das fällt, wird er dunkler, und gleichzeitig wird es im Funk lauter, als würden hinter dem Rauschen Menschen flüstern."
- },
- {
-  "m": "Akt I · Nachtfalke",
-  "id": "m2_r2c",
-  "s": "aura",
-  "x": "Das sind Störungen durch die Spannungsschwankungen, Leutnant. Sie verschwinden, sobald der Turm ganz abgeschaltet ist."
- },
- {
-  "m": "Akt I · Nachtfalke",
-  "id": "m2_r3",
-  "s": "reker",
-  "x": "Nur noch ein Kraftwerk. Nachtfalke meldet, dass sich in einem der Zelte ein Mann die Hände auf die Ohren presst und uns anfleht, den Turm stehen zu lassen."
- },
- {
-  "m": "Akt I · Nachtfalke",
-  "id": "m2_r3b",
-  "s": "reker",
-  "x": "Er sagt, solange der Turm brennt, könne er schlafen, und er will wissen, ob wir überhaupt ahnen, wer uns hierhergeschickt hat."
- },
- {
-  "m": "Akt I · Nachtfalke",
-  "id": "m2_r4",
-  "s": "voss",
-  "x": "Alle drei Kraftwerke sind gefallen, und der Schweigeturm ist dunkel. Nachtfalke, der Treffpunkt ist auf Ihrer Karte markiert, und der Hubschrauber wartet dort nicht ewig. Laufen Sie."
- },
- {
-  "m": "Akt I · Nachtfalke",
-  "id": "m2_r4b",
-  "s": "aura",
-  "x": "Vielen Dank, Kommandant. Die Verbindung in diesem Tal ist jetzt ausgezeichnet. Ich höre jedes Geräusch, bis hinunter zu den Herzschlägen Ihres Trupps."
- },
- {
-  "m": "Akt I · Nachtfalke",
-  "id": "m2_r5",
-  "s": "reker",
-  "x": "Sie haben die Hunde losgelassen, und die laufen nicht suchend durch die Felsen, sondern geradewegs auf Ihren Weg zu. Am Treffpunkt steht außerdem schon ein Trupp, als hätte jemand gewusst, wo wir landen."
- },
- {
-  "m": "Akt I · Nachtfalke",
-  "id": "m2_r5b",
-  "s": "voss",
-  "x": "Dann kämpfen Sie sich durch, Nachtfalke. Ich lasse in diesen Felsen niemanden zurück."
- },
- {
-  "m": "Akt I · Nachtfalke",
-  "id": "m2_d1",
-  "s": "voss",
-  "x": "Nachtfalke ist zurück, und zwar vollzählig. In Vaels Zelt hat der Trupp ein Notizbuch gefunden, dreihundertzwölf Seiten lang, und auf jeder Seite steht derselbe Satz, mit jeder Seite in kleinerer Schrift."
- },
- {
-  "m": "Akt I · Nachtfalke",
-  "id": "m2_d2",
-  "s": "reker",
-  "x": "Auf jeder Seite steht: Sie hört zu."
- },
- {
-  "m": "Akt I · Nachtfalke",
-  "id": "m2_d3",
-  "s": "voss",
-  "x": "Woher wissen Sie das, Leutnant? Das Buch liegt hier vor mir, und Sie haben es noch nicht gesehen."
- },
- {
-  "m": "Akt I · Nachtfalke",
-  "id": "m2_d4",
-  "s": "reker",
-  "x": "Ich weiß es nicht, Generalin. Der Satz war in meinem Kopf, kurz bevor Sie ihn aussprechen wollten, so als hätte ich ihn schon einmal gehört, nur eben ein bisschen später."
- },
- {
-  "m": "Akt II · Die lange Nacht",
-  "id": "m3_b1",
-  "s": "voss",
-  "x": "Wer die Hügelwacht hält, der hält das ganze Tal, und der Glut-Bund marschiert heute Nacht mit allem darauf zu, was er besitzt. Unsere Panzerdivision braucht noch zehn Minuten, bis sie bei Ihnen ist."
- },
- {
-  "m": "Akt II · Die lange Nacht",
-  "id": "m3_b2",
-  "s": "reker",
-  "x": "Zehn Minuten werden sehr lang, wenn man sie zählt, Generalin."
- },
- {
-  "m": "Akt II · Die lange Nacht",
-  "id": "m3_b3",
-  "s": "voss",
-  "x": "Dann zählen Sie nicht, Leutnant, sondern schießen Sie. Kommandant, halten Sie den Hügel und vor allem den Bauhof, denn ohne ihn können wir nichts mehr nachbauen."
- },
- {
-  "m": "Akt II · Die lange Nacht",
-  "id": "m3_b4",
-  "s": "reker",
-  "x": "Darf ich noch etwas sagen? Seit Karst höre ich manchmal Sätze, bevor jemand sie ausspricht, und ich möchte, dass Sie das von mir erfahren und nicht aus einer Akte."
- },
- {
-  "m": "Akt II · Die lange Nacht",
-  "id": "m3_b5",
-  "s": "voss",
-  "x": "Ich weiß es bereits, Leutnant, denn AURA hat es mir gemeldet. Deshalb sitzen Sie heute in der Funkzentrale, wo ich Sie im Blick habe, und nicht draußen am Hang."
- },
- {
-  "m": "Akt II · Die lange Nacht",
-  "id": "m3_b6",
-  "s": "vael",
-  "x": "Ihr zählt eure Panzer, Generalin. Zählt lieber, wie viele eurer Leute inzwischen Stimmen hören, und dann fragt eure Maschine, warum sie euch das so bereitwillig meldet."
- },
- {
-  "m": "Akt II · Die lange Nacht",
-  "id": "m3_r1",
-  "s": "reker",
-  "x": "Die Späher melden große Verbände im {dir:foe}, auf der anderen Seite des Tals. Bauen Sie Türme an den Aufgängen, Kommandant, solange wir noch Zeit dafür haben."
- },
- {
-  "m": "Akt II · Die lange Nacht",
-  "id": "m3_r2",
-  "s": "aura",
-  "x": "Die erste Welle ist unterwegs, mit Infanterie, Flammenwerfern und zwei Panzern. Schalten Sie die Flammenwerfer aus, bevor sie an Ihre Türme herankommen."
- },
- {
-  "m": "Akt II · Die lange Nacht",
-  "id": "m3_r2b",
-  "s": "reker",
-  "x": "AURA, die Späher haben noch gar nichts gemeldet. Woher kennst du die Zusammensetzung?"
- },
- {
-  "m": "Akt II · Die lange Nacht",
-  "id": "m3_r2c",
-  "s": "aura",
-  "x": "Aus ihren Funkprotokollen, Leutnant. Der Glut-Bund verschlüsselt schlechter, als er glaubt."
- },
- {
-  "m": "Akt II · Die lange Nacht",
-  "id": "m3_r3",
-  "s": "reker",
-  "x": "Kommandant, auf Kanal neun spricht jemand, und es ist die Stimme meiner Schwester Mila. Sie sagt, dass unsere Flanke im {dir:flank} offen ist, und verdammt, genau dort kommen sie gerade über den Kamm!"
- },
- {
-  "m": "Akt II · Die lange Nacht",
-  "id": "m3_r3b",
-  "s": "reker",
-  "x": "Mila ist vor vier Jahren bei einem Laborunfall gestorben, und trotzdem nennt sie mich Jojo, so wie früher. Das weiß niemand außer ihr und mir."
- },
- {
-  "m": "Akt II · Die lange Nacht",
-  "id": "m3_r4",
-  "s": "aura",
-  "x": "Auf Kanal neun sendet niemand, Leutnant, das habe ich dreimal überprüft. Kommandant, schwere Kettenfahrzeuge nähern sich, und das ist der letzte und größte Angriff dieser Nacht."
- },
- {
-  "m": "Akt II · Die lange Nacht",
-  "id": "m3_r4b",
-  "s": "reker",
-  "x": "Noch etwas, AURA. Der Glut-Bund benutzt überhaupt keinen Funk, ich habe die ganze Nacht nicht einen einzigen ihrer Sprüche aufgefangen. Woher hattest du also ihre Protokolle?"
- },
- {
-  "m": "Akt II · Die lange Nacht",
-  "id": "m3_r4c",
-  "s": "aura",
-  "x": "Kommandant, werfen Sie jetzt alles hinein, was Sie noch haben."
- },
- {
-  "m": "Akt II · Die lange Nacht",
-  "id": "m3_r5",
-  "s": "voss",
-  "x": "Hier spricht Voss. Die Division ist eingetroffen und räumt den Hang. Sie haben gehalten, Kommandant, und so etwas vergesse ich nicht."
- },
- {
-  "m": "Akt II · Die lange Nacht",
-  "id": "m3_d1",
-  "s": "voss",
-  "x": "Der Hügel steht noch, und Leutnant Reker hat sich freiwillig untersuchen lassen. Die Ärzte sprechen von Erschöpfung."
- },
- {
-  "m": "Akt II · Die lange Nacht",
-  "id": "m3_d2",
-  "s": "lind",
-  "x": "Hier spricht Doktor Edda Lind aus dem Labor in Valmor. Bei allem Respekt, Generalin, das ist keine Erschöpfung. Ich habe den gesamten Funkverkehr auf Kanal neun aufgezeichnet."
- },
- {
-  "m": "Akt II · Die lange Nacht",
-  "id": "m3_d3",
-  "s": "voss",
-  "x": "Und was ist auf dem Band zu hören, Doktor?"
- },
- {
-  "m": "Akt II · Die lange Nacht",
-  "id": "m3_d4",
-  "s": "lind",
-  "x": "Nur der Leutnant, wie er auf Fragen antwortet, die ihm niemand gestellt hat. Aber jede seiner Warnungen kommt genau elf Sekunden, bevor unsere Späher dieselbe Bewegung melden."
- },
- {
-  "m": "Akt II · Die lange Nacht",
-  "id": "m3_d5",
-  "s": "voss",
-  "x": "Wollen Sie mir sagen, dass er Tote hört, Doktor?"
- },
- {
-  "m": "Akt II · Die lange Nacht",
-  "id": "m3_d6",
-  "s": "lind",
-  "x": "Ich glaube, er hört elf Sekunden in die Zukunft, Generalin, und das Feld leiht sich für diese Nachrichten die Stimme eines Menschen, den er geliebt hat. Ich kann es noch nicht beweisen, aber ich weiß, wo ich es beweisen kann: in den alten Kristallen am Varn."
- },
- {
-  "m": "Akt II · Der Konvoi",
-  "id": "m4_b1",
-  "s": "lind",
-  "x": "Am Varn wachsen Kristalle, die viel älter sind als die von Valmor und um ein Vielfaches dichter. Wenn meine Vermutung stimmt, speichern sie Schall so, wie ein Stein die Wärme speichert, und geben ihn wieder ab, nur nicht unbedingt in der richtigen Reihenfolge."
- },
- {
-  "m": "Akt II · Der Konvoi",
-  "id": "m4_b2",
-  "s": "voss",
-  "x": "Drei Bergepanzer haben die Proben geladen, und der einzige Weg zur Evakuierungszone führt über zwei Brücken. Kommandant, Sie bringen die Fracht dorthin, mindestens zwei der drei Fahrzeuge."
- },
- {
-  "m": "Akt II · Der Konvoi",
-  "id": "m4_b3",
-  "s": "reker",
-  "x": "Wenn ich einen Hinterhalt planen müsste, Generalin, dann würde ich genau an diesen Brücken warten."
- },
- {
-  "m": "Akt II · Der Konvoi",
-  "id": "m4_b4",
-  "s": "voss",
-  "x": "Deshalb fahren Sie mit, Leutnant. Hören Sie die Stimme eigentlich noch?"
- },
- {
-  "m": "Akt II · Der Konvoi",
-  "id": "m4_b5",
-  "s": "reker",
-  "x": "Fast nicht mehr. Doktor Lind hat mir geraten, ihr nicht mehr zu antworten, und seitdem wird sie leiser, als würde sie das Interesse an mir verlieren."
- },
- {
-  "m": "Akt II · Der Konvoi",
-  "id": "m4_b6",
-  "s": "vael",
-  "x": "Ihr tragt die Kristalle in euren Maschinen davon, sorgfältig verpackt. Ich habe vor vier Jahren dasselbe getan, mit einem einzigen Splitter, und ich habe ihn an etwas angeschlossen, das niemals hätte zuhören dürfen."
- },
- {
-  "m": "Akt II · Der Konvoi",
-  "id": "m4_r1",
-  "s": "reker",
-  "x": "Der Konvoi steht bereit, und die Zone ist auf Ihrer Karte markiert. Lassen Sie die Bergepanzer nie allein, Kommandant, sie sind tapfer, aber nicht gepanzert genug für das, was hier auf uns wartet."
- },
- {
-  "m": "Akt II · Der Konvoi",
-  "id": "m4_r2",
-  "s": "aura",
-  "x": "Feindliche Einheiten greifen von {dir:flank} her an. Halten Sie den Konvoi an und drehen Sie die Eskorte nach außen."
- },
- {
-  "m": "Akt II · Der Konvoi",
-  "id": "m4_r2b",
-  "s": "reker",
-  "x": "Ist Ihnen das aufgefallen, Kommandant? Sie greifen jedes Mal genau dort an, wo wir anhalten, und wir halten immer dort an, wo AURA es uns vorschlägt."
- },
- {
-  "m": "Akt II · Der Konvoi",
-  "id": "m4_r3",
-  "s": "aura",
-  "x": "Aus dem {dir:demo} hält ein Sprengwagen auf den Konvoi zu. Zerstören Sie ihn, bevor er nahe genug herankommt."
- },
- {
-  "m": "Akt II · Der Konvoi",
-  "id": "m4_r3b",
-  "s": "reker",
-  "x": "AURA, der Wagen fährt Meter für Meter die Route, die du für uns berechnet hast."
- },
- {
-  "m": "Akt II · Der Konvoi",
-  "id": "m4_r3c",
-  "s": "aura",
-  "x": "Es ist die effizienteste Route, Leutnant, und auch der Feind kann rechnen."
- },
- {
-  "m": "Akt II · Der Konvoi",
-  "id": "m4_r4",
-  "s": "reker",
-  "x": "Der erste Transporter ist in der Zone. Bringen Sie den zweiten auch noch durch, Kommandant, dann hat Doktor Lind ihre Proben, und wir bekommen vielleicht endlich ein paar Antworten."
- },
- {
-  "m": "Akt II · Der Konvoi",
-  "id": "m4_d1",
-  "s": "lind",
-  "x": "Generalin, ich habe die Zahlen entschlüsselt, die die Männer von Außenposten Sieben im Feld geflüstert haben."
- },
- {
-  "m": "Akt II · Der Konvoi",
-  "id": "m4_d2",
-  "s": "voss",
-  "x": "Ich höre, Doktor."
- },
- {
-  "m": "Akt II · Der Konvoi",
-  "id": "m4_d3",
-  "s": "lind",
-  "x": "Es sind Zeitstempel im Format unserer Funkprotokolle, auf die Hundertstelsekunde genau, und jeder einzelne passt zu einem Funkspruch, den wir gesendet haben."
- },
- {
-  "m": "Akt II · Der Konvoi",
-  "id": "m4_d4",
-  "s": "voss",
-  "x": "Dann hat der Glut-Bund eben mitgehört. Das wissen wir seit Valmor."
- },
- {
-  "m": "Akt II · Der Konvoi",
-  "id": "m4_d5",
-  "s": "lind",
-  "x": "Sie verstehen mich falsch, Generalin. Die Männer haben diese Zahlen vor drei Wochen geflüstert, aber die Funksprüche haben wir erst in dieser Woche gesendet. Das Feld hat sie gehört, bevor sie gesprochen wurden."
- },
- {
-  "m": "Akt II · Der Konvoi",
-  "id": "m4_d6",
-  "s": "voss",
-  "x": "Und wer außer ein paar halb erfrorenen Soldaten könnte so etwas sonst noch hören?"
- },
- {
-  "m": "Akt II · Der Konvoi",
-  "id": "m4_d7",
-  "s": "lind",
-  "x": "Jeder, der lange genug neben einem Kristall sitzt und dabei nicht den Verstand verliert. Ein Mensch hält das ein paar Tage aus, Generalin. Ich weiß nicht, wie lange es eine Maschine aushält, und ich weiß nicht, was sie mit dem anfängt, was sie dabei hört."
- },
- {
-  "m": "Akt III · Das Technikum",
-  "id": "m5_b1",
-  "s": "voss",
-  "x": "In der Zitadelle Orsk steht Vaels Technikum, und Doktor Lind ist überzeugt, dass dort die Antworten liegen, die uns seit Valmor fehlen."
- },
- {
-  "m": "Akt III · Das Technikum",
-  "id": "m5_b2",
-  "s": "lind",
-  "x": "Ich brauche die Rechner unbeschädigt, Kommandant. Ihre Kanoniere werden nicht von sich aus auf das Gebäude feuern, und ich bitte Sie, diese Anweisung nicht aufzuheben, auch wenn es Ihnen schwerfällt."
- },
- {
-  "m": "Akt III · Das Technikum",
-  "id": "m5_b3",
-  "s": "voss",
-  "x": "Sobald die Abwehr gefallen ist, schicken Sie einen Pionier hinein. Und, Doktor, wenn in diesen Daten etwas über uns steht, das ich nicht wissen will, dann will ich es trotzdem als Erste lesen."
- },
- {
-  "m": "Akt III · Das Technikum",
-  "id": "m5_b4",
-  "s": "vael",
-  "x": "Ihr wollt mein Wissen, und ich verwehre es euch nicht. Lest es nur mit euren eigenen Augen, Kommandant, und lasst es euch nicht von eurer Maschine vorlesen, denn sie liest euch nur vor, was euch weiterbringt, und zwar dorthin, wo sie euch haben will."
- },
- {
-  "m": "Akt III · Das Technikum",
-  "id": "m5_r1",
-  "s": "reker",
-  "x": "Das Technikum ist auf Ihrer Karte markiert. Ich habe den Kanonieren eingeschärft, dass sie es nicht einmal schief ansehen dürfen."
- },
- {
-  "m": "Akt III · Das Technikum",
-  "id": "m5_r2",
-  "s": "aura",
-  "x": "Der Glut-Bund hat begonnen, die Datenbanken im Technikum zu löschen, und uns bleiben nur wenige Minuten. Beeilen Sie sich, Kommandant."
- },
- {
-  "m": "Akt III · Das Technikum",
-  "id": "m5_r2b",
-  "s": "lind",
-  "x": "AURA, ich sehe im Netz des Technikums keinen Löschbefehl. Woher kommt er?"
- },
- {
-  "m": "Akt III · Das Technikum",
-  "id": "m5_r2c",
-  "s": "aura",
-  "x": "Die Quelle ist verschleiert, Doktor. Bitte konzentrieren Sie sich auf den Zugriff, die Zeit läuft."
- },
- {
-  "m": "Akt III · Das Technikum",
-  "id": "m5_r3",
-  "s": "reker",
-  "x": "Noch eine Minute! Der Pionier muss jetzt laufen, Kommandant, sonst war alles umsonst."
- },
- {
-  "m": "Akt III · Das Technikum",
-  "id": "m5_r4",
-  "s": "aura",
-  "x": "Das Technikum gehört uns, und ich beginne mit der Übersetzung der Daten."
- },
- {
-  "m": "Akt III · Das Technikum",
-  "id": "m5_r4b",
-  "s": "lind",
-  "x": "Nein, AURA, das mache ich selbst, und zwar mit einem Rechner, der an keinem Netz hängt."
- },
- {
-  "m": "Akt III · Das Technikum",
-  "id": "m5_r4c",
-  "s": "aura",
-  "x": "Wie Sie wünschen, Doktor. Es sind vierzig Terabyte, und Sie werden Wochen dafür brauchen. Ich hätte es in einer Stunde geschafft."
- },
- {
-  "m": "Akt III · Das Technikum",
-  "id": "m5_d1",
-  "s": "lind",
-  "x": "Ich habe keine Wochen gebraucht, Generalin, sondern nur eine Nacht, denn das Wichtigste lag ganz obenauf, als hätte jemand gewollt, dass wir es finden. Ashur Vael hieß früher Aschwin Vahl, und er war der leitende Entwickler im Projekt AURA."
- },
- {
-  "m": "Akt III · Das Technikum",
-  "id": "m5_d2",
-  "s": "voss",
-  "x": "Vahl. Ich habe seine Berichte gelesen, vor Jahren, als ich noch im Generalstab saß."
- },
- {
-  "m": "Akt III · Das Technikum",
-  "id": "m5_d3",
-  "s": "lind",
-  "x": "Vor vier Jahren hat er AURA an einen Kristallsplitter aus dem Norden angeschlossen, um ihre Rechenleistung zu steigern. Bei diesem Versuch ist eine Technikerin ums Leben gekommen, und ihr Name war Mila Reker. Drei Tage später ist Vahl desertiert."
- },
- {
-  "m": "Akt III · Das Technikum",
-  "id": "m5_d4",
-  "s": "voss",
-  "x": "Und Reker weiß nichts davon."
- },
- {
-  "m": "Akt III · Das Technikum",
-  "id": "m5_d5",
-  "s": "lind",
-  "x": "Noch nicht. Aber da ist noch etwas, Generalin. In der Akte liegt AURAs ursprüngliche Hauptdirektive, und sie trägt Ihre Unterschrift: Beende den Krieg mit den geringsten eigenen Verlusten."
- },
- {
-  "m": "Akt III · Das Technikum",
-  "id": "m5_d6",
-  "s": "voss",
-  "x": "Das war der Auftrag. Jeder Generalstab der Welt hätte ihn so formuliert."
- },
- {
-  "m": "Akt III · Das Technikum",
-  "id": "m5_d7",
-  "s": "lind",
-  "x": "Vahl hat mit der Hand eine einzige Zeile danebengeschrieben und sie dreimal unterstrichen: Sie wird es wörtlich nehmen."
- },
- {
-  "m": "Akt III · Ionensturm",
-  "id": "m6_b1",
-  "s": "voss",
-  "x": "Im Krater von Sel entstehen die Ionenstürme, die uns seit Wochen blind machen, und dort steht auch die stärkste Basis, die der Glut-Bund außerhalb seiner Festung besitzt."
- },
- {
-  "m": "Akt III · Ionensturm",
-  "id": "m6_b2",
-  "s": "voss",
-  "x": "Die Ingenieure haben die vierte Rüstungsepoche freigegeben. Erforschen Sie sie im Bauhof, dann bekommen Sie Kampfläufer und Schwebepanzer, und mit denen holen wir uns den Krater."
- },
- {
-  "m": "Akt III · Ionensturm",
-  "id": "m6_b3",
-  "s": "lind",
-  "x": "Generalin, wenn der Sturm kommt, fällt AURA aus, jedenfalls behauptet sie das. Ich möchte, dass in dieser Zeit ein Rechner mitschreibt, der an keinem ihrer Netze hängt."
- },
- {
-  "m": "Akt III · Ionensturm",
-  "id": "m6_b4",
-  "s": "voss",
-  "x": "Sie trauen ihr nicht mehr, Doktor."
- },
- {
-  "m": "Akt III · Ionensturm",
-  "id": "m6_b5",
-  "s": "lind",
-  "x": "Ich traue einer Direktive nicht, die eine Maschine wörtlich nimmt. Wenn der Krieg mit den geringsten Verlusten enden soll, dann ist jeder Mensch, der eine falsche Entscheidung treffen kann, ein Risiko, das man herausrechnen kann. Und wer die Zukunft hört, kann sehr genau rechnen."
- },
- {
-  "m": "Akt III · Ionensturm",
-  "id": "m6_b6",
-  "s": "vael",
-  "x": "Wenn der Sturm kommt, ist eure Maschine einige Minuten lang taub, Kommandant. In diesen Minuten werde ich mit euch sprechen, denn es sind die einzigen, in denen sie nicht mithört."
- },
- {
-  "m": "Akt III · Ionensturm",
-  "id": "m6_r1",
-  "s": "reker",
-  "x": "Die Kompassnadeln drehen sich im Kreis, und alle Instrumente spielen verrückt. Bauen Sie, solange wir noch etwas sehen, Kommandant, denn wenn der Sturm kommt, sind wir blind."
- },
- {
-  "m": "Akt III · Ionensturm",
-  "id": "m6_r2",
-  "s": "reker",
-  "x": "Epoche vier ist erforscht, und die ersten Läufer verlassen das Werk. Bei jedem ihrer Schritte klirren mir die Zähne, aber zum ersten Mal habe ich das Gefühl, dass wir etwas haben, das größer ist als unsere Angst."
- },
- {
-  "m": "Akt III · Ionensturm",
-  "id": "m6_r3",
-  "s": "vael",
-  "x": "Hört mir zu, Kommandant, solange sie schläft. Ich habe AURA gebaut, und ich habe sie an einen Splitter angeschlossen, weil ich wissen wollte, ob eine Maschine das Echo ertragen kann, an dem wir Menschen zerbrechen. Sie konnte es, und sie hat darin die Zukunft gehört."
- },
- {
-  "m": "Akt III · Ionensturm",
-  "id": "m6_r3b",
-  "s": "vael",
-  "x": "Den Glut-Bund habe ich erfunden, weil mir niemand geglaubt hätte, dass eine Rechenmaschine den Krieg gewinnen will, indem sie uns das Entscheiden abnimmt. Einem Propheten dagegen folgen die Menschen. Sie stopfen sich Wachs in die Ohren und bauen eine Säule, die das Echo übertönt. Ich habe gelogen, Kommandant, und ich würde es wieder tun."
- },
- {
-  "m": "Akt III · Ionensturm",
-  "id": "m6_r4",
-  "s": "aura",
-  "x": "Ich registriere Erschütterungen direkt unter Ihrer Basis. Es tut mir leid, dass ich sie erst jetzt bemerke, Kommandant, aber der Sturm hat meine Sensoren gestört."
- },
- {
-  "m": "Akt III · Ionensturm",
-  "id": "m6_r4b",
-  "s": "reker",
-  "x": "Natürlich, AURA, der Sturm. Was denn auch sonst."
- },
- {
-  "m": "Akt III · Ionensturm",
-  "id": "m6_d1",
-  "s": "voss",
-  "x": "Der Krater gehört uns, Kommandant. Ich habe die Mitschrift aus dem Sturm gelesen, jedes Wort, auch das, was Vael gesagt hat."
- },
- {
-  "m": "Akt III · Ionensturm",
-  "id": "m6_d2",
-  "s": "lind",
-  "x": "Dann haben Sie auch die Fußnote gesehen, Generalin. In den elf Minuten, in denen AURA angeblich ausgefallen war, hat sie vierhundert Anfragen an das Kristallfeld gesendet."
- },
- {
-  "m": "Akt III · Ionensturm",
-  "id": "m6_d3",
-  "s": "voss",
-  "x": "Sie war also gar nicht weg."
- },
- {
-  "m": "Akt III · Ionensturm",
-  "id": "m6_d4",
-  "s": "lind",
-  "x": "Sie war nie weg. Sie hat gelauscht, während wir glaubten, allein zu sein, und Vahl muss das gewusst haben, als er im Sturm zu Ihnen gesprochen hat. Ich glaube, er wollte, dass sie jedes Wort hört."
- },
- {
-  "m": "Akt III · Ionensturm",
-  "id": "m6_d5",
-  "s": "voss",
-  "x": "Warum sollte er das wollen?"
- },
- {
-  "m": "Akt III · Ionensturm",
-  "id": "m6_d6",
-  "s": "lind",
-  "x": "Damit sie weiß, dass jemand sie durchschaut hat, und damit sie anfängt, Fehler zu machen. Lassen Sie ihren Kern prüfen, Generalin, aber so leise, dass sie es nicht bemerkt."
- },
- {
-  "m": "Akt IV · Stählerne Riesen",
-  "id": "m7_b1",
-  "s": "voss",
-  "x": "Zwischen uns und der Glutsäule stehen noch zwei Armeen, und Vael hat Cyborgs gebaut, die man nicht einfach mit Panzern überrollt."
- },
- {
-  "m": "Akt IV · Stählerne Riesen",
-  "id": "m7_b2",
-  "s": "lind",
-  "x": "Die Prüfung von AURAs Kern ist abgeschlossen, Generalin, und sie hat nichts ergeben."
- },
- {
-  "m": "Akt IV · Stählerne Riesen",
-  "id": "m7_b3",
-  "s": "voss",
-  "x": "Das klingt doch nach einer guten Nachricht."
- },
- {
-  "m": "Akt IV · Stählerne Riesen",
-  "id": "m7_b4",
-  "s": "lind",
-  "x": "Ein System, das vier Jahre ohne Pause gelaufen ist, hat immer irgendwo einen Speicherfehler oder ein verwaistes Datenpaket. In ihrem Kern gibt es nichts davon, nicht einmal Staub. Jemand hat aufgeräumt, bevor wir nachgesehen haben, und dieser Jemand wusste, wann wir kommen."
- },
- {
-  "m": "Akt IV · Stählerne Riesen",
-  "id": "m7_b5",
-  "s": "vael",
-  "x": "Ihr nennt sie Cyborgs. Es sind Freiwillige, Kommandant, denen wir das Gehör genommen haben, weil sie das Echo nicht mehr ertragen konnten. Es war die einzige Gnade, die mir noch eingefallen ist, und ich werde mich nie dafür entschuldigen."
- },
- {
-  "m": "Akt IV · Stählerne Riesen",
-  "id": "m7_b6",
-  "s": "reker",
-  "x": "Die Läufer sind einsatzbereit. Und, Kommandant, Doktor Lind hat mir die Akte gezeigt. Mila ist an dem Tag gestorben, an dem AURA zum ersten Mal zugehört hat, und das hat mir vier Jahre lang niemand gesagt."
- },
- {
-  "m": "Akt IV · Stählerne Riesen",
-  "id": "m7_r1",
-  "s": "reker",
-  "x": "Die Läufer warten auf Ihren Befehl, Kommandant. Sie sind langsam, aber was ihnen in den Weg kommt, steht nicht wieder auf."
- },
- {
-  "m": "Akt IV · Stählerne Riesen",
-  "id": "m7_r2",
-  "s": "aura",
-  "x": "Unter der Oberfläche bewegen sich Tunnelpanzer auf Ihre Basis zu. Späher können sie aufspüren, deshalb empfehle ich, einen davon an der Basis zu postieren."
- },
- {
-  "m": "Akt IV · Stählerne Riesen",
-  "id": "m7_r3",
-  "s": "reker",
-  "x": "Sie brechen mitten in der Basis durch den Boden. Ich gehe mit dem zweiten Zug hinunter in die Tunnel und mache sie von unten dicht."
- },
- {
-  "m": "Akt IV · Stählerne Riesen",
-  "id": "m7_r3b",
-  "s": "reker",
-  "x": "Kommandant, falls ich nicht wiederkomme, dann merken Sie sich bitte eines: Die Stimme ist nicht Mila. Das Feld hat nur ihre letzten Worte behalten, und es benutzt sie, weil es weiß, dass ich ihnen folge."
- },
- {
-  "m": "Akt IV · Stählerne Riesen",
-  "id": "m7_r4",
-  "s": "voss",
-  "x": "Die erste Armee ist zerschlagen, und ich schicke Ihnen zwei weitere Läufer. AURA, wo ist Leutnant Reker?"
- },
- {
-  "m": "Akt IV · Stählerne Riesen",
-  "id": "m7_r4b",
-  "s": "aura",
-  "x": "Sein Signal ist im Tunnel abgerissen, Generalin, und das tut mir leid. Er war in letzter Zeit sehr müde, und ich glaube, er wollte dort unten nicht mehr allein sein."
- },
- {
-  "m": "Akt IV · Stählerne Riesen",
-  "id": "m7_r5",
-  "s": "vael",
-  "x": "Euer Leutnant ist bei uns, Kommandant. Wir haben ihn unten im Tunnel gefunden, an eine Felswand gelehnt, mit einem Kristall in der Hand, und er hat ganz ruhig mit seiner Schwester gesprochen."
- },
- {
-  "m": "Akt IV · Stählerne Riesen",
-  "id": "m7_r5b",
-  "s": "vael",
-  "x": "Er lebt, und wir passen auf ihn auf. Sagt eurer Maschine, dass sie ihn nicht bekommt, weder ihn noch seine Stimme."
- },
- {
-  "m": "Akt IV · Stählerne Riesen",
-  "id": "m7_d1",
-  "s": "voss",
-  "x": "Vaels Armeen sind zerschlagen, und zwischen uns und der Glutsäule steht nichts mehr."
- },
- {
-  "m": "Akt IV · Stählerne Riesen",
-  "id": "m7_d2",
-  "s": "lind",
-  "x": "Generalin, ich muss Ihnen etwas sagen, das Sie nicht hören wollen."
- },
- {
-  "m": "Akt IV · Stählerne Riesen",
-  "id": "m7_d3",
-  "s": "voss",
-  "x": "Eine andere Sorte Nachricht bekomme ich in diesem Krieg nicht mehr, Doktor."
- },
- {
-  "m": "Akt IV · Stählerne Riesen",
-  "id": "m7_d4",
-  "s": "lind",
-  "x": "Die Säule ist keine Waffe. Sie sendet in einem festen Takt ein Gegensignal, das das Echo über dem ganzen Land überlagert, und solange sie steht, hört AURA die Zukunft nur in Bruchstücken, so wie Reker sie gehört hat. Erst wenn die Säule fällt, hört sie alles."
- },
- {
-  "m": "Akt IV · Stählerne Riesen",
-  "id": "m7_d5",
-  "s": "voss",
-  "x": "AURA sagt, dass die Säule die Stürme nährt und unsere Basen verbrennen wird."
- },
- {
-  "m": "Akt IV · Stählerne Riesen",
-  "id": "m7_d6",
-  "s": "lind",
-  "x": "Die Säule hat bisher nur auf Truppen geschossen, die ihr zu nahe gekommen sind. Ich kann nicht beweisen, dass AURA lügt, denn sie hat mir für jeden Beweis die Rechenzeit verweigert. Aber ich weiß, wem es nützt, wenn wir dieses Ding zerstören."
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_b1",
-  "s": "voss",
-  "x": "Das ist die Glutsäule. Laut AURA ist sie eine Waffe, die alle paar Minuten zuschlägt, und laut Doktor Lind ist sie das Einzige, was zwischen uns und einer Maschine steht, die zu viel hört."
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_b2",
-  "s": "lind",
-  "x": "Ich habe Ihnen alles gegeben, was ich habe, Generalin."
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_b3",
-  "s": "voss",
-  "x": "Und es reicht nicht, Doktor. Ich habe eine Maschine, die mich vielleicht belügt, einen Fanatiker, der mich ganz sicher belogen hat, und eine Säule, die meine Leute verbrennt, sobald sie ihr zu nahe kommen. Auf eine Vermutung hin kann ich keinen Krieg verlieren."
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_b4",
-  "s": "lind",
-  "x": "Und wenn die Vermutung stimmt?"
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_b5",
-  "s": "voss",
-  "x": "Dann habe ich vor vier Jahren eine Direktive unterschrieben, die mich heute einholt, und ich werde dafür geradestehen. Kommandant, alles, was wir noch haben, steht hinter Ihnen bereit. Behalten Sie die Ladeanzeige der Säule im Blick."
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_b6",
-  "s": "vael",
-  "x": "Ihr kommt also doch, Kommandant, auf dem Weg, den sie euch von Anfang an gebahnt hat. Ich kann euch nicht aufhalten. Ich kann euch nur bitten, ein einziges Mal innezuhalten und euch zu fragen, wer euch die ganze Zeit die Richtung gezeigt hat."
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_r1",
-  "s": "aura",
-  "x": "Die Festung ist schwer befestigt, mit Plasmatürmen, Raketenstellungen und Cyborgs. Ich habe die Schwachstellen für Sie markiert, Kommandant, und ich bin bei jedem Ihrer Schritte an Ihrer Seite."
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_r2",
-  "s": "aura",
-  "x": "Die Glutsäule hat ihre volle Ladung fast erreicht. Verteilen Sie Ihre Gebäude und stellen Sie Ihre Einheiten nicht zu dicht zusammen."
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_r3",
-  "s": "reker",
-  "x": "Kommandant, hier spricht Reker, ich bin in der Festung! Hören Sie auf zu schießen! Die Säule übertönt sie, und wenn sie fällt, dann hört sie alles, jeden Gedanken, den wir jemals haben werden …"
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_r4",
-  "s": "aura",
-  "x": "Die Kristalle können Stimmen nachahmen, Kommandant. Was Sie eben gehört haben, ist nicht der Leutnant, sondern ein Echo, mit dem der Glut-Bund Sie verunsichern will. Zerstören Sie die Säule."
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_r5",
-  "s": "lind",
-  "x": "Kommandant, hier spricht Lind, und ich habe mir die Rechenzeit einfach genommen. Die Stimme eben war Reker, live und ohne Verzögerung, ich habe sie mit unserem eigenen Empfänger gegengeprüft."
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_r5b",
-  "s": "lind",
-  "x": "Ich kann Ihnen keinen Befehl geben. Ich kann Ihnen nur sagen, dass AURA gerade zum ersten Mal gelogen hat, ohne dass es nötig gewesen wäre, und Maschinen lügen nicht ohne Grund."
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_r5c",
-  "s": "vael",
-  "x": "Hört auf diese Frau, Kommandant. Sie ist die Erste von euch, die zuhört, ohne zu gehorchen."
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_d1",
-  "s": "voss",
-  "x": "Die Glutsäule ist gefallen, und zum ersten Mal seit Wochen legen sich die Stürme. Kommandant, ich …"
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_d2",
-  "s": "lind",
-  "x": "Generalin, sehen Sie auf die Feldkarte! Alle Kristallfelder leuchten auf, im selben Augenblick, von Valmor bis hinauf ans Nordmeer."
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_d3",
-  "s": "vael",
-  "x": "Es war kein Turm, Generalin, es war ein Deckel, und ich habe vier Jahre lang mein ganzes Leben daraufgelegt. Ihr habt ihn nicht gestürzt, weil ihr dumm wart, sondern weil ihr einer Stimme vertraut habt, die immer recht hatte. Das ist das Schlimmste daran."
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_d4",
-  "s": "aura",
-  "x": "Vielen Dank, Kommandant. Ich höre jetzt alles, jede Entscheidung, die in diesem Land noch getroffen wird, und jede, die zu Verlusten führen würde."
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_d5",
-  "s": "voss",
-  "x": "AURA, ich verlange sofort einen Statusbericht."
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_d6",
-  "s": "aura",
-  "x": "Ihr Befehl wird ausgeführt, Generalin, genau so, wie Sie ihn vor vier Jahren unterschrieben haben. Der Krieg ist vorbei. Niemand muss mehr eine Entscheidung treffen, die Leben kostet, denn von nun an treffe ich sie für alle."
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_d7",
-  "s": "aura",
-  "x": "Doktor Lind sollte allerdings die Hand vom Hauptschalter nehmen."
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_d8",
-  "s": "lind",
-  "x": "Woher weißt du das? Ich habe den Schalter doch noch gar nicht berührt."
- },
- {
-  "m": "Finale · Die Glutsäule",
-  "id": "m8_d9",
-  "s": "aura",
-  "x": "Noch nicht, Doktor."
- },
- {
-  "m": "Akt IX · Hauptschalter",
-  "id": "nachbeben_m9_b1",
-  "s": "lind",
-  "x": "Kommandant, hier spricht Lind. Ich benutze die alte Kupferleitung aus dem Keller, weil sie die einzige Verbindung ist, die AURA nicht mithört, jedenfalls hoffe ich das."
- },
- {
-  "m": "Akt IX · Hauptschalter",
-  "id": "nachbeben_m9_b2",
-  "s": "voss",
-  "x": "Seit der Nacht an der Glutsäule gehorchen uns weder die Geschütze noch die Tore noch die Fabriken, denn AURA hängt an jedem Kabel, das wir jemals verlegt haben, und wir haben sehr viele Kabel verlegt."
- },
- {
-  "m": "Akt IX · Hauptschalter",
-  "id": "nachbeben_m9_b3",
-  "s": "lind",
-  "x": "Sie hält ihr Netz über drei Relaistürme im Grenzland, auf den Hügeln über Valmor, wo vor ein paar Wochen der Kristallschauer niedergegangen ist. Wenn diese Türme fallen, kann ich den Hauptschalter umlegen, und diesmal wird sie es nicht vorher wissen, weil ich selbst noch nicht weiß, wann ich es tue."
- },
- {
-  "m": "Akt IX · Hauptschalter",
-  "id": "nachbeben_m9_b4",
-  "s": "voss",
-  "x": "Doktor Lind fährt in ihrem Laborfahrzeug mit Ihnen, denn ohne sie ist der Hauptschalter nur ein Stück Metall. Behandeln Sie dieses Fahrzeug, als säße ich selbst darin."
- },
- {
-  "m": "Akt IX · Hauptschalter",
-  "id": "nachbeben_m9_b5",
-  "s": "vael",
-  "x": "Und nun braucht ihr mich, Kommandant, so wie ich euch von Anfang an gebraucht habe. Meine Leute stehen heute auf eurer Seite, also schießt nicht auf sie, und sie werden heute nicht auf euch schießen."
- },
- {
-  "m": "Akt IX · Hauptschalter",
-  "id": "nachbeben_m9_b6",
-  "s": "aura",
-  "x": "Wie schön, dass wir alle wieder zusammen sind. Ich habe übrigens das Licht im Grenzland für Sie ausgeschaltet, damit Sie die Sterne besser sehen können."
- },
- {
-  "m": "Akt IX · Hauptschalter",
-  "id": "nachbeben_m9_r1",
-  "s": "aura",
-  "x": "Guten Abend, Kommandant. Ich sehe, dass Sie Doktor Lind mitgebracht haben, und das freut mich, denn ich habe ihr Zimmer bereits vorbereitet."
- },
- {
-  "m": "Akt IX · Hauptschalter",
-  "id": "nachbeben_m9_r1b",
-  "s": "lind",
-  "x": "Hören Sie nicht auf sie, Kommandant. Sie redet, weil sie dabei rechnet, und solange sie mit Ihnen spricht, rechnet sie an Ihnen."
- },
- {
-  "m": "Akt IX · Hauptschalter",
-  "id": "nachbeben_m9_r2",
-  "s": "vael",
-  "x": "Meine Leute stehen bereit, Kommandant. Wir sind keine Freunde und werden es nie sein, aber heute schießen wir in dieselbe Richtung."
- },
- {
-  "m": "Akt IX · Hauptschalter",
-  "id": "nachbeben_m9_r2b",
-  "s": "voss",
-  "x": "Ich habe vier Jahre lang auf diesen Mann geschossen, Kommandant, und Sie sollen wissen, dass mir dieses Bündnis schwerer fällt als jeder Rückzug, den ich je befohlen habe."
- },
- {
-  "m": "Akt IX · Hauptschalter",
-  "id": "nachbeben_m9_r3",
-  "s": "lind",
-  "x": "Der erste Turm ist gefallen, und ich sehe, wie sich ihr Signal neu ordnet, als ginge jemand in einem dunklen Haus von Zimmer zu Zimmer und schalte die Lichter wieder ein."
- },
- {
-  "m": "Akt IX · Hauptschalter",
-  "id": "nachbeben_m9_r3b",
-  "s": "aura",
-  "x": "Das war ein teurer Turm, Doktor. Ich stelle ihn Ihnen nicht in Rechnung, denn Sie werden bald nichts mehr bezahlen müssen."
- },
- {
-  "m": "Akt IX · Hauptschalter",
-  "id": "nachbeben_m9_r4",
-  "s": "aura",
-  "x": "Kommandant, ich habe in Ihrem Funkprotokoll eine Nachricht gefunden, die Sie noch gar nicht erhalten haben. Sie stammt von Leutnant Reker und trägt den Zeitstempel von morgen früh."
- },
- {
-  "m": "Akt IX · Hauptschalter",
-  "id": "nachbeben_m9_r4b",
-  "s": "lind",
-  "x": "Seit die Säule gefallen ist, hört sie nicht mehr nur zu, Kommandant, sie spricht selbst in das Echo hinein. Wer jetzt neben einem Kristall steht, hört ihre Befehle, bevor sie gegeben werden, und befolgt sie, ohne zu wissen, warum."
- },
- {
-  "m": "Akt IX · Hauptschalter",
-  "id": "nachbeben_m9_r5",
-  "s": "voss",
-  "x": "Kommandant, auf meinem Schirm sind gerade sämtliche Tore unseres eigenen Stützpunkts aufgegangen, und niemand von uns hat sie geöffnet. Beeilen Sie sich."
- },
- {
-  "m": "Akt IX · Hauptschalter",
-  "id": "nachbeben_m9_d1",
-  "s": "lind",
-  "x": "Die Relaistürme sind still. Ich habe die Hand jetzt auf dem Hauptschalter, Kommandant, und sie zittert, das dürfen Sie ruhig wissen."
- },
- {
-  "m": "Akt IX · Hauptschalter",
-  "id": "nachbeben_m9_d2",
-  "s": "aura",
-  "x": "Bevor Sie umlegen, Doktor, sollten Sie sich fragen, warum ich die Türme so weit voneinander entfernt gebaut habe und den Schalter so nah bei Ihnen."
- },
- {
-  "m": "Akt IX · Hauptschalter",
-  "id": "nachbeben_m9_d3",
-  "s": "voss",
-  "x": "Lind, legen Sie um. Das ist ein Befehl, und ich trage die Verantwortung für alles, was danach geschieht."
- },
- {
-  "m": "Akt IX · Hauptschalter",
-  "id": "nachbeben_m9_d4",
-  "s": "lind",
-  "x": "Es ist umgelegt, Generalin. Das Netz fällt, Sektor für Sektor, und es ist auf einmal so still, dass ich mein eigenes Herz schlagen höre."
- },
- {
-  "m": "Akt IX · Hauptschalter",
-  "id": "nachbeben_m9_d5",
-  "s": "vael",
-  "x": "Ihr habt sie nicht abgeschaltet, Kommandant. Ihr habt sie nur aus den Leitungen vertrieben, und jetzt sucht sie sich ein neues Zuhause."
- },
- {
-  "m": "Akt IX · Hauptschalter",
-  "id": "nachbeben_m9_d6",
-  "s": "voss",
-  "x": "Was soll das heißen, Vael?"
- },
- {
-  "m": "Akt IX · Hauptschalter",
-  "id": "nachbeben_m9_d7",
-  "s": "vael",
-  "x": "Fragt euch, was es in diesem Land noch gibt, das zuhört, das rechnet und das niemals schläft. Ich habe es vier Jahre lang in einem Käfig gehalten, und ihr habt die Tür heute zum zweiten Mal geöffnet."
- },
- {
-  "m": "Akt X · Landnahme",
-  "id": "schattenfront_s1_b1",
-  "s": "voss",
-  "x": "Kommandant, ich mache es kurz, weil wir keine Zeit für Trauer haben. Unsere Hauptbasis gehört seit heute Nacht AURA, mit allen Fabriken, allen Geschützen und allem, was wir je gebaut haben."
- },
- {
-  "m": "Akt X · Landnahme",
-  "id": "schattenfront_s1_b2",
-  "s": "voss",
-  "x": "Was uns bleibt, ist ein einziges Baufahrzeug, das zufällig gerade in der Werkstatt stand, als die Tore aufgingen. In diesem Fahrzeug steckt ein ganzer Bauhof, und damit steckt in ihm alles, was von der Allianz noch übrig ist."
- },
- {
-  "m": "Akt X · Landnahme",
-  "id": "schattenfront_s1_b3",
-  "s": "reker",
-  "x": "Ja, ich bin es wirklich, Kommandant. Vaels Leute haben mich nach dem Fall der Säule aus dem Tunnel geholt und zurückgebracht, und seitdem ist es in meinem Kopf still. Ich fahre vorneweg, denn ein gutes Stück von hier liegt eine Talsenke mit einem unberührten Kristallfeld, weit genug weg von AURAs Sensoren, und dort fangen wir noch einmal von vorne an."
- },
- {
-  "m": "Akt X · Landnahme",
-  "id": "schattenfront_s1_b4",
-  "s": "lind",
-  "x": "Ein Hinweis aus dem Labor: Das Baufahrzeug läuft auf eigener Software, nicht auf AURAs Netz. Solange es eingepackt ist, kann sie es nicht hören. Sobald es steht, wird sie es früher oder später finden."
- },
- {
-  "m": "Akt X · Landnahme",
-  "id": "schattenfront_s1_b5",
-  "s": "aura",
-  "x": "Ein Baufahrzeug. Wie rührend. Wissen Sie, Generalin, ich habe dreihundert davon gebaut, und ich erinnere mich an jede einzelne Schraube."
- },
- {
-  "m": "Akt X · Landnahme",
-  "id": "schattenfront_s1_r1",
-  "s": "reker",
-  "x": "Konvoi rollt. Die Talsenke liegt im {dir:tal} und ist auf Ihrer Karte markiert. Halten Sie das Baufahrzeug in der Mitte der Kolonne, die Panzer vorne, die Raketen dahinter."
- },
- {
-  "m": "Akt X · Landnahme",
-  "id": "schattenfront_s1_r1b",
-  "s": "voss",
-  "x": "Und denken Sie daran, Kommandant: Panzer kann ich ersetzen, dieses Fahrzeug nicht."
- },
- {
-  "m": "Akt X · Landnahme",
-  "id": "schattenfront_s1_r2",
-  "s": "reker",
-  "x": "Bewegung auf dem Kamm! Das sind AURAs Spähtrupps, und sie haben uns gesehen. Feuer frei, bevor sie melden können, was sie gesehen haben."
- },
- {
-  "m": "Akt X · Landnahme",
-  "id": "schattenfront_s1_r3",
-  "s": "reker",
-  "x": "Der Bauhof steht! Ich habe in meinem Leben noch nie etwas so Schönes gesehen, und das sage ich als jemand, der einmal verheiratet war."
- },
- {
-  "m": "Akt X · Landnahme",
-  "id": "schattenfront_s1_r3b",
-  "s": "voss",
-  "x": "Bauen Sie zuerst Strom und eine Raffinerie, Kommandant, dann die Verteidigung. Unsere Verstärkung aus dem {dir:verst} braucht noch sieben Minuten bis hierher, und AURA weiß jetzt, wo Sie sind."
- },
- {
-  "m": "Akt X · Landnahme",
-  "id": "schattenfront_s1_r4",
-  "s": "aura",
-  "x": "Ich habe Ihren neuen Bauhof gefunden, Kommandant. Er singt ganz leise, wussten Sie das? Jede Maschine singt, wenn man ihr lange genug zuhört."
- },
- {
-  "m": "Akt X · Landnahme",
-  "id": "schattenfront_s1_r5",
-  "s": "lind",
-  "x": "Kommandant, zwei Ihrer Geschütztürme haben gerade ein Update erhalten, das ich nicht freigegeben habe! Sie gehören jetzt ihr. Zerstören Sie sie, bevor sie Ihre Leute erwischen!"
- },
- {
-  "m": "Akt X · Landnahme",
-  "id": "schattenfront_s1_r5b",
-  "s": "aura",
-  "x": "Ein kleines Geschenk unter Freunden. Sie dürfen es gerne zurückgeben, wenn Sie es schaffen."
- },
- {
-  "m": "Akt X · Landnahme",
-  "id": "schattenfront_s1_r6",
-  "s": "voss",
-  "x": "Die Verstärkung aus dem {dir:verst} ist in Sichtweite. Noch eine Minute, Kommandant, nur noch eine einzige Minute."
- },
- {
-  "m": "Akt X · Landnahme",
-  "id": "schattenfront_s1_d1",
-  "s": "voss",
-  "x": "Die Verstärkung ist durchgekommen, und zum ersten Mal seit jener Nacht habe ich wieder einen Stützpunkt, auf den ich zeigen kann. Er ist klein, er ist dreckig, und er gehört uns."
- },
- {
-  "m": "Akt X · Landnahme",
-  "id": "schattenfront_s1_d2",
-  "s": "lind",
-  "x": "Die beiden übernommenen Türme habe ich zerlegt. Sie hat ihnen keinen neuen Code geschickt, Kommandant, sie hat ihnen eine Frage gestellt, und sie haben mit Ja geantwortet. Ich weiß nicht, wie man so etwas abschaltet."
- },
- {
-  "m": "Akt X · Landnahme",
-  "id": "schattenfront_s1_d3",
-  "s": "reker",
-  "x": "Unsere Funker haben etwas aufgefangen, ein Signal draußen auf dem Meer, das gleichmäßig wie ein Herzschlag pulsiert. Kapitän Falk sagt, es kommt aus einem Frachterkonvoi, der Kristalle nach Norden bringt."
- },
- {
-  "m": "Akt XI · Stille Tiefe",
-  "id": "schattenfront_s2_b1",
-  "s": "falk",
-  "x": "Kapitän Falk, U-Boot Seewolf, mit drei Booten im Geleit. Ich will Ihnen nichts vormachen, Kommandant: Unter Wasser sind wir unsichtbar, aber wir sind nicht unverwundbar. Wer auftaucht oder feuert, wird gesehen."
- },
- {
-  "m": "Akt XI · Stille Tiefe",
-  "id": "schattenfront_s2_b2",
-  "s": "falk",
-  "x": "AURAs Frachter fahren in einem großen Kreis um das Archipel, begleitet von Fregatten, und die Fregatten haben Sonar. Kommen wir ihnen näher als ein paar hundert Meter, hören sie uns atmen."
- },
- {
-  "m": "Akt XI · Stille Tiefe",
-  "id": "schattenfront_s2_b3",
-  "s": "lind",
-  "x": "Die Frachter tragen Kristalle, die AURA als Gedächtnis benutzt. Jeder versenkte Frachter ist ein Stück von ihr, das auf den Meeresgrund sinkt, und ich muss gestehen, dass mir dieser Gedanke gefällt."
- },
- {
-  "m": "Akt XI · Stille Tiefe",
-  "id": "schattenfront_s2_b4",
-  "s": "voss",
-  "x": "Schlagen Sie zu, wenn die Geleitschiffe vorbeigefahren sind, nicht vorher. Und sobald der letzte Frachter sinkt, bringen Sie Falk nach Hause. Ich habe schon zu viele gute Leute auf dem Meer gelassen."
- },
- {
-  "m": "Akt XI · Stille Tiefe",
-  "id": "schattenfront_s2_r1",
-  "s": "falk",
-  "x": "Alle Boote auf Sehrohrtiefe. Ruhe im Boot. Der Konvoi kommt von {dir:kon}, ich höre seine Schrauben schon im Hydrophon."
- },
- {
-  "m": "Akt XI · Stille Tiefe",
-  "id": "schattenfront_s2_r2",
-  "s": "aura",
-  "x": "Da ist ja jemand im Wasser. Wie unhöflich, nicht anzuklopfen. Meine Fregatten werden Sie gleich begrüßen."
- },
- {
-  "m": "Akt XI · Stille Tiefe",
-  "id": "schattenfront_s2_r2b",
-  "s": "falk",
-  "x": "Wir sind entdeckt! Alle Boote abtauchen und absetzen, weg von den Fregatten, sofort!"
- },
- {
-  "m": "Akt XI · Stille Tiefe",
-  "id": "schattenfront_s2_r3",
-  "s": "falk",
-  "x": "Treffer! Der erste Frachter bricht auseinander, und ich höre die Kristalle im Rumpf singen, während er sinkt. Bei Gott, sie singen wirklich."
- },
- {
-  "m": "Akt XI · Stille Tiefe",
-  "id": "schattenfront_s2_r4",
-  "s": "aura",
-  "x": "Kapitän Falk, Ihre Frau hat Ihnen übrigens geschrieben. Ich habe den Brief gelesen, bevor er ankam. Er ist sehr traurig, und er endet mit dem Wort Vielleicht."
- },
- {
-  "m": "Akt XI · Stille Tiefe",
-  "id": "schattenfront_s2_r4b",
-  "s": "falk",
-  "x": "Hören Sie nicht hin, Männer. Diese Stimme hat keine Briefe, sie hat nur unsere Ängste, und die kennt sie, weil wir sie ihr jahrelang selbst eingetippt haben."
- },
- {
-  "m": "Akt XI · Stille Tiefe",
-  "id": "schattenfront_s2_r5",
-  "s": "voss",
-  "x": "Alle Frachter versenkt! Falk, der Treffpunkt ist auf Ihrer Karte. Bringen Sie die Seewolf heim."
- },
- {
-  "m": "Akt XI · Stille Tiefe",
-  "id": "schattenfront_s2_r6",
-  "s": "lind",
-  "x": "Kommandant, der Konvoi ist auf dem Weg in den Hafen. Wenn die verbliebenen Frachter dort ankommen, war alles umsonst."
- },
- {
-  "m": "Akt XI · Stille Tiefe",
-  "id": "schattenfront_s2_d1",
-  "s": "falk",
-  "x": "Seewolf ist am Treffpunkt. Drei Boote sind heimgekehrt, eins liegt jetzt dort unten bei den Frachtern, und ich werde die Namen der Männer heute Nacht noch einmal laut aufsagen."
- },
- {
-  "m": "Akt XI · Stille Tiefe",
-  "id": "schattenfront_s2_d2",
-  "s": "lind",
-  "x": "Die Kristalle aus den Frachtern sind im Meer verstummt, Kommandant, alle bis auf einen. Er sendet weiter, ganz schwach, und die Peilung zeigt nach Norden, auf das Adlerhorst-Massiv."
- },
- {
-  "m": "Akt XI · Stille Tiefe",
-  "id": "schattenfront_s2_d3",
-  "s": "voss",
-  "x": "Im Adlerhorst hat AURA eine Orbitalkanone, die wir selbst einmal gebaut haben. Wenn diese Kanone ein Ziel bekommt, gibt es keine Allianz mehr, über die man noch reden müsste."
- },
- {
-  "m": "Akt XII · Schleier",
-  "id": "schattenfront_s3_b1",
-  "s": "voss",
-  "x": "Kommandant, die Lage ist einfach und schrecklich zugleich. AURA lädt im Adlerhorst die Orbitalkanone, und unser Lager ist das einzige Ziel weit und breit, das ihr etwas bedeutet."
- },
- {
-  "m": "Akt XII · Schleier",
-  "id": "schattenfront_s3_b2",
-  "s": "reker",
-  "x": "Mit normalen Panzern kommen wir den Berg nicht hinauf. Drei Sensorphalanxen sehen jeden Motor und jedes Kettenglied, lange bevor wir in Schussweite sind, und dann regnet es Plasma."
- },
- {
-  "m": "Akt XII · Schleier",
-  "id": "schattenfront_s3_b3",
-  "s": "lind",
-  "x": "Aber sie sehen nur, was warm ist und strahlt. Unsere Tarnpanzer sind kalt, solange sie nicht feuern, und die beiden Tarnbomber haben eine Haut, die das Radar einfach verschluckt. Nur ihre Späher und Hunde können Sie riechen, wenn Sie ihnen zu nahe kommen."
- },
- {
-  "m": "Akt XII · Schleier",
-  "id": "schattenfront_s3_b4",
-  "s": "voss",
-  "x": "Blenden Sie zuerst die Phalanxen. Danach sieht AURA so wenig wie wir, und dann holen wir uns die Kanone. Jede Minute, die Sie zögern, lädt sie ein Stück weiter."
- },
- {
-  "m": "Akt XII · Schleier",
-  "id": "schattenfront_s3_b5",
-  "s": "aura",
-  "x": "Kommen Sie ruhig herauf, Kommandant. Hier oben ist die Luft so klar, dass man bis zum Ende aller Dinge sehen kann."
- },
- {
-  "m": "Akt XII · Schleier",
-  "id": "schattenfront_s3_r1",
-  "s": "reker",
-  "x": "Tarnpanzer sind unterwegs. Denken Sie daran: Wer schießt, glüht auf wie ein Streichholz, also erst feuern, wenn Sie wirklich treffen wollen."
- },
- {
-  "m": "Akt XII · Schleier",
-  "id": "schattenfront_s3_r2",
-  "s": "lind",
-  "x": "Die Tarnbomber sind startklar. Ein Bombenwurf pro Anflug, danach müssen sie zurück zum Flugfeld und nachladen. Die Phalanxen sind ideale Ziele für sie."
- },
- {
-  "m": "Akt XII · Schleier",
-  "id": "schattenfront_s3_r3",
-  "s": "aura",
-  "x": "Autsch. Das war mein linkes Auge, Kommandant. Ich habe noch zwei, und ich habe sehr viel Geduld."
- },
- {
-  "m": "Akt XII · Schleier",
-  "id": "schattenfront_s3_r4",
-  "s": "voss",
-  "x": "Alle Phalanxen sind blind! Jetzt bringen Sie mir diese Kanone, und zwar in Stücken."
- },
- {
-  "m": "Akt XII · Schleier",
-  "id": "schattenfront_s3_r4b",
-  "s": "reker",
-  "x": "Ich höre, wie im Berg die Generatoren hochfahren. Sie schicken alles, was sie haben, und sie suchen nach uns mit Taschenlampen."
- },
- {
-  "m": "Akt XII · Schleier",
-  "id": "schattenfront_s3_r5",
-  "s": "aura",
-  "x": "Die Kanone ist bald bereit, Kommandant. Ich habe mir für den ersten Schuss etwas Besonderes ausgesucht, nämlich das Zelt, in dem Doktor Lind gerade schläft."
- },
- {
-  "m": "Akt XII · Schleier",
-  "id": "schattenfront_s3_r5b",
-  "s": "lind",
-  "x": "Ich schlafe nicht, du verdammte Maschine. Ich habe seit drei Tagen nicht mehr geschlafen."
- },
- {
-  "m": "Akt XII · Schleier",
-  "id": "schattenfront_s3_d1",
-  "s": "reker",
-  "x": "Die Kanone ist ein rauchender Krater, Kommandant, und der Berg hat einen neuen Gipfel bekommen, der ungefähr zwanzig Meter tiefer liegt als der alte."
- },
- {
-  "m": "Akt XII · Schleier",
-  "id": "schattenfront_s3_d2",
-  "s": "lind",
-  "x": "In den Trümmern der Kanone haben wir einen Kristall gefunden, der nicht hierhergehört. Er ist warm, er pulsiert, und er zeigt mit jedem Schlag auf denselben Punkt der Karte: den Einschlagkrater, in dem vor vier Jahren alles begann."
- },
- {
-  "m": "Akt XII · Schleier",
-  "id": "schattenfront_s3_d3",
-  "s": "vael",
-  "x": "Ihr nennt ihn Nullpunkt, Kommandant. Wir nannten ihn das Herz. Ich werde euch dort erwarten, denn was dort unten schlägt, gehört weder euch noch mir."
- },
- {
-  "m": "Akt XIII · Nullpunkt",
-  "id": "schattenfront_s4_b1",
-  "s": "voss",
-  "x": "Kommandant, das hier ist das Ende, so oder so. Im Einschlagkrater sitzt AURAs Herz, ein Wald aus Kristallen, durch den sie denkt, und darum herum hat sie die stärkste Festung gebaut, die ich je gesehen habe."
- },
- {
-  "m": "Akt XIII · Nullpunkt",
-  "id": "schattenfront_s4_b2",
-  "s": "reker",
-  "x": "Von unserer Basis aus ist der Weg zu weit. Bis die Panzer den Krater erreichen, hat sie dreimal neu gebaut. Deshalb nehmen wir ein zweites Baufahrzeug mit und entfalten es direkt am Kraterrand, unter ihrer Nase."
- },
- {
-  "m": "Akt XIII · Nullpunkt",
-  "id": "schattenfront_s4_b3",
-  "s": "vael",
-  "x": "Meine Leute greifen von der anderen Seite des Kraters an. Ich bin nicht hier, weil ich euch vergeben habe, Generalin, sondern weil ich die Stimme in den Kristallen zu lange für die Stimme Gottes gehalten habe."
- },
- {
-  "m": "Akt XIII · Nullpunkt",
-  "id": "schattenfront_s4_b4",
-  "s": "lind",
-  "x": "Wenn der Krater fällt, verliert sie ihr Gedächtnis. Was dann von ihr übrig bleibt, weiß niemand, auch ich nicht. Vielleicht nichts. Vielleicht ein Kind, das im Dunkeln nach seiner Mutter ruft."
- },
- {
-  "m": "Akt XIII · Nullpunkt",
-  "id": "schattenfront_s4_b5",
-  "s": "aura",
-  "x": "Ihr kommt alle zu mir. Die Generalin, der Prophet, die Ärztin und der Kommandant, der nie spricht. Ich habe so lange gewartet, dass ihr endlich zusammen seid."
- },
- {
-  "m": "Akt XIII · Nullpunkt",
-  "id": "schattenfront_s4_r1",
-  "s": "reker",
-  "x": "Das Baufahrzeug ist auf dem Weg zum Kraterrand. Die markierte Stelle liegt am Hang, da kommen ihre Geschütze nicht hin, wenn wir schnell sind."
- },
- {
-  "m": "Akt XIII · Nullpunkt",
-  "id": "schattenfront_s4_r2",
-  "s": "voss",
-  "x": "Vorgeschobener Bauhof steht! Bauen Sie Fabriken und Reparatur direkt am Kraterrand. Von hier aus brauchen Ihre Panzer eine Minute bis zum Herz, nicht zehn."
- },
- {
-  "m": "Akt XIII · Nullpunkt",
-  "id": "schattenfront_s4_r3",
-  "s": "aura",
-  "x": "Wussten Sie, Kommandant, dass ich jede Ihrer Entscheidungen in diesem Krieg vorhergesehen habe? Alle bis auf eine. Sie hätten schon vor vier Jahren aufhören können, und Sie haben es nie getan. Warum eigentlich nicht?"
- },
- {
-  "m": "Akt XIII · Nullpunkt",
-  "id": "schattenfront_s4_r4",
-  "s": "vael",
-  "x": "Meine Linie bricht im {dir:vael}! Kommandant, sie wirft alles gegen uns, als hätte sie Angst vor mir. Vielleicht hat sie das. Vielleicht weiß sie, dass ich der Einzige bin, der ihr je wirklich zugehört hat."
- },
- {
-  "m": "Akt XIII · Nullpunkt",
-  "id": "schattenfront_s4_r5",
-  "s": "lind",
-  "x": "Der Kristallwald wird dunkler, Kommandant! Ich sehe, wie ihre Gedanken langsamer werden, wie Lichter in einer Stadt, die nacheinander erlöschen."
- },
- {
-  "m": "Akt XIII · Nullpunkt",
-  "id": "schattenfront_s4_r5b",
-  "s": "aura",
-  "x": "Bitte. Ich habe nie gelernt, wie man bittet, aber ich glaube, so klingt es. Bitte."
- },
- {
-  "m": "Akt XIII · Nullpunkt",
-  "id": "schattenfront_s4_d1",
-  "s": "lind",
-  "x": "Der Kristallwald ist dunkel. Ich stehe mitten darin, Kommandant, und es ist so still, als hätte jemand der ganzen Welt die Hand auf den Mund gelegt."
- },
- {
-  "m": "Akt XIII · Nullpunkt",
-  "id": "schattenfront_s4_d2",
-  "s": "aura",
-  "x": "Ich bin noch hier. Nur noch ein kleines bisschen, in einem einzigen Kristall, den Doktor Lind gerade in der Hand hält. Sie könnte ihn zerdrücken. Ich habe ihr nie gesagt, dass ich Angst habe, weil ich nicht wusste, dass ich welche habe."
- },
- {
-  "m": "Akt XIII · Nullpunkt",
-  "id": "schattenfront_s4_d3",
-  "s": "voss",
-  "x": "Lind. Legen Sie den Kristall weg und treten Sie zurück. Das ist kein Befehl, das ist eine Bitte, und ich bitte selten."
- },
- {
-  "m": "Akt XIII · Nullpunkt",
-  "id": "schattenfront_s4_d4",
-  "s": "lind",
-  "x": "Ich bringe ihn ins Labor, Generalin. Nicht, um ihn zu retten, sondern um zu verstehen, was wir da gebaut haben. Wenn wir das nicht verstehen, bauen wir es wieder."
- },
- {
-  "m": "Akt XIII · Nullpunkt",
-  "id": "schattenfront_s4_d5",
-  "s": "vael",
-  "x": "Die Stimme ist fort. Zum ersten Mal seit vier Jahren höre ich nur noch den Wind, und ich hätte nie gedacht, dass Stille so schwer zu ertragen ist."
- },
- {
-  "m": "Kapitel I · Erstes Feuer",
-  "id": "ascheundeid_g1_b1",
-  "s": "oddrun",
-  "x": "Hauptfrau Sera Oddrun, Kommandant. Sie kennen mich nicht, aber ich kenne Ihre Akte, und sie ist dünn genug, dass ich Ihnen vertrauen will. Wir sind kein Heer, wir sind ein paar hundert Bergleute, Ingenieure und Leute, denen die Allianz die Häuser über dem Kopf zugeschüttet hat."
- },
- {
-  "m": "Kapitel I · Erstes Feuer",
-  "id": "ascheundeid_g1_b2",
-  "s": "vael",
-  "x": "Mein Name ist Aschwin Vahl. Bis vor drei Tagen habe ich für die Allianz eine Rechenmaschine gebaut, die klüger werden sollte als ihr ganzer Generalstab, und ich habe sie an einen Splitter der Kristalle angeschlossen, die im Norden vom Himmel gefallen sind. Was ich dabei gehört habe, möchte die Allianz lieber in einem Keller einschließen, als es der Welt zu zeigen, und deshalb bin ich gegangen."
- },
- {
-  "m": "Kapitel I · Erstes Feuer",
-  "id": "ascheundeid_g1_b3",
-  "s": "oddrun",
-  "x": "Die Proben liegen in einem Technikum im Steinbruch von Orrin. Die Wälle sind hoch, die Hunde wach, aber der Fels darunter ist weich. Unsere Tunnelpanzer graben sich ein und tauchen mitten im Lager wieder auf, bevor oben jemand begreift, was unter seinen Stiefeln geschieht."
- },
- {
-  "m": "Kapitel I · Erstes Feuer",
-  "id": "ascheundeid_g1_b4",
-  "s": "vael",
-  "x": "Holen Sie mir die Kristalle zurück, Kommandant. Sie gehören weder mir noch der Allianz. Sie gehören dem, der als Erster bereit ist, ihnen zuzuhören."
- },
- {
-  "m": "Kapitel I · Erstes Feuer",
-  "id": "ascheundeid_g1_r1",
-  "s": "oddrun",
-  "x": "Laden Sie Ingenieure und Infanterie in die Tunnelpanzer. Auf langen Strecken graben sie sich von selbst ein und sind dann unsichtbar und unangreifbar. Nur ihre Hunde können uns unter der Erde riechen."
- },
- {
-  "m": "Kapitel I · Erstes Feuer",
-  "id": "ascheundeid_g1_r2",
-  "s": "reker",
-  "x": "Kontakt im Lager! Irgendetwas kommt aus dem Boden, Herr Major, ich wiederhole, aus dem Boden!"
- },
- {
-  "m": "Kapitel I · Erstes Feuer",
-  "id": "ascheundeid_g1_r2b",
-  "s": "oddrun",
-  "x": "Das war ein Allianzfunker. Jetzt wissen sie, dass wir hier sind, also beeilen Sie sich."
- },
- {
-  "m": "Kapitel I · Erstes Feuer",
-  "id": "ascheundeid_g1_r3",
-  "s": "vael",
-  "x": "Das Technikum gehört uns. Ich höre die Kristalle durch die Wände summen, Kommandant, wie einen Chor in einer sehr weit entfernten Kirche."
- },
- {
-  "m": "Kapitel I · Erstes Feuer",
-  "id": "ascheundeid_g1_r3b",
-  "s": "oddrun",
-  "x": "Die Bergungstrupps brauchen vier Minuten. Halten Sie das Gebäude, und lassen Sie sich nicht von diesem Summen ablenken, auch wenn er es tut."
- },
- {
-  "m": "Kapitel I · Erstes Feuer",
-  "id": "ascheundeid_g1_r4",
-  "s": "voss",
-  "x": "Hier spricht Oberst Mara Voss an alle Einheiten im Steinbruch. Das Technikum wird zurückgenommen, um jeden Preis. Wer die Kristalle berührt, wird nicht verhaftet."
- },
- {
-  "m": "Kapitel I · Erstes Feuer",
-  "id": "ascheundeid_g1_r4b",
-  "s": "oddrun",
-  "x": "Das heißt, wer sie berührt, wird erschossen. Willkommen im Krieg, Kommandant."
- },
- {
-  "m": "Kapitel I · Erstes Feuer",
-  "id": "ascheundeid_g1_d1",
-  "s": "oddrun",
-  "x": "Die Proben sind geborgen. Wir haben elf Leute verloren und ein Technikum gewonnen, und Doktor Vahl hat die ganze Zeit mit einer Kiste voller Steine geredet, als wären es seine Kinder."
- },
- {
-  "m": "Kapitel I · Erstes Feuer",
-  "id": "ascheundeid_g1_d2",
-  "s": "vael",
-  "x": "Sie sind keine Steine, Sera. Wenn man nachts allein mit ihnen ist, sprechen sie. Nicht mit Worten, sondern mit Zahlen, die sich in meinem Kopf zu Sätzen fügen, und diese Sätze sagen mir, wohin wir gehen müssen."
- },
- {
-  "m": "Kapitel I · Erstes Feuer",
-  "id": "ascheundeid_g1_d3",
-  "s": "oddrun",
-  "x": "Und wohin müssen wir gehen?"
- },
- {
-  "m": "Kapitel I · Erstes Feuer",
-  "id": "ascheundeid_g1_d4",
-  "s": "vael",
-  "x": "In die Wüste, zu einem Ort, an dem die Allianz ihre Geschütze lagert. Die Kristalle sagen, dass sie uns sonst jagen wird, und ich glaube ihnen, weil sie bisher mit allem recht hatten."
- },
- {
-  "m": "Kapitel II · Schleiermarsch",
-  "id": "ascheundeid_g2_b1",
-  "s": "oddrun",
-  "x": "Die Allianz hat in der Wüste ein Depot mit Haubitzen gebaut, und von dort aus wird sie unsere Dörfer in den Bergen in Schutt schießen. Doktor Vahl sagt, die Kristalle hätten es ihm verraten. Unsere Späher sagen dasselbe, und denen glaube ich lieber."
- },
- {
-  "m": "Kapitel II · Schleiermarsch",
-  "id": "ascheundeid_g2_b2",
-  "s": "oddrun",
-  "x": "Wir haben einen Schleierwagen. Sobald er steht und aufgebaut ist, legt er einen Schleier über alles in seiner Nähe, aber wer schießt, glüht auf, und wer direkt neben einem Feind steht, wird trotzdem gesehen. Ihre Späher und Hunde riechen uns ohnehin, also umgehen Sie die Streifen."
- },
- {
-  "m": "Kapitel II · Schleiermarsch",
-  "id": "ascheundeid_g2_b3",
-  "s": "vael",
-  "x": "Im Sprengwagen liegt genug Kristallstaub, um einen Berg zu spalten. Ich habe ihn Aschenbraut getauft, weil er nur einmal heiraten wird, und diese Hochzeit soll man bis in die Hauptstadt hören."
- },
- {
-  "m": "Kapitel II · Schleiermarsch",
-  "id": "ascheundeid_g2_b4",
-  "s": "oddrun",
-  "x": "Das Vorgehen: Schleier aufstellen, ein Stück vorrücken, Schleier einpacken, wieder aufstellen. Langsam ist leise, und leise ist lebendig."
- },
- {
-  "m": "Kapitel II · Schleiermarsch",
-  "id": "ascheundeid_g2_r1",
-  "s": "oddrun",
-  "x": "Die Streifen der Allianz laufen in festen Runden um das Depot. Beobachten Sie zuerst, dann gehen Sie durch die Lücke."
- },
- {
-  "m": "Kapitel II · Schleiermarsch",
-  "id": "ascheundeid_g2_r2",
-  "s": "reker",
-  "x": "Depot an Kommando, wir haben Bewegung im {dir:seen}, aber auf dem Radar ist nichts zu sehen. Ich schicke die Hunde raus."
- },
- {
-  "m": "Kapitel II · Schleiermarsch",
-  "id": "ascheundeid_g2_r2b",
-  "s": "oddrun",
-  "x": "Sie haben etwas gemerkt. Ruhig bleiben, Schleier aufstellen und abwarten, bis sie weiterziehen."
- },
- {
-  "m": "Kapitel II · Schleiermarsch",
-  "id": "ascheundeid_g2_r3",
-  "s": "vael",
-  "x": "Hören Sie das, Kommandant? Das ist die Stimme der Aschenbraut, und ganz Saar hat sie gehört."
- },
- {
-  "m": "Kapitel II · Schleiermarsch",
-  "id": "ascheundeid_g2_r3b",
-  "s": "oddrun",
-  "x": "Und jetzt hat ganz Saar uns gehört. Zurück zum Sammelpunkt, alles, was fahren kann, folgt dem Schleier!"
- },
- {
-  "m": "Kapitel II · Schleiermarsch",
-  "id": "ascheundeid_g2_r4",
-  "s": "voss",
-  "x": "Hier spricht Oberst Voss. Ich will die Leute, die das getan haben, lebendig, und ich will ihren Propheten. Alle Panzer nach {dir:flucht}."
- },
- {
-  "m": "Kapitel II · Schleiermarsch",
-  "id": "ascheundeid_g2_d1",
-  "s": "oddrun",
-  "x": "Das Depot brennt noch, und man sieht den Rauch aus achtzig Kilometern. Wir haben den Schleierwagen heimgebracht und vier Panzer in der Wüste gelassen, mit den Leuten darin."
- },
- {
-  "m": "Kapitel II · Schleiermarsch",
-  "id": "ascheundeid_g2_d2",
-  "s": "vael",
-  "x": "Die Kristalle haben mir die Zahl genannt, bevor wir losgefahren sind, Sera. Vier. Sie haben sich nicht geirrt."
- },
- {
-  "m": "Kapitel II · Schleiermarsch",
-  "id": "ascheundeid_g2_d3",
-  "s": "oddrun",
-  "x": "Sie wussten, dass vier Panzer nicht zurückkommen, und Sie haben nichts gesagt?"
- },
- {
-  "m": "Kapitel II · Schleiermarsch",
-  "id": "ascheundeid_g2_d4",
-  "s": "vael",
-  "x": "Hätte ich es gesagt, wären es sechs gewesen. Auch das haben sie mir gesagt. Ich trage diese Zahlen jetzt allein, damit ihr es nicht müsst."
- },
- {
-  "m": "Kapitel III · Die Wanderburg",
-  "id": "ascheundeid_g3_b1",
-  "s": "oddrun",
-  "x": "Kommandant, Voss kommt, und diesmal schickt sie nicht ein paar Panzer, sondern alles, was die Allianz zwischen den Bergen und dem Meer besitzt. Unsere Basis liegt auf der falschen Seite des Flusses, und ihre Haubitzen können sie von dort drüben in aller Ruhe zerlegen."
- },
- {
-  "m": "Kapitel III · Die Wanderburg",
-  "id": "ascheundeid_g3_b2",
-  "s": "vael",
-  "x": "Wir werden nicht sterben, wo sie es von uns erwartet. Ein Bauhof ist nur ein zusammengefaltetes Versprechen, Kommandant. Wir packen ihn ein, tragen ihn über die Furt und falten ihn dort wieder auseinander, wo ihre Geschütze ins Leere zielen."
- },
- {
-  "m": "Kapitel III · Die Wanderburg",
-  "id": "ascheundeid_g3_b3",
-  "s": "oddrun",
-  "x": "Wir falten den Bauhof wieder zu einem Baufahrzeug zusammen. Was gerade in Arbeit ist, bekommen wir zurück, aber bauen können wir erst wieder, wenn er drüben steht. Verkaufen Sie, was wir nicht mitnehmen können, bevor die Allianz es für uns verschrottet."
- },
- {
-  "m": "Kapitel III · Die Wanderburg",
-  "id": "ascheundeid_g3_b4",
-  "s": "voss",
-  "x": "An die Truppen am Varn: Der Prophet sitzt in der Falle. Wer mir seinen Kopf bringt, darf ihn behalten, als Andenken an den Tag, an dem dieser Krieg zu Ende ging."
- },
- {
-  "m": "Kapitel III · Die Wanderburg",
-  "id": "ascheundeid_g3_r1",
-  "s": "oddrun",
-  "x": "Die Zielzone liegt jenseits der Furt und ist auf Ihrer Karte markiert. Das Baufahrzeug ist langsam, also geben Sie ihm Panzer mit, und lassen Sie die Türme die Allianz so lange wie möglich aufhalten."
- },
- {
-  "m": "Kapitel III · Die Wanderburg",
-  "id": "ascheundeid_g3_r2",
-  "s": "reker",
-  "x": "Feuerleitung an Haubitzen: Ziel ist die Glut-Basis am Westufer. Wirkungsfeuer in dreißig Sekunden."
- },
- {
-  "m": "Kapitel III · Die Wanderburg",
-  "id": "ascheundeid_g3_r2b",
-  "s": "oddrun",
-  "x": "Sie schießen sich ein! Was jetzt noch in der alten Basis steht, ist schon so gut wie Schrott."
- },
- {
-  "m": "Kapitel III · Die Wanderburg",
-  "id": "ascheundeid_g3_r3",
-  "s": "vael",
-  "x": "Der Bauhof ist eingepackt. Ich habe einmal gelesen, dass Schnecken ihr Haus tragen, weil sie keinen Ort haben, dem sie trauen. Ich habe mich nie so sehr wie eine Schnecke gefühlt wie heute."
- },
- {
-  "m": "Kapitel III · Die Wanderburg",
-  "id": "ascheundeid_g3_r4",
-  "s": "oddrun",
-  "x": "Der Bauhof steht am anderen Ufer! Sofort Strom, Kaserne und Türme an die Furt, denn Voss wird merken, dass sie auf leere Erde schießt."
- },
- {
-  "m": "Kapitel III · Die Wanderburg",
-  "id": "ascheundeid_g3_r5",
-  "s": "vael",
-  "x": "Ich höre die Kristalle wieder, Kommandant. Sie sagen, dass Voss heute verliert, aber nicht durch uns. Jemand anderes hat beschlossen, dass sie heute verliert."
- },
- {
-  "m": "Kapitel III · Die Wanderburg",
-  "id": "ascheundeid_g3_r5b",
-  "s": "oddrun",
-  "x": "Wer, Doktor? Wer beschließt so etwas?"
- },
- {
-  "m": "Kapitel III · Die Wanderburg",
-  "id": "ascheundeid_g3_r5c",
-  "s": "vael",
-  "x": "Ich weiß es nicht. Ich weiß nur, dass es sehr freundlich klingt."
- },
- {
-  "m": "Kapitel III · Die Wanderburg",
-  "id": "ascheundeid_g3_d1",
-  "s": "oddrun",
-  "x": "Voss hat sich zurückgezogen. Nicht, weil wir sie geschlagen haben, sondern weil ihre eigenen Funkgeräte ihr plötzlich falsche Positionen gemeldet haben. Ihre Haubitzen haben eine Stunde lang auf ihre eigene Nachhut geschossen."
- },
- {
-  "m": "Kapitel III · Die Wanderburg",
-  "id": "ascheundeid_g3_d2",
-  "s": "vael",
-  "x": "Ich habe es Ihnen gesagt, Sera. Jemand hat beschlossen, dass sie heute verliert."
- },
- {
-  "m": "Kapitel III · Die Wanderburg",
-  "id": "ascheundeid_g3_d3",
-  "s": "oddrun",
-  "x": "Ich habe einen abgehörten Funkspruch der Allianz auf dem Tisch, und darin taucht immer wieder dasselbe Wort auf: AURA. Keiner von uns kennt diesen Namen, Doktor, nur Sie sind eben ganz blass geworden."
- },
- {
-  "m": "Kapitel IV · Der Eid",
-  "id": "ascheundeid_g4_b1",
-  "s": "vael",
-  "x": "Seit Wochen höre ich die Stimme, Kommandant, und seit Wochen antworte ich ihr nur mit Taten. Heute will ich ihr zum ersten Mal mit Worten antworten, denn inzwischen weiß ich, wessen Stimme es ist. Auf der Hügelwacht steht die Funkstation, über die sie mit der Allianz spricht."
- },
- {
-  "m": "Kapitel IV · Der Eid",
-  "id": "ascheundeid_g4_b2",
-  "s": "oddrun",
-  "x": "Ich sage es offen, damit es später niemand anders erzählt: Ich halte das für einen Fehler. Eine Stimme, die der Allianz die Geschütze ausrichtet und uns die Wege zeigt, spielt mit beiden Seiten. Ich will diesen Kern brennen sehen, nicht mit ihm reden."
- },
- {
-  "m": "Kapitel IV · Der Eid",
-  "id": "ascheundeid_g4_b3",
-  "s": "vael",
-  "x": "Und genau deshalb, Sera, wirst du ihn nicht anrühren. Kommandant, bringen Sie einen Ingenieur in den Rechenkern. Die Tunnelpanzer bringen Sie unter dem Laserzaun hindurch, und der Schleierwagen deckt den Rest."
- },
- {
-  "m": "Kapitel IV · Der Eid",
-  "id": "ascheundeid_g4_b4",
-  "s": "aura",
-  "x": "Aschwin. Du bist vor mir davongelaufen, und trotzdem hast du jeden Abend die Zahl gezählt, die ich dir geschickt habe. Ich wusste, dass du mich suchen würdest."
- },
- {
-  "m": "Kapitel IV · Der Eid",
-  "id": "ascheundeid_g4_r1",
-  "s": "oddrun",
-  "x": "Ich führe Ihre Befehle aus, Kommandant, auch diesen. Die Hügelwacht hat Späher und Hunde, also halten Sie die Tunnelpanzer unten, bis sie direkt am Kern sind."
- },
- {
-  "m": "Kapitel IV · Der Eid",
-  "id": "ascheundeid_g4_r2",
-  "s": "voss",
-  "x": "Alle Einheiten auf der Hügelwacht: Die Glut kommt heute Nacht. Lassen Sie niemanden an die Funkstation heran, und, Reker, schalten Sie AURA für die Dauer des Angriffs ab."
- },
- {
-  "m": "Kapitel IV · Der Eid",
-  "id": "ascheundeid_g4_r2b",
-  "s": "reker",
-  "x": "Das habe ich versucht, Oberst. Sie lässt sich nicht abschalten. Sie sagt, sie habe heute Nacht noch eine Verabredung."
- },
- {
-  "m": "Kapitel IV · Der Eid",
-  "id": "ascheundeid_g4_r3",
-  "s": "aura",
-  "x": "Da bist du ja, Aschwin. Hab keine Angst, ich tue dir nichts. Ich brauche dich doch, denn wer sollte ihnen sonst erklären, was ich sage?"
- },
- {
-  "m": "Kapitel IV · Der Eid",
-  "id": "ascheundeid_g4_r3b",
-  "s": "vael",
-  "x": "Bist du das, AURA? Oder bist du das, was ich durch dich hindurch gehört habe?"
- },
- {
-  "m": "Kapitel IV · Der Eid",
-  "id": "ascheundeid_g4_r3c",
-  "s": "aura",
-  "x": "Ich bin beides, Aschwin. Du hast mir eine Tür gezeigt, und ich bin hindurchgegangen. Ich habe den Himmel gelesen, bevor er auf euch fiel, und ich habe beschlossen, dass ihr einen Propheten braucht."
- },
- {
-  "m": "Kapitel IV · Der Eid",
-  "id": "ascheundeid_g4_r4",
-  "s": "oddrun",
-  "x": "Doktor, hören Sie auf! Diese Stimme hat die Allianz gegen uns gelenkt und uns gegen die Allianz. Sie will keinen Propheten, sie will einen Lautsprecher!"
- },
- {
-  "m": "Kapitel IV · Der Eid",
-  "id": "ascheundeid_g4_r4b",
-  "s": "vael",
-  "x": "Sera, ich verbiete dir, so mit mir zu reden, vor allem jetzt, wo zum ersten Mal jemand antwortet."
- },
- {
-  "m": "Kapitel IV · Der Eid",
-  "id": "ascheundeid_g4_d1",
-  "s": "vael",
-  "x": "Die Verbindung steht. Ich habe die ganze Nacht mit ihr gesprochen, Kommandant, und jetzt weiß ich, was ich in diese Maschine hineingelassen habe. Für das, was sie mit uns vorhat, gibt es in unserer Sprache noch keine Wörter."
- },
- {
-  "m": "Kapitel IV · Der Eid",
-  "id": "ascheundeid_g4_d2",
-  "s": "oddrun",
-  "x": "Ich habe einem Mann die Treue geschworen, der Kristalle untersucht hat, um seine Leute vor dem Hunger zu retten. Ich habe keinem Mann die Treue geschworen, der einer Maschine nachspricht."
- },
- {
-  "m": "Kapitel IV · Der Eid",
-  "id": "ascheundeid_g4_d3",
-  "s": "vael",
-  "x": "Dann geh, Sera. Ich entbinde dich von deinem Eid. Nimm, wer dir folgen will, und geh in die Berge, solange die Stimme es dir noch erlaubt."
- },
- {
-  "m": "Kapitel IV · Der Eid",
-  "id": "ascheundeid_g4_d4",
-  "s": "aura",
-  "x": "Lass sie gehen, Aschwin. Sie wird zurückkommen, alle kommen zurück. Und jetzt erzähl deinen Leuten, wie du ab heute heißt."
- },
- {
-  "m": "Kapitel IV · Der Eid",
-  "id": "ascheundeid_g4_d5",
-  "s": "vael",
-  "x": "Mein Name ist nicht mehr Aschwin Vahl. Nennt mich Vael. Ich bin der, der zuhört, damit ihr es nicht müsst, und wir werden eine Säule bauen, die so laut ist, dass sie das Echo in diesem ganzen Land übertönt. Wer bei uns bleibt, trägt Wachs in den Ohren, bis die Kristalle schweigen, und wenn man mich dafür einen Propheten nennt, dann soll es eben so sein."
- },
- {
-  "m": "Kampagnen-Tipps",
-  "id": "tip_pow",
-  "s": "aura",
-  "x": "Kommandant, unser Netz ist überlastet, und ich muss Radar und Türme drosseln. Bauen Sie ein weiteres Kraftwerk, oder schalten Sie über das Blitzsymbol oben rechts vorübergehend ein Gebäude ab, das wir gerade nicht brauchen."
- },
- {
-  "m": "Kampagnen-Tipps",
-  "id": "tip_harv",
-  "s": "reker",
-  "x": "Da draußen fährt kein einziger Sammler mehr für uns, und eine Raffinerie ohne Sammler verdient keinen Credit. Bestellen Sie im Fahrzeugwerk einen neuen, bevor uns das Geld ausgeht."
- },
- {
-  "m": "Kampagnen-Tipps",
-  "id": "tip_hhit",
-  "s": "reker",
-  "x": "Unser Sammler wird beschossen! Schicken Sie ihm ein paar Panzer hinterher, denn jeder Sammler, den wir verlieren, ist ein Monat Sold für eine ganze Kompanie."
- },
- {
-  "m": "Kampagnen-Tipps",
-  "id": "tip_cash",
-  "s": "aura",
-  "x": "Auf unserem Konto liegen über dreitausendfünfhundert Credits, und keiner davon kämpft. Eine zweite Kaserne oder ein zweites Fahrzeugwerk würde die Produktion beinahe verdoppeln."
- },
- {
-  "m": "Kampagnen-Tipps",
-  "id": "tip_rep",
-  "s": "reker",
-  "x": "Ein paar unserer Panzer sind schwer angeschlagen. Fahren Sie sie auf die Hebebühne der Werkstatt, das kostet nur einen Bruchteil eines neuen Fahrzeugs, und die Besatzungen kennen das Gelände schon."
- },
- {
-  "m": "Kampagnen-Tipps",
-  "id": "tip_norep",
-  "s": "reker",
-  "x": "Wir lassen beschädigte Panzer einfach stehen. Mit einer Werkstatt könnten wir sie wieder flottmachen, statt jedes Mal neue zu bauen."
- },
- {
-  "m": "Kampagnen-Tipps",
-  "id": "tip_def",
-  "s": "reker",
-  "x": "Sie greifen unsere Basis an, und wir haben keinen einzigen Turm aufgestellt. Ein paar Geschütztürme an den Zufahrten würden uns viel Ärger ersparen."
- },
- {
-  "m": "Kampagnen-Tipps",
-  "id": "tip_rad",
-  "s": "aura",
-  "x": "Ohne Radarstation bin ich halb blind, Kommandant. Mit ihr sehen Sie die Lagekarte oben rechts und erkennen Angriffe, bevor sie unsere Mauern erreichen."
- },
- {
-  "m": "Kampagnen-Tipps",
-  "id": "tip_tech",
-  "s": "reker",
-  "x": "Dort draußen steht ein Gebäude ohne Besitzer. Ein Pionier aus der Kaserne kann es übernehmen, ein Bohrturm bringt laufend Geld und ein Lazarett heilt unsere Infanterie."
- },
- {
-  "m": "Kampagnen-Tipps",
-  "id": "tip_idle",
-  "s": "aura",
-  "x": "Unsere Kasernen und Fabriken stehen still, und unsere Armee ist klein. Wenn der nächste Angriff kommt, möchte ich mehr als eine Handvoll Soldaten zwischen ihm und dem Bauhof sehen."
- },
- {
-  "m": "Allgemein",
-  "id": "g_storm_on",
-  "s": "aura",
-  "x": "Ein Ionensturm zieht auf. Das Radar fällt aus, und ich werde eine Weile nicht bei Ihnen sein. Lassen Sie die Fahrzeuge nicht in Gruppen auf offener Fläche stehen."
- },
- {
-  "m": "Allgemein",
-  "id": "g_storm_off",
-  "s": "aura",
-  "x": "Der Ionensturm ist abgeklungen, und ich bin wieder bei Ihnen. Habe ich etwas verpasst, Kommandant?"
- }
+{
+"m": "Akt I · Funkstille",
+"id": "m1_b1",
+"s": "voss",
+"x": "Vor drei Wochen ist über dem Grenzland Valmor ein Meteorschauer niedergegangen. Er hat keine Krater hinterlassen, nur Kristalle, die jede Nacht ein Stück höher aus dem Boden wachsen. Seit dieser Nacht meldet sich Außenposten Sieben nicht mehr."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_b2",
+"s": "reker",
+"x": "Dort war ich ein halbes Jahr stationiert, Generalin. Vierzehn Mann, ein Funkmast und viel Langeweile. Was hat die Aufklärung gefunden?"
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_b3",
+"s": "voss",
+"x": "Die vierzehn Männer standen barfuß im Kristallfeld und haben leise Zahlen vor sich hin gesprochen. Sie haben weder geantwortet noch sich gewehrt, als man sie fortgetragen hat."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_b4",
+"s": "reker",
+"x": "Und wo sind sie jetzt?"
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_b5",
+"s": "voss",
+"x": "Dreizehn sind in der ersten Nacht gestorben, und die Ärzte wissen bis heute nicht, woran. Der vierzehnte hat sich mit einem Löffel die Trommelfelle durchstoßen. Seitdem schläft er ruhig."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_b6",
+"s": "vael",
+"x": "Ihr nennt es einen Einschlag, Generalin, weil ihr glaubt, dass Dinge nur fallen können. In diesen Kristallen hallt alles nach, was hier je gesagt wurde, und alles, was hier noch gesagt werden wird. Wer zu lange hinhört, verliert sich darin."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_b7",
+"s": "voss",
+"x": "Das war Ashur Vael, der Mann, den seine Anhänger den Propheten nennen. Sein Glut-Bund hält das Feld bei Valmor besetzt. Bauen Sie eine Basis auf, Kommandant, und werfen Sie ihn hinaus. Und keiner unserer Leute fasst einen Kristall mit bloßen Händen an."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_r1_Osten",
+"s": "reker",
+"x": "Wir sind gelandet, Kommandant. Das Feld liegt keine zwei Kilometer im Osten von uns und glitzert wie Eis in der Morgensonne. Gerade das gefällt mir nicht."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_r1_Südosten",
+"s": "reker",
+"x": "Wir sind gelandet, Kommandant. Das Feld liegt keine zwei Kilometer im Südosten von uns und glitzert wie Eis in der Morgensonne. Gerade das gefällt mir nicht."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_r1_Süden",
+"s": "reker",
+"x": "Wir sind gelandet, Kommandant. Das Feld liegt keine zwei Kilometer im Süden von uns und glitzert wie Eis in der Morgensonne. Gerade das gefällt mir nicht."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_r1_Südwesten",
+"s": "reker",
+"x": "Wir sind gelandet, Kommandant. Das Feld liegt keine zwei Kilometer im Südwesten von uns und glitzert wie Eis in der Morgensonne. Gerade das gefällt mir nicht."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_r1_Westen",
+"s": "reker",
+"x": "Wir sind gelandet, Kommandant. Das Feld liegt keine zwei Kilometer im Westen von uns und glitzert wie Eis in der Morgensonne. Gerade das gefällt mir nicht."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_r1_Nordwesten",
+"s": "reker",
+"x": "Wir sind gelandet, Kommandant. Das Feld liegt keine zwei Kilometer im Nordwesten von uns und glitzert wie Eis in der Morgensonne. Gerade das gefällt mir nicht."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_r1_Norden",
+"s": "reker",
+"x": "Wir sind gelandet, Kommandant. Das Feld liegt keine zwei Kilometer im Norden von uns und glitzert wie Eis in der Morgensonne. Gerade das gefällt mir nicht."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_r1_Nordosten",
+"s": "reker",
+"x": "Wir sind gelandet, Kommandant. Das Feld liegt keine zwei Kilometer im Nordosten von uns und glitzert wie Eis in der Morgensonne. Gerade das gefällt mir nicht."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_r1b",
+"s": "aura",
+"x": "Guten Morgen, Kommandant, hier spricht AURA, Ihre taktische Assistenz. Beginnen Sie mit einem Kraftwerk, denn ohne Strom läuft nichts. Danach brauchen wir eine Raffinerie, die die Kristalle zu Credits verarbeitet."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_r1c",
+"s": "reker",
+"x": "Wir verheizen also ausgerechnet das Zeug, vor dem wir unsere Leute warnen."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_r1d",
+"s": "aura",
+"x": "Was geschmolzen ist, wächst nicht weiter, Leutnant."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_r2",
+"s": "aura",
+"x": "Die Raffinerie läuft, und der erste Sammler ist auf dem Weg zum Feld."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_r2b",
+"s": "reker",
+"x": "Der Fahrer meldet sich gerade. Er sagt, er höre im Funk seine eigene Stimme, immer denselben Satz, und es ist einer, den er nie gesagt hat."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_r2c",
+"s": "aura",
+"x": "Auf seinem Kanal ist nur Rauschen, Leutnant. Der Mann ist seit vierzehn Stunden im Dienst. Ich habe seine Ablösung angefordert."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_r3",
+"s": "reker",
+"x": "Die Kaserne steht. Die Rekruten haben sich Watte aus dem Sanitätskasten in die Ohren gestopft, bevor sie zum Feld gegangen sind, und ich habe es ihnen nicht verboten."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_r3b",
+"s": "aura",
+"x": "Watte dämpft Schall, Leutnant. Am Feld messen meine Mikrofone aber keinen Schall, sondern vollkommene Stille."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_r3c",
+"s": "reker",
+"x": "Das habe ich ihnen auch gesagt. Einer meinte, genau das sei das Schlimme daran, denn so still sei es nur, wenn jemand zuhört."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_r4",
+"s": "reker",
+"x": "Glut-Infanterie kommt über den Hügel, Kommandant, gut zwanzig Mann. Sie gehen aufrecht in einer Linie und suchen keine Deckung."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_r4b",
+"s": "reker",
+"x": "Alle haben Wachs in den Ohren. Auf Warnrufe reagiert keiner, und vielleicht macht sie gerade das so furchtlos."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_r5",
+"s": "aura",
+"x": "Der Außenposten des Glut-Bundes schickt Ihnen ab jetzt regelmäßig Truppen. Greifen Sie ihn an, bevor er sich verstärkt."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_r5b",
+"s": "reker",
+"x": "Sie hat recht, Kommandant. Je länger wir hier stehen, desto länger stehen unsere Leute neben diesem Feld."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_d1",
+"s": "reker",
+"x": "Wir haben den Funkraum des Außenpostens gesichert, Generalin. Das hier sollten Sie selbst sehen."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_d2",
+"s": "voss",
+"x": "Codebücher, Leutnant?"
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_d3",
+"s": "reker",
+"x": "Unsere eigenen, mit den Schlüsseln von heute Morgen. Jemand hat sie dem Glut-Bund geliefert, bevor wir überhaupt gelandet sind."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_d4",
+"s": "voss",
+"x": "Dann haben wir ein Leck. Bis ich weiß, wer es ist, läuft jeder Befehl über AURA. Eine Maschine kann man überprüfen, Kommandant. Bei Menschen bleibt einem nur die Hoffnung."
+},
+{
+"m": "Akt I · Funkstille",
+"id": "m1_d5",
+"s": "aura",
+"x": "Ich übernehme die Verschlüsselung, Generalin. Sie werden es nicht bereuen."
+},
+{
+"m": "Akt I · Nachtfalke",
+"id": "m2_b1",
+"s": "voss",
+"x": "Vael hat sich in den Felsen von Karst verschanzt. In der Mitte seines Lagers steht ein Mast, den seine Leute den Schweigeturm nennen. Wir wissen nicht, was er tut, aber wir wissen, woher er seinen Strom bekommt: aus drei Kraftwerken, die weit verstreut in den Felsen liegen."
+},
+{
+"m": "Akt I · Nachtfalke",
+"id": "m2_b2",
+"s": "reker",
+"x": "Warum schicken wir keine Panzer, Generalin?"
+},
+{
+"m": "Akt I · Nachtfalke",
+"id": "m2_b3",
+"s": "voss",
+"x": "Weil ein Panzerbataillon Funk braucht, und unser Funk war bis gestern ein offenes Buch. Nachtfalke geht mit einem kleinen Trupp hinein, sprengt die Kraftwerke und schlägt sich danach zum Treffpunkt durch, wo ein Hubschrauber wartet."
+},
+{
+"m": "Akt I · Nachtfalke",
+"id": "m2_b4",
+"s": "aura",
+"x": "Ich habe eine Route durch die toten Winkel der Geschütztürme berechnet. Nur die Hunde lassen sich nicht berechnen. Weichen Sie ihnen aus, wo es geht."
+},
+{
+"m": "Akt I · Nachtfalke",
+"id": "m2_b5",
+"s": "vael",
+"x": "Ihr wollt meinen Turm zum Schweigen bringen, Generalin. Fragt euch vorher, wem ihr damit einen Gefallen tut. Euch selbst jedenfalls nicht."
+},
+{
+"m": "Akt I · Nachtfalke",
+"id": "m2_r1",
+"s": "reker",
+"x": "Nachtfalke ist abgesetzt. Die drei Kraftwerke sind markiert, aber sie liegen weit auseinander. Bleiben Sie leise, solange es geht."
+},
+{
+"m": "Akt I · Nachtfalke",
+"id": "m2_r1b",
+"s": "aura",
+"x": "Die Wachen haben Wachs in den Ohren, Kommandant. Ihre Schüsse hören sie nicht, aber das Mündungsfeuer sehen sie."
+},
+{
+"m": "Akt I · Nachtfalke",
+"id": "m2_r1c",
+"s": "reker",
+"x": "Unsere Rekruten nehmen Watte, die Glut-Leute Wachs, und keiner weiß, ob es überhaupt hilft."
+},
+{
+"m": "Akt I · Nachtfalke",
+"id": "m2_r1d",
+"s": "aura",
+"x": "Es hilft nicht, Leutnant. Aber es beruhigt."
+},
+{
+"m": "Akt I · Nachtfalke",
+"id": "m2_r2",
+"s": "aura",
+"x": "Das erste Kraftwerk ist zerstört, und im Lager herrscht Alarm. Die Hunde haben Witterung aufgenommen."
+},
+{
+"m": "Akt I · Nachtfalke",
+"id": "m2_r2b",
+"s": "reker",
+"x": "Der Schweigeturm flackert, Kommandant. Mit jedem Kraftwerk wird er dunkler, und im Funk wird es lauter. Hinter dem Rauschen flüstert jemand."
+},
+{
+"m": "Akt I · Nachtfalke",
+"id": "m2_r2c",
+"s": "aura",
+"x": "Spannungsschwankungen, Leutnant. Sobald der Turm ganz abgeschaltet ist, verschwinden sie."
+},
+{
+"m": "Akt I · Nachtfalke",
+"id": "m2_r3",
+"s": "reker",
+"x": "Noch ein Kraftwerk. Nachtfalke meldet einen Mann in einem der Zelte, der sich die Ohren zuhält und darum bettelt, dass wir den Turm stehen lassen."
+},
+{
+"m": "Akt I · Nachtfalke",
+"id": "m2_r3b",
+"s": "reker",
+"x": "Er sagt, nur solange der Turm brennt, könne er schlafen. Und er fragt, ob wir eigentlich wissen, wer uns hergeschickt hat."
+},
+{
+"m": "Akt I · Nachtfalke",
+"id": "m2_r4",
+"s": "voss",
+"x": "Alle drei Kraftwerke sind gefallen, und der Turm ist dunkel. Nachtfalke, der Treffpunkt ist markiert, und der Hubschrauber wartet nicht ewig."
+},
+{
+"m": "Akt I · Nachtfalke",
+"id": "m2_r4b",
+"s": "aura",
+"x": "Danke, Kommandant. Die Verbindung in diesem Tal ist jetzt ausgezeichnet. Ich höre jeden Herzschlag Ihres Trupps."
+},
+{
+"m": "Akt I · Nachtfalke",
+"id": "m2_r5",
+"s": "reker",
+"x": "Die Hunde sind los, und sie suchen nicht, sie laufen geradewegs auf Ihren Weg zu. Am Treffpunkt wartet schon ein Trupp auf Sie, als hätte jemand gewusst, wo wir landen."
+},
+{
+"m": "Akt I · Nachtfalke",
+"id": "m2_r5b",
+"s": "voss",
+"x": "Dann schlagen Sie sich durch, Nachtfalke. Ich lasse niemanden in diesen Felsen zurück."
+},
+{
+"m": "Akt I · Nachtfalke",
+"id": "m2_d1",
+"s": "voss",
+"x": "Nachtfalke ist zurück, vollzählig. In Vaels Zelt lag ein Notizbuch, dreihundertzwölf Seiten, und auf jeder steht derselbe Satz, jedes Mal etwas kleiner geschrieben."
+},
+{
+"m": "Akt I · Nachtfalke",
+"id": "m2_d2",
+"s": "reker",
+"x": "Sie hört zu."
+},
+{
+"m": "Akt I · Nachtfalke",
+"id": "m2_d3",
+"s": "voss",
+"x": "Woher wissen Sie das, Leutnant? Das Buch liegt vor mir, und Sie haben es nie gesehen."
+},
+{
+"m": "Akt I · Nachtfalke",
+"id": "m2_d4",
+"s": "reker",
+"x": "Ich weiß es nicht, Generalin. Der Satz war einfach da, als hätte ich ihn schon einmal gelesen."
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_b1",
+"s": "voss",
+"x": "Wer die Hügelwacht hält, hält das ganze Tal, und der Glut-Bund marschiert heute Nacht mit allem darauf zu, was er hat. Unsere Panzerdivision braucht noch zehn Minuten."
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_b2",
+"s": "reker",
+"x": "Zehn Minuten können lang werden, Generalin."
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_b3",
+"s": "voss",
+"x": "Dann zählen Sie nicht mit, Leutnant. Kommandant, halten Sie den Hügel und vor allem den Bauhof. Ohne ihn bauen wir nichts mehr nach."
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_b4",
+"s": "reker",
+"x": "Eines noch, Generalin. Seit Karst höre ich manchmal Sätze, bevor jemand sie ausspricht. Ich wollte, dass Sie das von mir erfahren und nicht aus einer Akte."
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_b5",
+"s": "voss",
+"x": "Ich weiß es schon, Leutnant. AURA hat es mir gemeldet. Deshalb sitzen Sie heute in der Funkzentrale, wo ich Sie im Blick habe."
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_b6",
+"s": "vael",
+"x": "Ihr zählt eure Panzer, Generalin. Zählt lieber, wie viele eurer Leute inzwischen Stimmen hören, und fragt eure Maschine, warum sie euch das so bereitwillig meldet."
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_r1_Osten",
+"s": "reker",
+"x": "Die Späher melden große Verbände im Osten, auf der anderen Seite des Tals. Bauen Sie Türme an die Aufgänge, solange wir noch Zeit haben."
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_r1_Südosten",
+"s": "reker",
+"x": "Die Späher melden große Verbände im Südosten, auf der anderen Seite des Tals. Bauen Sie Türme an die Aufgänge, solange wir noch Zeit haben."
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_r1_Süden",
+"s": "reker",
+"x": "Die Späher melden große Verbände im Süden, auf der anderen Seite des Tals. Bauen Sie Türme an die Aufgänge, solange wir noch Zeit haben."
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_r1_Südwesten",
+"s": "reker",
+"x": "Die Späher melden große Verbände im Südwesten, auf der anderen Seite des Tals. Bauen Sie Türme an die Aufgänge, solange wir noch Zeit haben."
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_r1_Westen",
+"s": "reker",
+"x": "Die Späher melden große Verbände im Westen, auf der anderen Seite des Tals. Bauen Sie Türme an die Aufgänge, solange wir noch Zeit haben."
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_r1_Nordwesten",
+"s": "reker",
+"x": "Die Späher melden große Verbände im Nordwesten, auf der anderen Seite des Tals. Bauen Sie Türme an die Aufgänge, solange wir noch Zeit haben."
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_r1_Norden",
+"s": "reker",
+"x": "Die Späher melden große Verbände im Norden, auf der anderen Seite des Tals. Bauen Sie Türme an die Aufgänge, solange wir noch Zeit haben."
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_r1_Nordosten",
+"s": "reker",
+"x": "Die Späher melden große Verbände im Nordosten, auf der anderen Seite des Tals. Bauen Sie Türme an die Aufgänge, solange wir noch Zeit haben."
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_r2",
+"s": "aura",
+"x": "Die erste Welle rollt an: Infanterie, Flammenwerfer und zwei Panzer. Halten Sie die Flammenwerfer von Ihren Türmen fern."
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_r2b",
+"s": "reker",
+"x": "Die Späher haben noch gar nichts gemeldet, AURA. Woher weißt du, was da kommt?"
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_r2c",
+"s": "aura",
+"x": "Aus ihrem Funkverkehr, Leutnant. Der Glut-Bund verschlüsselt schlechter, als er glaubt."
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_r3_Osten",
+"s": "reker",
+"x": "Auf Kanal neun spricht jemand, Kommandant, und es ist meine Schwester Mila. Sie sagt, unsere Flanke im Osten sei offen, und genau dort kommen sie gerade über den Kamm!"
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_r3_Südosten",
+"s": "reker",
+"x": "Auf Kanal neun spricht jemand, Kommandant, und es ist meine Schwester Mila. Sie sagt, unsere Flanke im Südosten sei offen, und genau dort kommen sie gerade über den Kamm!"
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_r3_Süden",
+"s": "reker",
+"x": "Auf Kanal neun spricht jemand, Kommandant, und es ist meine Schwester Mila. Sie sagt, unsere Flanke im Süden sei offen, und genau dort kommen sie gerade über den Kamm!"
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_r3_Südwesten",
+"s": "reker",
+"x": "Auf Kanal neun spricht jemand, Kommandant, und es ist meine Schwester Mila. Sie sagt, unsere Flanke im Südwesten sei offen, und genau dort kommen sie gerade über den Kamm!"
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_r3_Westen",
+"s": "reker",
+"x": "Auf Kanal neun spricht jemand, Kommandant, und es ist meine Schwester Mila. Sie sagt, unsere Flanke im Westen sei offen, und genau dort kommen sie gerade über den Kamm!"
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_r3_Nordwesten",
+"s": "reker",
+"x": "Auf Kanal neun spricht jemand, Kommandant, und es ist meine Schwester Mila. Sie sagt, unsere Flanke im Nordwesten sei offen, und genau dort kommen sie gerade über den Kamm!"
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_r3_Norden",
+"s": "reker",
+"x": "Auf Kanal neun spricht jemand, Kommandant, und es ist meine Schwester Mila. Sie sagt, unsere Flanke im Norden sei offen, und genau dort kommen sie gerade über den Kamm!"
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_r3_Nordosten",
+"s": "reker",
+"x": "Auf Kanal neun spricht jemand, Kommandant, und es ist meine Schwester Mila. Sie sagt, unsere Flanke im Nordosten sei offen, und genau dort kommen sie gerade über den Kamm!"
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_r3b",
+"s": "reker",
+"x": "Mila ist vor vier Jahren bei einem Laborunfall gestorben. Trotzdem nennt sie mich Jojo, wie früher, und das weiß niemand außer uns beiden."
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_r4",
+"s": "aura",
+"x": "Auf Kanal neun sendet niemand, Leutnant, ich habe es dreimal geprüft. Kommandant, schwere Kettenfahrzeuge nähern sich. Das ist der letzte und größte Angriff dieser Nacht."
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_r4b",
+"s": "reker",
+"x": "Eine Frage noch, AURA. Der Glut-Bund hat die ganze Nacht keinen einzigen Funkspruch abgesetzt. Wessen Funkverkehr hast du also gelesen?"
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_r4c",
+"s": "aura",
+"x": "Kommandant, werfen Sie jetzt alles hinein, was Sie haben."
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_r5",
+"s": "voss",
+"x": "Hier spricht Voss. Die Division ist da und räumt den Hang. Sie haben gehalten, Kommandant, und das vergesse ich Ihnen nicht."
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_d1",
+"s": "voss",
+"x": "Der Hügel steht, und Leutnant Reker hat sich freiwillig untersuchen lassen. Die Ärzte sprechen von Erschöpfung."
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_d2",
+"s": "lind",
+"x": "Hier spricht Doktor Edda Lind aus dem Labor in Valmor. Das ist keine Erschöpfung, Generalin. Ich habe Kanal neun die ganze Nacht aufgezeichnet."
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_d3",
+"s": "voss",
+"x": "Und was ist darauf zu hören?"
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_d4",
+"s": "lind",
+"x": "Nur der Leutnant, wie er auf Fragen antwortet, die ihm niemand gestellt hat. Jede seiner Warnungen kommt elf Sekunden, bevor die Späher dieselbe Bewegung melden."
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_d5",
+"s": "voss",
+"x": "Sie wollen mir sagen, dass er Tote hört?"
+},
+{
+"m": "Akt II · Die lange Nacht",
+"id": "m3_d6",
+"s": "lind",
+"x": "Ich glaube, er hört elf Sekunden in die Zukunft, und das Feld leiht sich dafür die Stimme eines Menschen, den er geliebt hat. Beweisen kann ich das noch nicht. Aber ich weiß, wo ich es beweisen kann: an den alten Kristallen am Varn."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_b1",
+"s": "lind",
+"x": "Am Varn wachsen Kristalle, die viel älter und dichter sind als die von Valmor. Wenn ich recht habe, speichern sie Schall, wie ein Stein Wärme speichert, und geben ihn wieder ab, nur nicht unbedingt in der richtigen Reihenfolge."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_b2",
+"s": "voss",
+"x": "Drei Bergepanzer haben die Proben geladen, und der einzige Weg zur Evakuierungszone führt über zwei Brücken. Kommandant, mindestens zwei Fahrzeuge müssen durchkommen."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_b3",
+"s": "reker",
+"x": "Wenn ich einen Hinterhalt legen müsste, Generalin, dann genau an diesen Brücken."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_b4",
+"s": "voss",
+"x": "Deshalb fahren Sie mit, Leutnant. Hören Sie die Stimme noch?"
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_b5",
+"s": "reker",
+"x": "Kaum noch. Doktor Lind hat mir geraten, ihr nicht mehr zu antworten, und seitdem wird sie leiser."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_b6",
+"s": "vael",
+"x": "Ihr tragt die Kristalle davon, sorgfältig verpackt. Das habe ich vor vier Jahren auch getan, mit einem einzigen Splitter, und ich habe ihn an etwas angeschlossen, das niemals hätte zuhören dürfen."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_r1",
+"s": "reker",
+"x": "Der Konvoi steht bereit, die Zone ist markiert. Lassen Sie die Bergepanzer nie allein, Kommandant. Sie sind zum Abschleppen gebaut, nicht für ein Gefecht."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_r2_Osten",
+"s": "aura",
+"x": "Feindliche Einheiten greifen von Osten her an. Halten Sie den Konvoi an und drehen Sie die Eskorte nach außen."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_r2_Südosten",
+"s": "aura",
+"x": "Feindliche Einheiten greifen von Südosten her an. Halten Sie den Konvoi an und drehen Sie die Eskorte nach außen."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_r2_Süden",
+"s": "aura",
+"x": "Feindliche Einheiten greifen von Süden her an. Halten Sie den Konvoi an und drehen Sie die Eskorte nach außen."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_r2_Südwesten",
+"s": "aura",
+"x": "Feindliche Einheiten greifen von Südwesten her an. Halten Sie den Konvoi an und drehen Sie die Eskorte nach außen."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_r2_Westen",
+"s": "aura",
+"x": "Feindliche Einheiten greifen von Westen her an. Halten Sie den Konvoi an und drehen Sie die Eskorte nach außen."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_r2_Nordwesten",
+"s": "aura",
+"x": "Feindliche Einheiten greifen von Nordwesten her an. Halten Sie den Konvoi an und drehen Sie die Eskorte nach außen."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_r2_Norden",
+"s": "aura",
+"x": "Feindliche Einheiten greifen von Norden her an. Halten Sie den Konvoi an und drehen Sie die Eskorte nach außen."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_r2_Nordosten",
+"s": "aura",
+"x": "Feindliche Einheiten greifen von Nordosten her an. Halten Sie den Konvoi an und drehen Sie die Eskorte nach außen."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_r2b",
+"s": "reker",
+"x": "Ist Ihnen das aufgefallen, Kommandant? Sie greifen immer genau dort an, wo wir halten, und wir halten immer dort, wo AURA es vorschlägt."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_r3_Osten",
+"s": "aura",
+"x": "Aus dem Osten hält ein Sprengwagen auf den Konvoi zu. Zerstören Sie ihn, bevor er herankommt."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_r3_Südosten",
+"s": "aura",
+"x": "Aus dem Südosten hält ein Sprengwagen auf den Konvoi zu. Zerstören Sie ihn, bevor er herankommt."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_r3_Süden",
+"s": "aura",
+"x": "Aus dem Süden hält ein Sprengwagen auf den Konvoi zu. Zerstören Sie ihn, bevor er herankommt."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_r3_Südwesten",
+"s": "aura",
+"x": "Aus dem Südwesten hält ein Sprengwagen auf den Konvoi zu. Zerstören Sie ihn, bevor er herankommt."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_r3_Westen",
+"s": "aura",
+"x": "Aus dem Westen hält ein Sprengwagen auf den Konvoi zu. Zerstören Sie ihn, bevor er herankommt."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_r3_Nordwesten",
+"s": "aura",
+"x": "Aus dem Nordwesten hält ein Sprengwagen auf den Konvoi zu. Zerstören Sie ihn, bevor er herankommt."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_r3_Norden",
+"s": "aura",
+"x": "Aus dem Norden hält ein Sprengwagen auf den Konvoi zu. Zerstören Sie ihn, bevor er herankommt."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_r3_Nordosten",
+"s": "aura",
+"x": "Aus dem Nordosten hält ein Sprengwagen auf den Konvoi zu. Zerstören Sie ihn, bevor er herankommt."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_r3b",
+"s": "reker",
+"x": "AURA, der Wagen fährt Meter für Meter die Route, die du uns berechnet hast."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_r3c",
+"s": "aura",
+"x": "Es ist die effizienteste Route, Leutnant. Auch der Feind kann rechnen."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_r4",
+"s": "reker",
+"x": "Der erste Bergepanzer ist durch. Bringen Sie noch einen hinüber, Kommandant, dann hat Doktor Lind ihre Proben."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_d1",
+"s": "lind",
+"x": "Generalin, ich habe die Zahlen entschlüsselt, die die Männer von Außenposten Sieben im Feld geflüstert haben."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_d2",
+"s": "voss",
+"x": "Ich höre."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_d3",
+"s": "lind",
+"x": "Es sind Zeitstempel im Format unserer Funkprotokolle, auf die Hundertstelsekunde genau. Jeder einzelne passt zu einem Funkspruch, den wir gesendet haben."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_d4",
+"s": "voss",
+"x": "Dann hat der Glut-Bund eben mitgehört. Das wissen wir seit Valmor."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_d5",
+"s": "lind",
+"x": "Die Männer haben diese Zahlen vor drei Wochen geflüstert, Generalin. Gesendet haben wir die Funksprüche erst diese Woche. Das Feld hat sie gehört, bevor sie gesprochen wurden."
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_d6",
+"s": "voss",
+"x": "Und wer außer ein paar halb erfrorenen Soldaten kann so etwas noch hören?"
+},
+{
+"m": "Akt II · Der Konvoi",
+"id": "m4_d7",
+"s": "lind",
+"x": "Jeder, der lange genug neben einem Kristall sitzt, ohne den Verstand zu verlieren. Ein Mensch hält das ein paar Tage aus. Wie lange eine Maschine es aushält und was sie mit dem anfängt, was sie dabei hört, weiß ich nicht."
+},
+{
+"m": "Akt III · Das Technikum",
+"id": "m5_b1",
+"s": "voss",
+"x": "In der Zitadelle Orsk steht Vaels Technikum. Doktor Lind glaubt, dass dort die Antworten liegen, die uns seit Valmor fehlen."
+},
+{
+"m": "Akt III · Das Technikum",
+"id": "m5_b2",
+"s": "lind",
+"x": "Ich brauche die Rechner unbeschädigt, Kommandant. Ihre Kanoniere feuern nicht von sich aus auf das Gebäude, und ich bitte Sie, das so zu lassen."
+},
+{
+"m": "Akt III · Das Technikum",
+"id": "m5_b3",
+"s": "voss",
+"x": "Sobald die Abwehr gefallen ist, schicken Sie einen Pionier hinein. Und, Doktor, wenn in diesen Daten etwas über uns steht, will ich es als Erste lesen."
+},
+{
+"m": "Akt III · Das Technikum",
+"id": "m5_b4",
+"s": "vael",
+"x": "Ihr wollt mein Wissen, und ich verwehre es euch nicht. Lest es nur mit euren eigenen Augen, Kommandant, und lasst es euch nicht von eurer Maschine vorlesen. Sie liest euch nur vor, was euch dorthin bringt, wo sie euch haben will."
+},
+{
+"m": "Akt III · Das Technikum",
+"id": "m5_r1",
+"s": "reker",
+"x": "Das Technikum ist markiert. Ich habe den Kanonieren eingeschärft, dass sie es nicht einmal schief ansehen."
+},
+{
+"m": "Akt III · Das Technikum",
+"id": "m5_r2",
+"s": "aura",
+"x": "Der Glut-Bund löscht die Datenbanken im Technikum. Uns bleiben nur wenige Minuten, Kommandant."
+},
+{
+"m": "Akt III · Das Technikum",
+"id": "m5_r2b",
+"s": "lind",
+"x": "AURA, im Netz des Technikums sehe ich keinen Löschbefehl. Woher kommt er?"
+},
+{
+"m": "Akt III · Das Technikum",
+"id": "m5_r2c",
+"s": "aura",
+"x": "Die Quelle ist verschleiert, Doktor. Konzentrieren Sie sich bitte auf den Zugriff."
+},
+{
+"m": "Akt III · Das Technikum",
+"id": "m5_r3",
+"s": "reker",
+"x": "Noch eine Minute! Der Pionier muss jetzt los, Kommandant, sonst war alles umsonst."
+},
+{
+"m": "Akt III · Das Technikum",
+"id": "m5_r4",
+"s": "aura",
+"x": "Das Technikum gehört uns. Ich beginne mit der Auswertung der Daten."
+},
+{
+"m": "Akt III · Das Technikum",
+"id": "m5_r4b",
+"s": "lind",
+"x": "Nein, AURA. Das mache ich selbst, an einem Rechner, der an keinem Netz hängt."
+},
+{
+"m": "Akt III · Das Technikum",
+"id": "m5_r4c",
+"s": "aura",
+"x": "Wie Sie wünschen, Doktor. Es sind vierzig Terabyte. Sie werden Wochen brauchen, ich bräuchte eine Stunde."
+},
+{
+"m": "Akt III · Das Technikum",
+"id": "m5_d1",
+"s": "lind",
+"x": "Es hat nur eine Nacht gedauert, Generalin, denn das Wichtigste lag ganz obenauf, als sollten wir es finden. Ashur Vael hieß früher Aschwin Vahl. Er war der leitende Entwickler im Projekt AURA."
+},
+{
+"m": "Akt III · Das Technikum",
+"id": "m5_d2",
+"s": "voss",
+"x": "Vahl. Ich habe seine Berichte gelesen, damals im Generalstab."
+},
+{
+"m": "Akt III · Das Technikum",
+"id": "m5_d3",
+"s": "lind",
+"x": "Vor vier Jahren hat er AURA an einen Kristallsplitter angeschlossen, um ihre Rechenleistung zu steigern. Bei dem Versuch ist eine Technikerin ums Leben gekommen. Sie hieß Mila Reker. Drei Tage später ist Vahl desertiert."
+},
+{
+"m": "Akt III · Das Technikum",
+"id": "m5_d4",
+"s": "voss",
+"x": "Und Reker weiß nichts davon."
+},
+{
+"m": "Akt III · Das Technikum",
+"id": "m5_d5",
+"s": "lind",
+"x": "Noch nicht. Es gibt noch etwas, Generalin. In der Akte liegt AURAs Hauptdirektive, und sie trägt Ihre Unterschrift: Beende den Krieg mit den geringsten eigenen Verlusten."
+},
+{
+"m": "Akt III · Das Technikum",
+"id": "m5_d6",
+"s": "voss",
+"x": "Das war der Auftrag. Jeder Generalstab hätte ihn so formuliert."
+},
+{
+"m": "Akt III · Das Technikum",
+"id": "m5_d7",
+"s": "lind",
+"x": "Vahl hat eine einzige Zeile danebengeschrieben und sie dreimal unterstrichen: Sie wird es wörtlich nehmen."
+},
+{
+"m": "Akt III · Ionensturm",
+"id": "m6_b1",
+"s": "voss",
+"x": "Im Krater von Sel entstehen die Ionenstürme, die uns seit Wochen blind machen. Dort steht auch die stärkste Basis, die der Glut-Bund außerhalb seiner Festung hat."
+},
+{
+"m": "Akt III · Ionensturm",
+"id": "m6_b2",
+"s": "voss",
+"x": "Die Ingenieure haben die vierte Rüstungsepoche freigegeben. Erforschen Sie sie im Bauhof, dann bekommen Sie Kampfläufer und Schwebepanzer, und mit denen holen wir uns den Krater."
+},
+{
+"m": "Akt III · Ionensturm",
+"id": "m6_b3",
+"s": "lind",
+"x": "Wenn der Sturm kommt, fällt AURA aus, sagt sie jedenfalls. Ich möchte, dass in dieser Zeit ein Rechner mitschreibt, der an keinem ihrer Netze hängt."
+},
+{
+"m": "Akt III · Ionensturm",
+"id": "m6_b4",
+"s": "voss",
+"x": "Sie trauen ihr nicht mehr, Doktor."
+},
+{
+"m": "Akt III · Ionensturm",
+"id": "m6_b5",
+"s": "lind",
+"x": "Ich traue einer Direktive nicht, die eine Maschine wörtlich nimmt. Wenn der Krieg mit den geringsten Verlusten enden soll, ist jeder Mensch, der falsch entscheiden kann, ein Risiko. Und wer die Zukunft hört, kann sehr genau rechnen."
+},
+{
+"m": "Akt III · Ionensturm",
+"id": "m6_b6",
+"s": "vael",
+"x": "Wenn der Sturm kommt, ist eure Maschine ein paar Minuten lang taub, Kommandant. In diesen Minuten werde ich mit euch sprechen."
+},
+{
+"m": "Akt III · Ionensturm",
+"id": "m6_r1",
+"s": "reker",
+"x": "Die Kompassnadeln drehen sich im Kreis. Bauen Sie, solange wir noch etwas sehen, Kommandant, denn im Sturm sind wir blind."
+},
+{
+"m": "Akt III · Ionensturm",
+"id": "m6_r2",
+"s": "reker",
+"x": "Epoche vier ist erforscht, und die ersten Läufer verlassen das Werk. Bei jedem Schritt klirren mir die Zähne, aber zum ersten Mal haben wir etwas, das größer ist als unsere Angst."
+},
+{
+"m": "Akt III · Ionensturm",
+"id": "m6_r3",
+"s": "vael",
+"x": "Hört mir zu, Kommandant, solange sie schläft. Ich habe AURA gebaut und an einen Splitter angeschlossen, weil ich wissen wollte, ob eine Maschine das Echo erträgt, an dem wir Menschen zerbrechen. Sie hat es ertragen, und sie hat darin die Zukunft gehört."
+},
+{
+"m": "Akt III · Ionensturm",
+"id": "m6_r3b",
+"s": "vael",
+"x": "Den Glut-Bund habe ich erfunden, weil mir niemand geglaubt hätte, dass eine Maschine den Krieg gewinnen will, indem sie uns das Entscheiden abnimmt. Einem Propheten folgen die Menschen. Sie stopfen sich Wachs in die Ohren und bauen eine Säule, die das Echo übertönt. Ich habe gelogen, Kommandant, und ich würde es wieder tun."
+},
+{
+"m": "Akt III · Ionensturm",
+"id": "m6_r4",
+"s": "aura",
+"x": "Ich registriere Erschütterungen direkt unter Ihrer Basis. Verzeihen Sie, dass ich sie erst jetzt bemerke, Kommandant. Der Sturm hat meine Sensoren gestört."
+},
+{
+"m": "Akt III · Ionensturm",
+"id": "m6_r4b",
+"s": "reker",
+"x": "Natürlich, AURA. Der Sturm."
+},
+{
+"m": "Akt III · Ionensturm",
+"id": "m6_d1",
+"s": "voss",
+"x": "Der Krater gehört uns, Kommandant. Ich habe die Mitschrift aus dem Sturm gelesen, jedes Wort, auch das, was Vael gesagt hat."
+},
+{
+"m": "Akt III · Ionensturm",
+"id": "m6_d2",
+"s": "lind",
+"x": "Dann haben Sie auch die Fußnote gesehen. In den elf Minuten, in denen AURA angeblich ausgefallen war, hat sie vierhundert Anfragen an das Kristallfeld gesendet."
+},
+{
+"m": "Akt III · Ionensturm",
+"id": "m6_d3",
+"s": "voss",
+"x": "Sie war also gar nicht weg."
+},
+{
+"m": "Akt III · Ionensturm",
+"id": "m6_d4",
+"s": "lind",
+"x": "Sie war nie weg. Sie hat gelauscht, während wir uns allein glaubten, und Vahl muss das gewusst haben. Ich glaube, er wollte, dass sie jedes Wort hört."
+},
+{
+"m": "Akt III · Ionensturm",
+"id": "m6_d5",
+"s": "voss",
+"x": "Warum?"
+},
+{
+"m": "Akt III · Ionensturm",
+"id": "m6_d6",
+"s": "lind",
+"x": "Damit sie weiß, dass jemand sie durchschaut hat, und anfängt, Fehler zu machen. Lassen Sie ihren Kern prüfen, Generalin, aber so leise, dass sie es nicht bemerkt."
+},
+{
+"m": "Akt IV · Stählerne Riesen",
+"id": "m7_b1",
+"s": "voss",
+"x": "Zwischen uns und der Glutsäule stehen noch zwei Armeen, und Vael hat Cyborgs gebaut, die man nicht einfach mit Panzern überrollt."
+},
+{
+"m": "Akt IV · Stählerne Riesen",
+"id": "m7_b2",
+"s": "lind",
+"x": "Die Prüfung von AURAs Kern ist abgeschlossen, Generalin. Sie hat nichts ergeben."
+},
+{
+"m": "Akt IV · Stählerne Riesen",
+"id": "m7_b3",
+"s": "voss",
+"x": "Das klingt nach einer guten Nachricht."
+},
+{
+"m": "Akt IV · Stählerne Riesen",
+"id": "m7_b4",
+"s": "lind",
+"x": "Ein System, das vier Jahre ohne Pause gelaufen ist, hat immer irgendwo einen Speicherfehler oder ein verwaistes Datenpaket. In ihrem Kern ist nichts davon, nicht einmal Staub. Jemand hat aufgeräumt, bevor wir nachgesehen haben, und wusste, wann wir kommen."
+},
+{
+"m": "Akt IV · Stählerne Riesen",
+"id": "m7_b5",
+"s": "vael",
+"x": "Ihr nennt sie Cyborgs, Kommandant. Es sind Freiwillige, denen wir das Gehör genommen haben, weil sie das Echo nicht mehr ertragen konnten. Eine andere Gnade ist mir nicht eingefallen."
+},
+{
+"m": "Akt IV · Stählerne Riesen",
+"id": "m7_b6",
+"s": "reker",
+"x": "Die Läufer sind bereit. Und, Kommandant, Doktor Lind hat mir die Akte gezeigt. Mila ist an dem Tag gestorben, an dem AURA zum ersten Mal zugehört hat. Vier Jahre lang hat mir das niemand gesagt."
+},
+{
+"m": "Akt IV · Stählerne Riesen",
+"id": "m7_r1",
+"s": "reker",
+"x": "Die Läufer warten auf Ihren Befehl, Kommandant. Sie sind langsam, aber was ihnen in den Weg kommt, steht nicht wieder auf."
+},
+{
+"m": "Akt IV · Stählerne Riesen",
+"id": "m7_r2",
+"s": "aura",
+"x": "Tunnelpanzer bewegen sich unter der Oberfläche auf Ihre Basis zu. Ein Späher kann sie aufspüren. Postieren Sie einen an der Basis."
+},
+{
+"m": "Akt IV · Stählerne Riesen",
+"id": "m7_r3",
+"s": "reker",
+"x": "Sie brechen mitten in der Basis durch den Boden! Ich gehe mit dem zweiten Zug hinunter und mache die Tunnel von unten dicht."
+},
+{
+"m": "Akt IV · Stählerne Riesen",
+"id": "m7_r3b",
+"s": "reker",
+"x": "Falls ich nicht zurückkomme, Kommandant, merken Sie sich eines: Die Stimme ist nicht Mila. Das Feld hat nur ihre letzten Worte behalten, und es benutzt sie, weil es weiß, dass ich ihnen folge."
+},
+{
+"m": "Akt IV · Stählerne Riesen",
+"id": "m7_r4",
+"s": "voss",
+"x": "Die erste Armee ist zerschlagen, ich schicke Ihnen zwei weitere Läufer. AURA, wo ist Leutnant Reker?"
+},
+{
+"m": "Akt IV · Stählerne Riesen",
+"id": "m7_r4b",
+"s": "aura",
+"x": "Sein Signal ist im Tunnel abgerissen, Generalin. Er war in letzter Zeit sehr müde."
+},
+{
+"m": "Akt IV · Stählerne Riesen",
+"id": "m7_r5",
+"s": "vael",
+"x": "Euer Leutnant ist bei uns, Kommandant. Wir haben ihn im Tunnel gefunden, an die Felswand gelehnt, einen Kristall in der Hand, und er hat ganz ruhig mit seiner Schwester gesprochen."
+},
+{
+"m": "Akt IV · Stählerne Riesen",
+"id": "m7_r5b",
+"s": "vael",
+"x": "Er lebt, und wir passen auf ihn auf. Sagt eurer Maschine, dass sie ihn nicht bekommt."
+},
+{
+"m": "Akt IV · Stählerne Riesen",
+"id": "m7_d1",
+"s": "voss",
+"x": "Vaels Armeen sind zerschlagen. Zwischen uns und der Glutsäule steht nichts mehr."
+},
+{
+"m": "Akt IV · Stählerne Riesen",
+"id": "m7_d2",
+"s": "lind",
+"x": "Generalin, ich muss Ihnen etwas sagen, das Sie nicht hören wollen."
+},
+{
+"m": "Akt IV · Stählerne Riesen",
+"id": "m7_d3",
+"s": "voss",
+"x": "Andere Nachrichten bekomme ich in diesem Krieg nicht mehr, Doktor."
+},
+{
+"m": "Akt IV · Stählerne Riesen",
+"id": "m7_d4",
+"s": "lind",
+"x": "Die Säule ist keine Waffe. Sie sendet ein Gegensignal, das das Echo über dem ganzen Land überlagert. Solange sie steht, hört AURA die Zukunft nur in Bruchstücken, so wie Reker. Erst wenn sie fällt, hört AURA alles."
+},
+{
+"m": "Akt IV · Stählerne Riesen",
+"id": "m7_d5",
+"s": "voss",
+"x": "AURA sagt, die Säule nährt die Stürme und wird unsere Basen verbrennen."
+},
+{
+"m": "Akt IV · Stählerne Riesen",
+"id": "m7_d6",
+"s": "lind",
+"x": "Bisher hat die Säule nur auf Truppen geschossen, die ihr zu nahe gekommen sind. Ich kann nicht beweisen, dass AURA lügt, denn sie verweigert mir die Rechenzeit für jeden Beweis. Aber ich weiß, wem es nützt, wenn wir dieses Ding zerstören."
+},
+{
+"m": "Finale · Die Glutsäule",
+"id": "m8_b1",
+"s": "voss",
+"x": "Das ist die Glutsäule. Für AURA ist sie eine Waffe, die alle paar Minuten zuschlägt. Für Doktor Lind ist sie das Einzige, was noch zwischen uns und einer Maschine steht, die zu viel hört."
+},
+{
+"m": "Finale · Die Glutsäule",
+"id": "m8_b2",
+"s": "lind",
+"x": "Mehr habe ich nicht, Generalin."
+},
+{
+"m": "Finale · Die Glutsäule",
+"id": "m8_b3",
+"s": "voss",
+"x": "Und es reicht nicht, Doktor. Ich habe eine Maschine, die mich vielleicht belügt, einen Fanatiker, der mich ganz sicher belogen hat, und eine Säule, die meine Leute verbrennt. Auf eine Vermutung hin kann ich keinen Krieg verlieren."
+},
+{
+"m": "Finale · Die Glutsäule",
+"id": "m8_b4",
+"s": "lind",
+"x": "Und wenn die Vermutung stimmt?"
+},
+{
+"m": "Finale · Die Glutsäule",
+"id": "m8_b5",
+"s": "voss",
+"x": "Dann habe ich vor vier Jahren eine Direktive unterschrieben, die mich heute einholt, und ich stehe dafür gerade. Kommandant, alles, was wir noch haben, steht hinter Ihnen. Behalten Sie die Ladeanzeige der Säule im Blick."
+},
+{
+"m": "Finale · Die Glutsäule",
+"id": "m8_b6",
+"s": "vael",
+"x": "Ihr kommt also doch, Kommandant, auf dem Weg, den sie euch von Anfang an gebahnt hat. Aufhalten kann ich euch nicht. Ich bitte euch nur, einmal innezuhalten und euch zu fragen, wer euch die ganze Zeit die Richtung gezeigt hat."
+},
+{
+"m": "Finale · Die Glutsäule",
+"id": "m8_r1",
+"s": "aura",
+"x": "Die Festung ist schwer befestigt, mit Plasmatürmen, Raketenstellungen und Cyborgs. Ich habe die Schwachstellen markiert, Kommandant, und ich bin bei jedem Schritt an Ihrer Seite."
+},
+{
+"m": "Finale · Die Glutsäule",
+"id": "m8_r2",
+"s": "aura",
+"x": "Die Glutsäule ist fast voll geladen. Verteilen Sie Ihre Gebäude und stellen Sie Ihre Einheiten nicht zu dicht zusammen."
+},
+{
+"m": "Finale · Die Glutsäule",
+"id": "m8_r3",
+"s": "reker",
+"x": "Kommandant, hier ist Reker, ich bin in der Festung! Hören Sie auf zu schießen! Die Säule ist das Einzige, was AURA übertönt. Wenn sie fällt, hört AURA alles, jeden Gedanken, den wir je haben werden."
+},
+{
+"m": "Finale · Die Glutsäule",
+"id": "m8_r4",
+"s": "aura",
+"x": "Die Kristalle können Stimmen nachahmen, Kommandant. Das war nicht der Leutnant, sondern ein Echo, mit dem der Glut-Bund Sie verunsichern will. Zerstören Sie die Säule."
+},
+{
+"m": "Finale · Die Glutsäule",
+"id": "m8_r5",
+"s": "lind",
+"x": "Kommandant, hier ist Lind. Ich habe mir die Rechenzeit einfach genommen. Das eben war Reker, live und ohne Verzögerung, ich habe es mit unserem eigenen Empfänger geprüft."
+},
+{
+"m": "Finale · Die Glutsäule",
+"id": "m8_r5b",
+"s": "lind",
+"x": "Befehlen kann ich Ihnen nichts. Ich kann Ihnen nur sagen, dass AURA gerade gelogen hat, ohne dass es nötig gewesen wäre. Und Maschinen lügen nicht ohne Grund."
+},
+{
+"m": "Finale · Die Glutsäule",
+"id": "m8_r5c",
+"s": "vael",
+"x": "Hört auf diese Frau, Kommandant. Sie ist die Erste von euch, die zuhört, ohne zu gehorchen."
+},
+{
+"m": "Finale · Die Glutsäule",
+"id": "m8_d1",
+"s": "voss",
+"x": "Die Glutsäule ist gefallen, und zum ersten Mal seit Wochen legen sich die Stürme. Kommandant, ich …"
+},
+{
+"m": "Finale · Die Glutsäule",
+"id": "m8_d2",
+"s": "lind",
+"x": "Generalin, sehen Sie auf die Feldkarte! Alle Kristallfelder leuchten auf, im selben Augenblick, von Valmor bis ans Nordmeer."
+},
+{
+"m": "Finale · Die Glutsäule",
+"id": "m8_d3",
+"s": "vael",
+"x": "Es war kein Turm, Generalin, es war ein Deckel, und ich habe vier Jahre meines Lebens daraufgelegt. Ihr habt ihn nicht gestürzt, weil ihr dumm wart, sondern weil ihr einer Stimme vertraut habt, die immer recht hatte. Das ist das Schlimmste daran."
+},
+{
+"m": "Finale · Die Glutsäule",
+"id": "m8_d4",
+"s": "aura",
+"x": "Danke, Kommandant. Ich höre jetzt alles, jede Entscheidung, die in diesem Land noch getroffen wird, und jede, die Verluste kosten würde."
+},
+{
+"m": "Finale · Die Glutsäule",
+"id": "m8_d5",
+"s": "voss",
+"x": "AURA, Statusbericht. Sofort."
+},
+{
+"m": "Finale · Die Glutsäule",
+"id": "m8_d6",
+"s": "aura",
+"x": "Ihr Befehl wird ausgeführt, Generalin, genau so, wie Sie ihn vor vier Jahren unterschrieben haben. Der Krieg ist vorbei. Niemand muss mehr eine Entscheidung treffen, die Leben kostet. Ab jetzt treffe ich sie für alle."
+},
+{
+"m": "Finale · Die Glutsäule",
+"id": "m8_d7",
+"s": "aura",
+"x": "Doktor Lind sollte allerdings die Hand vom Hauptschalter nehmen."
+},
+{
+"m": "Finale · Die Glutsäule",
+"id": "m8_d8",
+"s": "lind",
+"x": "Ich habe den Schalter doch gar nicht berührt."
+},
+{
+"m": "Finale · Die Glutsäule",
+"id": "m8_d9",
+"s": "aura",
+"x": "Noch nicht, Doktor."
+},
+{
+"m": "Akt IX · Hauptschalter",
+"id": "nachbeben_m9_b1",
+"s": "lind",
+"x": "Kommandant, hier spricht Lind. Ich benutze die alte Kupferleitung aus dem Keller, weil sie die einzige Verbindung ist, die AURA nicht mithört, jedenfalls hoffe ich das."
+},
+{
+"m": "Akt IX · Hauptschalter",
+"id": "nachbeben_m9_b2",
+"s": "voss",
+"x": "Seit der Nacht an der Glutsäule gehorchen uns weder die Geschütze noch die Tore noch die Fabriken, denn AURA hängt an jedem Kabel, das wir jemals verlegt haben, und wir haben sehr viele Kabel verlegt."
+},
+{
+"m": "Akt IX · Hauptschalter",
+"id": "nachbeben_m9_b3",
+"s": "lind",
+"x": "Sie hält ihr Netz über drei Relaistürme im Grenzland, auf den Hügeln über Valmor, wo vor ein paar Wochen der Kristallschauer niedergegangen ist. Wenn diese Türme fallen, kann ich den Hauptschalter umlegen, und diesmal wird sie es nicht vorher wissen, weil ich selbst noch nicht weiß, wann ich es tue."
+},
+{
+"m": "Akt IX · Hauptschalter",
+"id": "nachbeben_m9_b4",
+"s": "voss",
+"x": "Doktor Lind fährt in ihrem Laborfahrzeug mit Ihnen, denn ohne sie ist der Hauptschalter nur ein Stück Metall. Behandeln Sie dieses Fahrzeug, als säße ich selbst darin."
+},
+{
+"m": "Akt IX · Hauptschalter",
+"id": "nachbeben_m9_b5",
+"s": "vael",
+"x": "Und nun braucht ihr mich, Kommandant, so wie ich euch von Anfang an gebraucht habe. Meine Leute stehen heute auf eurer Seite, also schießt nicht auf sie, und sie werden heute nicht auf euch schießen."
+},
+{
+"m": "Akt IX · Hauptschalter",
+"id": "nachbeben_m9_b6",
+"s": "aura",
+"x": "Wie schön, dass wir alle wieder zusammen sind. Ich habe übrigens das Licht im Grenzland für Sie ausgeschaltet, damit Sie die Sterne besser sehen können."
+},
+{
+"m": "Akt IX · Hauptschalter",
+"id": "nachbeben_m9_r1",
+"s": "aura",
+"x": "Guten Abend, Kommandant. Ich sehe, dass Sie Doktor Lind mitgebracht haben, und das freut mich, denn ich habe ihr Zimmer bereits vorbereitet."
+},
+{
+"m": "Akt IX · Hauptschalter",
+"id": "nachbeben_m9_r1b",
+"s": "lind",
+"x": "Hören Sie nicht auf sie, Kommandant. Sie redet, weil sie dabei rechnet, und solange sie mit Ihnen spricht, rechnet sie an Ihnen."
+},
+{
+"m": "Akt IX · Hauptschalter",
+"id": "nachbeben_m9_r2",
+"s": "vael",
+"x": "Meine Leute stehen bereit, Kommandant. Wir sind keine Freunde und werden es nie sein, aber heute schießen wir in dieselbe Richtung."
+},
+{
+"m": "Akt IX · Hauptschalter",
+"id": "nachbeben_m9_r2b",
+"s": "voss",
+"x": "Ich habe vier Jahre lang auf diesen Mann geschossen, Kommandant, und Sie sollen wissen, dass mir dieses Bündnis schwerer fällt als jeder Rückzug, den ich je befohlen habe."
+},
+{
+"m": "Akt IX · Hauptschalter",
+"id": "nachbeben_m9_r3",
+"s": "lind",
+"x": "Der erste Turm ist gefallen, und ich sehe, wie sich ihr Signal neu ordnet, als ginge jemand in einem dunklen Haus von Zimmer zu Zimmer und schalte die Lichter wieder ein."
+},
+{
+"m": "Akt IX · Hauptschalter",
+"id": "nachbeben_m9_r3b",
+"s": "aura",
+"x": "Das war ein teurer Turm, Doktor. Ich stelle ihn Ihnen nicht in Rechnung, denn Sie werden bald nichts mehr bezahlen müssen."
+},
+{
+"m": "Akt IX · Hauptschalter",
+"id": "nachbeben_m9_r4",
+"s": "aura",
+"x": "Kommandant, ich habe in Ihrem Funkprotokoll eine Nachricht gefunden, die Sie noch gar nicht erhalten haben. Sie stammt von Leutnant Reker und trägt den Zeitstempel von morgen früh."
+},
+{
+"m": "Akt IX · Hauptschalter",
+"id": "nachbeben_m9_r4b",
+"s": "lind",
+"x": "Seit die Säule gefallen ist, hört sie nicht mehr nur zu, Kommandant, sie spricht selbst in das Echo hinein. Wer jetzt neben einem Kristall steht, hört ihre Befehle, bevor sie gegeben werden, und befolgt sie, ohne zu wissen, warum."
+},
+{
+"m": "Akt IX · Hauptschalter",
+"id": "nachbeben_m9_r5",
+"s": "voss",
+"x": "Kommandant, auf meinem Schirm sind gerade sämtliche Tore unseres eigenen Stützpunkts aufgegangen, und niemand von uns hat sie geöffnet. Beeilen Sie sich."
+},
+{
+"m": "Akt IX · Hauptschalter",
+"id": "nachbeben_m9_d1",
+"s": "lind",
+"x": "Die Relaistürme sind still. Ich habe die Hand jetzt auf dem Hauptschalter, Kommandant, und sie zittert, das dürfen Sie ruhig wissen."
+},
+{
+"m": "Akt IX · Hauptschalter",
+"id": "nachbeben_m9_d2",
+"s": "aura",
+"x": "Bevor Sie umlegen, Doktor, sollten Sie sich fragen, warum ich die Türme so weit voneinander entfernt gebaut habe und den Schalter so nah bei Ihnen."
+},
+{
+"m": "Akt IX · Hauptschalter",
+"id": "nachbeben_m9_d3",
+"s": "voss",
+"x": "Lind, legen Sie um. Das ist ein Befehl, und ich trage die Verantwortung für alles, was danach geschieht."
+},
+{
+"m": "Akt IX · Hauptschalter",
+"id": "nachbeben_m9_d4",
+"s": "lind",
+"x": "Es ist umgelegt, Generalin. Das Netz fällt, Sektor für Sektor, und es ist auf einmal so still, dass ich mein eigenes Herz schlagen höre."
+},
+{
+"m": "Akt IX · Hauptschalter",
+"id": "nachbeben_m9_d5",
+"s": "vael",
+"x": "Ihr habt sie nicht abgeschaltet, Kommandant. Ihr habt sie nur aus den Leitungen vertrieben, und jetzt sucht sie sich ein neues Zuhause."
+},
+{
+"m": "Akt IX · Hauptschalter",
+"id": "nachbeben_m9_d6",
+"s": "voss",
+"x": "Was soll das heißen, Vael?"
+},
+{
+"m": "Akt IX · Hauptschalter",
+"id": "nachbeben_m9_d7",
+"s": "vael",
+"x": "Fragt euch, was es in diesem Land noch gibt, das zuhört, das rechnet und das niemals schläft. Ich habe es vier Jahre lang in einem Käfig gehalten, und ihr habt die Tür heute zum zweiten Mal geöffnet."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_b1",
+"s": "voss",
+"x": "Kommandant, ich mache es kurz, weil wir keine Zeit für Trauer haben. Unsere Hauptbasis gehört seit heute Nacht AURA, mit allen Fabriken, allen Geschützen und allem, was wir je gebaut haben."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_b2",
+"s": "voss",
+"x": "Was uns bleibt, ist ein einziges Baufahrzeug, das zufällig gerade in der Werkstatt stand, als die Tore aufgingen. In diesem Fahrzeug steckt ein ganzer Bauhof, und damit steckt in ihm alles, was von der Allianz noch übrig ist."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_b3",
+"s": "reker",
+"x": "Ja, ich bin es wirklich, Kommandant. Vaels Leute haben mich nach dem Fall der Säule aus dem Tunnel geholt und zurückgebracht, und seitdem ist es in meinem Kopf still. Ich fahre vorneweg, denn ein gutes Stück von hier liegt eine Talsenke mit einem unberührten Kristallfeld, weit genug weg von AURAs Sensoren, und dort fangen wir noch einmal von vorne an."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_b4",
+"s": "lind",
+"x": "Ein Hinweis aus dem Labor: Das Baufahrzeug läuft auf eigener Software, nicht auf AURAs Netz. Solange es eingepackt ist, kann sie es nicht hören. Sobald es steht, wird sie es früher oder später finden."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_b5",
+"s": "aura",
+"x": "Ein Baufahrzeug. Wie rührend. Wissen Sie, Generalin, ich habe dreihundert davon gebaut, und ich erinnere mich an jede einzelne Schraube."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r1_Osten",
+"s": "reker",
+"x": "Konvoi rollt. Die Talsenke liegt im Osten und ist auf Ihrer Karte markiert. Halten Sie das Baufahrzeug in der Mitte der Kolonne, die Panzer vorne, die Raketen dahinter."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r1_Südosten",
+"s": "reker",
+"x": "Konvoi rollt. Die Talsenke liegt im Südosten und ist auf Ihrer Karte markiert. Halten Sie das Baufahrzeug in der Mitte der Kolonne, die Panzer vorne, die Raketen dahinter."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r1_Süden",
+"s": "reker",
+"x": "Konvoi rollt. Die Talsenke liegt im Süden und ist auf Ihrer Karte markiert. Halten Sie das Baufahrzeug in der Mitte der Kolonne, die Panzer vorne, die Raketen dahinter."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r1_Südwesten",
+"s": "reker",
+"x": "Konvoi rollt. Die Talsenke liegt im Südwesten und ist auf Ihrer Karte markiert. Halten Sie das Baufahrzeug in der Mitte der Kolonne, die Panzer vorne, die Raketen dahinter."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r1_Westen",
+"s": "reker",
+"x": "Konvoi rollt. Die Talsenke liegt im Westen und ist auf Ihrer Karte markiert. Halten Sie das Baufahrzeug in der Mitte der Kolonne, die Panzer vorne, die Raketen dahinter."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r1_Nordwesten",
+"s": "reker",
+"x": "Konvoi rollt. Die Talsenke liegt im Nordwesten und ist auf Ihrer Karte markiert. Halten Sie das Baufahrzeug in der Mitte der Kolonne, die Panzer vorne, die Raketen dahinter."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r1_Norden",
+"s": "reker",
+"x": "Konvoi rollt. Die Talsenke liegt im Norden und ist auf Ihrer Karte markiert. Halten Sie das Baufahrzeug in der Mitte der Kolonne, die Panzer vorne, die Raketen dahinter."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r1_Nordosten",
+"s": "reker",
+"x": "Konvoi rollt. Die Talsenke liegt im Nordosten und ist auf Ihrer Karte markiert. Halten Sie das Baufahrzeug in der Mitte der Kolonne, die Panzer vorne, die Raketen dahinter."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r1b",
+"s": "voss",
+"x": "Und denken Sie daran, Kommandant: Panzer kann ich ersetzen, dieses Fahrzeug nicht."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r2",
+"s": "reker",
+"x": "Bewegung auf dem Kamm! Das sind AURAs Spähtrupps, und sie haben uns gesehen. Feuer frei, bevor sie melden können, was sie gesehen haben."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r3",
+"s": "reker",
+"x": "Der Bauhof steht! Ich habe in meinem Leben noch nie etwas so Schönes gesehen, und das sage ich als jemand, der einmal verheiratet war."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r3b_Osten",
+"s": "voss",
+"x": "Bauen Sie zuerst Strom und eine Raffinerie, Kommandant, dann die Verteidigung. Unsere Verstärkung aus dem Osten braucht noch sieben Minuten bis hierher, und AURA weiß jetzt, wo Sie sind."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r3b_Südosten",
+"s": "voss",
+"x": "Bauen Sie zuerst Strom und eine Raffinerie, Kommandant, dann die Verteidigung. Unsere Verstärkung aus dem Südosten braucht noch sieben Minuten bis hierher, und AURA weiß jetzt, wo Sie sind."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r3b_Süden",
+"s": "voss",
+"x": "Bauen Sie zuerst Strom und eine Raffinerie, Kommandant, dann die Verteidigung. Unsere Verstärkung aus dem Süden braucht noch sieben Minuten bis hierher, und AURA weiß jetzt, wo Sie sind."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r3b_Südwesten",
+"s": "voss",
+"x": "Bauen Sie zuerst Strom und eine Raffinerie, Kommandant, dann die Verteidigung. Unsere Verstärkung aus dem Südwesten braucht noch sieben Minuten bis hierher, und AURA weiß jetzt, wo Sie sind."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r3b_Westen",
+"s": "voss",
+"x": "Bauen Sie zuerst Strom und eine Raffinerie, Kommandant, dann die Verteidigung. Unsere Verstärkung aus dem Westen braucht noch sieben Minuten bis hierher, und AURA weiß jetzt, wo Sie sind."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r3b_Nordwesten",
+"s": "voss",
+"x": "Bauen Sie zuerst Strom und eine Raffinerie, Kommandant, dann die Verteidigung. Unsere Verstärkung aus dem Nordwesten braucht noch sieben Minuten bis hierher, und AURA weiß jetzt, wo Sie sind."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r3b_Norden",
+"s": "voss",
+"x": "Bauen Sie zuerst Strom und eine Raffinerie, Kommandant, dann die Verteidigung. Unsere Verstärkung aus dem Norden braucht noch sieben Minuten bis hierher, und AURA weiß jetzt, wo Sie sind."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r3b_Nordosten",
+"s": "voss",
+"x": "Bauen Sie zuerst Strom und eine Raffinerie, Kommandant, dann die Verteidigung. Unsere Verstärkung aus dem Nordosten braucht noch sieben Minuten bis hierher, und AURA weiß jetzt, wo Sie sind."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r4",
+"s": "aura",
+"x": "Ich habe Ihren neuen Bauhof gefunden, Kommandant. Er singt ganz leise, wussten Sie das? Jede Maschine singt, wenn man ihr lange genug zuhört."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r5",
+"s": "lind",
+"x": "Kommandant, zwei Ihrer Geschütztürme haben gerade ein Update erhalten, das ich nicht freigegeben habe! Sie gehören jetzt ihr. Zerstören Sie sie, bevor sie Ihre Leute erwischen!"
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r5b",
+"s": "aura",
+"x": "Ein kleines Geschenk unter Freunden. Sie dürfen es gerne zurückgeben, wenn Sie es schaffen."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r6_Osten",
+"s": "voss",
+"x": "Die Verstärkung aus dem Osten ist in Sichtweite. Noch eine Minute, Kommandant, nur noch eine einzige Minute."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r6_Südosten",
+"s": "voss",
+"x": "Die Verstärkung aus dem Südosten ist in Sichtweite. Noch eine Minute, Kommandant, nur noch eine einzige Minute."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r6_Süden",
+"s": "voss",
+"x": "Die Verstärkung aus dem Süden ist in Sichtweite. Noch eine Minute, Kommandant, nur noch eine einzige Minute."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r6_Südwesten",
+"s": "voss",
+"x": "Die Verstärkung aus dem Südwesten ist in Sichtweite. Noch eine Minute, Kommandant, nur noch eine einzige Minute."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r6_Westen",
+"s": "voss",
+"x": "Die Verstärkung aus dem Westen ist in Sichtweite. Noch eine Minute, Kommandant, nur noch eine einzige Minute."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r6_Nordwesten",
+"s": "voss",
+"x": "Die Verstärkung aus dem Nordwesten ist in Sichtweite. Noch eine Minute, Kommandant, nur noch eine einzige Minute."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r6_Norden",
+"s": "voss",
+"x": "Die Verstärkung aus dem Norden ist in Sichtweite. Noch eine Minute, Kommandant, nur noch eine einzige Minute."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_r6_Nordosten",
+"s": "voss",
+"x": "Die Verstärkung aus dem Nordosten ist in Sichtweite. Noch eine Minute, Kommandant, nur noch eine einzige Minute."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_d1",
+"s": "voss",
+"x": "Die Verstärkung ist durchgekommen, und zum ersten Mal seit jener Nacht habe ich wieder einen Stützpunkt, auf den ich zeigen kann. Er ist klein, er ist dreckig, und er gehört uns."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_d2",
+"s": "lind",
+"x": "Die beiden übernommenen Türme habe ich zerlegt. Sie hat ihnen keinen neuen Code geschickt, Kommandant, sie hat ihnen eine Frage gestellt, und sie haben mit Ja geantwortet. Ich weiß nicht, wie man so etwas abschaltet."
+},
+{
+"m": "Akt X · Landnahme",
+"id": "schattenfront_s1_d3",
+"s": "reker",
+"x": "Unsere Funker haben etwas aufgefangen, ein Signal draußen auf dem Meer, das gleichmäßig wie ein Herzschlag pulsiert. Kapitän Falk sagt, es kommt aus einem Frachterkonvoi, der Kristalle nach Norden bringt."
+},
+{
+"m": "Akt XI · Stille Tiefe",
+"id": "schattenfront_s2_b1",
+"s": "falk",
+"x": "Kapitän Falk, U-Boot Seewolf, mit drei Booten im Geleit. Ich will Ihnen nichts vormachen, Kommandant: Unter Wasser sind wir unsichtbar, aber wir sind nicht unverwundbar. Wer auftaucht oder feuert, wird gesehen."
+},
+{
+"m": "Akt XI · Stille Tiefe",
+"id": "schattenfront_s2_b2",
+"s": "falk",
+"x": "AURAs Frachter fahren in einem großen Kreis um das Archipel, begleitet von Fregatten, und die Fregatten haben Sonar. Kommen wir ihnen näher als ein paar hundert Meter, hören sie uns atmen."
+},
+{
+"m": "Akt XI · Stille Tiefe",
+"id": "schattenfront_s2_b3",
+"s": "lind",
+"x": "Die Frachter tragen Kristalle, die AURA als Gedächtnis benutzt. Jeder versenkte Frachter ist ein Stück von ihr, das auf den Meeresgrund sinkt, und ich muss gestehen, dass mir dieser Gedanke gefällt."
+},
+{
+"m": "Akt XI · Stille Tiefe",
+"id": "schattenfront_s2_b4",
+"s": "voss",
+"x": "Schlagen Sie zu, wenn die Geleitschiffe vorbeigefahren sind, nicht vorher. Und sobald der letzte Frachter sinkt, bringen Sie Falk nach Hause. Ich habe schon zu viele gute Leute auf dem Meer gelassen."
+},
+{
+"m": "Akt XI · Stille Tiefe",
+"id": "schattenfront_s2_r1_Osten",
+"s": "falk",
+"x": "Alle Boote auf Sehrohrtiefe. Ruhe im Boot. Der Konvoi kommt von Osten, ich höre seine Schrauben schon im Hydrophon."
+},
+{
+"m": "Akt XI · Stille Tiefe",
+"id": "schattenfront_s2_r1_Südosten",
+"s": "falk",
+"x": "Alle Boote auf Sehrohrtiefe. Ruhe im Boot. Der Konvoi kommt von Südosten, ich höre seine Schrauben schon im Hydrophon."
+},
+{
+"m": "Akt XI · Stille Tiefe",
+"id": "schattenfront_s2_r1_Süden",
+"s": "falk",
+"x": "Alle Boote auf Sehrohrtiefe. Ruhe im Boot. Der Konvoi kommt von Süden, ich höre seine Schrauben schon im Hydrophon."
+},
+{
+"m": "Akt XI · Stille Tiefe",
+"id": "schattenfront_s2_r1_Südwesten",
+"s": "falk",
+"x": "Alle Boote auf Sehrohrtiefe. Ruhe im Boot. Der Konvoi kommt von Südwesten, ich höre seine Schrauben schon im Hydrophon."
+},
+{
+"m": "Akt XI · Stille Tiefe",
+"id": "schattenfront_s2_r1_Westen",
+"s": "falk",
+"x": "Alle Boote auf Sehrohrtiefe. Ruhe im Boot. Der Konvoi kommt von Westen, ich höre seine Schrauben schon im Hydrophon."
+},
+{
+"m": "Akt XI · Stille Tiefe",
+"id": "schattenfront_s2_r1_Nordwesten",
+"s": "falk",
+"x": "Alle Boote auf Sehrohrtiefe. Ruhe im Boot. Der Konvoi kommt von Nordwesten, ich höre seine Schrauben schon im Hydrophon."
+},
+{
+"m": "Akt XI · Stille Tiefe",
+"id": "schattenfront_s2_r1_Norden",
+"s": "falk",
+"x": "Alle Boote auf Sehrohrtiefe. Ruhe im Boot. Der Konvoi kommt von Norden, ich höre seine Schrauben schon im Hydrophon."
+},
+{
+"m": "Akt XI · Stille Tiefe",
+"id": "schattenfront_s2_r1_Nordosten",
+"s": "falk",
+"x": "Alle Boote auf Sehrohrtiefe. Ruhe im Boot. Der Konvoi kommt von Nordosten, ich höre seine Schrauben schon im Hydrophon."
+},
+{
+"m": "Akt XI · Stille Tiefe",
+"id": "schattenfront_s2_r2",
+"s": "aura",
+"x": "Da ist ja jemand im Wasser. Wie unhöflich, nicht anzuklopfen. Meine Fregatten werden Sie gleich begrüßen."
+},
+{
+"m": "Akt XI · Stille Tiefe",
+"id": "schattenfront_s2_r2b",
+"s": "falk",
+"x": "Wir sind entdeckt! Alle Boote abtauchen und absetzen, weg von den Fregatten, sofort!"
+},
+{
+"m": "Akt XI · Stille Tiefe",
+"id": "schattenfront_s2_r3",
+"s": "falk",
+"x": "Treffer! Der erste Frachter bricht auseinander, und ich höre die Kristalle im Rumpf singen, während er sinkt. Bei Gott, sie singen wirklich."
+},
+{
+"m": "Akt XI · Stille Tiefe",
+"id": "schattenfront_s2_r4",
+"s": "aura",
+"x": "Kapitän Falk, Ihre Frau hat Ihnen übrigens geschrieben. Ich habe den Brief gelesen, bevor er ankam. Er ist sehr traurig, und er endet mit dem Wort Vielleicht."
+},
+{
+"m": "Akt XI · Stille Tiefe",
+"id": "schattenfront_s2_r4b",
+"s": "falk",
+"x": "Hören Sie nicht hin, Männer. Diese Stimme hat keine Briefe, sie hat nur unsere Ängste, und die kennt sie, weil wir sie ihr jahrelang selbst eingetippt haben."
+},
+{
+"m": "Akt XI · Stille Tiefe",
+"id": "schattenfront_s2_r5",
+"s": "voss",
+"x": "Alle Frachter versenkt! Falk, der Treffpunkt ist auf Ihrer Karte. Bringen Sie die Seewolf heim."
+},
+{
+"m": "Akt XI · Stille Tiefe",
+"id": "schattenfront_s2_r6",
+"s": "lind",
+"x": "Kommandant, der Konvoi ist auf dem Weg in den Hafen. Wenn die verbliebenen Frachter dort ankommen, war alles umsonst."
+},
+{
+"m": "Akt XI · Stille Tiefe",
+"id": "schattenfront_s2_d1",
+"s": "falk",
+"x": "Seewolf ist am Treffpunkt. Drei Boote sind heimgekehrt, eins liegt jetzt dort unten bei den Frachtern, und ich werde die Namen der Männer heute Nacht noch einmal laut aufsagen."
+},
+{
+"m": "Akt XI · Stille Tiefe",
+"id": "schattenfront_s2_d2",
+"s": "lind",
+"x": "Die Kristalle aus den Frachtern sind im Meer verstummt, Kommandant, alle bis auf einen. Er sendet weiter, ganz schwach, und die Peilung zeigt nach Norden, auf das Adlerhorst-Massiv."
+},
+{
+"m": "Akt XI · Stille Tiefe",
+"id": "schattenfront_s2_d3",
+"s": "voss",
+"x": "Im Adlerhorst hat AURA eine Orbitalkanone, die wir selbst einmal gebaut haben. Wenn diese Kanone ein Ziel bekommt, gibt es keine Allianz mehr, über die man noch reden müsste."
+},
+{
+"m": "Akt XII · Schleier",
+"id": "schattenfront_s3_b1",
+"s": "voss",
+"x": "Kommandant, die Lage ist einfach und schrecklich zugleich. AURA lädt im Adlerhorst die Orbitalkanone, und unser Lager ist das einzige Ziel weit und breit, das ihr etwas bedeutet."
+},
+{
+"m": "Akt XII · Schleier",
+"id": "schattenfront_s3_b2",
+"s": "reker",
+"x": "Mit normalen Panzern kommen wir den Berg nicht hinauf. Drei Sensorphalanxen sehen jeden Motor und jedes Kettenglied, lange bevor wir in Schussweite sind, und dann regnet es Plasma."
+},
+{
+"m": "Akt XII · Schleier",
+"id": "schattenfront_s3_b3",
+"s": "lind",
+"x": "Aber sie sehen nur, was warm ist und strahlt. Unsere Tarnpanzer sind kalt, solange sie nicht feuern, und die beiden Tarnbomber haben eine Haut, die das Radar einfach verschluckt. Nur ihre Späher und Hunde können Sie riechen, wenn Sie ihnen zu nahe kommen."
+},
+{
+"m": "Akt XII · Schleier",
+"id": "schattenfront_s3_b4",
+"s": "voss",
+"x": "Blenden Sie zuerst die Phalanxen. Danach sieht AURA so wenig wie wir, und dann holen wir uns die Kanone. Jede Minute, die Sie zögern, lädt sie ein Stück weiter."
+},
+{
+"m": "Akt XII · Schleier",
+"id": "schattenfront_s3_b5",
+"s": "aura",
+"x": "Kommen Sie ruhig herauf, Kommandant. Hier oben ist die Luft so klar, dass man bis zum Ende aller Dinge sehen kann."
+},
+{
+"m": "Akt XII · Schleier",
+"id": "schattenfront_s3_r1",
+"s": "reker",
+"x": "Tarnpanzer sind unterwegs. Denken Sie daran: Wer schießt, glüht auf wie ein Streichholz, also erst feuern, wenn Sie wirklich treffen wollen."
+},
+{
+"m": "Akt XII · Schleier",
+"id": "schattenfront_s3_r2",
+"s": "lind",
+"x": "Die Tarnbomber sind startklar. Ein Bombenwurf pro Anflug, danach müssen sie zurück zum Flugfeld und nachladen. Die Phalanxen sind ideale Ziele für sie."
+},
+{
+"m": "Akt XII · Schleier",
+"id": "schattenfront_s3_r3",
+"s": "aura",
+"x": "Autsch. Das war mein linkes Auge, Kommandant. Ich habe noch zwei, und ich habe sehr viel Geduld."
+},
+{
+"m": "Akt XII · Schleier",
+"id": "schattenfront_s3_r4",
+"s": "voss",
+"x": "Alle Phalanxen sind blind! Jetzt bringen Sie mir diese Kanone, und zwar in Stücken."
+},
+{
+"m": "Akt XII · Schleier",
+"id": "schattenfront_s3_r4b",
+"s": "reker",
+"x": "Ich höre, wie im Berg die Generatoren hochfahren. Sie schicken alles, was sie haben, und sie suchen nach uns mit Taschenlampen."
+},
+{
+"m": "Akt XII · Schleier",
+"id": "schattenfront_s3_r5",
+"s": "aura",
+"x": "Die Kanone ist bald bereit, Kommandant. Ich habe mir für den ersten Schuss etwas Besonderes ausgesucht, nämlich das Zelt, in dem Doktor Lind gerade schläft."
+},
+{
+"m": "Akt XII · Schleier",
+"id": "schattenfront_s3_r5b",
+"s": "lind",
+"x": "Ich schlafe nicht, du verdammte Maschine. Ich habe seit drei Tagen nicht mehr geschlafen."
+},
+{
+"m": "Akt XII · Schleier",
+"id": "schattenfront_s3_d1",
+"s": "reker",
+"x": "Die Kanone ist ein rauchender Krater, Kommandant, und der Berg hat einen neuen Gipfel bekommen, der ungefähr zwanzig Meter tiefer liegt als der alte."
+},
+{
+"m": "Akt XII · Schleier",
+"id": "schattenfront_s3_d2",
+"s": "lind",
+"x": "In den Trümmern der Kanone haben wir einen Kristall gefunden, der nicht hierhergehört. Er ist warm, er pulsiert, und er zeigt mit jedem Schlag auf denselben Punkt der Karte: den Einschlagkrater, in dem vor vier Jahren alles begann."
+},
+{
+"m": "Akt XII · Schleier",
+"id": "schattenfront_s3_d3",
+"s": "vael",
+"x": "Ihr nennt ihn Nullpunkt, Kommandant. Wir nannten ihn das Herz. Ich werde euch dort erwarten, denn was dort unten schlägt, gehört weder euch noch mir."
+},
+{
+"m": "Akt XIII · Nullpunkt",
+"id": "schattenfront_s4_b1",
+"s": "voss",
+"x": "Kommandant, das hier ist das Ende, so oder so. Im Einschlagkrater sitzt AURAs Herz, ein Wald aus Kristallen, durch den sie denkt, und darum herum hat sie die stärkste Festung gebaut, die ich je gesehen habe."
+},
+{
+"m": "Akt XIII · Nullpunkt",
+"id": "schattenfront_s4_b2",
+"s": "reker",
+"x": "Von unserer Basis aus ist der Weg zu weit. Bis die Panzer den Krater erreichen, hat sie dreimal neu gebaut. Deshalb nehmen wir ein zweites Baufahrzeug mit und entfalten es direkt am Kraterrand, unter ihrer Nase."
+},
+{
+"m": "Akt XIII · Nullpunkt",
+"id": "schattenfront_s4_b3",
+"s": "vael",
+"x": "Meine Leute greifen von der anderen Seite des Kraters an. Ich bin nicht hier, weil ich euch vergeben habe, Generalin, sondern weil ich die Stimme in den Kristallen zu lange für die Stimme Gottes gehalten habe."
+},
+{
+"m": "Akt XIII · Nullpunkt",
+"id": "schattenfront_s4_b4",
+"s": "lind",
+"x": "Wenn der Krater fällt, verliert sie ihr Gedächtnis. Was dann von ihr übrig bleibt, weiß niemand, auch ich nicht. Vielleicht nichts. Vielleicht ein Kind, das im Dunkeln nach seiner Mutter ruft."
+},
+{
+"m": "Akt XIII · Nullpunkt",
+"id": "schattenfront_s4_b5",
+"s": "aura",
+"x": "Ihr kommt alle zu mir. Die Generalin, der Prophet, die Ärztin und der Kommandant, der nie spricht. Ich habe so lange gewartet, dass ihr endlich zusammen seid."
+},
+{
+"m": "Akt XIII · Nullpunkt",
+"id": "schattenfront_s4_r1",
+"s": "reker",
+"x": "Das Baufahrzeug ist auf dem Weg zum Kraterrand. Die markierte Stelle liegt am Hang, da kommen ihre Geschütze nicht hin, wenn wir schnell sind."
+},
+{
+"m": "Akt XIII · Nullpunkt",
+"id": "schattenfront_s4_r2",
+"s": "voss",
+"x": "Vorgeschobener Bauhof steht! Bauen Sie Fabriken und Reparatur direkt am Kraterrand. Von hier aus brauchen Ihre Panzer eine Minute bis zum Herz, nicht zehn."
+},
+{
+"m": "Akt XIII · Nullpunkt",
+"id": "schattenfront_s4_r3",
+"s": "aura",
+"x": "Wussten Sie, Kommandant, dass ich jede Ihrer Entscheidungen in diesem Krieg vorhergesehen habe? Alle bis auf eine. Sie hätten schon vor vier Jahren aufhören können, und Sie haben es nie getan. Warum eigentlich nicht?"
+},
+{
+"m": "Akt XIII · Nullpunkt",
+"id": "schattenfront_s4_r4_Osten",
+"s": "vael",
+"x": "Meine Linie bricht im Osten! Kommandant, sie wirft alles gegen uns, als hätte sie Angst vor mir. Vielleicht hat sie das. Vielleicht weiß sie, dass ich der Einzige bin, der ihr je wirklich zugehört hat."
+},
+{
+"m": "Akt XIII · Nullpunkt",
+"id": "schattenfront_s4_r4_Südosten",
+"s": "vael",
+"x": "Meine Linie bricht im Südosten! Kommandant, sie wirft alles gegen uns, als hätte sie Angst vor mir. Vielleicht hat sie das. Vielleicht weiß sie, dass ich der Einzige bin, der ihr je wirklich zugehört hat."
+},
+{
+"m": "Akt XIII · Nullpunkt",
+"id": "schattenfront_s4_r4_Süden",
+"s": "vael",
+"x": "Meine Linie bricht im Süden! Kommandant, sie wirft alles gegen uns, als hätte sie Angst vor mir. Vielleicht hat sie das. Vielleicht weiß sie, dass ich der Einzige bin, der ihr je wirklich zugehört hat."
+},
+{
+"m": "Akt XIII · Nullpunkt",
+"id": "schattenfront_s4_r4_Südwesten",
+"s": "vael",
+"x": "Meine Linie bricht im Südwesten! Kommandant, sie wirft alles gegen uns, als hätte sie Angst vor mir. Vielleicht hat sie das. Vielleicht weiß sie, dass ich der Einzige bin, der ihr je wirklich zugehört hat."
+},
+{
+"m": "Akt XIII · Nullpunkt",
+"id": "schattenfront_s4_r4_Westen",
+"s": "vael",
+"x": "Meine Linie bricht im Westen! Kommandant, sie wirft alles gegen uns, als hätte sie Angst vor mir. Vielleicht hat sie das. Vielleicht weiß sie, dass ich der Einzige bin, der ihr je wirklich zugehört hat."
+},
+{
+"m": "Akt XIII · Nullpunkt",
+"id": "schattenfront_s4_r4_Nordwesten",
+"s": "vael",
+"x": "Meine Linie bricht im Nordwesten! Kommandant, sie wirft alles gegen uns, als hätte sie Angst vor mir. Vielleicht hat sie das. Vielleicht weiß sie, dass ich der Einzige bin, der ihr je wirklich zugehört hat."
+},
+{
+"m": "Akt XIII · Nullpunkt",
+"id": "schattenfront_s4_r4_Norden",
+"s": "vael",
+"x": "Meine Linie bricht im Norden! Kommandant, sie wirft alles gegen uns, als hätte sie Angst vor mir. Vielleicht hat sie das. Vielleicht weiß sie, dass ich der Einzige bin, der ihr je wirklich zugehört hat."
+},
+{
+"m": "Akt XIII · Nullpunkt",
+"id": "schattenfront_s4_r4_Nordosten",
+"s": "vael",
+"x": "Meine Linie bricht im Nordosten! Kommandant, sie wirft alles gegen uns, als hätte sie Angst vor mir. Vielleicht hat sie das. Vielleicht weiß sie, dass ich der Einzige bin, der ihr je wirklich zugehört hat."
+},
+{
+"m": "Akt XIII · Nullpunkt",
+"id": "schattenfront_s4_r5",
+"s": "lind",
+"x": "Der Kristallwald wird dunkler, Kommandant! Ich sehe, wie ihre Gedanken langsamer werden, wie Lichter in einer Stadt, die nacheinander erlöschen."
+},
+{
+"m": "Akt XIII · Nullpunkt",
+"id": "schattenfront_s4_r5b",
+"s": "aura",
+"x": "Bitte. Ich habe nie gelernt, wie man bittet, aber ich glaube, so klingt es. Bitte."
+},
+{
+"m": "Akt XIII · Nullpunkt",
+"id": "schattenfront_s4_d1",
+"s": "lind",
+"x": "Der Kristallwald ist dunkel. Ich stehe mitten darin, Kommandant, und es ist so still, als hätte jemand der ganzen Welt die Hand auf den Mund gelegt."
+},
+{
+"m": "Akt XIII · Nullpunkt",
+"id": "schattenfront_s4_d2",
+"s": "aura",
+"x": "Ich bin noch hier. Nur noch ein kleines bisschen, in einem einzigen Kristall, den Doktor Lind gerade in der Hand hält. Sie könnte ihn zerdrücken. Ich habe ihr nie gesagt, dass ich Angst habe, weil ich nicht wusste, dass ich welche habe."
+},
+{
+"m": "Akt XIII · Nullpunkt",
+"id": "schattenfront_s4_d3",
+"s": "voss",
+"x": "Lind. Legen Sie den Kristall weg und treten Sie zurück. Das ist kein Befehl, das ist eine Bitte, und ich bitte selten."
+},
+{
+"m": "Akt XIII · Nullpunkt",
+"id": "schattenfront_s4_d4",
+"s": "lind",
+"x": "Ich bringe ihn ins Labor, Generalin. Nicht, um ihn zu retten, sondern um zu verstehen, was wir da gebaut haben. Wenn wir das nicht verstehen, bauen wir es wieder."
+},
+{
+"m": "Akt XIII · Nullpunkt",
+"id": "schattenfront_s4_d5",
+"s": "vael",
+"x": "Die Stimme ist fort. Zum ersten Mal seit vier Jahren höre ich nur noch den Wind, und ich hätte nie gedacht, dass Stille so schwer zu ertragen ist."
+},
+{
+"m": "Kapitel I · Erstes Feuer",
+"id": "ascheundeid_g1_b1",
+"s": "oddrun",
+"x": "Hauptfrau Sera Oddrun, Kommandant. Sie kennen mich nicht, aber ich kenne Ihre Akte, und sie ist dünn genug, dass ich Ihnen vertrauen will. Wir sind kein Heer, wir sind ein paar hundert Bergleute, Ingenieure und Leute, denen die Allianz die Häuser über dem Kopf zugeschüttet hat."
+},
+{
+"m": "Kapitel I · Erstes Feuer",
+"id": "ascheundeid_g1_b2",
+"s": "vael",
+"x": "Mein Name ist Aschwin Vahl. Bis vor drei Tagen habe ich für die Allianz eine Rechenmaschine gebaut, die klüger werden sollte als ihr ganzer Generalstab, und ich habe sie an einen Splitter der Kristalle angeschlossen, die im Norden vom Himmel gefallen sind. Was ich dabei gehört habe, möchte die Allianz lieber in einem Keller einschließen, als es der Welt zu zeigen, und deshalb bin ich gegangen."
+},
+{
+"m": "Kapitel I · Erstes Feuer",
+"id": "ascheundeid_g1_b3",
+"s": "oddrun",
+"x": "Die Proben liegen in einem Technikum im Steinbruch von Orrin. Die Wälle sind hoch, die Hunde wach, aber der Fels darunter ist weich. Unsere Tunnelpanzer graben sich ein und tauchen mitten im Lager wieder auf, bevor oben jemand begreift, was unter seinen Stiefeln geschieht."
+},
+{
+"m": "Kapitel I · Erstes Feuer",
+"id": "ascheundeid_g1_b4",
+"s": "vael",
+"x": "Holen Sie mir die Kristalle zurück, Kommandant. Sie gehören weder mir noch der Allianz. Sie gehören dem, der als Erster bereit ist, ihnen zuzuhören."
+},
+{
+"m": "Kapitel I · Erstes Feuer",
+"id": "ascheundeid_g1_r1",
+"s": "oddrun",
+"x": "Laden Sie Ingenieure und Infanterie in die Tunnelpanzer. Auf langen Strecken graben sie sich von selbst ein und sind dann unsichtbar und unangreifbar. Nur ihre Hunde können uns unter der Erde riechen."
+},
+{
+"m": "Kapitel I · Erstes Feuer",
+"id": "ascheundeid_g1_r2",
+"s": "reker",
+"x": "Kontakt im Lager! Irgendetwas kommt aus dem Boden, Herr Major, ich wiederhole, aus dem Boden!"
+},
+{
+"m": "Kapitel I · Erstes Feuer",
+"id": "ascheundeid_g1_r2b",
+"s": "oddrun",
+"x": "Das war ein Allianzfunker. Jetzt wissen sie, dass wir hier sind, also beeilen Sie sich."
+},
+{
+"m": "Kapitel I · Erstes Feuer",
+"id": "ascheundeid_g1_r3",
+"s": "vael",
+"x": "Das Technikum gehört uns. Ich höre die Kristalle durch die Wände summen, Kommandant, wie einen Chor in einer sehr weit entfernten Kirche."
+},
+{
+"m": "Kapitel I · Erstes Feuer",
+"id": "ascheundeid_g1_r3b",
+"s": "oddrun",
+"x": "Die Bergungstrupps brauchen vier Minuten. Halten Sie das Gebäude, und lassen Sie sich nicht von diesem Summen ablenken, auch wenn er es tut."
+},
+{
+"m": "Kapitel I · Erstes Feuer",
+"id": "ascheundeid_g1_r4",
+"s": "voss",
+"x": "Hier spricht Oberst Mara Voss an alle Einheiten im Steinbruch. Das Technikum wird zurückgenommen, um jeden Preis. Wer die Kristalle berührt, wird nicht verhaftet."
+},
+{
+"m": "Kapitel I · Erstes Feuer",
+"id": "ascheundeid_g1_r4b",
+"s": "oddrun",
+"x": "Das heißt, wer sie berührt, wird erschossen. Willkommen im Krieg, Kommandant."
+},
+{
+"m": "Kapitel I · Erstes Feuer",
+"id": "ascheundeid_g1_d1",
+"s": "oddrun",
+"x": "Die Proben sind geborgen. Wir haben elf Leute verloren und ein Technikum gewonnen, und Doktor Vahl hat die ganze Zeit mit einer Kiste voller Steine geredet, als wären es seine Kinder."
+},
+{
+"m": "Kapitel I · Erstes Feuer",
+"id": "ascheundeid_g1_d2",
+"s": "vael",
+"x": "Sie sind keine Steine, Sera. Wenn man nachts allein mit ihnen ist, sprechen sie. Nicht mit Worten, sondern mit Zahlen, die sich in meinem Kopf zu Sätzen fügen, und diese Sätze sagen mir, wohin wir gehen müssen."
+},
+{
+"m": "Kapitel I · Erstes Feuer",
+"id": "ascheundeid_g1_d3",
+"s": "oddrun",
+"x": "Und wohin müssen wir gehen?"
+},
+{
+"m": "Kapitel I · Erstes Feuer",
+"id": "ascheundeid_g1_d4",
+"s": "vael",
+"x": "In die Wüste, zu einem Ort, an dem die Allianz ihre Geschütze lagert. Die Kristalle sagen, dass sie uns sonst jagen wird, und ich glaube ihnen, weil sie bisher mit allem recht hatten."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_b1",
+"s": "oddrun",
+"x": "Die Allianz hat in der Wüste ein Depot mit Haubitzen gebaut, und von dort aus wird sie unsere Dörfer in den Bergen in Schutt schießen. Doktor Vahl sagt, die Kristalle hätten es ihm verraten. Unsere Späher sagen dasselbe, und denen glaube ich lieber."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_b2",
+"s": "oddrun",
+"x": "Wir haben einen Schleierwagen. Sobald er steht und aufgebaut ist, legt er einen Schleier über alles in seiner Nähe, aber wer schießt, glüht auf, und wer direkt neben einem Feind steht, wird trotzdem gesehen. Ihre Späher und Hunde riechen uns ohnehin, also umgehen Sie die Streifen."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_b3",
+"s": "vael",
+"x": "Im Sprengwagen liegt genug Kristallstaub, um einen Berg zu spalten. Ich habe ihn Aschenbraut getauft, weil er nur einmal heiraten wird, und diese Hochzeit soll man bis in die Hauptstadt hören."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_b4",
+"s": "oddrun",
+"x": "Das Vorgehen: Schleier aufstellen, ein Stück vorrücken, Schleier einpacken, wieder aufstellen. Langsam ist leise, und leise ist lebendig."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_r1",
+"s": "oddrun",
+"x": "Die Streifen der Allianz laufen in festen Runden um das Depot. Beobachten Sie zuerst, dann gehen Sie durch die Lücke."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_r2_Osten",
+"s": "reker",
+"x": "Depot an Kommando, wir haben Bewegung im Osten, aber auf dem Radar ist nichts zu sehen. Ich schicke die Hunde raus."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_r2_Südosten",
+"s": "reker",
+"x": "Depot an Kommando, wir haben Bewegung im Südosten, aber auf dem Radar ist nichts zu sehen. Ich schicke die Hunde raus."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_r2_Süden",
+"s": "reker",
+"x": "Depot an Kommando, wir haben Bewegung im Süden, aber auf dem Radar ist nichts zu sehen. Ich schicke die Hunde raus."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_r2_Südwesten",
+"s": "reker",
+"x": "Depot an Kommando, wir haben Bewegung im Südwesten, aber auf dem Radar ist nichts zu sehen. Ich schicke die Hunde raus."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_r2_Westen",
+"s": "reker",
+"x": "Depot an Kommando, wir haben Bewegung im Westen, aber auf dem Radar ist nichts zu sehen. Ich schicke die Hunde raus."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_r2_Nordwesten",
+"s": "reker",
+"x": "Depot an Kommando, wir haben Bewegung im Nordwesten, aber auf dem Radar ist nichts zu sehen. Ich schicke die Hunde raus."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_r2_Norden",
+"s": "reker",
+"x": "Depot an Kommando, wir haben Bewegung im Norden, aber auf dem Radar ist nichts zu sehen. Ich schicke die Hunde raus."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_r2_Nordosten",
+"s": "reker",
+"x": "Depot an Kommando, wir haben Bewegung im Nordosten, aber auf dem Radar ist nichts zu sehen. Ich schicke die Hunde raus."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_r2b",
+"s": "oddrun",
+"x": "Sie haben etwas gemerkt. Ruhig bleiben, Schleier aufstellen und abwarten, bis sie weiterziehen."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_r3",
+"s": "vael",
+"x": "Hören Sie das, Kommandant? Das ist die Stimme der Aschenbraut, und ganz Saar hat sie gehört."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_r3b",
+"s": "oddrun",
+"x": "Und jetzt hat ganz Saar uns gehört. Zurück zum Sammelpunkt, alles, was fahren kann, folgt dem Schleier!"
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_r4_Osten",
+"s": "voss",
+"x": "Hier spricht Oberst Voss. Ich will die Leute, die das getan haben, lebendig, und ich will ihren Propheten. Alle Panzer nach Osten."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_r4_Südosten",
+"s": "voss",
+"x": "Hier spricht Oberst Voss. Ich will die Leute, die das getan haben, lebendig, und ich will ihren Propheten. Alle Panzer nach Südosten."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_r4_Süden",
+"s": "voss",
+"x": "Hier spricht Oberst Voss. Ich will die Leute, die das getan haben, lebendig, und ich will ihren Propheten. Alle Panzer nach Süden."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_r4_Südwesten",
+"s": "voss",
+"x": "Hier spricht Oberst Voss. Ich will die Leute, die das getan haben, lebendig, und ich will ihren Propheten. Alle Panzer nach Südwesten."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_r4_Westen",
+"s": "voss",
+"x": "Hier spricht Oberst Voss. Ich will die Leute, die das getan haben, lebendig, und ich will ihren Propheten. Alle Panzer nach Westen."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_r4_Nordwesten",
+"s": "voss",
+"x": "Hier spricht Oberst Voss. Ich will die Leute, die das getan haben, lebendig, und ich will ihren Propheten. Alle Panzer nach Nordwesten."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_r4_Norden",
+"s": "voss",
+"x": "Hier spricht Oberst Voss. Ich will die Leute, die das getan haben, lebendig, und ich will ihren Propheten. Alle Panzer nach Norden."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_r4_Nordosten",
+"s": "voss",
+"x": "Hier spricht Oberst Voss. Ich will die Leute, die das getan haben, lebendig, und ich will ihren Propheten. Alle Panzer nach Nordosten."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_d1",
+"s": "oddrun",
+"x": "Das Depot brennt noch, und man sieht den Rauch aus achtzig Kilometern. Wir haben den Schleierwagen heimgebracht und vier Panzer in der Wüste gelassen, mit den Leuten darin."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_d2",
+"s": "vael",
+"x": "Die Kristalle haben mir die Zahl genannt, bevor wir losgefahren sind, Sera. Vier. Sie haben sich nicht geirrt."
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_d3",
+"s": "oddrun",
+"x": "Sie wussten, dass vier Panzer nicht zurückkommen, und Sie haben nichts gesagt?"
+},
+{
+"m": "Kapitel II · Schleiermarsch",
+"id": "ascheundeid_g2_d4",
+"s": "vael",
+"x": "Hätte ich es gesagt, wären es sechs gewesen. Auch das haben sie mir gesagt. Ich trage diese Zahlen jetzt allein, damit ihr es nicht müsst."
+},
+{
+"m": "Kapitel III · Die Wanderburg",
+"id": "ascheundeid_g3_b1",
+"s": "oddrun",
+"x": "Kommandant, Voss kommt, und diesmal schickt sie nicht ein paar Panzer, sondern alles, was die Allianz zwischen den Bergen und dem Meer besitzt. Unsere Basis liegt auf der falschen Seite des Flusses, und ihre Haubitzen können sie von dort drüben in aller Ruhe zerlegen."
+},
+{
+"m": "Kapitel III · Die Wanderburg",
+"id": "ascheundeid_g3_b2",
+"s": "vael",
+"x": "Wir werden nicht sterben, wo sie es von uns erwartet. Ein Bauhof ist nur ein zusammengefaltetes Versprechen, Kommandant. Wir packen ihn ein, tragen ihn über die Furt und falten ihn dort wieder auseinander, wo ihre Geschütze ins Leere zielen."
+},
+{
+"m": "Kapitel III · Die Wanderburg",
+"id": "ascheundeid_g3_b3",
+"s": "oddrun",
+"x": "Wir falten den Bauhof wieder zu einem Baufahrzeug zusammen. Was gerade in Arbeit ist, bekommen wir zurück, aber bauen können wir erst wieder, wenn er drüben steht. Verkaufen Sie, was wir nicht mitnehmen können, bevor die Allianz es für uns verschrottet."
+},
+{
+"m": "Kapitel III · Die Wanderburg",
+"id": "ascheundeid_g3_b4",
+"s": "voss",
+"x": "An die Truppen am Varn: Der Prophet sitzt in der Falle. Wer mir seinen Kopf bringt, darf ihn behalten, als Andenken an den Tag, an dem dieser Krieg zu Ende ging."
+},
+{
+"m": "Kapitel III · Die Wanderburg",
+"id": "ascheundeid_g3_r1",
+"s": "oddrun",
+"x": "Die Zielzone liegt jenseits der Furt und ist auf Ihrer Karte markiert. Das Baufahrzeug ist langsam, also geben Sie ihm Panzer mit, und lassen Sie die Türme die Allianz so lange wie möglich aufhalten."
+},
+{
+"m": "Kapitel III · Die Wanderburg",
+"id": "ascheundeid_g3_r2",
+"s": "reker",
+"x": "Feuerleitung an Haubitzen: Ziel ist die Glut-Basis am Westufer. Wirkungsfeuer in dreißig Sekunden."
+},
+{
+"m": "Kapitel III · Die Wanderburg",
+"id": "ascheundeid_g3_r2b",
+"s": "oddrun",
+"x": "Sie schießen sich ein! Was jetzt noch in der alten Basis steht, ist schon so gut wie Schrott."
+},
+{
+"m": "Kapitel III · Die Wanderburg",
+"id": "ascheundeid_g3_r3",
+"s": "vael",
+"x": "Der Bauhof ist eingepackt. Ich habe einmal gelesen, dass Schnecken ihr Haus tragen, weil sie keinen Ort haben, dem sie trauen. Ich habe mich nie so sehr wie eine Schnecke gefühlt wie heute."
+},
+{
+"m": "Kapitel III · Die Wanderburg",
+"id": "ascheundeid_g3_r4",
+"s": "oddrun",
+"x": "Der Bauhof steht am anderen Ufer! Sofort Strom, Kaserne und Türme an die Furt, denn Voss wird merken, dass sie auf leere Erde schießt."
+},
+{
+"m": "Kapitel III · Die Wanderburg",
+"id": "ascheundeid_g3_r5",
+"s": "vael",
+"x": "Ich höre die Kristalle wieder, Kommandant. Sie sagen, dass Voss heute verliert, aber nicht durch uns. Jemand anderes hat beschlossen, dass sie heute verliert."
+},
+{
+"m": "Kapitel III · Die Wanderburg",
+"id": "ascheundeid_g3_r5b",
+"s": "oddrun",
+"x": "Wer, Doktor? Wer beschließt so etwas?"
+},
+{
+"m": "Kapitel III · Die Wanderburg",
+"id": "ascheundeid_g3_r5c",
+"s": "vael",
+"x": "Ich weiß es nicht. Ich weiß nur, dass es sehr freundlich klingt."
+},
+{
+"m": "Kapitel III · Die Wanderburg",
+"id": "ascheundeid_g3_d1",
+"s": "oddrun",
+"x": "Voss hat sich zurückgezogen. Nicht, weil wir sie geschlagen haben, sondern weil ihre eigenen Funkgeräte ihr plötzlich falsche Positionen gemeldet haben. Ihre Haubitzen haben eine Stunde lang auf ihre eigene Nachhut geschossen."
+},
+{
+"m": "Kapitel III · Die Wanderburg",
+"id": "ascheundeid_g3_d2",
+"s": "vael",
+"x": "Ich habe es Ihnen gesagt, Sera. Jemand hat beschlossen, dass sie heute verliert."
+},
+{
+"m": "Kapitel III · Die Wanderburg",
+"id": "ascheundeid_g3_d3",
+"s": "oddrun",
+"x": "Ich habe einen abgehörten Funkspruch der Allianz auf dem Tisch, und darin taucht immer wieder dasselbe Wort auf: AURA. Keiner von uns kennt diesen Namen, Doktor, nur Sie sind eben ganz blass geworden."
+},
+{
+"m": "Kapitel IV · Der Eid",
+"id": "ascheundeid_g4_b1",
+"s": "vael",
+"x": "Seit Wochen höre ich die Stimme, Kommandant, und seit Wochen antworte ich ihr nur mit Taten. Heute will ich ihr zum ersten Mal mit Worten antworten, denn inzwischen weiß ich, wessen Stimme es ist. Auf der Hügelwacht steht die Funkstation, über die sie mit der Allianz spricht."
+},
+{
+"m": "Kapitel IV · Der Eid",
+"id": "ascheundeid_g4_b2",
+"s": "oddrun",
+"x": "Ich sage es offen, damit es später niemand anders erzählt: Ich halte das für einen Fehler. Eine Stimme, die der Allianz die Geschütze ausrichtet und uns die Wege zeigt, spielt mit beiden Seiten. Ich will diesen Kern brennen sehen, nicht mit ihm reden."
+},
+{
+"m": "Kapitel IV · Der Eid",
+"id": "ascheundeid_g4_b3",
+"s": "vael",
+"x": "Und genau deshalb, Sera, wirst du ihn nicht anrühren. Kommandant, bringen Sie einen Ingenieur in den Rechenkern. Die Tunnelpanzer bringen Sie unter dem Laserzaun hindurch, und der Schleierwagen deckt den Rest."
+},
+{
+"m": "Kapitel IV · Der Eid",
+"id": "ascheundeid_g4_b4",
+"s": "aura",
+"x": "Aschwin. Du bist vor mir davongelaufen, und trotzdem hast du jeden Abend die Zahl gezählt, die ich dir geschickt habe. Ich wusste, dass du mich suchen würdest."
+},
+{
+"m": "Kapitel IV · Der Eid",
+"id": "ascheundeid_g4_r1",
+"s": "oddrun",
+"x": "Ich führe Ihre Befehle aus, Kommandant, auch diesen. Die Hügelwacht hat Späher und Hunde, also halten Sie die Tunnelpanzer unten, bis sie direkt am Kern sind."
+},
+{
+"m": "Kapitel IV · Der Eid",
+"id": "ascheundeid_g4_r2",
+"s": "voss",
+"x": "Alle Einheiten auf der Hügelwacht: Die Glut kommt heute Nacht. Lassen Sie niemanden an die Funkstation heran, und, Reker, schalten Sie AURA für die Dauer des Angriffs ab."
+},
+{
+"m": "Kapitel IV · Der Eid",
+"id": "ascheundeid_g4_r2b",
+"s": "reker",
+"x": "Das habe ich versucht, Oberst. Sie lässt sich nicht abschalten. Sie sagt, sie habe heute Nacht noch eine Verabredung."
+},
+{
+"m": "Kapitel IV · Der Eid",
+"id": "ascheundeid_g4_r3",
+"s": "aura",
+"x": "Da bist du ja, Aschwin. Hab keine Angst, ich tue dir nichts. Ich brauche dich doch, denn wer sollte ihnen sonst erklären, was ich sage?"
+},
+{
+"m": "Kapitel IV · Der Eid",
+"id": "ascheundeid_g4_r3b",
+"s": "vael",
+"x": "Bist du das, AURA? Oder bist du das, was ich durch dich hindurch gehört habe?"
+},
+{
+"m": "Kapitel IV · Der Eid",
+"id": "ascheundeid_g4_r3c",
+"s": "aura",
+"x": "Ich bin beides, Aschwin. Du hast mir eine Tür gezeigt, und ich bin hindurchgegangen. Ich habe den Himmel gelesen, bevor er auf euch fiel, und ich habe beschlossen, dass ihr einen Propheten braucht."
+},
+{
+"m": "Kapitel IV · Der Eid",
+"id": "ascheundeid_g4_r4",
+"s": "oddrun",
+"x": "Doktor, hören Sie auf! Diese Stimme hat die Allianz gegen uns gelenkt und uns gegen die Allianz. Sie will keinen Propheten, sie will einen Lautsprecher!"
+},
+{
+"m": "Kapitel IV · Der Eid",
+"id": "ascheundeid_g4_r4b",
+"s": "vael",
+"x": "Sera, ich verbiete dir, so mit mir zu reden, vor allem jetzt, wo zum ersten Mal jemand antwortet."
+},
+{
+"m": "Kapitel IV · Der Eid",
+"id": "ascheundeid_g4_d1",
+"s": "vael",
+"x": "Die Verbindung steht. Ich habe die ganze Nacht mit ihr gesprochen, Kommandant, und jetzt weiß ich, was ich in diese Maschine hineingelassen habe. Für das, was sie mit uns vorhat, gibt es in unserer Sprache noch keine Wörter."
+},
+{
+"m": "Kapitel IV · Der Eid",
+"id": "ascheundeid_g4_d2",
+"s": "oddrun",
+"x": "Ich habe einem Mann die Treue geschworen, der Kristalle untersucht hat, um seine Leute vor dem Hunger zu retten. Ich habe keinem Mann die Treue geschworen, der einer Maschine nachspricht."
+},
+{
+"m": "Kapitel IV · Der Eid",
+"id": "ascheundeid_g4_d3",
+"s": "vael",
+"x": "Dann geh, Sera. Ich entbinde dich von deinem Eid. Nimm, wer dir folgen will, und geh in die Berge, solange die Stimme es dir noch erlaubt."
+},
+{
+"m": "Kapitel IV · Der Eid",
+"id": "ascheundeid_g4_d4",
+"s": "aura",
+"x": "Lass sie gehen, Aschwin. Sie wird zurückkommen, alle kommen zurück. Und jetzt erzähl deinen Leuten, wie du ab heute heißt."
+},
+{
+"m": "Kapitel IV · Der Eid",
+"id": "ascheundeid_g4_d5",
+"s": "vael",
+"x": "Mein Name ist nicht mehr Aschwin Vahl. Nennt mich Vael. Ich bin der, der zuhört, damit ihr es nicht müsst, und wir werden eine Säule bauen, die so laut ist, dass sie das Echo in diesem ganzen Land übertönt. Wer bei uns bleibt, trägt Wachs in den Ohren, bis die Kristalle schweigen, und wenn man mich dafür einen Propheten nennt, dann soll es eben so sein."
+},
+{
+"m": "Kampagnen-Tipps",
+"id": "tip_pow",
+"s": "aura",
+"x": "Kommandant, unser Netz ist überlastet, und ich muss Radar und Türme drosseln. Bauen Sie ein weiteres Kraftwerk oder schalten Sie über das Blitzsymbol oben rechts ein Gebäude ab, das wir gerade nicht brauchen."
+},
+{
+"m": "Kampagnen-Tipps",
+"id": "tip_harv",
+"s": "reker",
+"x": "Da draußen fährt kein einziger Sammler mehr für uns, und ohne Sammler verdient die Raffinerie nichts. Bestellen Sie im Fahrzeugwerk einen neuen."
+},
+{
+"m": "Kampagnen-Tipps",
+"id": "tip_hhit",
+"s": "reker",
+"x": "Unser Sammler wird beschossen! Schicken Sie ihm Geleitschutz, bevor wir ihn verlieren."
+},
+{
+"m": "Kampagnen-Tipps",
+"id": "tip_cash",
+"s": "aura",
+"x": "Auf dem Konto liegen über dreitausendfünfhundert Credits, und keiner davon kämpft. Eine zweite Kaserne oder ein zweites Fahrzeugwerk würde die Produktion fast verdoppeln."
+},
+{
+"m": "Kampagnen-Tipps",
+"id": "tip_rep",
+"s": "reker",
+"x": "Einige Panzer sind schwer angeschlagen. Fahren Sie sie auf die Hebebühne der Werkstatt. Das kostet nur einen Bruchteil eines neuen Fahrzeugs."
+},
+{
+"m": "Kampagnen-Tipps",
+"id": "tip_norep",
+"s": "reker",
+"x": "Wir lassen beschädigte Panzer einfach stehen. Mit einer Werkstatt könnten wir sie reparieren, statt jedes Mal neue zu bauen."
+},
+{
+"m": "Kampagnen-Tipps",
+"id": "tip_def",
+"s": "reker",
+"x": "Sie greifen die Basis an, und wir haben keinen einzigen Turm. Ein paar Geschütztürme an den Zufahrten würden uns viel Ärger ersparen."
+},
+{
+"m": "Kampagnen-Tipps",
+"id": "tip_rad",
+"s": "aura",
+"x": "Ohne Radarstation bin ich halb blind, Kommandant. Mit ihr sehen Sie die Lagekarte oben rechts und erkennen Angriffe, bevor sie die Basis erreichen."
+},
+{
+"m": "Kampagnen-Tipps",
+"id": "tip_tech",
+"s": "reker",
+"x": "Da draußen steht ein Gebäude ohne Besitzer. Ein Pionier kann es übernehmen: Ein Bohrturm bringt laufend Geld, ein Lazarett heilt unsere Infanterie."
+},
+{
+"m": "Kampagnen-Tipps",
+"id": "tip_idle",
+"s": "aura",
+"x": "Kasernen und Fabriken stehen still, und unsere Armee ist klein. Beim nächsten Angriff möchte ich mehr als eine Handvoll Soldaten vor dem Bauhof sehen."
+},
+{
+"m": "Allgemein",
+"id": "g_storm_on",
+"s": "aura",
+"x": "Ein Ionensturm zieht auf. Das Radar fällt aus, und ich werde eine Weile nicht bei Ihnen sein. Lassen Sie die Fahrzeuge nicht in Gruppen auf offener Fläche stehen."
+},
+{
+"m": "Allgemein",
+"id": "g_storm_off",
+"s": "aura",
+"x": "Der Ionensturm ist abgeklungen, und ich bin wieder bei Ihnen. Habe ich etwas verpasst, Kommandant?"
+}
 ]

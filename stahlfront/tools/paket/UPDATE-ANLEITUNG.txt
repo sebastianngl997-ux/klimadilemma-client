@@ -1,0 +1,12 @@
+KOMMANDO & KONTROLLE – UPDATE {VER}
+==================================
+
+So spielst du das Update ein:
+1. Spiel beenden.
+2. Rechtsklick auf die Update-ZIP > "Alle extrahieren…".
+3. Als Ziel den Ordner wählen, in dem dein Ordner "KommandoKontrolle" liegt
+   (also z. B. C:\Spiele – NICHT den Ordner KommandoKontrolle selbst).
+4. Windows fragt, ob Dateien ersetzt werden sollen: "Dateien im Ziel ersetzen" wählen.
+5. KommandoKontrolle.exe wie gewohnt starten. Im Hauptmenü steht unten die neue Versionsnummer.
+
+Spielstände, Kampagnen-Fortschritt und installierte Add-ons bleiben erhalten.

@@ -5,11 +5,12 @@ Ergebnis:  <repo>/dist/KommandoKontrolle/            (Ordner, z. B. für Netlify
            <repo>/dist/KommandoKontrolle-<ver>.zip    (zum Verschicken)
 Enthalten sind nur Dateien, die das Spiel braucht (keine Referenzbilder, Skripte oder Rohaufnahmen).
 """
-import json, os, re, shutil, zipfile
+import json, os, re, shutil, sys, zipfile
 
 B = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.dirname(B)
-OUT = os.path.join(REPO, 'dist', 'KommandoKontrolle')
+SITE = '--site' in sys.argv  # Netlify-Build: nur die Webseite nach stahlfront/_site, kein ZIP
+OUT = os.path.join(B, '_site') if SITE else os.path.join(REPO, 'dist', 'KommandoKontrolle')
 src = open(os.path.join(B, 'index.html'), encoding='utf-8').read()
 VER = re.search(r"const GAME_VER='([^']+)'", src).group(1)
 
@@ -37,12 +38,17 @@ sw = open(os.path.join(B, 'sw.js'), encoding='utf-8').read().replace("'kk-dev'",
 open(os.path.join(OUT, 'sw.js'), 'w', encoding='utf-8').write(sw)
 json.dump(['icons/icon-192.png', 'icons/icon-512.png'] + [f'addons/{f}' for f in os.listdir(os.path.join(B, 'addons'))] + assets,
           open(os.path.join(OUT, 'precache.json'), 'w'), ensure_ascii=False)
+if SITE:
+    print(f'Netlify-Seite Version {VER}: {sum(len(fs) for _, _, fs in os.walk(OUT))} Dateien -> {OUT}')
+    sys.exit(0)
 P = os.path.join(B, 'tools', 'paket')
 shutil.copy2(os.path.join(P, 'Spielen (Windows).bat'), OUT)
 shutil.copy2(os.path.join(P, 'spielen-mac-linux.sh'), OUT)
 shutil.copy2(os.path.join(P, 'LIESMICH.txt'), OUT)
+shutil.copy2(os.path.join(P, 'NETLIFY-ANLEITUNG.txt'), OUT)
 os.makedirs(os.path.join(OUT, 'start'))
 shutil.copy2(os.path.join(P, 'server.ps1'), os.path.join(OUT, 'start'))
+shutil.copy2(os.path.join(P, 'server.py'), os.path.join(OUT, 'start'))
 
 Z = os.path.join(REPO, 'dist', f'KommandoKontrolle-{VER}.zip')
 with zipfile.ZipFile(Z, 'w', zipfile.ZIP_DEFLATED) as z:

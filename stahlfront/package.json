@@ -1,0 +1,9 @@
+{
+  "name": "kommando-kontrolle-online",
+  "private": true,
+  "type": "module",
+  "description": "Netlify-Seite und Online-Vermittler für Kommando & Kontrolle",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}

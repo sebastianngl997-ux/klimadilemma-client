@@ -3056,7 +3056,7 @@ function wireCh(P,ch){P.ch=ch;ch.onopen=()=>{P.open=true;netOpen(P)};ch.onmessag
 async function sigLoop(){if(!NET||NET.stopped)return;const L=await sigGet();if(!NET||NET.stopped)return;
  if(!Array.isArray(L)){NET.stat='Server nicht erreichbar';netUI()}
  else for(const m of L){try{await sigHandle(m.from,m.data)}catch(e){console.warn('Signal',e)}}
- const fast=[...NET.peers.values()].some(P=>P.relay);NET.poll=setTimeout(sigLoop,fast?(NET.mode==='lan'?40:400):1000)}
+ const fast=[...NET.peers.values()].some(P=>P.relay);if(NET.live&&NET.mode!=='lan'&&!fast)return;/* online: Spiel läuft direkt, Vermittler schweigt */NET.poll=setTimeout(sigLoop,fast?(NET.mode==='lan'?40:400):1000)}
 async function sigHandle(from,d){if(!d)return;
  if(d.t==='offer'&&NET.host){if(NET.live)return;let P=NET.peers.get(from);if(P&&P.open)return;P=mkPeer(from);P.name=d.name||'Gast';NET.peers.set(from,P);
   const pc=P.pc=new RTCPeerConnection({iceServers:NET.mode==='lan'?[]:ICE});pc.ondatachannel=e=>wireCh(P,e.channel);
@@ -3064,10 +3064,11 @@ async function sigHandle(from,d){if(!d)return;
   setTimeout(()=>{if(!P.open&&NET&&NET.mode==='lan'){P.relay=true;P.open=true;netOpen(P)}},7000);netUI()}
  else if(d.t==='answer'&&!NET.host){const P=NET.peers.get('host');if(P&&P.pc&&!P.pc.currentRemoteDescription)await P.pc.setRemoteDescription(d.sdp)}
  else if(d.t==='r'){let P=NET.peers.get(NET.host?from:'host');if(!P&&NET.host&&!NET.live){P=mkPeer(from);P.name='Gast';NET.peers.set(from,P)}if(P){if(!P.relay){P.relay=true;if(!P.open){P.open=true;netOpen(P)}}netMsg(P,d.m)}}}
-async function netJoin(){const P=mkPeer('host');P.name='Gastgeber';NET.peers.set('host',P);
- const pc=P.pc=new RTCPeerConnection({iceServers:NET.mode==='lan'?[]:ICE});wireCh(P,pc.createDataChannel('kk',{ordered:true}));
- await pc.setLocalDescription(await pc.createOffer());await iceDone(pc);await sigPost('host',{t:'offer',sdp:pc.localDescription,name:NET.name});
- NET.stat='Verbinde mit Gastgeber …';netUI();sigLoop();
+async function netJoin(){const P=mkPeer('host');P.name='Gastgeber';NET.peers.set('host',P);NET.stat='Verbinde mit Gastgeber …';netUI();
+ try{const pc=P.pc=new RTCPeerConnection({iceServers:NET.mode==='lan'?[]:ICE});wireCh(P,pc.createDataChannel('kk',{ordered:true}));
+  await pc.setLocalDescription(await pc.createOffer());await iceDone(pc);await sigPost('host',{t:'offer',sdp:pc.localDescription,name:NET.name})}
+ catch(e){if(NET.mode!=='lan'){NET.stat='Dieser Browser kann keine Direktverbindung aufbauen.';netUI();return}P.relay=true;P.open=true;sigLoop();netOpen(P);return}
+ sigLoop();
  setTimeout(()=>{if(NET&&!P.open){if(NET.mode==='lan'){P.relay=true;P.open=true;netOpen(P)}else{NET.stat='Keine direkte Verbindung möglich. Netzwerk/Firewall prüfen oder im LAN spielen.';netUI()}}},8000)}
 function netOpen(P){if(NET.host){netLobby()}else{P.send(JSON.stringify({k:'hello',name:NET.name,id:NET.id}));NET.stat='Verbunden. Warte auf den Start durch den Gastgeber …'}netUI()}
 function netLost(P){if(!NET)return;P.open=false;

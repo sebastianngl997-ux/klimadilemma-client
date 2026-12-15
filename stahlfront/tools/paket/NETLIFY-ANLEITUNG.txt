@@ -1,0 +1,27 @@
+NETLIFY EINRICHTEN (EINMALIG, KOSTENLOS)
+========================================
+
+Wozu? Für Online-Partien braucht es einen kleinen Vermittler im Internet. Er reicht nur die
+Verbindungsdaten zwischen den PCs weiter (wenige Aufrufe pro Partie). Gespielt wird auf euren PCs.
+
+WICHTIG: "Netlify Drop" (Ordner in den Browser ziehen) reicht dafür NICHT, weil Drop keine
+Server-Funktionen veröffentlicht. Netlify holt sich die Seite deshalb direkt aus GitHub.
+
+1. https://app.netlify.com öffnen, mit dem GitHub-Konto anmelden ("Sign up with GitHub").
+2. "Add new project" (bzw. "Add new site") > "Import an existing project" > "GitHub".
+   Netlify Zugriff auf das Repository  klimadilemma-client  geben.
+3. Einstellungen:
+     Branch to deploy:   claude/upbeat-cori-abohta
+     Base directory:     stahlfront
+   Alles andere (Build command, Publish directory, Functions directory) steht bereits in
+   stahlfront/netlify.toml und wird automatisch übernommen. Felder leer lassen.
+4. "Deploy" klicken und 1-2 Minuten warten. Netlify zeigt dann eine Adresse wie
+   https://zufallsname-123.netlify.app. Unter "Project configuration" > "Change project name"
+   lässt sich ein schönerer Name wählen.
+5. Test: https://EURE-ADRESSE.netlify.app/sig?info=1 im Browser öffnen. Steht dort {"ips":[]},
+   läuft der Vermittler.
+6. Diese Adresse im Spiel unter "Mehrspieler" > "Server" eintragen. Das Spiel merkt sie sich.
+
+Kosten: Im kostenlosen Tarif enthalten. Eine Partie braucht nur einige Dutzend Aufrufe, weil das
+Spiel den Vermittler nach dem Verbindungsaufbau nicht mehr fragt.
+Updates: Jede neue Spielversion auf dem Branch baut Netlify automatisch neu.

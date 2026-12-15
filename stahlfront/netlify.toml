@@ -1,6 +1,14 @@
-# Netlify: Ordner einfach unter https://app.netlify.com/drop hineinziehen. Kein Build nötig.
+# Netlify-Seite mit Online-Vermittler.
+# Einrichtung über GitHub (Netlify -> Add new site -> Import an existing project),
+# Basisverzeichnis: stahlfront. Netlify Drop (Ordner hineinziehen) reicht NICHT,
+# weil Drop keine Server-Funktionen veröffentlicht.
 [build]
-  publish = "."
+  command = "python3 tools/build_dist.py --site"
+  publish = "_site"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
 
 [[headers]]
   for = "/*"

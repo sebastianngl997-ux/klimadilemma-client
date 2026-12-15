@@ -15,14 +15,28 @@ SPIELEN AUF DEM PC (OHNE INTERNET)
 
 Bitte nicht einfach index.html doppelklicken: Browser sperren dann Teamfarben, Symbole und Erweiterungen.
 
-ONLINE STELLEN (NETLIFY, KOSTENLOS)
-1. https://app.netlify.com/drop öffnen und (kostenlos) anmelden.
-2. Den entpackten Ordner "KommandoKontrolle" auf die Seite ziehen. Fertig: Netlify zeigt eine Adresse
-   wie https://irgendein-name.netlify.app, die man verschicken kann.
-3. Wer die Adresse öffnet, kann sofort spielen und das Spiel über "App installieren" dauerhaft
-   einrichten. Nach dem ersten Laden läuft es auch ohne Internet.
-4. Updates: Neue Spielversion wieder auf dieselbe Netlify-Seite ziehen (Deploys > "Drag and drop").
-   Das Spiel meldet Spielern dann selbst, dass eine neue Version da ist.
+ZUSAMMEN SPIELEN IM HEIMNETZ (LAN, OHNE INTERNET)
+1. Beide PCs hängen im selben Heimnetz (WLAN oder Kabel). Auf beiden das Spiel wie oben starten.
+2. Beim ersten Start fragt Windows evtl. "Windows-Sicherheitswarnung" für PowerShell:
+   Häkchen bei "Private Netzwerke" setzen und "Zugriff zulassen" klicken. Sonst findet der andere PC
+   das Spiel nicht.
+3. Gastgeber: Menü "Mehrspieler" > Namen eintragen > im Abschnitt "Im Heimnetz" > "Spiel eröffnen".
+   Das Spiel zeigt eine Adresse wie 192.168.178.23:8765.
+4. Mitspieler: Menü "Mehrspieler" > diese Adresse eintragen > "Beitreten".
+5. Der Gastgeber stellt Karte und Plätze ein (Mitspieler erscheinen mit 👤 in der Platzauswahl,
+   freie Plätze kann die KI übernehmen) und startet.
+   Verliert ein PC die Verbindung, übernimmt die KI dessen Armee.
+
+ZUSAMMEN SPIELEN ÜBER DAS INTERNET
+Das Spiel läuft weiterhin auf euren PCs. Eine kleine Netlify-Seite vermittelt nur den ersten
+Handschlag; danach sind die PCs direkt verbunden. Die Netlify-Seite richtet einer von euch
+einmalig ein (Anleitung NETLIFY-ANLEITUNG.txt). Danach:
+1. Gastgeber: "Mehrspieler" > unter "Server" die Netlify-Adresse eintragen (z. B. https://euer-name.netlify.app)
+   > im Abschnitt "Über das Internet" > "Spiel eröffnen". Das Spiel zeigt einen Raumcode aus 5 Zeichen.
+2. Mitspieler: dieselbe Server-Adresse und den Raumcode eintragen > "Beitreten".
+Hinweis: In manchen Firmen- oder Mobilfunknetzen klappt die Direktverbindung nicht
+(es gibt keinen Umleitungs-Server). Dann hilft meist ein anderes Netz, z. B. das Heim-WLAN.
+Die Netlify-Adresse kann man auch im Browser öffnen und direkt dort spielen.
 
 SPIELSTÄNDE
 Spielstände liegen im Browser auf dem jeweiligen Gerät. Online-Adresse und lokale Version haben

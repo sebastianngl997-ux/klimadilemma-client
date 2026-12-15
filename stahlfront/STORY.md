@@ -27,6 +27,9 @@
 6. Aber: keine Erklär-Anhängsel. Endet ein Satz stark, kommt danach nichts mehr, was der Spieler sich selbst denken kann. Beispiel: „Dann haben wir ein Leck, und bis ich weiß, wer es ist, läuft jeder Befehl über AURA.“ – ohne „Eine Maschine kann man überprüfen …“.
 7. Hinweise auf AURAs Lügen müssen für den Spieler nachvollziehbar sein (z. B. „Der Glut-Bund funkt nicht, weil alle taub sind – was hast du also abgehört?“), keine Andeutungen, deren Bezug nur der Autor kennt.
 8. Funk dosiert militärisch: Rufnamen (Spieler „Anker“, Gefechtsstand „Adler“, Kommandotrupp „Nachtfalke“), Betriebsworte kommen/verstanden/Ende, Feindmeldungen mit Stärke und Richtung. Besprechungen bleiben menschlich.
+9. Ergebnis Blindvergleich (33 Zeilen): Länge folgt dem Gewicht. Kurze Wortwechsel bleiben kurz („Sie wollen mir sagen, dass er Tote hört?“), angehängte Nebensätze verlieren. Modalpartikeln gewinnen („Sie trauen ihr also nicht mehr“, „Ich höre, Doktor.“, „Mag sein, doch …“), Polster wie „so sagt man mir“, „und zwar“, „ich verspreche Ihnen“ verlieren.
+10. Lange Zeilen verdichten und präzise Wörter wählen (verweilen, isolierter Rechner, Systemkern, ein Rätsel bleiben); Militärjargon wie „Negativ“ oder „Kommen“ kommt gut an. In Stresssituationen dürfen Figuren laut werden („Sofort!“). Vael darf gehoben sprechen.
+11. Nie: „Frau Generalin“, Amtsdeutsch („dient der psychologischen Beruhigung der Truppe“, „keinerlei Vertrauen entgegenbringen“).
 4. Richtungsangaben im Funk **nur** über Platzhalter `{dir:schlüssel}` (siehe unten), nie fest geschrieben, weil Karten zufällig sind.
 
 ## Richtungen im Funk

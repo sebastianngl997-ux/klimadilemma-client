@@ -309,7 +309,7 @@ body.touch #cmd button,body.touch #lgrp button{min-height:36px}body.touch #tools
 <div id="app">
  <main id="game">
   <canvas id="view"></canvas>
-  <div id="hud"><button id="menuT" class="hbig" title="Menü (Esc)">☰ MENÜ</button><button id="pauseB" class="hbig" title="Pause (P)">❚❚ PAUSE</button><span id="clock">00:00</span><span id="agev" class="hv"></span><span id="cpv" class="hv"></span><button id="bookB" hidden title="Missionsbuch (B): Ziele, Hinweise, Funkprotokoll">🔔 Missionsbuch<em id="bookN" hidden>0</em></button><button id="armyB" title="Armee-Übersicht (Tab)">Armee</button><label id="spdB" title="Spieltempo (+ / −)">TEMPO<input id="spdR" type="range" min="0.25" max="3" step="0.25" value="1"><span id="spdV">1×</span></label><button id="fsB" title="Vollbild an/aus (F11)">⛶ Vollbild</button><button id="musB">Musik an</button><button id="muteB">Ton an</button></div>
+  <div id="hud"><button id="menuT" class="hbig" title="Menü (Esc)">☰ MENÜ</button><button id="pauseB" class="hbig" title="Pause (P)">❚❚ PAUSE</button><span id="clock">00:00</span><span id="agev" class="hv"></span><span id="cpv" class="hv"></span><button id="bookB" hidden title="Missionsbuch (B): Ziele, Hinweise, Funkprotokoll">🔔 Missionsbuch<em id="bookN" hidden>0</em></button><button id="armyB" title="Armee-Übersicht (Tab)">Armee</button><button id="giveB" hidden title="500 Credits an den Koop-Partner überweisen (Umschalt: 2000)">💰 +500 Partner</button><button id="handB" hidden title="Ausgewählte Einheiten an den Koop-Partner übergeben">⇄ Übergeben</button><label id="spdB" title="Spieltempo (+ / −)">TEMPO<input id="spdR" type="range" min="0.25" max="3" step="0.25" value="1"><span id="spdV">1×</span></label><button id="fsB" title="Vollbild an/aus (F11)">⛶ Vollbild</button><button id="musB">Musik an</button><button id="muteB">Ton an</button></div>
   <div id="stormFx"></div><div id="msgs"></div><div id="bookP" hidden><header><b>MISSIONSBUCH</b><span id="bookM"></span><button id="bookX">✕</button></header><nav><button data-bk="ziel" class="on">Ziele</button><button data-bk="tipp">Hinweise</button></nav><div id="bookL"></div></div><div id="objP" hidden><h4>MISSIONSZIELE</h4><ul id="objL"></ul></div><div id="radioP" hidden><canvas width="64" height="64"></canvas><div><b></b><p></p></div></div><div id="pwWarn" hidden>⚡ STROMMANGEL – Hochleistungs-Abwehr offline · Radar aus · Produktion halbiert</div><div id="pauseOv" hidden><b>PAUSIERT</b><span>P drücken oder „Weiter“ klicken</span></div>
   <div id="adv" hidden><b>Berater</b><p id="advt"></p><button id="advx">Verstanden</button></div>
   <div id="botL"><div id="lhint"><b>BEFEHLE</b>Keine Auswahl.<br><span class="monly">Rahmen ziehen oder Einheit anklicken.<br><br>Tab: Armee-Übersicht<br>Strg + Zahl: Gruppe speichern</span><span class="tonly">Einheit antippen wählt sie, Doppeltipp alle dieses Typs.<br>Lange drücken und ziehen: Auswahlrahmen.<br>Ziehen verschiebt die Karte, zwei Finger zoomen.<br>Mit Auswahl auf Boden oder Feind tippen: Befehl.</span></div><div id="selinfo"></div><div id="cmd" hidden></div><div id="lgrp"></div></div>
@@ -406,7 +406,9 @@ body.touch #cmd button,body.touch #lgrp button{min-height:36px}body.touch #tools
     </div>
     <div class="panel" id="mpLobbyP" hidden><h4>Lobby</h4><p id="mpStat"></p><ul id="mpList"></ul><div id="mpChat"></div><input id="mpSay" maxlength="200" placeholder="Nachricht an alle, Enter sendet">
      <div class="mprow"><button class="sbtn" id="mpSetup" hidden>Karte und Plätze festlegen</button><button class="sbtn" id="mpLeave" hidden>Verbindung trennen</button></div>
-     <p class="fdesc">Der Gastgeber weist in der Spieleinrichtung jedem Gast einen Platz zu (Spalte „Spieler“, Einträge mit 👤) und startet dann.</p></div>
+     <p class="fdesc">Der Gastgeber weist in der Spieleinrichtung jedem Gast einen Platz zu (Spalte „Spieler“, Einträge mit 👤) und startet dann.</p>
+     <div id="mpCoop" hidden><h4>Koop-Kampagne zu zweit</h4><p class="fdesc">Ihr kämpft auf derselben Seite, jeder mit eigener Basis und eigenen Stärken. Was der eine nicht bauen darf, hat der andere: Geld überweisen (💰) und Einheiten übergeben (⇄) gehören dazu.</p>
+      <div class="mprow"><select id="mpCoopSel"></select><button class="sbtn" id="mpCoopGo">Koop-Mission starten</button></div><p class="fdesc" id="mpCoopG" hidden>Der Gastgeber wählt die Koop-Mission und startet sie.</p></div></div>
    </div>
    <footer class="mbar"><span></span><button class="sbtn" data-go="home">Zurück</button></footer>
   </section>
@@ -487,6 +489,10 @@ body.touch #cmd button,body.touch #lgrp button{min-height:36px}body.touch #tools
    <p>Oben in der Seitenleiste, direkt unter Credits und Strom, liegen drei Symbole wie bei den klassischen Echtzeit-Strategiespielen: <b>🔧 Reparieren</b> (Taste R), <b>$ Verkaufen</b> (Taste X) und <b>⏻ Strom</b> (Taste N). Du wählst ein Symbol und klickst danach auf das Gebäude. Hältst du dabei Umschalt gedrückt, bleibt der Modus für weitere Gebäude aktiv.</p>
    <p>Mit <b>Strom</b> schaltest du Abwehranlagen, Radar, Lückengenerator, Schild, Werkstatt, Werft und Superwaffe vorübergehend ab. Sie verbrauchen dann keinen Strom mehr, arbeiten aber auch nicht: Ein abgeschaltetes Geschütz schießt nicht, ein abgeschaltetes Radar zeigt keine Lagekarte. So rettest du bei Strommangel die Produktion, bis ein neues Kraftwerk steht. Abgeschaltete Gebäude erscheinen dunkler und tragen ein gelbes Ein-Aus-Zeichen.</p>
    <p>Übernimmt ein Pionier eine gegnerische <b>Raffinerie</b>, gehört dir auch der Sammler, der gerade dort entlädt, und du erbeutest ein Viertel der gegnerischen Credits, höchstens 2000. Umgekehrt gilt das natürlich auch für den Feind.</p>
+   <h3>26. Koop-Kampagne „Schulterschluss“</h3>
+   <p>Zwei Spieler kämpfen gemeinsam gegen AURA. Der Host öffnet in der <b>Mehrspieler-Lobby</b> das Feld <b>Koop-Kampagne</b>, wählt eine Mission und startet; Spieler 1 führt Anker (Azur), Spieler 2 führt Zunder (Glut-Bund). Allein lässt sich jede Mission auch über das Kampagnenmenü spielen, dann übernimmt die KI den Partner und deine Bauverbote entfallen.</p>
+   <p>Jede Seite hat eine <b>Rolle</b> und ein <b>Handicap</b>: Was dir fehlt, hat der Partner. Gesperrte Bauteile tragen das Zeichen <b>⇄ nur …</b>. Was der eine baut, zählt beim anderen als Voraussetzung, so kann Zunder die schweren Kanonentürme mit Ankers Panzerwerk errichten; das Hauptquartier zählt nur für den eigenen Bau.</p>
+   <p><b>💰 +500 Partner</b> überweist Credits (mit Umschalt 2000), <b>⇄ Übergeben</b> schenkt dem Partner die ausgewählten Einheiten. Ob du in der Basis deines Partners bauen darfst, entscheidet die Mission: In „Zwei Ufer“ und „Doppelschlag“ ja, in „Blindflug“ nur bei dir selbst. Sprecht euch ab, das ist der eigentliche Kern dieser Kampagne.</p>
    <h3>21. Komfort im Gefecht</h3>
    <ul>
     <li>Sammler suchen selbst das beste Feld, meiden Gefahrenzonen, fliehen bei Beschuss und stauen sich nicht an der Raffinerie.</li>
@@ -975,18 +981,18 @@ function canPlace(p,t,tx,ty,margin){const d=BD[t];if(tx<1||ty<1||tx+d.w>MW-1||ty
  if(margin){for(let y=ty-1;y<=ty+d.h;y++)for(let x=tx-1;x<=tx+d.w;x++){if(!inB(x,y))return 0;if(occ[I(x,y)])return 0}
   if(t==='ref'||t==='fac'||t==='bar'){for(let x=tx;x<tx+d.w;x++)if(!walk(x,ty+d.h))return 0}}
  const x0=tx*TS,y0=ty*TS,x1=(tx+d.w)*TS,y1=(ty+d.h)*TS;for(const u of units)if(!u.dead&&!u.air&&u.x>x0-6&&u.x<x1+6&&u.y>y0-6&&u.y<y1+6)return 0;
- for(const b of blds)if(b.p===p&&!b.dead){const r=bReach(b,t);if(r<0)continue;const g=Math.max(b.tx-(tx+d.w),tx-(b.tx+b.w),b.ty-(ty+d.h),ty-(b.ty+b.h));if(g<=r)return 1}
+ for(const b of blds)if((b.p===p||p.mate&&b.p===p.mate&&CAMP&&CAMP.M.shareBuild)&&!b.dead){const r=bReach(b,t);if(r<0)continue;const g=Math.max(b.tx-(tx+d.w),tx-(b.tx+b.w),b.ty-(ty+d.h),ty-(b.ty+b.h));if(g<=r)return 1}
  return 0}
 function placeB(p,t,tx,ty){const b=addBld(t,p,tx,ty,true);if(t==='sw'&&p.team!==me.team)msg(`Warnung: ${p.name} baut eine Orbitalkanone!`,'#ff8a6a');p.cnt[t]=(p.cnt[t]||0)+1;p.st.built++;if(p===me){sfx('place');}return b}
 
 // ---------------- players
 function mkQ(){return{cur:null,prog:0,paid:0,list:[],ready:null}}
 function mkPlayer(id,team,fac,ci,ai,diff,cash,start,name){return{id,team,fac,ci,pc:PAL[ci],defs:DEFS[fac],cr:cash,pw:{prod:0,use:0},cnt:{},q:{bld:mkQ(),def:mkQ(),inf:mkQ(),veh:mkQ(),air:mkQ(),sea:mkQ()},age:1,cp:0,cpd:{},ai:ai?{t:1+Math.random(),int:[1.7,1.05,.65][diff],diff,wave:[5,7,9][diff],waves:0,plan:['pow','ref','bar','pow','fac','yard','ref','mg','rad','pow','sam','tur','rep','air','pow','tec','tur','fac','pow','mg','ref','sw','bar','tur','pow','tur','pow']}:null,st:{kills:0,lost:0,earned:0,built:0,made:0},alive:true,start,alertT:-99,alertX:0,alertY:0,name,hq:null}}
-function reqOk(p,t){const d=defOf(p,t);if(!d)return false;if((d.cat==='bld'||d.cat==='def')&&!p.cnt.hq)return false;
+function reqOk(p,t){const d=defOf(p,t);if(!d)return false;if(p.ban&&p.ban.has(t))return false;if((d.cat==='bld'||d.cat==='def')&&!p.cnt.hq)return false;
  if(opts.var==='epochen'&&AGE[t]&&AGE[t]>(p.age||1))return false;
  if(t==='age2'&&(opts.var!=='epochen'||p.age!==1))return false;if(t==='age3'&&(opts.var!=='epochen'||p.age!==2))return false;if(t==='age4'&&(opts.var!=='epochen'||p.age!==3))return false;if(SPEC[t]&&+t.slice(3)>(p.ageMax||4))return false;
  if(t==='sw'&&(opts.var==='klassisch'||p.cnt.sw||p.q.bld.ready==='sw'))return false;
- return(d.req||[]).every(r=>p.cnt[r]>0)}
+ return(d.req||[]).every(r=>p.cnt[r]>0||(p.mate&&p.mate.cnt[r]>0&&r!=='hq'))}
 
 // ---------------- orders
 function reachTg(u,t){if(u.air)return true;MVc=u.mvc;MTeam=u.p.team;const p=findPath(u.x/TS|0,u.y/TS|0,clamp(t.x/TS|0,0,MW-1),clamp(t.y/TS|0,0,MH-1));if(!p||!p.length)return false;const c=p[p.length-1],x=(c%MW+.5)*TS,y=((c/MW|0)+.5)*TS;return t.kind==='b'?edist(x,y,t)<=1.6:hyp(x-t.x,y-t.y)<=1.6*TS}
@@ -1372,8 +1378,8 @@ function aiExtra(p){const ai=p.ai;{const rigs=blds.filter(b=>b.d.rig&&b.p.team!=
  if(p.cnt.tec&&p.cr>2500&&Math.random()<.3){const c=blds.filter(b=>!b.dead&&b.p===p&&!b.up&&b.upT===undefined&&upOf(b));if(c.length)startUp(c[Math.random()*c.length|0])}
  for(const u of units)if(!u.dead&&u.p===p&&!u.rule&&(u.d.cat==='veh'||u.d.ammo)&&ai.diff>=1)u.rule=.3}
 // Technologiebaum
-function lockTxt(p,t){const d=defOf(p,t);if(!d)return'';if(opts.var==='epochen'&&AGE[t]&&AGE[t]>(p.age||1))return'🔒 Epoche '+['','I','II','III','IV'][AGE[t]];
- const m=(d.req||[]).filter(r=>!(p.cnt[r]>0)).map(r=>BD[r]?BD[r].n:r);if((d.cat==='bld'||d.cat==='def')&&!p.cnt.hq)m.unshift(BD.hq.n);return m.length?'🔒 '+m.join(', '):''}
+function lockTxt(p,t){const d=defOf(p,t);if(!d)return'';if(p.ban&&p.ban.has(t))return p.mate?'⇄ nur '+p.mate.name:'🔒 gesperrt';if(opts.var==='epochen'&&AGE[t]&&AGE[t]>(p.age||1))return'🔒 Epoche '+['','I','II','III','IV'][AGE[t]];
+ const m=(d.req||[]).filter(r=>!(p.cnt[r]>0)&&!(p.mate&&p.mate.cnt[r]>0&&r!=='hq')).map(r=>BD[r]?BD[r].n:r);if((d.cat==='bld'||d.cat==='def')&&!p.cnt.hq)m.unshift(BD.hq.n);return m.length?'🔒 '+m.join(', '):''}
 function unlocksOf(t){const L=[];for(const k in BD)if((BD[k].req||[]).includes(t))L.push(BD[k].n);for(const k in U){const d=me&&me.defs?me.defs[k]:DEFS[0][k];if(d&&(d.req||[]).includes(t))L.push(d.n)}return L}
 function checkUnlocks(){const s=new Set();for(const c of['bld','def','inf','veh','air','sea'])for(const t of itemsFor(me,c))if(!SPEC[t]&&t!=='sw'&&reqOk(me,t))s.add(t);
  if(avail){const nw=[...s].filter(t=>!avail.has(t));if(nw.length&&gtime>5){msg('Neu verfügbar: '+nw.map(t=>defOf(me,t).n).join(', '),'#e9d36a'),say('nt','Neue Bauoptionen verfügbar',6);sfx('ready')}}avail=s}
@@ -2347,7 +2353,7 @@ function rclickQ(t){const q=me.q[catOf(t)];if(q.cur===t&&!q.hold&&!q.list.includ
 function buildGrid(){const items=itemsFor(me,tab);$('grid').innerHTML=items.map(t=>{const d=defOf(me,t);return`<div class="it" data-t="${t}"><img src="${iconFor(t,me)}" alt="" style="width:100%;display:block;border-radius:3px;background:radial-gradient(#4a5a3a,#262d1e)"><div class="nm">${d.n}</div><div class="cs">${d.cost}</div><div class="pr"></div><div class="bd"></div><div class="lk"></div><div class="rd">BEREIT</div></div>`}).join('');
  $('grid').querySelectorAll('.it').forEach(el=>{const t=el.dataset.t;
   el.addEventListener('mousedown',e=>{e.preventDefault();if(!running)return;if(performance.now()-gSup<700)return;initAudio();if(e.button===2){rclickQ(t);return}
-   const c=catOf(t),q=me.q[c];if(q.cur===t&&q.hold){act('hold',{t,on:0});msg('Bau fortgesetzt');sfx('ui');return}if(!reqOk(me,t)){msg('Voraussetzung fehlt: '+(defOf(me,t).req||[]).filter(r=>!me.cnt[r]).map(r=>BD[r].n).join(', ')||'Bauhof','#ff8a6a');sfx('err');return}
+   const c=catOf(t),q=me.q[c];if(q.cur===t&&q.hold){act('hold',{t,on:0});msg('Bau fortgesetzt');sfx('ui');return}if(me.ban&&me.ban.has(t)){msg('Das baut in dieser Mission nur '+(me.mate?me.mate.name:'dein Partner')+'. Sprecht euch ab!','#ffb07a');sfx('err');return}if(!reqOk(me,t)){msg('Voraussetzung fehlt: '+(defOf(me,t).req||[]).filter(r=>!me.cnt[r]).map(r=>BD[r].n).join(', ')||'Bauhof','#ff8a6a');sfx('err');return}
    if(c==='bld'||c==='def'){if(q.ready===t){placing=t;mode=null;return}if(q.cur||q.ready){msg(q.cur===t?'Wird bereits gebaut':'Bauhof ist beschäftigt','#ff8a6a');sfx('err');return}act('enq',{t,n:1});sfx('ui')}
    else{act('enq',{t,n:SH(e)?5:1});sfx('ui')}});
   el.addEventListener('contextmenu',e=>e.preventDefault());
@@ -2359,7 +2365,7 @@ function showTip(el,t){const d=defOf(me,t);let h=`<b>${d.n}</b> <span class="k">
 function updUI(){if(document.body.classList.contains('touch'))updTbar();$('cr').textContent=Math.max(0,Math.floor(me.cr));const pr=me.pw.prod,us=me.pw.use;$('pwi').style.width=clamp(pr?us/pr*100:100,0,100)+'%';$('pwi').style.background=us>pr?'#e5533a':us>pr*.85?'#e9c53a':'#8fd16a';$('pwt').textContent=`${Math.round(us)} / ${Math.round(pr)}`;drawPwCol(pr,us);$('clock').textContent=fmtT(gtime);$('agev').textContent=opts.var==='epochen'?`Epoche ${['I','II','III','IV'][me.age-1]}`:'';$('cpv').textContent=opts.var==='modern'?`Kommandopunkte ${Math.floor(me.cp)}`:'';updPows();
  $('grid').querySelectorAll('.it').forEach(el=>{const t=el.dataset.t,c=catOf(t),q=me.q[c];{const ok=reqOk(me,t);el.classList.toggle('dis',!ok);const lk=el.querySelector('.lk');if(lk){const tx=ok?'':lockTxt(me,t);if(lk.textContent!==tx)lk.textContent=tx}}el.classList.toggle('ready',q.ready===t);el.classList.toggle('held',q.cur===t&&!!q.hold);const pr=el.querySelector('.pr'),bd=el.querySelector('.bd');
   pr.style.height=q.cur===t?(100-q.prog*100)+'%':'0';const n=q.list.filter(x=>x===t).length+(q.cur===t?1:0);bd.style.display=n>1||(c!=='bld'&&c!=='def'&&n)?'block':'none';bd.textContent=n});
- updCmd();updArmy();
+ updCmd();updArmy();coopUI();
  $('repB').classList.toggle('on',mode==='repair');$('sellB').classList.toggle('on',mode==='sell');$('pwrB').classList.toggle('on',mode==='power');
  const si=$('selinfo');if(!sel.length){si.style.display='none'}else{si.style.display='block';
   if(sel.length===1){const e=sel[0],d=e.d;const own=e.p===me;let h=`<b>${d.n}</b> <span class="rl">${rolesHTML(e.t)}</span> <span style="color:${e.p.pc.c}">■</span> ${own?'':e.p.name}<div class="row"><span>Zustand ${Math.ceil(e.hp)}/${Math.round(e.mhp)}</span>`;
@@ -2478,7 +2484,7 @@ $('saveMB').onclick=()=>{sfx('ui');showPage('saves')};setTimeout(svMenu,0);
 let starting=false;function launch(pre){if(starting)return;if(NET&&NET.live){msg('Erst die Mehrspieler-Partie verlassen','#ff8a6a');return}starting=true;initAudio();if(pre!==campPre)leaveCamp();if(pre)pre();const L=$('loadOv');L.hidden=false;L.querySelector('b').textContent=mapById(opts.map).n;setTimeout(()=>{try{newGame();closeMenu();sfx('ready')}finally{L.hidden=true;starting=false}},40)}
 $('startB').onclick=()=>{if(NET&&NET.host){netGo();return}if(NET&&!NET.host){msg('Als Gast startet der Gastgeber die Partie','#ff8a6a');return}launch()};
 $('quickB').onclick=()=>launch(()=>{const L=MAPS.filter(M=>M.s<=104);opts.map=L[Math.random()*L.length|0].id;opts.slots=defSlots();opts.slots[0].f=opts.fac||0;saveOpts()});
-$('againB').onclick=()=>{$('end').hidden=true;$('endC').hidden=true;$('againB').textContent='Neues Gefecht';const c=!!CAMP;openMenu();if(c)showPage('camp')};
+$('againB').onclick=()=>{$('end').hidden=true;$('endC').hidden=true;$('againB').textContent='Neues Gefecht';const c=!!CAMP,lob=c&&CAMP.lobby;if(lob)CAMP=null;openMenu();if(lob){showPage('mp');netUI()}else if(c)showPage('camp')};
 
 // ---------------- new game
 const WATERM=['inseln','meerenge','seen','ozean'];
@@ -2598,6 +2604,7 @@ function newGameCore(){FIELD=!CAMP&&opts.var==='feld'?{b:opts.cash}:null;documen
   const used=[...fixed.values()],free=[...Array(S).keys()].filter(i=>!used.includes(i));let best=null,bs=-1;const cands=[];
   for(let tr=0;tr<80;tr++){const f=free.slice().sort(()=>Math.random()-.5);const asg=new Map(fixed);let j=0;for(const sl of SL)if(!asg.has(sl.k))asg.set(sl.k,f[j++]);
    let md=1e9;for(const a of SL)for(const b2 of SL)if(a.k<b2.k&&a.t!==b2.t){const p=starts[asg.get(a.k)],q=starts[asg.get(b2.k)];md=Math.min(md,hyp(p[0]-q[0],p[1]-q[1]))}
+   if(CAMP&&CAMP.coop){const p0=starts[asg.get(0)],p1=starts[asg.get(1)];const sc=md-.8*hyp(p0[0]-p1[0],p0[1]-p1[1]);if(sc>bs){bs=sc;best=asg}continue}
    if(md>=MW*.42)cands.push(asg);if(md>bs){bs=md;best=asg}}
   const asg=cands.length?cands[Math.random()*cands.length|0]:best,myT=SL[0].t;
   for(const sl of SL){const si=asg.get(sl.k),fac=sl.f<0?Math.random()*2|0:sl.f,team=sl.t-1;let pl;
@@ -2930,7 +2937,7 @@ const GL={storm_on:S_('aura','Warnung: Ein Ionensturm zieht auf. Das Radar fäll
 GL.storm_on.x='Ein Ionensturm zieht auf. Das Radar fällt aus, und ich werde eine Weile nicht bei Ihnen sein. Lassen Sie die Fahrzeuge nicht in Gruppen auf offener Fläche stehen.';
 GL.storm_off.x='Der Ionensturm ist abgeklungen, und ich bin wieder bei Ihnen. Habe ich etwas verpasst, Kommandant?';
 function stormCycle(C){const T=gtime;if(!C.storm&&T>=(C.ns||80)){C.storm=1;C.se=T+35;radio('aura',GL.storm_on.x,'g_storm_on');$('stormFx').classList.add('on')}else if(C.storm&&T>=C.se){C.storm=0;C.ns=T+100;$('stormFx').classList.remove('on');radio('aura',GL.storm_off.x,'g_storm_off')}}
-function campSurface(foe,list,nT){const B=blds.filter(b=>!b.dead&&b.p===me);if(!B.length)return;const b=B[Math.random()*B.length|0],a=Math.random()*7,x=b.tx+b.w/2+Math.cos(a)*5,y=b.ty+b.h/2+Math.sin(a)*5;
+function campSurface(foe,list,nT){const B=blds.filter(b=>!b.dead&&isCP(b.p));if(!B.length)return;const b=B[Math.random()*B.length|0],a=Math.random()*7,x=b.tx+b.w/2+Math.cos(a)*5,y=b.ty+b.h/2+Math.sin(a)*5;
  const T=campUnits(foe,[['tunnel',nT]],x,y,1.2),I2=campUnits(foe,list,x,y,1.1);for(const u of T.concat(I2)){digFx(u);order(u,{k:'amove',x:b.x,y:b.y})}}
 
 csave=(()=>{try{return JSON.parse(localStorage.getItem('kk-camp1'))||{done:{}}}catch(e){return{done:{}}}})();cdiff=csave.diff??1;
@@ -2941,9 +2948,13 @@ function campPre(){}
 function startMission(i){const M=MIS[i];initAudio();sfx('ui');
  const shots=[{id:M.id+'_t',img:'emblem',title:`${M.akt} · ${M.n}`,sub:`Epoche ${['','I','II','III','IV'][M.ep]} · ${M.ort}`}].concat(M.brief);
  playCine(shots,()=>{running=false;if(!optsBak)optsBak=JSON.stringify(opts);const mi=MAPS.findIndex(m=>m.n===M.map);
-  Object.assign(opts,{adv:i===0?opts.adv:0,map:mi<0?0:mi,var:'epochen',cash:M.me.cash,fog:'voll',sw:M.foes.some(f=>f.sw)?'an':'aus',crates:'aus',beasts:'aus',tech:'an',light:M.light||'tag',thc:'karte'});
-  opts.slots=[{ty:'du',f:M.me.fac,c:0,t:1,s:-1}].concat(M.foes.map((f,k)=>({ty:['leicht','normal','schwer'][clamp(f.diff+cdiff-1,0,2)],f:f.fac,c:f.c||k+1,t:f.ally?1:2,s:-1,ps:'ausgewogen'})));
-  CAMP={i,M,obj:M.obj.map(o=>Object.assign({},o,{st:0})),rd:new Set(),over:0};launch(campPre)},M.n)}
+  campOpts(M,i);
+  campSlots(M,null);CAMP=campNew(i);launch(campPre)},M.n)}
+// Kampagnen-Plätze: bei Koop-Missionen ist Platz 2 der Mitspieler (über Netz) oder ein KI-Partner
+function campSlots(M,peer){const co=!!M.coop,o0=co?2:1;
+ opts.slots=[{ty:'du',f:M.me.fac,c:0,t:1,s:-1}].concat(co?[{ty:peer?'m:'+peer:'normal',f:M.me2.fac,c:M.me2.c||1,t:1,s:-1,ps:'ausgewogen'}]:[]).concat(M.foes.map((f,k)=>({ty:['leicht','normal','schwer'][clamp(f.diff+cdiff-1,0,2)],f:f.fac,c:f.c||k+o0,t:f.ally?1:2,s:-1,ps:'ausgewogen'})))}
+function campNew(i){const M=MIS[i];return{i,M,obj:M.obj.map(o=>Object.assign({},o,{st:0})),rd:new Set(),over:0,coop:!!M.coop}}
+function campOpts(M,i){const mi=MAPS.findIndex(m=>m.n===M.map);Object.assign(opts,{adv:i===0?opts.adv:0,map:mi<0?0:mi,var:'epochen',cash:M.me.cash,fog:'voll',sw:M.foes.some(f=>f.sw)?'an':'aus',crates:'aus',beasts:'aus',tech:'an',light:M.light||'tag',thc:'karte'})}
 function campSpot(p,t,ci){const d=BD[t],[sx,sy]=p.start,dx=Math.sign(MW/2-sx)||1,dy=Math.sign(MH/2-sy)||1;let best=null,bs=1e9;
  for(let y=sy-13;y<=sy+13;y++)for(let x=sx-13;x<=sx+13;x++){if(!fitB(x,y,d.w,d.h,ci))continue;const cx=x+d.w/2-sx,cy=y+d.h/2-sy,r=hyp(cx,cy);let sc;
   if(d.cat==='def'){const fr=(cx*dx+cy*dy)/(r||1)/1.42;sc=Math.abs(r-7.5)+(1-fr)*5+Math.random()*2.5}else sc=r+Math.random()*1.8;if(sc<bs){bs=sc;best=[x,y]}}return best}
@@ -2959,25 +2970,28 @@ function campOreMove(clr,dd,deg,P){P=P||me;const[sx,sy]=P.start,f=players.find(p
  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const i=I(x,y);if(ore[i]>0&&hyp(x-sx,y-sy)<clr)ore[i]=0}for(let k=springs.length-1;k>=0;k--)if(hyp(springs[k][0]-sx,springs[k][1]-sy)<clr)springs.splice(k,1);
  let best=null,bd=1e9;for(let y=Math.floor(cy-5);y<=cy+5;y++)for(let x=Math.floor(cx-5);x<=cx+5;x++){if(!inB(x,y))continue;let ok=0;for(let q=-3;q<=3;q++)for(let r=-3;r<=3;r++)if(inB(x+r,y+q)&&walkT(x+r,y+q)&&!occ[I(x+r,y+q)])ok++;const v=hyp(x-cx,y-cy)-ok*.2;if(v<bd){bd=v;best=[x,y]}}
  if(best){const rad=3.4;springs.push([best[0],best[1],rad,440]);for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const x=best[0]+dx,y=best[1]+dy;if(!inB(x,y)||!walkT(x,y)||occ[I(x,y)])continue;const d=hyp(dx,dy)+Math.sin(x*1.7+y*2.3)*.5;if(d<=rad)ore[I(x,y)]=440*(1-d/rad*.55)}}
- oreTiles=[];for(let i=0;i<MW*MH;i++)if(ore[i]>0)oreTiles.push(i);if(P===me)(C=>C&&((C.pt=C.pt||{}).feld=best))(CAMP)}
+ oreTiles=[];for(let i=0;i<MW*MH;i++)if(ore[i]>0)oreTiles.push(i);if(P===CPs()[0])(C=>C&&((C.pt=C.pt||{}).feld=best))(CAMP)}
+function CPs(){return CAMP&&CAMP.coop?players.filter(p=>p.id<2):[me]}
+const isCP=p=>CPs().includes(p);
 function campInit(){const C=CAMP,M=C.M;$('stormFx').classList.remove('on');RQ.length=0;rBusy=false;$('radioP').hidden=true;
- for(const p of players){const cfg=p===me?M.me:M.foes[p.id-1];if(!cfg)continue;p.age=cfg.age||1;p.ageMax=cfg.ageMax||cfg.age||1;p.cr=Math.round(cfg.cash*(p===me?[1.3,1,.85]:[.6,1,1.4])[cdiff]);
+ const co=!!C.coop;if(co){const[a,b]=players;a.mate=b;b.mate=a}
+ for(const p of players){const cfg=co?(p.id===0?M.me:p.id===1?M.me2:M.foes[p.id-2]):p===me?M.me:M.foes[p.id-1];if(!cfg)continue;p.age=cfg.age||1;p.ageMax=cfg.ageMax||cfg.age||1;const fr=co?p.id<2:p===me;p.cr=Math.round(cfg.cash*(fr?[1.3,1,.85]:[.6,1,1.4])[cdiff]);if(cfg.ban)p.ban=new Set(cfg.ban);if(cfg.role)p.role=cfg.role;
   if(p.ai){if(cfg.passive)p.ai.passive=1;if(cfg.sleep)p.ai.sleep=cfg.sleep*[1.5,1,.7][cdiff]}
   if(cfg.base)campBase(p,cfg.base);const[sx,sy]=p.start,dx=Math.sign(MW/2-sx)||1,dy=Math.sign(MH/2-sy)||1;
   if(cfg.units){if(cfg.spread){let k=0;for(const[t,n]of cfg.units)for(let j=0;j<n;j++){const a=k++*1.9;campUnits(p,[[t,1]],sx+Math.cos(a)*(4+k%3*2),sy+Math.sin(a)*(4+k%3*2),.5)}}else campUnits(p,cfg.units,sx+dx*(cfg.base?5:1.5),sy+dy*(cfg.base?5:1.5))}}
  M.init&&M.init(C);for(const p of players){p.cnt={};p.hq=blds.find(b=>b.p===p&&b.t==='hq')||null}for(const b of blds)if(!b.dead)b.p.cnt[b.t]=(b.p.cnt[b.t]||0)+1;
- $('objP').hidden=false;objUI();if(me.hq)me.hq.rally=null}
+ $('objP').hidden=false;objUI();if(me.hq)me.hq.rally=null;if(co&&me.role)setTimeout(()=>msg('Deine Rolle – '+me.role+'. Partner: '+(me.mate?me.mate.name:''),'#9fd0ff'),1500)}
 function objChk(o){const C=CAMP,foe=id=>players.find(p=>p.id===id);switch(o.k){
- case'build':return(me.cnt[o.t]||0)>=(o.n||1)?1:0;
+ case'build':return CPs().reduce((a,p)=>a+(p.cnt[o.t]||0),0)>=(o.n||1)?1:0;
  case'destroy':{const f=foe(o.who);return blds.some(b=>!b.dead&&b.p===f&&b.t!=='oil'&&b.t!=='rig')?0:1}
  case'kill':{const f=foe(o.who),n=blds.filter(b=>!b.dead&&b.p===f&&b.t===o.t).length;o.left=n;if(o.t==='pow')C.powLeft=n;return n?0:1}
  case'survive':return gtime>=o.s?1:0;
- case'keep':return units.some(u=>!u.dead&&u.vip===1&&u.p===me)?0:-1;
- case'keepB':return blds.some(b=>!b.dead&&b.p===me&&b.t===o.t)?0:-1;
- case'escort':{const V=units.filter(u=>!u.dead&&u.vip===2&&u.p===me),z=C.zone;C.esc=V.filter(u=>hyp(u.x-z.x,u.y-z.y)<z.r).length;if(C.esc>=o.n)return 1;return V.length<o.n?-1:0}
- case'capture':{const b=C.capB;if(!b||b.dead)return -1;if(b.p===me)return 1;return o.dl&&gtime>o.dl?-1:0}
+ case'keep':return units.some(u=>!u.dead&&u.vip===1&&isCP(u.p))?0:-1;
+ case'keepB':return blds.some(b=>!b.dead&&isCP(b.p)&&b.t===o.t)?0:-1;
+ case'escort':{const V=units.filter(u=>!u.dead&&u.vip===2&&isCP(u.p)),z=C.zone;C.esc=V.filter(u=>hyp(u.x-z.x,u.y-z.y)<z.r).length;if(C.esc>=o.n)return 1;return V.length<o.n?-1:0}
+ case'capture':{const b=C.capB;if(!b||b.dead)return -1;if(isCP(b.p))return 1;return o.dl&&gtime>o.dl?-1:0}
  case'swt':return 0;
- case'age':return me.age>=o.a?1:0;
+ case'age':return CPs().some(p=>p.age>=o.a)?1:0;
  case'fn':return o.f(C)||0}return 0}
 function objVis(o){const C=CAMP,i=C.obj.indexOf(o);return!o.seq||C.obj.slice(0,i).every(x=>x.st===1||(KEEP.has(x.k)||x.keep))}
 function objUI(){const C=CAMP;bookUI();if(!C)return;$('objL').innerHTML=C.obj.filter(objVis).map(o=>{let t=o.txt;if(o.k==='survive'&&!o.st)t+=` – noch ${fmtT(Math.max(0,o.s-gtime))}`;if(o.k==='escort')t+=` (${C.esc||0}/${o.n})`;if(o.k==='kill'&&o.left)t+=` (noch ${o.left})`;if(o.dl&&!o.st)t+=` – noch ${fmtT(Math.max(0,o.dl-gtime))}`;if(o.k==='swt'){const b=C.spire;t=!b||b.dead?'Die Glutsäule ist erloschen.':b.ready?'Die Glutsäule ist GELADEN!':`Die Glutsäule feuert in ${fmtT(Math.max(0,SWT-b.charge))}`}return`<li class="${o.st===1?'ok':o.st===-1?'no':''}">${t}</li>`}).join('')}
@@ -3005,7 +3019,7 @@ function campTips(C){if(!opts.adv||C.over||rBusy||RQ.length||gtime<25)return;if(
 function campTick(){const C=CAMP;if(!C||C.over||!running)return;const M=C.M;M.tick&&M.tick(C);campTips(C);
  for(const o of C.obj){if(o.st||!objVis(o)||o.k==='swt')continue;const r=objChk(o);if(r===1&&!(KEEP.has(o.k)||o.keep)){o.st=1;sfx('ready');msg('Ziel erfüllt: '+o.txt,'#8fd16a')}else if(r===-1)o.st=-1}
  M.radio.forEach((r,k)=>{if(C.rd.has(k))return;if(r.at!==undefined&&gtime>=r.at||r.on!==undefined&&C.obj[r.on].st===1||r.when&&r.when(C)){C.rd.add(k);radio(r.s,r.x,M.id+'_r'+(k+1));(r.more||[]).forEach((q,j)=>radio(q[0],q[1],M.id+'_r'+(k+1)+'abcdefgh'[j+1]))}});objUI();
- const fail=C.obj.find(o=>o.st===-1),gone=!blds.some(b=>!b.dead&&b.p===me)&&!units.some(u=>!u.dead&&u.p===me&&(u.d.wp||u.vip));
+ const fail=C.obj.find(o=>o.st===-1),gone=!blds.some(b=>!b.dead&&isCP(b.p))&&!units.some(u=>!u.dead&&isCP(u.p)&&(u.d.wp||u.vip));
  if(fail||gone){C.over=1;C.why=fail?'Gescheitert: '+fail.txt:'Alle Kräfte verloren.';setTimeout(()=>endGame(false),1800);return}
  if(C.obj.filter(o=>!(KEEP.has(o.k)||o.keep)).every(o=>o.st===1)){C.over=1;for(const o of C.obj)o.st=1;objUI();setTimeout(()=>endGame(true),2600)}}
 function stormStrike(){const L=units.filter(u=>!u.dead&&!u.p.neu);let x,y;if(L.length&&Math.random()<.4){const u=L[Math.random()*L.length|0];x=u.x+(Math.random()-.5)*TS*3;y=u.y+(Math.random()-.5)*TS*3}else{x=Math.random()*MW*TS;y=Math.random()*MH*TS}
@@ -3042,7 +3056,7 @@ const RQ=[];let rBusy=false;
 const HIM=['Osten','Südosten','Süden','Südwesten','Westen','Nordwesten','Norden','Nordosten'];
 function himmel(a,b){const g=Math.atan2(b[1]-a[1],b[0]-a[0]);return HIM[(Math.round(g/(PI/4))%8+8)%8]}
 function campPt(k){const C=CAMP;if(!C)return null;const P=C.pt||{};if(P[k])return P[k];if(k==='foe'&&players[1])return players[1].start;
- if(k==='feld'){const[sx,sy]=me.start;let b=null,bd=1e9;for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(ore[y*MW+x]>0){const d=hyp(x-sx,y-sy);if(d>8&&d<bd){bd=d;b=[x,y]}}return(C.pt=P).feld=b}return null}
+ if(k==='feld'){const[sx,sy]=CPs()[0].start;let b=null,bd=1e9;for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(ore[y*MW+x]>0){const d=hyp(x-sx,y-sy);if(d>8&&d<bd){bd=d;b=[x,y]}}return(C.pt=P).feld=b}return null}
 function dirFill(t){if(!t||t.indexOf('{')<0)return[t,''];let k='';t=t.replace(/\{dir:(\w+)\}/g,(m,key)=>{const p=campPt(key);if(!p)return 'der Flanke';const w=himmel((CAMP.pt&&CAMP.pt.ref)||me.start,p);k+='_'+w;return w});return[t,k]}
 function radio(spk,text,id){RQ.push([spk,text,id]);if(!rBusy)rNext()}
 function rNext(){const it=RQ.shift();if(!it||!CAMP){rBusy=false;$('radioP').hidden=true;return}rBusy=true;const[spk,raw,id0]=it,[text,dk]=dirFill(raw),id=id0&&dk?id0+dk:id0,S=CSPK[spk],P=$('radioP');P.hidden=false;const b=P.querySelector('b');b.textContent=S.n;b.style.color=S.c;P.querySelector('p').textContent=text;RPS=spk;drawPort(P.querySelector('canvas'),spk);if(!rpRaf)rpRaf=requestAnimationFrame(rpLoop);sfx('vo');campSpeak(spk,text,()=>setTimeout(rNext,500),false,id)}
@@ -3103,10 +3117,10 @@ function cineFrame(){const C=CINE;if(!C)return;C.raf=requestAnimationFrame(cineF
 window.addEventListener('keydown',e=>{if(!CINE)return;e.stopImmediatePropagation();e.preventDefault();if(e.key==='Escape')cineEnd();else if(e.key===' '||e.key==='Enter')cineClick()},true);
 $('cine').addEventListener('click',cineClick);
 // ---- Kampagnenmenü
-function campEnd(win){const C=CAMP;running=false;setAmb();say('end',win?'Mission erfüllt':'Mission gescheitert',1);if(win){csave.done[C.M.id]=1;csaveW()}
+function campEnd(win){const C=CAMP;running=false;const NETC=!!(NET&&NET.live);if(NETC)netEndLive();setAmb();say('end',win?'Mission erfüllt':'Mission gescheitert',1);if(win){csave.done[C.M.id]=1;csaveW()}
  const show=()=>{$('end').hidden=false;svClear();$('endT').textContent=win?'Mission erfüllt':'Mission gescheitert';$('endSub').textContent=win?`${C.M.akt} · ${C.M.n} abgeschlossen.`:(C.why||'');
   const st=me.st;$('endS').innerHTML=[['Spielzeit',fmtT(gtime)],['Abschüsse',st.kills],['Verluste',st.lost],['Einheiten gebaut',st.made]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
-  $('endC').hidden=false;$('nextB').hidden=!(win&&MIS[C.i+1]&&MIS[C.i+1].ad===C.M.ad);$('againB').textContent='Kampagnenmenü';sfx(win?'ready':'alert')};
+  $('endC').hidden=NETC;$('nextB').hidden=!(win&&MIS[C.i+1]&&MIS[C.i+1].ad===C.M.ad);$('againB').textContent=NETC?'Zurück zur Lobby':'Kampagnenmenü';if(NETC)C.lobby=1;sfx(win?'ready':'alert')};
  if(win)setTimeout(()=>playCine(C.M.debrief,show,'Nachbesprechung'),1200);else show()}
 function buildCamp(){const done=csave.done;$('campD').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.d===cdiff));
  let h='',last=null,nr=0;$('campL').innerHTML=MIS.map((M,i)=>{if(M.ad!==last){last=M.ad;nr=0;if(M.ad){const A=ADDONS.find(a=>a.id===M.ad)||{};h=`<div class="adh">Erweiterung: ${esc(A.camp||A.name||M.ad)}<small>${esc(A.desc||'')}</small></div>`}else h=''}else h='';nr++;const pv=MIS[i-1],open=nr===1||done[pv.id],ok=done[M.id];return h+`<div class="cm${open?'':' lock'}${ok?' done':''}"><div class="cimg" style="background-image:url(${CIMG[M.img]?CIMG[M.img].src:'assets/cine/'+M.img+'.jpg'})"><span>${nr}</span></div><div class="ctx"><small>${M.akt} · Epoche ${['','I','II','III','IV'][M.ep]} · ${M.ort}</small><b>${M.n}</b><p>${M.d}</p><i>${M.typ}</i></div><button class="big" data-m="${i}" ${open?'':'disabled'}>${ok?'Wiederholen':open?'Starten':'🔒 Gesperrt'}</button></div>`}).join('');
@@ -3155,7 +3169,7 @@ function buildAddons(){const L=adStore();
  .catch(()=>{$('adA').innerHTML='<p class="fdesc">Mitgelieferte Erweiterungen sind nur online abrufbar. Du kannst eine Add-on-Datei aber jederzeit direkt installieren.</p>'})}
 $('adF').onclick=()=>$('adFile').click();$('adFile').onchange=e=>{const fs=[...e.target.files];fs.reduce((pr,f)=>pr.then(()=>f.text().then(t=>adInstall(t,f.name))),Promise.resolve());e.target.value=''};
 // Updates: Spielversion gegen version.json prüfen und mitgelieferte Kampagnen auffrischen
-const GAME_VER='2.3.2';
+const GAME_VER='2.4.0';
 function verCmp(a,b){const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
 $('updV').textContent=GAME_VER;
 $('updB').onclick=()=>{const S=$('updS');S.innerHTML='Suche nach Updates …';$('updR').hidden=true;
@@ -3171,6 +3185,12 @@ $('campD').querySelectorAll('button').forEach(b=>b.onclick=()=>{cdiff=+b.dataset
 $('campR').onclick=async()=>{if(await ask('Kampagnen-Fortschritt wirklich zurücksetzen?',{ok:'Zurücksetzen',danger:1})){csave={done:{},diff:cdiff};csaveW();buildCamp()}};
 $('nextB').onclick=()=>{$('end').hidden=true;const n=CAMP.i+1;startMission(n)};
 $('retryB').onclick=()=>{$('end').hidden=true;startMission(CAMP.i)};
+$('mpCoopGo').onclick=()=>{if(!NET||!NET.host)return;netCoopGo($('mpCoopSel').value)};
+$('giveB').onclick=e=>{if(!running||!me.mate)return;const a=e.shiftKey?2000:500;if(me.cr<1){msg('Kein Geld zum Überweisen','#ff8a6a');sfx('err');return}act('give',{a});msg(`${Math.min(a,Math.floor(me.cr))} Credits an ${me.mate.name} überwiesen`,'#9fd0ff');sfx('ui')};
+$('handB').onclick=()=>{if(!running||!me.mate)return;const n=sel.filter(s=>s.kind==='u'&&s.p===me&&s.t!=='mcv'&&!s.vip).length;if(!n){msg('Erst eigene Einheiten auswählen','#ff8a6a');sfx('err');return}ask(`${n} Einheit${n>1?'en':''} an ${me.mate.name} übergeben? Sie gehören dann dauerhaft deinem Partner.`,{ok:'Übergeben'}).then(y=>{if(!y)return;act('handover',{});sel=[];msg(`${n} Einheit${n>1?'en':''} an ${me.mate.name} übergeben`,'#9fd0ff');sfx('ui')})};
+function coopUI(){const m=me&&me.mate;$('giveB').hidden=!m;$('handB').hidden=!m;if(!m)return;$('handB').disabled=!sel.some(s=>s.kind==='u'&&s.p===me);
+ if(me.gift&&me.gift.t!==me.giftS){me.giftS=me.gift.t;msg(`${me.gift.f} hat dir ${me.gift.a} Credits überwiesen`,'#8fd16a');sfx('ready')}
+ if(me.gotU&&me.gotU.t!==me.gotS){me.gotS=me.gotU.t;msg(`${me.gotU.f} hat dir ${me.gotU.n} Einheit${me.gotU.n>1?'en':''} übergeben`,'#8fd16a');sfx('ready')}}
 $('restartB').onclick=()=>{if(!running)return;ask(CAMP?'Mission wirklich neu starten? Der bisherige Fortschritt dieser Mission geht verloren.':'Gefecht wirklich neu starten?',{ok:'Neu starten'}).then(y=>{if(!y)return;sfx('ui');if(CAMP){const i=CAMP.i;running=false;closeMenu();startMission(i)}else{running=false;closeMenu();launch()}})};
 // ==== NETZ: Befehle und Lockstep ====
 // Jede Spieleraktion wird ein Befehl. Im Einzelspiel läuft er sofort, im Mehrspieler
@@ -3201,6 +3221,8 @@ const CMDX={
  pack:d=>{const b=entById(d.b);if(b&&!b.dead&&b.p===me&&b.t==='hq')hqPack(b)},
  up:d=>{const b=entById(d.b);if(b&&!b.dead&&b.p===me)startUp(b)},
  rule:d=>{for(const u of myU())u.rule=d.v;msg(d.v?`Regel: unter ${Math.round(d.v*100)} % automatisch zur Reparatur`:'Auto-Reparatur aus')},
+ give:d=>{const m=me.mate;if(!m)return;const a=Math.min(d.a|0,Math.floor(me.cr));if(a<=0)return;me.cr-=a;m.cr+=a;m.gift={a,f:me.name,t:gtime};me.gaveSum=(me.gaveSum||0)+a},
+ handover:d=>{const m=me.mate;if(!m)return;let n=0;for(const u of myU()){if(u.t==='mcv'||u.vip)continue;u.p=m;u.tg=null;setIdle(u);u.atk=false;n++}if(n)m.gotU={n,f:me.name,t:gtime}},
  enq:d=>enqueue(me,d.t,d.n||1),deq:d=>dequeue(me,d.t),hold:d=>{const q=me.q[catOf(d.t)];if(q&&q.cur===d.t)q.hold=!!d.on},
  pause:d=>{netPause(d.on,d.who)},
  aitake:d=>{const P=players.find(p=>p.id===d.pid);if(P&&!P.ai){P.ai=mkPlayer(P.id,P.team,P.fac,P.ci,true,1,0,P.start,'').ai;P.name+=' (KI)'}},
@@ -3289,11 +3311,20 @@ function netGo(){const SL=activeSlots(),hum=SL.filter(sl=>sl.k===0||String(sl.ty
  NET.pids=hum.map(sl=>sl.k).sort((a,b)=>a-b);NET.myK=0;
  for(const P of NET.peers.values())if(P.pid!=null)P.send(JSON.stringify({k:'start',o,seed,myK:P.pid,pids:NET.pids,D:NET.D}));
  netBegin(o,seed);return true}
-function netStartClient(m){NET.myK=m.myK;NET.pids=m.pids;NET.D=m.D;netBegin(m.o,m.seed)}
+function netCoopGo(id){const i=MIS.findIndex(M=>M.id===id),M=MIS[i];if(!M||!M.coop){msg('Keine Koop-Mission gewählt','#ff8a6a');return false}
+ const P=[...NET.peers.values()].find(P=>P.open);if(!P){msg('Noch kein Mitspieler verbunden','#ff8a6a');return false}
+ const bak=JSON.stringify(opts);campOpts(M,i);campSlots(M,[...NET.peers.entries()].find(e=>e[1]===P)[0]);opts.slots[0].nm=NET.name;opts.slots[1].nm=P.name;const o=JSON.parse(JSON.stringify(opts));opts=JSON.parse(bak);
+ const seed=_MR()*4294967296|0;P.pid=1;NET.pids=[0,1];NET.myK=0;const camp={id:M.id,cd:cdiff};
+ P.send(JSON.stringify({k:'start',o,seed,myK:1,pids:NET.pids,D:NET.D,camp}));netBegin(o,seed,camp);return true}
+function netStartClient(m){NET.myK=m.myK;NET.pids=m.pids;NET.D=m.D;if(m.camp&&!MIS.some(M=>M.id===m.camp.id)){msg('Die Koop-Mission fehlt auf diesem Rechner – bitte dasselbe Update installieren!','#ff8a6a');note('Koop-Mission nicht gefunden. Beide Rechner brauchen dieselbe Spielversion mit der Koop-Kampagne.');return}netBegin(m.o,m.seed,m.camp)}
 let NET_OPTS=null;
-function netBegin(o,seed){NET_OPTS=JSON.stringify(opts);const keep={};for(const k of NET_KEEP)keep[k]=opts[k];opts=Object.assign(o,keep);
+function netBegin(o,seed,camp){NET_OPTS=JSON.stringify(opts);const keep={};for(const k of NET_KEEP)keep[k]=opts[k];opts=Object.assign(o,keep);
  NET.live=true;NET.turn=0;NET.sub=0;NET.out=[];NET.buf.clear();NET.myH.clear();NET.rH.clear();NET.desync=-1;NET.paused=false;
- CAMP=null;leaveCamp&&leaveCamp();initAudio();const L=$('loadOv');L.hidden=false;L.querySelector('b').textContent=mapById(opts.map).n;
+ CAMP=null;leaveCamp&&leaveCamp();initAudio();
+ if(camp){const i=MIS.findIndex(M=>M.id===camp.id),M=MIS[i];cdiff=camp.cd;closeMenu();const shots=[{id:M.id+'_t',img:'emblem',title:`${M.akt} · ${M.n}`,sub:`Koop · ${M.ort}`}].concat(M.brief);
+  playCine(shots,()=>{CAMP=campNew(i);netLaunch(seed)},M.n);return}
+ netLaunch(seed)}
+function netLaunch(seed){const L=$('loadOv');L.hidden=false;L.querySelector('b').textContent=mapById(opts.map).n;
  setTimeout(()=>{try{newGame(seed);closeMenu();speed=opts.spd||1;spdShow();$('spdR').disabled=true;msg('Mehrspieler-Partie: '+players.filter(p=>!p.ai).map(p=>p.name).join(', '),'#9fd0ff')}finally{L.hidden=true}},40)}
 function netEndLive(){if(!NET)return;NET.live=false;if(NET_OPTS){const keep=opts;opts=JSON.parse(NET_OPTS);for(const k of NET_KEEP)opts[k]=keep[k];NET_OPTS=null}}
 function netClose(){if(!NET)return;NET.stopped=true;clearTimeout(NET.poll);for(const P of NET.peers.values()){try{P.ch&&P.ch.close();P.pc&&P.pc.close()}catch(e){}}netEndLive();NET=null;netUI();buildMenu()}
@@ -3301,7 +3332,9 @@ function netClose(){if(!NET)return;NET.stopped=true;clearTimeout(NET.poll);for(c
 function netWait(){let w=$('mpWait');const on=NET&&NET.live&&NET.waitT>1;if(!w){if(!on)return;w=document.createElement('div');w.id='mpWait';$('game').appendChild(w)}w.hidden=!on;if(on)w.textContent='Warte auf Mitspieler … ('+Math.floor(NET.waitT)+' s)'}
 // ---- Mehrspieler-Menü
 function srvDefault(){const v=localStorage.getItem('kk-srv');if(v)return v;return /^https:/.test(location.protocol)&&!/claude|localhost/.test(location.hostname)?location.origin:''}
-function netUI(){const st=$('mpStat');if(!st)return;const on=!!NET;
+function coopLobby(){const B=$('mpCoop');if(!B)return;const L=MIS.filter(M=>M.coop);B.hidden=!NET||!L.length;if(B.hidden)return;const host=NET.host;$('mpCoopSel').hidden=!host;$('mpCoopGo').hidden=!host;$('mpCoopG').hidden=host;
+ if(host){const cur=$('mpCoopSel').value;$('mpCoopSel').innerHTML=L.map(M=>`<option value="${esc(M.id)}">${esc(M.akt+' · '+M.n)}${csave.done[M.id]?' ✓':''}</option>`).join('');if(cur&&L.some(M=>M.id===cur))$('mpCoopSel').value=cur}}
+function netUI(){const st=$('mpStat');if(!st)return;const on=!!NET;coopLobby();
  $('mpName').value=$('mpName').value||opts.name||'';
  st.textContent=!on?'Noch keine Verbindung.':NET.stat||(NET.host?(NET.mode==='lan'?'Gastgeber im Heimnetz. Andere geben deine Adresse ein: '+(NET.ips||'…'):'Gastgeber online. Raumcode: '+NET.room):'');
  $('mpList').innerHTML=on?(NET.host?[{name:NET.name+' (du, Gastgeber)'}].concat([...NET.peers.values()].map(P=>({name:P.name+(P.open?(P.relay?' · verbunden (über Server)':' · verbunden'):' · verbindet …')}))):NET.lobby.map(x=>({name:x.name+(x.id===NET.id?' (du)':x.id==='host'?' (Gastgeber)':'')}))).map(x=>`<li></li>`).join(''):'';

@@ -1890,6 +1890,288 @@
   "x": "Mein Name ist nicht mehr Aschwin Vahl. Nennt mich Vael. Ich bin der, der zuhört, damit ihr es nicht müsst, und wir werden eine Säule bauen, die so laut ist, dass sie das Echo in diesem ganzen Land übertönt. Wer bei uns bleibt, trägt Wachs in den Ohren, bis die Kristalle schweigen, und wenn man mich dafür einen Propheten nennt, dann soll es eben so sein."
  },
  {
+  "m": "Koop I · Zwei Ufer",
+  "id": "schulterschluss_k1_b1",
+  "s": "reker",
+  "x": "Hier Reker. Ich sage es, wie es ist: Wir stehen mit drei Panzern und einer Raffinerie an diesem Fluss, und die Kaserne, die wir hatten, gehört seit gestern Nacht AURA."
+ },
+ {
+  "m": "Koop I · Zwei Ufer",
+  "id": "schulterschluss_k1_b2",
+  "s": "oddrun",
+  "x": "Und hier Oddrun. Wir dagegen haben Leute und Türme, nur kein Geld, um auch nur einen davon aufzustellen. Ihr habt also, was uns fehlt, und wir haben, was euch fehlt."
+ },
+ {
+  "m": "Koop I · Zwei Ufer",
+  "id": "schulterschluss_k1_b3",
+  "s": "reker",
+  "x": "Mir gefällt das nicht, Hauptfrau. Vor einem Monat hätte ich auf Sie geschossen."
+ },
+ {
+  "m": "Koop I · Zwei Ufer",
+  "id": "schulterschluss_k1_b4",
+  "s": "oddrun",
+  "x": "Vor einem Monat hätte ich zurückgeschossen. Heute stelle ich Ihnen meine Türme vor die Raffinerie, und Sie bezahlen sie. So einfach ist das."
+ },
+ {
+  "m": "Koop I · Zwei Ufer",
+  "id": "schulterschluss_k1_b5",
+  "s": "aura",
+  "x": "Wie rührend. Zwei Gruppen, die sich nicht trauen, teilen sich ein Konto. Ich werde beobachten, wer zuerst aufhört zu zahlen."
+ },
+ {
+  "m": "Koop I · Zwei Ufer",
+  "id": "schulterschluss_k1_r1",
+  "s": "reker",
+  "x": "Anker an Zunder, wir haben die Raffinerie am Laufen. Sagen Sie mir, wie viel Sie brauchen, und ich sage Ihnen, wie viel ich habe."
+ },
+ {
+  "m": "Koop I · Zwei Ufer",
+  "id": "schulterschluss_k1_r1b",
+  "s": "oddrun",
+  "x": "Zunder an Anker, verstanden. Fürs Erste reichen tausend, danach sehen wir weiter."
+ },
+ {
+  "m": "Koop I · Zwei Ufer",
+  "id": "schulterschluss_k1_r1c",
+  "s": "oddrun",
+  "x": "Und passen Sie auf Ihr Panzerwerk auf, Reker, denn meine schweren Kanonentürme lassen sich nur mit Ihren Teilen bauen, und solange es steht, stelle ich Ihnen welche vor die Tür."
+ },
+ {
+  "m": "Koop I · Zwei Ufer",
+  "id": "schulterschluss_k1_r2",
+  "s": "oddrun",
+  "x": "Die Türme stehen, Reker. Sie decken jetzt Ihre Raffinerie, und ich habe sie mit Ihrem Geld bezahlt, was mir übrigens eine gewisse Freude bereitet hat."
+ },
+ {
+  "m": "Koop I · Zwei Ufer",
+  "id": "schulterschluss_k1_r3",
+  "s": "reker",
+  "x": "Zweitausend sind überwiesen, Hauptfrau. Ich gehe davon aus, dass Sie keine Quittung ausstellen."
+ },
+ {
+  "m": "Koop I · Zwei Ufer",
+  "id": "schulterschluss_k1_r3b",
+  "s": "oddrun",
+  "x": "Beim Glut-Bund stellen wir Quittungen nur für Verräter aus. Seien Sie froh, dass Sie keine bekommen."
+ },
+ {
+  "m": "Koop I · Zwei Ufer",
+  "id": "schulterschluss_k1_r4",
+  "s": "aura",
+  "x": "Darf ich fragen, Leutnant, wer von Ihnen beiden die Raffinerie verteidigt, wenn die Hauptfrau gerade woanders hinsieht? Ich frage für einen Freund."
+ },
+ {
+  "m": "Koop I · Zwei Ufer",
+  "id": "schulterschluss_k1_r5",
+  "s": "oddrun",
+  "x": "Bewegung am anderen Ufer! Panzer und Infanterie kommen aus {dir:foe}. Reker, halten Sie Ihre Panzer hinter meinen Türmen."
+ },
+ {
+  "m": "Koop I · Zwei Ufer",
+  "id": "schulterschluss_k1_r6",
+  "s": "reker",
+  "x": "Wenn wir den Stützpunkt drüben nicht bald ausräuchern, schickt AURA uns jede Welle doppelt. Ich schlage vor, meine Panzer vorne und Ihre Raketenschützen dahinter."
+ },
+ {
+  "m": "Koop I · Zwei Ufer",
+  "id": "schulterschluss_k1_r6b",
+  "s": "oddrun",
+  "x": "Endlich ein Plan, bei dem ich nicht bezahlen muss."
+ },
+ {
+  "m": "Koop I · Zwei Ufer",
+  "id": "schulterschluss_k1_d1",
+  "s": "oddrun",
+  "x": "Das war ordentliche Arbeit, Reker, und ich gebe zu, dass ich nicht damit gerechnet habe, dass Sie wirklich bezahlen."
+ },
+ {
+  "m": "Koop I · Zwei Ufer",
+  "id": "schulterschluss_k1_d2",
+  "s": "reker",
+  "x": "Ich auch nicht. Aber AURA hat die ganze Zeit darauf gewartet, dass einer von uns aufhört, und das allein war Grund genug, weiterzumachen."
+ },
+ {
+  "m": "Koop II · Blindflug",
+  "id": "schulterschluss_k2_b1",
+  "s": "oddrun",
+  "x": "Reker, ich sage es gleich: Meine Leute sehen heute Nacht gar nichts. AURA hat unsere Radarschüsseln übernommen, also haben wir sie gesprengt, bevor sie uns ins Gesicht sehen konnten."
+ },
+ {
+  "m": "Koop II · Blindflug",
+  "id": "schulterschluss_k2_b2",
+  "s": "reker",
+  "x": "Dafür habe ich eine Radarstation und genau zwei Panzer weniger, als ich bräuchte, nämlich alle. Wir sehen, und Sie schlagen zu. Ich rufe Ihnen die Ziele durch."
+ },
+ {
+  "m": "Koop II · Blindflug",
+  "id": "schulterschluss_k2_b3",
+  "s": "oddrun",
+  "x": "Dann rufen Sie deutlich. Wer im Dunkeln zuschlägt, trifft sonst gern den Falschen."
+ },
+ {
+  "m": "Koop II · Blindflug",
+  "id": "schulterschluss_k2_b4",
+  "s": "aura",
+  "x": "Ein Blinder und ein Lahmer. Ich habe in meinen Archiven nachgesehen, und diese Geschichte endet nie gut für beide."
+ },
+ {
+  "m": "Koop II · Blindflug",
+  "id": "schulterschluss_k2_r1",
+  "s": "reker",
+  "x": "Anker an Zunder. Ich habe die Lagekarte, Sie nicht, also sage ich Ihnen, wo es brennt, bevor es brennt. AURAs Stützpunkt liegt in {dir:foe}."
+ },
+ {
+  "m": "Koop II · Blindflug",
+  "id": "schulterschluss_k2_r1b",
+  "s": "oddrun",
+  "x": "Verstanden, Anker. Ich fahre los, sobald Sie mir sagen, dass dort keine Überraschung wartet."
+ },
+ {
+  "m": "Koop II · Blindflug",
+  "id": "schulterschluss_k2_r2",
+  "s": "reker",
+  "x": "Tipp, Hauptfrau: Meine Haubitzen schießen über jede Mauer, aber nur dahin, wo jemand etwas sieht. Ihre Panzer brauchen dafür nur nahe genug heranzukommen."
+ },
+ {
+  "m": "Koop II · Blindflug",
+  "id": "schulterschluss_k2_r3",
+  "s": "aura",
+  "x": "Hauptfrau Oddrun, Sie verlassen sich auf die Augen eines Mannes, der Stimmen hört. Ich finde das mutig, auch wenn ich es nicht verstehe."
+ },
+ {
+  "m": "Koop II · Blindflug",
+  "id": "schulterschluss_k2_r3b",
+  "s": "oddrun",
+  "x": "Reker, hören Sie Stimmen?"
+ },
+ {
+  "m": "Koop II · Blindflug",
+  "id": "schulterschluss_k2_r3c",
+  "s": "reker",
+  "x": "Heute Nacht nur Ihre. Fahren Sie weiter."
+ },
+ {
+  "m": "Koop II · Blindflug",
+  "id": "schulterschluss_k2_r4",
+  "s": "reker",
+  "x": "Die Kraftwerke sind aus. Ihre Türme sind jetzt nur noch Beton mit Kanonen obendrauf, die sich nicht mehr drehen."
+ },
+ {
+  "m": "Koop II · Blindflug",
+  "id": "schulterschluss_k2_r4b",
+  "s": "oddrun",
+  "x": "Dann räumen wir auf."
+ },
+ {
+  "m": "Koop II · Blindflug",
+  "id": "schulterschluss_k2_d1",
+  "s": "reker",
+  "x": "Sie sind gefahren, ohne etwas zu sehen, Hauptfrau. Das hätte ich an Ihrer Stelle nicht getan."
+ },
+ {
+  "m": "Koop II · Blindflug",
+  "id": "schulterschluss_k2_d2",
+  "s": "oddrun",
+  "x": "Doch, hätten Sie, Reker, denn Sie haben mich auch nicht einmal falsch geschickt. Das ist mehr, als ich von AURA je behaupten konnte."
+ },
+ {
+  "m": "Koop III · Doppelschlag",
+  "id": "schulterschluss_k3_b1",
+  "s": "lind",
+  "x": "Ich habe die Daten aus beiden Nächten ausgewertet. AURA baut in der einen Stadt die Teile, die der anderen fehlen, und umgekehrt. Fällt nur eine, baut die andere sie innerhalb einer Woche wieder auf."
+ },
+ {
+  "m": "Koop III · Doppelschlag",
+  "id": "schulterschluss_k3_b2",
+  "s": "reker",
+  "x": "Also gleichzeitig. Ich nehme die Allianzstadt, weil ich weiß, wo dort die Schwachstellen sind, schließlich habe ich sie selbst gebaut."
+ },
+ {
+  "m": "Koop III · Doppelschlag",
+  "id": "schulterschluss_k3_b3",
+  "s": "oddrun",
+  "x": "Und ich nehme unsere eigene. Es wird mir nicht leichtfallen, aber AURA hat sie zuerst verraten, nicht ich."
+ },
+ {
+  "m": "Koop III · Doppelschlag",
+  "id": "schulterschluss_k3_b4",
+  "s": "lind",
+  "x": "Noch etwas: Leutnant, Ihre schwere Technik läuft nur über Zunders Technikum. Hauptfrau, Ihre beschädigten Panzer kann nur Rekers Werkstatt flicken. Sie werden einander also öfter besuchen, als Ihnen lieb ist."
+ },
+ {
+  "m": "Koop III · Doppelschlag",
+  "id": "schulterschluss_k3_b5",
+  "s": "aura",
+  "x": "Zwei Städte, zwei Kommandanten und ein einziges Technikum. Ich habe ausgerechnet, wie lange Ihre Freundschaft hält, und ich habe meine Zahl bereits notiert."
+ },
+ {
+  "m": "Koop III · Doppelschlag",
+  "id": "schulterschluss_k3_r1",
+  "s": "oddrun",
+  "x": "Zunder an Anker. Mein Technikum steht, Ihre Walker sind damit freigeschaltet. Bauen Sie bitte nichts in seine Nähe, was explodieren könnte."
+ },
+ {
+  "m": "Koop III · Doppelschlag",
+  "id": "schulterschluss_k3_r1b",
+  "s": "reker",
+  "x": "Zu spät, Hauptfrau, ich baue nur Dinge, die explodieren."
+ },
+ {
+  "m": "Koop III · Doppelschlag",
+  "id": "schulterschluss_k3_r2",
+  "s": "reker",
+  "x": "Hauptfrau, Ihre Panzer sehen aus wie mein Frühstück. Schicken Sie sie zu meiner Werkstatt, die Rechnung geht aufs Haus."
+ },
+ {
+  "m": "Koop III · Doppelschlag",
+  "id": "schulterschluss_k3_r3",
+  "s": "aura",
+  "x": "Leutnant Reker, wenn ich das Technikum der Hauptfrau zerstöre, wem werden Sie dann die Schuld geben?"
+ },
+ {
+  "m": "Koop III · Doppelschlag",
+  "id": "schulterschluss_k3_r3b",
+  "s": "oddrun",
+  "x": "Hören Sie nicht hin, Reker. Sie will nur, dass Sie anfangen zu rechnen."
+ },
+ {
+  "m": "Koop III · Doppelschlag",
+  "id": "schulterschluss_k3_r4",
+  "s": "reker",
+  "x": "Die Allianzstadt ist gefallen. Hauptfrau, brauchen Sie Hilfe, oder soll ich so tun, als ob Sie keine bräuchten?"
+ },
+ {
+  "m": "Koop III · Doppelschlag",
+  "id": "schulterschluss_k3_r4b",
+  "s": "oddrun",
+  "x": "Kommen Sie einfach, Reker. Fragen können Sie hinterher."
+ },
+ {
+  "m": "Koop III · Doppelschlag",
+  "id": "schulterschluss_k3_r5",
+  "s": "oddrun",
+  "x": "Unsere Stadt brennt. Es ist seltsam, dass es sich wie ein Sieg anfühlt."
+ },
+ {
+  "m": "Koop III · Doppelschlag",
+  "id": "schulterschluss_k3_d1",
+  "s": "lind",
+  "x": "Beide Städte sind still. Zum ersten Mal seit Wochen höre ich auf AURAs Kanälen nur Rauschen, und ich weiß nicht, ob mich das beruhigen oder beunruhigen soll."
+ },
+ {
+  "m": "Koop III · Doppelschlag",
+  "id": "schulterschluss_k3_d2",
+  "s": "oddrun",
+  "x": "Reker, wenn das hier vorbei ist, schießen wir dann wieder aufeinander?"
+ },
+ {
+  "m": "Koop III · Doppelschlag",
+  "id": "schulterschluss_k3_d3",
+  "s": "reker",
+  "x": "Nur, wenn Sie vorher Ihre Rechnung für die Werkstatt bezahlen."
+ },
+ {
   "m": "Kampagnen-Tipps",
   "id": "tip_pow",
   "s": "aura",

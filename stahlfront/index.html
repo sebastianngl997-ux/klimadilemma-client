@@ -114,6 +114,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #roster i{width:12px;height:12px;border-radius:3px;box-shadow:0 0 6px currentColor}#roster em{margin-left:auto;font-style:normal;color:var(--mut);font-size:12px}#roster em.tch{cursor:pointer;background:#20271a;border:1px solid #3a4530;border-radius:4px;padding:1px 7px;color:#e9d36a}#roster em.tch:hover{background:#2c3622}#startB:disabled{opacity:.45;cursor:not-allowed}
 .mstart{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:14px}
 #sumL{margin-right:auto;color:#c9cfb2;font-size:14px}
+#p-mp .mpwrap{display:grid;grid-template-columns:1fr 1fr;gap:14px}#p-mp .mprow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#p-mp input{background:#11161a;border:1px solid #3a4550;color:#e8ecef;padding:8px 10px;border-radius:4px;font:inherit;min-width:220px;flex:1}#mpList{margin:8px 0;padding-left:18px}#mpChat{max-height:160px;overflow:auto;background:#0d1114;border:1px solid #2a333a;border-radius:4px;padding:6px 8px;margin:8px 0;font-size:13px}#mpChat b{color:#9fd0ff}#mpWait{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:rgba(10,14,18,.88);border:1px solid #e9b43c;color:#f2e6c8;padding:14px 22px;border-radius:6px;font-weight:600;z-index:20;pointer-events:none}
 #startB{font-size:24px;padding:12px 38px;background:linear-gradient(#f06a3a,#b8381a);box-shadow:0 0 24px rgba(240,106,58,.35),inset 0 1px 0 rgba(255,255,255,.3);letter-spacing:2px;text-transform:uppercase}
 #startB:hover{filter:brightness(1.12)}
 @media(max-width:900px){.mgrid{grid-template-columns:1fr}#mapTiles{grid-template-columns:repeat(4,1fr)}}
@@ -334,7 +335,7 @@ body.touch #cmd button,body.touch #lgrp button{min-height:36px}body.touch #tools
  <div class="mshell">
   <header class="mtop">
    <div class="logo"><div class="lg1">KOMMANDO <i>&amp;</i> KONTROLLE</div><div class="lg2">◆ KRISTALLKRIEGE ◆</div></div>
-   <nav class="tabsm"><button data-p="home" class="on">Hauptmenü</button><button data-p="camp">Kampagne</button><button data-p="setup">Gefecht</button><button data-p="guide">Handbuch</button><button data-p="keys">Steuerung</button><button data-p="addons">Einstellungen</button></nav>
+   <nav class="tabsm"><button data-p="home" class="on">Hauptmenü</button><button data-p="camp">Kampagne</button><button data-p="setup">Gefecht</button><button data-p="mp">Mehrspieler</button><button data-p="guide">Handbuch</button><button data-p="keys">Steuerung</button><button data-p="addons">Einstellungen</button></nav>
   </header>
   <section id="p-camp" hidden>
    <div class="chead"><div><h2>Die Kristallkriege</h2><p>Eine Kampagne über vier Epochen: vom ersten Kristalleinschlag bis zur Glutsäule. Jede Mission bringt eine neue Herausforderung und schaltet die nächste frei.</p></div><div id="campD" class="cdiff"><span>Schwierigkeit</span><button data-d="0">Leicht</button><button data-d="1">Normal</button><button data-d="2">Schwer</button></div></div>
@@ -354,6 +355,7 @@ body.touch #cmd button,body.touch #lgrp button{min-height:36px}body.touch #tools
      <button class="hb2 alt" id="saveMB"><b>Speichern und Laden</b><small id="saveMI">Spielstände verwalten</small></button>
      <button class="hb2 camp" data-go="camp"><b>Kampagne</b><small>Die Kristallkriege: 8 Missionen mit Funk-Briefings, Epoche I bis IV</small></button>
      <button class="hb2" data-go="setup"><b>Gefecht</b><small>Karte, Gegner und Regeln selbst festlegen</small></button>
+     <button class="hb2" data-go="mp"><b>Mehrspieler</b><small>Im Heimnetz oder über das Internet gegen- und miteinander</small></button>
      <button class="hb2" id="fieldB"><b>Feldschlacht</b><small>Kein Basisbau: zwei gleich starke Armeen, nur Taktik entscheidet</small></button>
      <button class="hb2" id="quickB"><b>Schnellstart</b><small>Zufällige Karte, 1 gegen 1 gegen eine normale KI</small></button>
      <button class="hb2" data-go="guide"><b>Taktik-Handbuch</b><small>Einheiten, Konter, Technologiebaum</small></button>
@@ -387,6 +389,23 @@ body.touch #cmd button,body.touch #lgrp button{min-height:36px}body.touch #tools
     </div>
    </div>
    <footer class="mbar"><span id="sumL"></span><button class="sbtn" data-go="home">Zurück</button><button class="big" id="startB">Gefecht starten</button></footer>
+  </section>
+  <section id="p-mp" hidden>
+   <div class="chead"><div><h2>Mehrspieler</h2><p>Gemeinsam spielen: im Heimnetz über die Startdatei des Gastgebers oder über das Internet mit eurer Netlify-Seite als Vermittler. Gespielt wird ein Gefecht; freie Plätze können KI-Gegner oder -Verbündete bekommen.</p></div></div>
+   <div class="mpwrap">
+    <div id="mpOpen">
+     <div class="panel"><h4>Dein Name</h4><input id="mpName" maxlength="18" placeholder="Kommandant"></div>
+     <div class="panel"><h4>Im Heimnetz (LAN)</h4><p class="fdesc">Alle Rechner im selben Netzwerk. Jeder startet das Spiel über die Spielen-Datei. Einer eröffnet, die anderen tragen seine angezeigte Adresse ein. Ohne Internet möglich.</p>
+      <div class="mprow"><button class="sbtn" id="mpLanHost">Spiel eröffnen</button><input id="mpLanIp" placeholder="Adresse des Gastgebers, z. B. 192.168.1.20"><button class="sbtn" id="mpLanJoin">Beitreten</button></div></div>
+     <div class="panel"><h4>Über das Internet</h4><p class="fdesc">Eure Netlify-Seite vermittelt nur den Kontakt, danach spielen die Rechner direkt miteinander. Der Gastgeber nennt den anderen den Raumcode.</p>
+      <div class="mprow"><input id="mpSrv" placeholder="https://euer-name.netlify.app"></div>
+      <div class="mprow"><button class="sbtn" id="mpOnHost">Spiel eröffnen</button><input id="mpCode" maxlength="6" placeholder="Raumcode"><button class="sbtn" id="mpOnJoin">Beitreten</button></div></div>
+    </div>
+    <div class="panel" id="mpLobbyP" hidden><h4>Lobby</h4><p id="mpStat"></p><ul id="mpList"></ul><div id="mpChat"></div><input id="mpSay" maxlength="200" placeholder="Nachricht an alle, Enter sendet">
+     <div class="mprow"><button class="sbtn" id="mpSetup" hidden>Karte und Plätze festlegen</button><button class="sbtn" id="mpLeave" hidden>Verbindung trennen</button></div>
+     <p class="fdesc">Der Gastgeber weist in der Spieleinrichtung jedem Gast einen Platz zu (Spalte „Spieler“, Einträge mit 👤) und startet dann.</p></div>
+   </div>
+   <footer class="mbar"><span></span><button class="sbtn" data-go="home">Zurück</button></footer>
   </section>
   <section id="p-guide" hidden>
    <h3>1. Wirtschaft gewinnt Kriege</h3>
@@ -517,7 +536,7 @@ body.touch #cmd button,body.touch #lgrp button{min-height:36px}body.touch #tools
 const $=s=>document.getElementById(s);
 // ---- Deterministische Simulation: Während tick() liefert Math.random einen gesäten Zufall,
 // damit alle Rechner im Mehrspieler exakt dasselbe Spiel berechnen. Anzeige-Zufall bleibt echt.
-let SIM=0,SRS=1;const _MR=Math.random;function srnd(){SRS=SRS+0x6D2B79F5|0;let t=SRS;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}
+let SIM=0,SRS=1,QUIET=0,NET=null;const _MR=Math.random;function srnd(){SRS=SRS+0x6D2B79F5|0;let t=SRS;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}
 Math.random=function(){return SIM>0?srnd():_MR()};
 function viewOnly(f){return function(){const s=SIM;SIM=0;try{return f.apply(this,arguments)}finally{SIM=s}}}
 const TS=40,PAD=14,TY=.78;let MW=64,MH=64,WX=MW*TS,WY=MH*TS;
@@ -1555,7 +1574,7 @@ function impact(p){p.done=true;const src=p.src&&!p.src.dead?p.src:{p:p.p,dead:tr
   parts.push({t:'flash',x:p.tx,y:p.ty,life:.12,max:.12,s:16});for(let i=0;i<4;i++)parts.push({t:'fire',x:p.tx,y:p.ty,vx:(Math.random()-.5)*50,vy:(Math.random()-.5)*50,life:.3,max:.3,s:4});parts.push({t:'smoke',x:p.tx,y:p.ty,vx:0,vy:-10,life:.9,max:.9,s:6,c:'60,58,54'});sfx('hit',p.tx,p.ty)}}
 function checkEnd(){if(CAMP)return;if(FIELD)fieldObj();for(const p of players){if(!p.alive)continue;if(FIELD?!units.some(u=>!u.dead&&u.p===p&&u.d.wp):!blds.some(b=>b.p===p&&!b.dead&&b.t!=='oil'&&b.t!=='rig')&&!units.some(u=>!u.dead&&u.p===p&&u.d.mcv)){p.alive=false;for(const u of units)if(u.p===p&&!u.dead){u.dead=true;boom(u.x,u.y,.5)}if(p!==me)msg(`${p.name} wurde ausgeschaltet`,'#e9d36a'),say('elim',p.team===me.team?'Verbündeter ausgeschaltet':'Gegner ausgeschaltet',2)}}
  const teams=new Set(players.filter(p=>p.alive).map(p=>p.team));if(!me.alive)endGame(false);else if(teams.size<=1)endGame(true)}
-function endGame(win){if(CAMP){campEnd(win);return}say('end',win?'Mission erfüllt':'Mission gescheitert',1);running=false;setAmb();$('end').hidden=false;svClear();$('endT').textContent=win?'Sieg!':'Niederlage';$('endSub').textContent=win?'Das Schlachtfeld gehört euch. Gut kommandiert!':FIELD?'Deine Armee ist aufgerieben. Revanche?':'Die Basis ist gefallen. Revanche?';
+function endGame(win){if(CAMP){campEnd(win);return}if(NET&&NET.live){const tm=new Set(players.filter(p=>p.alive).map(p=>p.team));if(!win&&tm.size>1){if(!NET.lost){NET.lost=1;msg('Du wurdest besiegt. Die Partie läuft weiter, du kannst zusehen.','#ff8a6a');say('end','Mission gescheitert',1)}return}setTimeout(netClose,1500)}say('end',win?'Mission erfüllt':'Mission gescheitert',1);running=false;setAmb();$('end').hidden=false;svClear();$('endT').textContent=win?'Sieg!':'Niederlage';$('endSub').textContent=win?'Das Schlachtfeld gehört euch. Gut kommandiert!':FIELD?'Deine Armee ist aufgerieben. Revanche?':'Die Basis ist gefallen. Revanche?';
  const st=me.st,t=fmtT(gtime);$('endS').innerHTML=(FIELD?[['Spielzeit',t],['Abschüsse',st.kills],['Verluste',st.lost]]:[['Spielzeit',t],['Abschüsse',st.kills],['Verluste',st.lost],['Geerntet',Math.round(st.earned)],['Gebäude gebaut',st.built],['Einheiten gebaut',st.made]]).map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');sfx(win?'ready':'alert')}
 const fmtT=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 
@@ -2022,9 +2041,9 @@ $('tbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('rotX').onclick=()=>document.body.classList.add('rotok');
 if(window.matchMedia&&matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');
 const SPEEDS=[.5,1,1.5,2,3];let spI=1;
-function setSpeed(d){spI=clamp(spI+d,0,SPEEDS.length-1);speed=SPEEDS[spI];$('spdB').textContent=`Tempo ${speed}×`}
+function setSpeed(d){if(NET&&NET.live){msg('Im Mehrspieler gilt das Tempo des Gastgebers');return}spI=clamp(spI+d,0,SPEEDS.length-1);speed=SPEEDS[spI];$('spdB').textContent=`Tempo ${speed}×`}
 $('spdB').onclick=()=>{spI=(spI+1)%SPEEDS.length;setSpeed(0)};
-function togglePause(){paused=!paused;$('pauseB').textContent=paused?'▶ WEITER':'❚❚ PAUSE';$('pauseB').classList.toggle('on',paused);$('pauseOv').hidden=!paused;sfx('ui')}
+function togglePause(){if(NET&&NET.live){act('pause',{on:!NET.paused,who:NET.name});return}paused=!paused;$('pauseB').textContent=paused?'▶ WEITER':'❚❚ PAUSE';$('pauseB').classList.toggle('on',paused);$('pauseOv').hidden=!paused;sfx('ui')}
 $('menuT').onclick=()=>openMenu();
 $('pauseB').onclick=togglePause;
 
@@ -2273,7 +2292,7 @@ function mapsFiltered(){const f=opts.flt,q=(f.q||'').trim().toLowerCase();return
 function nActive(){return opts.slots.filter((sl,k)=>k===0||sl.ty!=='zu').length}
 function renderSlots(){const M=mapById(opts.map),pv=mapPreview(M),NS=pv.st.length;let h='';
  opts.slots.forEach((sl,k)=>{const off=k>=M.max,ai=k>0,cl=ai&&sl.ty==='zu';const dis=off||cl?' disabled':'';
-  h+=`<tr class="${off||cl?'off':''}" style="--pc:${PAL[sl.c].c}"><td>${ai?`<select data-k="${k}" data-f="ty"${off?' disabled':''}>${TYN.map(([v,l])=>o_(v,l,sl.ty)).join('')}</select>`:`<input id="pname" maxlength="18" value="${(opts.name||'').replace(/"/g,'')}" title="Dein Name">`}</td>
+  h+=`<tr class="${off||cl?'off':''}" style="--pc:${PAL[sl.c].c}"><td>${ai?`<select data-k="${k}" data-f="ty"${off?' disabled':''}>${(NET&&NET.host?TYN.concat(NET.lobby.filter(x=>x.id!=='host').map(x=>['m:'+x.id,'👤 '+x.name])):TYN).map(([v,l])=>o_(v,l,sl.ty)).join('')}</select>`:`<input id="pname" maxlength="18" value="${(opts.name||'').replace(/"/g,'')}" title="Dein Name">`}</td>
   <td><select data-k="${k}" data-f="f"${dis}>${o_(-1,'Zufall',sl.f)}${FAC.map((F,i)=>o_(i,F.n,sl.f)).join('')}</select></td>
   <td><div class="colc"><span class="sw" style="background:${PAL[sl.c].c}"></span><select data-k="${k}" data-f="c"${dis}>${CIX.map(i=>o_(i,PAL[i].n,sl.c)).join('')}</select></div></td>
   <td><select data-k="${k}" data-f="t"${dis}>${[1,2,3,4,5,6].map(t=>o_(t,String(t),sl.t)).join('')}</select></td>
@@ -2317,7 +2336,7 @@ function buildMenu(){renderSlots();renderRules();renderFilters();renderMapList()
  saveOpts()}
 try{const s=JSON.parse(localStorage.getItem('stahlfront-opts2')||'null');if(s){Object.assign(opts,s);if(!Array.isArray(opts.slots)||opts.slots.length!==6)opts.slots=defSlots();if(!MAPS[opts.map])opts.map=0;opts.flt=Object.assign({sz:'alle',pl:'alle',ty:'alle',q:''},opts.flt||{});if(!OPTS.cash.some(c=>c[0]===opts.cash))opts.cash=5000}}catch(e){opts.slots=defSlots()}
 opts.slots[0].ty='du';
-function showPage(pg){document.querySelector('.mshell').classList.toggle('compact',pg!=='home');document.querySelectorAll('.tabsm button').forEach(x=>x.classList.toggle('on',x.dataset.p===pg));for(const p of['home','setup','guide','keys','camp','addons','saves'])$('p-'+p).hidden=p!==pg;if(pg==='saves')svPage();if(pg==='setup')buildMenu();if(pg==='camp')buildCamp();if(pg==='addons')buildAddons()}
+function showPage(pg){if(pg==='mp')setTimeout(netUI,0);document.querySelector('.mshell').classList.toggle('compact',pg!=='home');document.querySelectorAll('.tabsm button').forEach(x=>x.classList.toggle('on',x.dataset.p===pg));for(const p of['home','setup','guide','keys','camp','addons','saves','mp'])$('p-'+p).hidden=p!==pg;if(pg==='saves')svPage();if(pg==='setup')buildMenu();if(pg==='camp')buildCamp();if(pg==='addons')buildAddons()}
 document.querySelectorAll('.tabsm button').forEach(b=>b.onclick=()=>{showPage(b.dataset.p);initAudio();sfx('ui')});
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{showPage(b.dataset.go);initAudio();sfx('ui')});
 function openMenu(){menuOpen=true;setTimeout(setAmb,0);$('menu').hidden=false;$('resumeB').hidden=!running;svMenu();showPage('home');$('tip').hidden=true}
@@ -2326,8 +2345,8 @@ $('resumeB').onclick=()=>{closeMenu()};
 function svMenu(){const i=svInfo();$('loadB').hidden=!i;if(i)$('loadI').textContent=`${i.label} · Spielzeit ${fmtT(i.gtime)}`+(i.when?` · ${new Date(i.when).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}`:'')}
 $('fieldB').onclick=()=>{opts.var='feld';sfx('ui');initAudio();showPage('setup')};
 $('saveMB').onclick=()=>{sfx('ui');showPage('saves')};$('loadB').onclick=()=>{sfx('ui');if(running&&!confirm('Das laufende Spiel wird beendet. Gespeicherten Spielstand laden?'))return;loadSave()};svMenu();
-let starting=false;function launch(pre){if(starting)return;starting=true;initAudio();if(pre!==campPre)leaveCamp();if(pre)pre();const L=$('loadOv');L.hidden=false;L.querySelector('b').textContent=mapById(opts.map).n;setTimeout(()=>{try{newGame();closeMenu();sfx('ready')}finally{L.hidden=true;starting=false}},40)}
-$('startB').onclick=()=>launch();
+let starting=false;function launch(pre){if(starting)return;if(NET&&NET.live){msg('Erst die Mehrspieler-Partie verlassen','#ff8a6a');return}starting=true;initAudio();if(pre!==campPre)leaveCamp();if(pre)pre();const L=$('loadOv');L.hidden=false;L.querySelector('b').textContent=mapById(opts.map).n;setTimeout(()=>{try{newGame();closeMenu();sfx('ready')}finally{L.hidden=true;starting=false}},40)}
+$('startB').onclick=()=>{if(NET&&NET.host){netGo();return}if(NET&&!NET.host){msg('Als Gast startet der Gastgeber die Partie','#ff8a6a');return}launch()};
 $('quickB').onclick=()=>launch(()=>{const L=MAPS.filter(M=>M.s<=104);opts.map=L[Math.random()*L.length|0].id;opts.slots=defSlots();opts.slots[0].f=opts.fac||0;saveOpts()});
 $('againB').onclick=()=>{$('end').hidden=true;$('endC').hidden=true;$('againB').textContent='Neues Gefecht';const c=!!CAMP;openMenu();if(c)showPage('camp')};
 
@@ -2417,13 +2436,13 @@ function newGameCore(){FIELD=!CAMP&&opts.var==='feld'?{b:opts.cash}:null;documen
    if(md>=MW*.42)cands.push(asg);if(md>bs){bs=md;best=asg}}
   const asg=cands.length?cands[Math.random()*cands.length|0]:best,myT=SL[0].t;
   for(const sl of SL){const si=asg.get(sl.k),fac=sl.f<0?Math.random()*2|0:sl.f,team=sl.t-1;let pl;
-   if(sl.k===0)pl=mkPlayer(0,team,fac,sl.c,false,0,c,starts[si],opts.name||'Du');
+   if(sl.k===0||String(sl.ty).startsWith('m:'))pl=mkPlayer(sl.k,team,fac,sl.c,false,0,c,starts[si],sl.nm||(sl.k===0?opts.name||'Du':'Gast'));
    else{const df={leicht:0,normal:1,schwer:2}[sl.ty];pl=mkPlayer(sl.k,team,fac,sl.c,true,sl.t===myT?Math.max(1,df):df,c,starts[si],slotName(sl.k));
     const ps=sl.ps==='zufall'?['ausgewogen','stuermer','verteidiger'][Math.random()*3|0]:sl.ps||'ausgewogen';pl.ai.pers=ps;if(ps==='stuermer'){pl.ai.wave=Math.max(3,pl.ai.wave-3);pl.ai.pT=.55;pl.ai.pD=.5}else if(ps==='verteidiger'){pl.ai.wave+=4;pl.ai.pT=1.6;pl.ai.pD=1.8}}
    pl.si=si;players.push(pl)}
   players.sort((a,b)=>a.id-b.id)}
  if(FIELD)fieldSetup();for(const p of players){if(CAMP||FIELD)break;const[sx,sy]=p.start;if(opts.st==='mcv'){MTeam=-1;MVc=MVI.land;const m=addUnit('mcv',p,(sx+.5)*TS,(sy+.5)*TS);if(m)setIdle(m)}else addBld('hq',p,sx-1,sy-1,false);const dx=Math.sign(MW/2-sx),dy=Math.sign(MH/2-sy);const sp=[['rifle',2.5,0],['rifle',3,1],['rifle',2.5,2],['scout',4,-1],[curType==='inseln'?'amph':'tank',4.5,1.5]];if(curType==='inseln')sp.push(['hover',5,0]);for(const[t,a,b]of sp){MTeam=-1;MVc=MVI[(p.defs[t]&&p.defs[t].mv)||'land'];const u=addUnit(t,p,(sx+.5+dx*a+(b-1)*.6)*TS,(sy+.5+dy*(a-.5)+b*.6)*TS);if(u){const nw=nearestWalk(u.x/TS|0,u.y/TS|0);if(nw){u.x=(nw[0]+.5)*TS;u.y=(nw[1]+.5)*TS}setIdle(u)}}}
- me=players[0];for(const p of players){p.cnt=opts.st==='mcv'&&!CAMP&&!FIELD?{}:{hq:1}}
+ me=players.find(p=>p.id===(NET&&NET.live?NET.myK:0))||players[0];for(const p of players){p.cnt=opts.st==='mcv'&&!CAMP&&!FIELD?{}:{hq:1}}
  NEU=mkPlayer(9,99,0,4,false,0,0,[0,0],'Neutral');NEU.neu=true;NEU.alive=false;for(const[x,y]of oilSpots)addBld('oil',NEU,x,y,false);findRigs();for(const[x,y]of rigSpots)addBld('rig',NEU,x,y,false);findBridges();placeTech();crates=[];crateT=45;if(!FIELD)spawnBeasts();
  vis=new Uint8Array(MW*MH);exp=new Uint8Array(MW*MH);if(opts.fog!=='voll')exp.fill(1);if(CAMP)campInit();else{$('objP').hidden=true}intelInit();fogCv=document.createElement('canvas');fogCv.width=MW;fogCv.height=MH;fogCx=fogCv.getContext('2d');fogImg=fogCx.createImageData(MW,MH);
  resize();zoom=1.25;{const f=me.hq||units.find(u=>u.p===me)||{x:MW*TS/2,y:MH*TS/2};centerOn(f.x,f.y+TS)}tab='bld';buildTabs();buildPows();updVis();running=true;paused=false;$('pauseB').textContent='❚❚ PAUSE';$('pauseB').classList.remove('on');$('pauseOv').hidden=true;wasLow=false;radWas=false;mmO=0;voQ.length=0;for(const k in VOC)delete VOC[k];for(const k in lastA)delete lastA[k];$('end').hidden=true;
@@ -2432,8 +2451,8 @@ function newGameCore(){FIELD=!CAMP&&opts.var==='feld'?{b:opts.cash}:null;documen
 // ---------------- loop
 let lastT=performance.now(),acc=0;const STEP=1/30;
 function frame(now){const dt=Math.min(.1,(now-lastT)/1000);lastT=now;
- if(running&&!paused&&!menuOpen&&gtime-saveT>=60)autoSave();
- if(running&&!paused&&!menuOpen){acc+=dt*speed;let n=0;while(acc>=STEP&&n<8){tick(STEP);acc-=STEP;n++}if(n>=8)acc=0;
+ const MP=!!(NET&&NET.live);if(running&&!MP&&!paused&&!menuOpen&&gtime-saveT>=60)autoSave();
+ if(running&&(MP||!paused&&!menuOpen)){acc+=dt*speed;let n=0;while(acc>=STEP&&n<8){if(MP){if(!netStep()){NET.waitT+=dt;acc=Math.min(acc,STEP*TURN);break}NET.waitT=0}else tick(STEP);acc-=STEP;n++}if(n>=8)acc=0;if(MP)netWait();
   updParts(dt*speed);visT-=dt;if(visT<=0){visT=.2;updVis()}
   const sp=900*dt/zoom;if(keys.ArrowLeft)camX-=sp;if(keys.ArrowRight)camX+=sp;if(keys.ArrowUp)camY-=sp;if(keys.ArrowDown)camY+=sp;
   if(mouse.in&&mouse.btn<0&&!tch&&performance.now()-lastTouch>1500&&document.hasFocus()){const m=14;if(mouse.x<m)camX-=sp;if(mouse.x>W-m)camX+=sp;if(mouse.y<m)camY-=sp;if(mouse.y>H-m)camY+=sp}clampCam();shake*=.88;if(shake<.3)shake=0}
@@ -2964,7 +2983,6 @@ $('retryB').onclick=()=>{$('end').hidden=true;startMission(CAMP.i)};
 // ==== NETZ: Befehle und Lockstep ====
 // Jede Spieleraktion wird ein Befehl. Im Einzelspiel läuft er sofort, im Mehrspieler
 // führen ihn alle Rechner im selben Spielzug aus. So bleibt die Simulation auf allen gleich.
-let QUIET=0,NET=null;
 const eid=e=>e&&e.id!=null?e.id:null;
 function entById(id){if(id==null)return null;for(const u of units)if(u.id===id)return u;for(const b of blds)if(b.id===id)return b;return null}
 msg=(f=>function(){if(QUIET)return;return f.apply(this,arguments)})(viewOnly(msg));
@@ -2993,6 +3011,7 @@ const CMDX={
  rule:d=>{for(const u of myU())u.rule=d.v;msg(d.v?`Regel: unter ${Math.round(d.v*100)} % automatisch zur Reparatur`:'Auto-Reparatur aus')},
  enq:d=>enqueue(me,d.t,d.n||1),deq:d=>dequeue(me,d.t),
  pause:d=>{netPause(d.on,d.who)},
+ aitake:d=>{const P=players.find(p=>p.id===d.pid);if(P&&!P.ai){P.ai=mkPlayer(P.id,P.team,P.fac,P.ci,true,1,0,P.start,'').ai;P.name+=' (KI)'}},
  gg:d=>{const P=players.find(p=>p.id===d.pid);if(P&&P.alive){P.gg=true;for(const b of blds)if(!b.dead&&b.p===P)b.hp=0;for(const u of units)if(!u.dead&&u.p===P)u.hp=0;msg(`${P.name} hat aufgegeben`,'#e9d36a')}}
 };
 function act(k,d){d=d||{};d.sel=sel.filter(e=>e.p===me&&!e.dead).map(e=>e.id);d.form=formation;d.hold=holdForm;if(formation==='eigen'&&customForm)d.cf=customForm;
@@ -3002,6 +3021,123 @@ function execCmd(pid,k,d){const P=players.find(p=>p.id===pid),f=CMDX[k];if(!P||!
  const m0=me,s0=sel,f0=formation,h0=holdForm,c0=customForm,ml=marks.length,q=P!==m0?1:0;
  me=P;sel=(d.sel||[]).map(entById).filter(e=>e&&!e.dead&&e.p===P);formation=d.form||'frei';holdForm=d.hold!==false;if(d.cf)customForm=d.cf;QUIET+=q;
  try{f(d,P)}catch(e){console.error('Befehl',k,e)}finally{QUIET-=q;me=m0;sel=s0.filter(e=>!e.dead);formation=f0;holdForm=h0;customForm=c0;if(q)marks.length=ml}}
+// ---- Lockstep: alle 3 Ticks (100 ms) ein Spielzug. Befehle wirken D Spielzüge später auf allen Rechnern.
+const TURN=3;
+function netReset(){NET=null}
+function netNew(mode,host){NET={mode,host,live:false,id:'p'+(_MR()*1e9|0).toString(36),name:opts.name||'Kommandant',room:'',base:'',peers:new Map(),lobby:[],
+ turn:0,sub:0,D:mode==='lan'?2:4,out:[],buf:new Map(),myH:new Map(),rH:new Map(),pids:[],myK:0,waitT:0,ghost:new Set(),stat:'',desync:-1,paused:false,poll:null,push(k,d){this.out.push([k,d])}};return NET}
+function netPut(T,pid,c){let m=NET.buf.get(T);if(!m)NET.buf.set(T,m=new Map());if(!m.has(pid))m.set(pid,c)}
+function netHave(T){if(T<NET.D)return true;const m=NET.buf.get(T);return!!m&&NET.pids.every(p=>m.has(p))}
+function netPkt(pk){// Paket eines Spielers für einen Spielzug
+ if(pk.T>=NET.D)netPut(pk.T,pk.pid,pk.c);
+ if(pk.h!=null){let r=NET.rH.get(pk.ht);if(!r)NET.rH.set(pk.ht,r=new Map());r.set(pk.pid,pk.h);netCheck(pk.ht)}}
+function netCheck(T){const mine=NET.myH.get(T),r=NET.rH.get(T);if(mine==null||!r)return;for(const h of r.values())if(h!==mine&&NET.desync<0){NET.desync=T;msg('Achtung: Die Spielstände der Rechner weichen voneinander ab. Bitte die Partie neu starten.','#ff8a6a');console.warn('Desync in Spielzug',T)}
+ if(r.size>=NET.pids.length-1){NET.rH.delete(T);NET.myH.delete(T)}}
+function netSendPk(pk){const s=JSON.stringify({k:'pk',...pk});if(NET.host){for(const P of NET.peers.values())P.send(s)}else{const H=NET.peers.get('host');if(H)H.send(s)}}
+function netStep(){if(NET.sub===0){if(!netHave(NET.turn))return false;
+  const T=NET.turn,h=simHash();NET.myH.set(T,h);netCheck(T);
+  const pk={pid:NET.myK,T:T+NET.D,c:NET.out.splice(0),ht:T,h};netPut(pk.T,pk.pid,pk.c);netSendPk(pk);
+  if(NET.host)for(const g of NET.ghost){const gp={pid:g,T:T+NET.D,c:[]};netPut(gp.T,g,gp.c);netSendPk(gp)}
+  const m=NET.buf.get(T);NET.buf.delete(T);
+  if(m){SIM++;try{for(const pid of [...m.keys()].sort((a,b)=>a-b))for(const[k,d]of m.get(pid))execCmd(pid,k,d)}finally{SIM--}}}
+ if(!NET.paused)tick(STEP);
+ if(++NET.sub>=TURN){NET.sub=0;NET.turn++}
+ return true}
+function netPause(on,who){NET&&(NET.paused=on);paused=on;$('pauseB').textContent=on?'▶ WEITER':'❚❚ PAUSE';$('pauseB').classList.toggle('on',on);$('pauseOv').hidden=!on;const t=$('pauseOv').querySelector('b,h2,h3');if(t&&who)t.dataset.who=who;msg(on?`Pause (${who||''})`:'Weiter geht’s')}
+
+// ---- Verbindungen: WebRTC-Datenkanal, Signal über Briefkasten (/sig) beim LAN-Server oder bei Netlify
+const ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'}];
+async function sigPost(to,data){try{await fetch(NET.base+'?room='+encodeURIComponent(NET.room),{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({to,from:NET.host?'host':NET.id,data})})}catch(e){}}
+async function sigGet(){try{const r=await fetch(NET.base+'?room='+encodeURIComponent(NET.room)+'&me='+(NET.host?'host':NET.id)+'&_='+Date.now(),{cache:'no-store'});if(!r.ok)return null;const j=await r.json();return Array.isArray(j)?j:null}catch(e){return null}}
+function iceDone(pc){return new Promise(res=>{if(pc.iceGatheringState==='complete')return res();const t=setTimeout(res,2500);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);res()}})})}
+function mkPeer(key){const P={key,name:'?',open:false,relay:false,pc:null,ch:null,send:s=>{if(P.relay)sigPost(key,{t:'r',m:s});else if(P.ch&&P.ch.readyState==='open')P.ch.send(s)}};return P}
+function wireCh(P,ch){P.ch=ch;ch.onopen=()=>{P.open=true;netOpen(P)};ch.onmessage=e=>netMsg(P,e.data);ch.onclose=()=>{if(!P.relay)netLost(P)}}
+// Briefkasten abholen: Verbindungsangebote, Antworten und (im Notfall) weitergeleitete Spielpakete
+async function sigLoop(){if(!NET||NET.stopped)return;const L=await sigGet();if(!NET||NET.stopped)return;
+ if(!Array.isArray(L)){NET.stat='Server nicht erreichbar';netUI()}
+ else for(const m of L){try{await sigHandle(m.from,m.data)}catch(e){console.warn('Signal',e)}}
+ const fast=[...NET.peers.values()].some(P=>P.relay);NET.poll=setTimeout(sigLoop,fast?(NET.mode==='lan'?40:400):1000)}
+async function sigHandle(from,d){if(!d)return;
+ if(d.t==='offer'&&NET.host){if(NET.live)return;let P=NET.peers.get(from);if(P&&P.open)return;P=mkPeer(from);P.name=d.name||'Gast';NET.peers.set(from,P);
+  const pc=P.pc=new RTCPeerConnection({iceServers:NET.mode==='lan'?[]:ICE});pc.ondatachannel=e=>wireCh(P,e.channel);
+  await pc.setRemoteDescription(d.sdp);await pc.setLocalDescription(await pc.createAnswer());await iceDone(pc);sigPost(from,{t:'answer',sdp:pc.localDescription});
+  setTimeout(()=>{if(!P.open&&NET&&NET.mode==='lan'){P.relay=true;P.open=true;netOpen(P)}},7000);netUI()}
+ else if(d.t==='answer'&&!NET.host){const P=NET.peers.get('host');if(P&&P.pc&&!P.pc.currentRemoteDescription)await P.pc.setRemoteDescription(d.sdp)}
+ else if(d.t==='r'){let P=NET.peers.get(NET.host?from:'host');if(!P&&NET.host&&!NET.live){P=mkPeer(from);P.name='Gast';NET.peers.set(from,P)}if(P){if(!P.relay){P.relay=true;if(!P.open){P.open=true;netOpen(P)}}netMsg(P,d.m)}}}
+async function netJoin(){const P=mkPeer('host');P.name='Gastgeber';NET.peers.set('host',P);
+ const pc=P.pc=new RTCPeerConnection({iceServers:NET.mode==='lan'?[]:ICE});wireCh(P,pc.createDataChannel('kk',{ordered:true}));
+ await pc.setLocalDescription(await pc.createOffer());await iceDone(pc);await sigPost('host',{t:'offer',sdp:pc.localDescription,name:NET.name});
+ NET.stat='Verbinde mit Gastgeber …';netUI();sigLoop();
+ setTimeout(()=>{if(NET&&!P.open){if(NET.mode==='lan'){P.relay=true;P.open=true;netOpen(P)}else{NET.stat='Keine direkte Verbindung möglich. Netzwerk/Firewall prüfen oder im LAN spielen.';netUI()}}},8000)}
+function netOpen(P){if(NET.host){netLobby()}else{P.send(JSON.stringify({k:'hello',name:NET.name,id:NET.id}));NET.stat='Verbunden. Warte auf den Start durch den Gastgeber …'}netUI()}
+function netLost(P){if(!NET)return;P.open=false;
+ if(!NET.host){if(NET.live){msg('Verbindung zum Gastgeber verloren','#ff8a6a');netEndLive()}NET.stat='Verbindung getrennt';netUI();return}
+ NET.peers.delete(P.key);if(NET.live&&P.pid!=null&&!NET.ghost.has(P.pid)){const pid=P.pid;NET.ghost.add(pid);
+  for(let T=Math.max(NET.D,NET.turn);T<=NET.turn+NET.D;T++){const m=NET.buf.get(T);if(!m||!m.has(pid)){const c=T===NET.turn+NET.D?[['aitake',{pid,sel:[]}]]:[];netPut(T,pid,c);netSendPk({pid,T,c})}}
+  msg(`${P.name} hat die Verbindung verloren – die KI übernimmt`,'#ff8a6a')}
+ netLobby();netUI()}
+function netMsg(P,s){let m;try{m=JSON.parse(s)}catch(e){return}
+ if(m.k==='pk'){if(NET.host){if(P.pid!==m.pid)return;for(const Q of NET.peers.values())if(Q!==P)Q.send(s)}netPkt(m)}
+ else if(m.k==='hello'&&NET.host){P.name=String(m.name||'Gast').slice(0,18);netLobby();buildMenu()}
+ else if(m.k==='lobby'&&!NET.host){NET.lobby=m.L;NET.room=m.room||NET.room;netUI()}
+ else if(m.k==='start'&&!NET.host){netStartClient(m)}
+ else if(m.k==='chat'){netChat(m.n,m.t,true);if(NET.host)for(const Q of NET.peers.values())if(Q!==P)Q.send(s)}}
+function netLobby(){if(!NET||!NET.host)return;NET.lobby=[{id:'host',name:NET.name}].concat([...NET.peers.values()].filter(P=>P.open).map(P=>({id:P.key,name:P.name})));
+ const s=JSON.stringify({k:'lobby',L:NET.lobby,room:NET.room});for(const P of NET.peers.values())P.send(s);
+ // Gäste, die nicht mehr da sind, aus den Plätzen nehmen
+ opts.slots.forEach(sl=>{if(String(sl.ty).startsWith('m:')&&!NET.lobby.some(x=>'m:'+x.id===sl.ty))sl.ty='zu'});netUI()}
+function netChat(n,t,remote){const el=$('mpChat');if(!el)return;const d=document.createElement('div');d.innerHTML=`<b></b> <span></span>`;d.firstChild.textContent=n+':';d.lastChild.textContent=t;el.appendChild(d);el.scrollTop=1e9;if(remote&&running)msg(`${n}: ${t}`,'#9fd0ff')}
+// Spielstart: Gastgeber verteilt Regeln, Karte, Plätze und Zufallssaat
+const NET_KEEP=['ctrl','voice','name','adv'];
+function netGo(){const SL=activeSlots(),hum=SL.filter(sl=>sl.k===0||String(sl.ty).startsWith('m:'));
+ if(hum.length<2){msg('Weise mindestens einem Gast einen Platz zu (Spalte „Spieler“)','#ff8a6a');return false}
+ const seed=_MR()*4294967296|0,o=JSON.parse(JSON.stringify(opts));
+ for(const sl of hum){if(sl.k===0){o.slots[0].nm=NET.name;continue}const P=NET.peers.get(sl.ty.slice(2));if(!P){msg('Ein Gast ist nicht mehr verbunden','#ff8a6a');return false}P.pid=sl.k;o.slots[sl.k].nm=P.name}
+ NET.pids=hum.map(sl=>sl.k).sort((a,b)=>a-b);NET.myK=0;
+ for(const P of NET.peers.values())if(P.pid!=null)P.send(JSON.stringify({k:'start',o,seed,myK:P.pid,pids:NET.pids,D:NET.D}));
+ netBegin(o,seed);return true}
+function netStartClient(m){NET.myK=m.myK;NET.pids=m.pids;NET.D=m.D;netBegin(m.o,m.seed)}
+let NET_OPTS=null;
+function netBegin(o,seed){NET_OPTS=JSON.stringify(opts);const keep={};for(const k of NET_KEEP)keep[k]=opts[k];opts=Object.assign(o,keep);
+ NET.live=true;NET.turn=0;NET.sub=0;NET.out=[];NET.buf.clear();NET.myH.clear();NET.rH.clear();NET.desync=-1;NET.paused=false;
+ CAMP=null;leaveCamp&&leaveCamp();initAudio();const L=$('loadOv');L.hidden=false;L.querySelector('b').textContent=mapById(opts.map).n;
+ setTimeout(()=>{try{newGame(seed);closeMenu();speed=opts.spd||1;msg('Mehrspieler-Partie: '+players.filter(p=>!p.ai).map(p=>p.name).join(', '),'#9fd0ff')}finally{L.hidden=true}},40)}
+function netEndLive(){if(!NET)return;NET.live=false;if(NET_OPTS){const keep=opts;opts=JSON.parse(NET_OPTS);for(const k of NET_KEEP)opts[k]=keep[k];NET_OPTS=null}}
+function netClose(){if(!NET)return;NET.stopped=true;clearTimeout(NET.poll);for(const P of NET.peers.values()){try{P.ch&&P.ch.close();P.pc&&P.pc.close()}catch(e){}}netEndLive();NET=null;netUI();buildMenu()}
+
+function netWait(){let w=$('mpWait');const on=NET&&NET.live&&NET.waitT>1;if(!w){if(!on)return;w=document.createElement('div');w.id='mpWait';$('game').appendChild(w)}w.hidden=!on;if(on)w.textContent='Warte auf Mitspieler … ('+Math.floor(NET.waitT)+' s)'}
+// ---- Mehrspieler-Menü
+function srvDefault(){const v=localStorage.getItem('kk-srv');if(v)return v;return /^https:/.test(location.protocol)&&!/claude|localhost/.test(location.hostname)?location.origin:''}
+function netUI(){const st=$('mpStat');if(!st)return;const on=!!NET;
+ $('mpName').value=$('mpName').value||opts.name||'';
+ st.textContent=!on?'Noch keine Verbindung.':NET.stat||(NET.host?(NET.mode==='lan'?'Gastgeber im Heimnetz. Andere geben deine Adresse ein: '+(NET.ips||'…'):'Gastgeber online. Raumcode: '+NET.room):'');
+ $('mpList').innerHTML=on?(NET.host?[{name:NET.name+' (du, Gastgeber)'}].concat([...NET.peers.values()].map(P=>({name:P.name+(P.open?(P.relay?' · verbunden (über Server)':' · verbunden'):' · verbindet …')}))):NET.lobby.map(x=>({name:x.name+(x.id===NET.id?' (du)':x.id==='host'?' (Gastgeber)':'')}))).map(x=>`<li></li>`).join(''):'';
+ if(on){const li=$('mpList').querySelectorAll('li');const L=NET.host?[NET.name+' (du, Gastgeber)'].concat([...NET.peers.values()].map(P=>P.name+(P.open?(P.relay?' · verbunden (über Server)':' · verbunden'):' · verbindet …'))):NET.lobby.map(x=>x.name+(x.id===NET.id?' (du)':x.id==='host'?' (Gastgeber)':''));li.forEach((e,i)=>e.textContent=L[i])}
+ $('mpLobbyP').hidden=!on;$('mpOpen').hidden=on;
+ $('mpSetup').hidden=!(on&&NET.host&&!NET.live);$('mpLeave').hidden=!on;
+ $('startB').textContent=NET&&NET.host?'Mehrspieler starten':'Gefecht starten'}
+async function mpHost(mode){if(NET)netClose();opts.name=($('mpName').value||opts.name||'Kommandant').slice(0,18);saveOpts();
+ if(mode==='lan'){if(!/^http:/.test(location.protocol)){msg('Für das Heimnetz bitte über die Startdatei spielen (Spielen-Datei im Spielordner).','#ff8a6a');return}
+  netNew('lan',true);NET.base=location.origin+'/sig';NET.room='lan';NET.name=opts.name;
+  try{const r=await fetch(NET.base+'?info=1');const j=await r.json();NET.ips=(j.ips||[]).map(i=>i+':'+location.port).join(' oder ')||'(unbekannt)'}catch(e){netClose();msg('Der Start-Server antwortet nicht. Bitte das Spiel über die Spielen-Datei starten.','#ff8a6a');return}}
+ else{const srv=($('mpSrv').value||'').trim().replace(/\/+$/,'');if(!/^https?:\/\//.test(srv)){msg('Bitte die Adresse eurer Netlify-Seite eintragen, z. B. https://euer-name.netlify.app','#ff8a6a');return}localStorage.setItem('kk-srv',srv);
+  netNew('online',true);NET.base=srv+'/sig';NET.name=opts.name;NET.room=Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[_MR()*32|0]).join('');
+  try{const r=await fetch(NET.base+'?room='+NET.room+'&me=host');if(!r.ok)throw 0}catch(e){netClose();msg('Der Server ist nicht erreichbar. Adresse prüfen.','#ff8a6a');return}}
+ sigLoop();netLobby();netUI();buildMenu()}
+async function mpJoin(mode){if(NET)netClose();opts.name=($('mpName').value||opts.name||'Kommandant').slice(0,18);saveOpts();
+ if(mode==='lan'){let ip=($('mpLanIp').value||'').trim().replace(/^https?:\/\//,'').replace(/\/.*$/,'');if(!ip){msg('Bitte die Adresse des Gastgebers eintragen','#ff8a6a');return}if(!/:\d+$/.test(ip))ip+=':8765';
+  if(location.protocol==='https:'){msg('Heimnetz-Spiel bitte über die Startdatei öffnen, nicht über die Internetseite.','#ff8a6a');return}
+  netNew('lan',false);NET.base='http://'+ip+'/sig';NET.room='lan'}
+ else{const srv=($('mpSrv').value||'').trim().replace(/\/+$/,''),code=($('mpCode').value||'').trim().toUpperCase();if(!/^https?:\/\//.test(srv)||!code){msg('Server-Adresse und Raumcode eintragen','#ff8a6a');return}localStorage.setItem('kk-srv',srv);
+  netNew('online',false);NET.base=srv+'/sig';NET.room=code}
+ NET.name=opts.name;netUI();try{await netJoin()}catch(e){NET.stat='Verbindung fehlgeschlagen: '+e.message;netUI()}}
+function mpInit(){const sv=srvDefault();if(sv)$('mpSrv').value=sv;$('mpName').value=opts.name||'';
+ $('mpLanHost').onclick=()=>mpHost('lan');$('mpOnHost').onclick=()=>mpHost('online');$('mpLanJoin').onclick=()=>mpJoin('lan');$('mpOnJoin').onclick=()=>mpJoin('online');
+ $('mpSetup').onclick=()=>showPage('setup');
+ $('mpLeave').onclick=()=>{if(NET&&NET.live&&running){act('gg',{pid:me.id});setTimeout(netClose,800);closeMenu()}else netClose()};
+ $('mpSay').onkeydown=e=>{if(e.key!=='Enter'||!NET)return;const t=e.target.value.trim().slice(0,200);if(!t)return;e.target.value='';const s=JSON.stringify({k:'chat',n:NET.name,t});for(const P of NET.peers.values())P.send(s);netChat(NET.name,t)};
+ netUI()}
+mpInit();
 // ==== /NETZ ====
 
 }

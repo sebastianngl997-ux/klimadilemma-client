@@ -15,6 +15,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   const path = new URL(req.url).pathname;
+  if (path === '/sig' || path.startsWith('/.netlify/')) return; // Mehrspieler-Briefkasten nie zwischenspeichern
   if (FRESH.test(path)) {
     e.respondWith(fetch(req).then(r => { if (r.ok) { const k = r.clone(); caches.open(CACHE).then(c => c.put(req, k)); } return r; })
       .catch(() => caches.match(req, {ignoreSearch: true})));

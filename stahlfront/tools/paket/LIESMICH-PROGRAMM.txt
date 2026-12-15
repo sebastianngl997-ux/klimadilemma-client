@@ -10,6 +10,10 @@ STARTEN
    (Das Programm ist nicht bei Microsoft signiert; die Meldung erscheint deshalb beim ersten Start.)
 3. F11 schaltet Vollbild an und aus.
 
+WICHTIG: Nicht in einen OneDrive-Ordner entpacken (auch "Desktop" und "Dokumente" liegen oft in OneDrive).
+OneDrive synchronisiert die rund 500 Spieldateien im Hintergrund und sperrt sie dabei kurz. Besser: C:\Spiele
+oder der USB-Stick.
+
 SPIELSTÄNDE
 Liegen im Ordner "Spielstaende" neben dem Programm. Wer den ganzen Ordner auf den USB-Stick kopiert,
 nimmt Spielstände und Kampagnen-Fortschritt mit. Einzelne Stände lassen sich im Spiel unter

@@ -51,10 +51,23 @@ function handle(req, res) {
     if (/index\.html$|version\.json$|sw\.js$/.test(file)) h['Cache-Control'] = 'no-cache';
     const range = req.headers.range && /bytes=(\d*)-(\d*)/.exec(req.headers.range);
     if (range) { const s = range[1] ? +range[1] : 0, e = range[2] ? +range[2] : st.size - 1;
-      res.writeHead(206, { ...h, 'Content-Length': e - s + 1, 'Content-Range': `bytes ${s}-${e}/${st.size}` }); return fs.createReadStream(file, { start: s, end: e }).pipe(res); }
-    res.writeHead(200, h); fs.createReadStream(file).pipe(res);
+      return send(file, { res, h: { ...h, 'Content-Length': e - s + 1, 'Content-Range': `bytes ${s}-${e}/${st.size}` } }, 206, { start: s, end: e }); }
+    send(file, { res, h }, 200, {});
   });
 }
+
+// Datei ausliefern. Liegt das Spiel in OneDrive/Dropbox, kann eine Datei beim Synchronisieren kurz gesperrt
+// oder nur als Platzhalter vorhanden sein: dann bis zu 4-mal kurz warten und neu versuchen, statt abzustürzen.
+function send(file, head, code, opt, tries = 0) {
+  const st = fs.createReadStream(file, opt);
+  st.once('open', () => { head.res.writeHead(code, head.h); st.pipe(head.res); });
+  st.once('error', err => {
+    if (head.res.headersSent) { head.res.destroy(); return; }
+    if (tries < 4) return setTimeout(() => send(file, head, code, opt, tries + 1), 250 * (tries + 1));
+    head.res.writeHead(503); head.res.end('Datei gerade nicht lesbar');
+  });
+}
+process.on('uncaughtException', e => { try { fs.appendFileSync(path.join(EXE_DIR, 'fehler.log'), new Date().toISOString() + ' ' + (e && e.stack || e) + '\n'); } catch (x) { } });
 
 function listen(port) {
   return new Promise((ok, no) => { const s = http.createServer(handle); s.once('error', no); s.listen(port, '0.0.0.0', () => ok(s)); });

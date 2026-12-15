@@ -27,9 +27,11 @@ for f in ['index.html', 'version.json', 'manifest.webmanifest', 'netlify.toml', 
 for f in os.listdir(os.path.join(B, 'addons')):
     cp('addons/' + f)
 assets = []
+import re
+DIRX = re.compile(r'_(Norden|Nordosten|Osten|Südosten|Süden|Südwesten|Westen|Nordwesten)\.mp3$')  # stecken in <basis>_dirs.mp3
 for sub, ext in [('assets/gen', '.png'), ('assets/cine', '.jpg'), ('assets/ui', ('.png', '.jpg')), ('assets/vo', '.mp3')]:
     for f in sorted(os.listdir(os.path.join(B, sub))):
-        if f.endswith(ext):
+        if f.endswith(ext) and not DIRX.search(f):
             cp(f'{sub}/{f}'); assets.append(f'{sub}/{f}')
 sw = open(os.path.join(B, 'sw.js'), encoding='utf-8').read().replace("'kk-dev'", f"'kk-{VER}'")
 open(os.path.join(OUT, 'sw.js'), 'w', encoding='utf-8').write(sw)

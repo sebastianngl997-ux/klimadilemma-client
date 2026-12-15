@@ -323,3 +323,13 @@ schattenfront_s4_r4_Südosten
 schattenfront_s4_r4_Südwesten
 schattenfront_s4_r4_Westen
 schattenfront_s4_r5
+tip_cash
+tip_def
+tip_harv
+tip_hhit
+tip_idle
+tip_norep
+tip_pow
+tip_rad
+tip_rep
+tip_tech

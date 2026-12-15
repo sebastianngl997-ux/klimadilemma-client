@@ -2394,6 +2394,66 @@
 "x": "Mein Name ist nicht mehr Aschwin Vahl. Nennt mich Vael. Ich bin der, der zuhört, damit ihr es nicht müsst, und wir werden eine Säule bauen, die so laut ist, dass sie das Echo in diesem ganzen Land übertönt. Wer bei uns bleibt, trägt Wachs in den Ohren, bis die Kristalle schweigen, und wenn man mich dafür einen Propheten nennt, dann soll es eben so sein."
 },
 {
+"m": "Kampagnen-Tipps",
+"id": "tip_pow",
+"s": "aura",
+"x": "Kommandant, unser Netz ist überlastet, und ich muss Radar und Türme drosseln. Bauen Sie ein weiteres Kraftwerk, oder schalten Sie über das Blitzsymbol oben rechts vorübergehend ein Gebäude ab, das wir gerade nicht brauchen."
+},
+{
+"m": "Kampagnen-Tipps",
+"id": "tip_harv",
+"s": "reker",
+"x": "Da draußen fährt kein einziger Sammler mehr für uns, und eine Raffinerie ohne Sammler verdient keinen Credit. Bestellen Sie im Fahrzeugwerk einen neuen, bevor uns das Geld ausgeht."
+},
+{
+"m": "Kampagnen-Tipps",
+"id": "tip_hhit",
+"s": "reker",
+"x": "Unser Sammler wird beschossen! Schicken Sie ihm ein paar Panzer hinterher, denn jeder Sammler, den wir verlieren, ist ein Monat Sold für eine ganze Kompanie."
+},
+{
+"m": "Kampagnen-Tipps",
+"id": "tip_cash",
+"s": "aura",
+"x": "Auf unserem Konto liegen über dreitausendfünfhundert Credits, und keiner davon kämpft. Eine zweite Kaserne oder ein zweites Fahrzeugwerk würde die Produktion beinahe verdoppeln."
+},
+{
+"m": "Kampagnen-Tipps",
+"id": "tip_rep",
+"s": "reker",
+"x": "Ein paar unserer Panzer sind schwer angeschlagen. Fahren Sie sie auf die Hebebühne der Werkstatt, das kostet nur einen Bruchteil eines neuen Fahrzeugs, und die Besatzungen kennen das Gelände schon."
+},
+{
+"m": "Kampagnen-Tipps",
+"id": "tip_norep",
+"s": "reker",
+"x": "Wir lassen beschädigte Panzer einfach stehen. Mit einer Werkstatt könnten wir sie wieder flottmachen, statt jedes Mal neue zu bauen."
+},
+{
+"m": "Kampagnen-Tipps",
+"id": "tip_def",
+"s": "reker",
+"x": "Sie greifen unsere Basis an, und wir haben keinen einzigen Turm aufgestellt. Ein paar Geschütztürme an den Zufahrten würden uns viel Ärger ersparen."
+},
+{
+"m": "Kampagnen-Tipps",
+"id": "tip_rad",
+"s": "aura",
+"x": "Ohne Radarstation bin ich halb blind, Kommandant. Mit ihr sehen Sie die Lagekarte oben rechts und erkennen Angriffe, bevor sie unsere Mauern erreichen."
+},
+{
+"m": "Kampagnen-Tipps",
+"id": "tip_tech",
+"s": "reker",
+"x": "Dort draußen steht ein Gebäude ohne Besitzer. Ein Pionier aus der Kaserne kann es übernehmen, ein Bohrturm bringt laufend Geld und ein Lazarett heilt unsere Infanterie."
+},
+{
+"m": "Kampagnen-Tipps",
+"id": "tip_idle",
+"s": "aura",
+"x": "Unsere Kasernen und Fabriken stehen still, und unsere Armee ist klein. Wenn der nächste Angriff kommt, möchte ich mehr als eine Handvoll Soldaten zwischen ihm und dem Bauhof sehen."
+},
+{
 "m": "Allgemein",
 "id": "g_storm_on",
 "s": "aura",

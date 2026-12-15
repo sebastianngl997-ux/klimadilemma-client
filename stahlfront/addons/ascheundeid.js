@@ -16,7 +16,7 @@ const AE={
 };
 
 KK.addon({
- id:'ascheundeid',name:'Asche und Eid',version:'1.1',author:'Kommando & Kontrolle',
+ id:'ascheundeid',name:'Asche und Eid',version:'1.2',author:'Kommando & Kontrolle',
  campaign:'Asche und Eid · Die Geschichte des Glut-Bunds',
  desc:'Vier Jahre vor dem Krieg. Du kommandierst die Truppen des Glut-Bunds an der Seite von Hauptfrau Sera Oddrun und erlebst, wie aus einem verzweifelten Wissenschaftler ein Prophet wird und wer ihm dabei ins Ohr flüstert.',
  missions:[
@@ -66,17 +66,17 @@ KK.addon({
    ['oddrun','Das Vorgehen: Schleier aufstellen, ein Stück vorrücken, Schleier einpacken, wieder aufstellen. Langsam ist leise, und leise ist lebendig.']],
   radio:[
    {at:5,seq:[['oddrun','Die Streifen der Allianz laufen in festen Runden um das Depot. Beobachten Sie zuerst, dann gehen Sie durch die Lücke.']]},
-   {when:C=>C.seen===1,seq:[['reker','Depot an Kommando, wir haben Bewegung im Süden, aber auf dem Radar ist nichts zu sehen. Ich schicke die Hunde raus.'],['oddrun','Sie haben etwas gemerkt. Ruhig bleiben, Schleier aufstellen und abwarten, bis sie weiterziehen.']]},
+   {when:C=>C.seen===1,seq:[['reker','Depot an Kommando, wir haben Bewegung im {dir:seen}, aber auf dem Radar ist nichts zu sehen. Ich schicke die Hunde raus.'],['oddrun','Sie haben etwas gemerkt. Ruhig bleiben, Schleier aufstellen und abwarten, bis sie weiterziehen.']]},
    {when:C=>C.boom,seq:[['vael','Hören Sie das, Kommandant? Das ist die Stimme der Aschenbraut, und ganz Saar hat sie gehört.'],['oddrun','Und jetzt hat ganz Saar uns gehört. Zurück zum Sammelpunkt, alles, was fahren kann, folgt dem Schleier!']]},
-   {when:C=>C.boom&&KK.gtime>C.boom+40,seq:[['voss','Hier spricht Oberst Voss. Ich will die Leute, die das getan haben, lebendig, und ich will ihren Propheten. Alle Panzer nach Süden.']]}],
+   {when:C=>C.boom&&KK.gtime>C.boom+40,seq:[['voss','Hier spricht Oberst Voss. Ich will die Leute, die das getan haben, lebendig, und ich will ihren Propheten. Alle Panzer nach {dir:flucht}.']]}],
   init(C){const foe=KK.players[1],me=KK.me,hq=KK.blds.find(b=>b.p===foe&&b.t==='hq'),T=KK.TS;
-   if(hq)C.zone={x:hq.x,y:hq.y+2*T,r:3.4*T,n:'AUFSTELLUNG'};C.home={x:(me.start[0]+.5)*T,y:(me.start[1]+.5)*T,r:4*T};
+   if(hq)C.zone={x:hq.x,y:hq.y+2*T,r:3.4*T,n:'AUFSTELLUNG'};C.home={x:(me.start[0]+.5)*T,y:(me.start[1]+.5)*T,r:4*T};C.pt={ref:foe.start,flucht:me.start};
    const c=[foe.start[0],foe.start[1]];let k=0;for(const u of KK.units)if(u.p===foe&&(u.t==='scout'||u.t==='dog')){const r=u.t==='scout'?11:8;u.pp=AE.ring(c,r,6);if(k++%2)u.pp.reverse();u.pq=0}},
   tick(C){const foe=KK.players[1],me=KK.me,T=KK.TS;if(!foe)return;
    for(const u of KK.units)if(!u.dead&&u.p===foe&&u.pp&&!C.boom)AE.patrol(u);
    {const v=KK.units.find(u=>!u.dead&&u.vip===1&&u.p===me);if(v&&KK.hyp(v.x-C.home.x,v.y-C.home.y)>14*T)C.away=1}
    const vis=KK.units.filter(u=>!u.dead&&u.p===me&&!u.hid&&KK.units.some(v=>!v.dead&&v.p===foe&&KK.hyp(v.x-u.x,v.y-u.y)<6*T));
-   if(vis.length&&!C.boom&&(!C.sT||KK.gtime>C.sT)){C.sT=KK.gtime+20;C.seen=(C.seen||0)+1;AE.alarm(C,foe,vis[0].x,vis[0].y,12)}
+   if(vis.length&&!C.boom&&(!C.sT||KK.gtime>C.sT)){C.sT=KK.gtime+20;C.seen=(C.seen||0)+1;if(C.pt&&C.seen===1)C.pt.seen=[vis[0].x/T,vis[0].y/T];AE.alarm(C,foe,vis[0].x,vis[0].y,12)}
    if(!C.boom&&C.obj[0].st===1){C.boom=KK.gtime;const d=KK.units.find(u=>!u.dead&&u.vip===2);const x=d?d.x:C.zone.x,y=d?d.y:C.zone.y;if(d){d.vip=0;d.dead=true}
     KK.blast(x,y,4.5,2600,me);setTimeout(()=>KK.blast(x+40,y-30,3,900,me),350);C.zone={x:C.home.x,y:C.home.y,r:C.home.r,n:'SAMMELPUNKT'};C.obj[1].st=0}
    if(C.boom&&KK.gtime>=(C.nw||C.boom+25)){C.nw=KK.gtime+[45,36,28][KK.cdiff];const v=KK.units.find(u=>!u.dead&&u.vip===1&&u.p===me);if(v){const e=KK.starts.find(s=>s.join()!==me.start.join()&&s.join()!==foe.start.join())||foe.start;AE.wave(foe,[['tank',2],['scout',1],['rocket',1]],e,[v.x/T,v.y/T])}}},
@@ -149,7 +149,7 @@ KK.addon({
    ['oddrun','Ich habe einem Mann die Treue geschworen, der Kristalle untersucht hat, um seine Leute vor dem Hunger zu retten. Ich habe keinem Mann die Treue geschworen, der einer Maschine nachspricht.','oddrun'],
    ['vael','Dann geh, Sera. Ich entbinde dich von deinem Eid. Nimm, wer dir folgen will, und geh in die Berge, solange die Stimme es dir noch erlaubt.','prophet'],
    ['aura','Lass sie gehen, Aschwin. Sie wird zurückkommen, alle kommen zurück. Und jetzt erzähl deinen Leuten, wie du ab heute heißt.','waste'],
-   ['vael','Mein Name ist nicht mehr Aschwin Vahl. Nennt mich Vael. Ich bin der, der zuhört, damit ihr es nicht müsst, und wir werden eine Säule bauen, die so hoch ist, dass jede Stimme in diesem Land an ihr gemessen wird.','prophet'],
-   {title:'DREI JAHRE SPÄTER',sub:'erreicht ein Elitetrupp der Allianz die Felsen von Karst.'}]}
+   ['vael','Mein Name ist nicht mehr Aschwin Vahl. Nennt mich Vael. Ich bin der, der zuhört, damit ihr es nicht müsst, und wir werden eine Säule bauen, die so laut ist, dass sie das Echo in diesem ganzen Land übertönt. Wer bei uns bleibt, trägt Wachs in den Ohren, bis die Kristalle schweigen, und wenn man mich dafür einen Propheten nennt, dann soll es eben so sein.','prophet'],
+   {title:'VIER JAHRE SPÄTER',sub:'fallen über dem Grenzland Valmor neue Kristalle vom Himmel.'}]}
  ]
 });

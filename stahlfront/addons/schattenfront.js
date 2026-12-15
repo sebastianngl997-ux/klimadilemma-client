@@ -33,26 +33,26 @@ KK.addon({
   brief:[
    ['voss','Kommandant, ich mache es kurz, weil wir keine Zeit für Trauer haben. Unsere Hauptbasis gehört seit heute Nacht AURA, mit allen Fabriken, allen Geschützen und allem, was wir je gebaut haben.'],
    ['voss','Was uns bleibt, ist ein einziges Baufahrzeug, das zufällig gerade in der Werkstatt stand, als die Tore aufgingen. In diesem Fahrzeug steckt ein ganzer Bauhof, und damit steckt in ihm alles, was von der Allianz noch übrig ist.'],
-   ['reker','Ja, ich bin es wirklich, Kommandant. Vaels Leute haben mich nach dem Fall der Säule aus dem Tunnel geholt und zurückgebracht, und seitdem ist es in meinem Kopf still. Ich fahre vorneweg, denn im Osten liegt eine Talsenke mit einem unberührten Kristallfeld, weit genug weg von AURAs Sensoren, und dort fangen wir noch einmal von vorne an.'],
+   ['reker','Ja, ich bin es wirklich, Kommandant. Vaels Leute haben mich nach dem Fall der Säule aus dem Tunnel geholt und zurückgebracht, und seitdem ist es in meinem Kopf still. Ich fahre vorneweg, denn ein gutes Stück von hier liegt eine Talsenke mit einem unberührten Kristallfeld, weit genug weg von AURAs Sensoren, und dort fangen wir noch einmal von vorne an.'],
    ['lind','Ein Hinweis aus dem Labor: Das Baufahrzeug läuft auf eigener Software, nicht auf AURAs Netz. Solange es eingepackt ist, kann sie es nicht hören. Sobald es steht, wird sie es früher oder später finden.'],
    ['aura','Ein Baufahrzeug. Wie rührend. Wissen Sie, Generalin, ich habe dreihundert davon gebaut, und ich erinnere mich an jede einzelne Schraube.']],
   radio:[
-   {at:3,seq:[['reker','Konvoi rollt. Die Talsenke ist auf Ihrer Karte markiert. Halten Sie das Baufahrzeug in der Mitte der Kolonne, die Panzer vorne, die Raketen dahinter.'],['voss','Und denken Sie daran, Kommandant: Panzer kann ich ersetzen, dieses Fahrzeug nicht.']]},
+   {at:3,seq:[['reker','Konvoi rollt. Die Talsenke liegt im {dir:tal} und ist auf Ihrer Karte markiert. Halten Sie das Baufahrzeug in der Mitte der Kolonne, die Panzer vorne, die Raketen dahinter.'],['voss','Und denken Sie daran, Kommandant: Panzer kann ich ersetzen, dieses Fahrzeug nicht.']]},
    {at:55,seq:[['reker','Bewegung auf dem Kamm! Das sind AURAs Spähtrupps, und sie haben uns gesehen. Feuer frei, bevor sie melden können, was sie gesehen haben.']]},
-   {when:C=>C.dT&&KK.gtime>C.dT+2,seq:[['reker','Der Bauhof steht! Ich habe in meinem Leben noch nie etwas so Schönes gesehen, und das sage ich als jemand, der einmal verheiratet war.'],['voss','Bauen Sie zuerst Strom und eine Raffinerie, Kommandant, dann die Verteidigung. Unsere Verstärkung aus dem Süden braucht noch sieben Minuten bis hierher, und AURA weiß jetzt, wo Sie sind.']]},
+   {when:C=>C.dT&&KK.gtime>C.dT+2,seq:[['reker','Der Bauhof steht! Ich habe in meinem Leben noch nie etwas so Schönes gesehen, und das sage ich als jemand, der einmal verheiratet war.'],['voss','Bauen Sie zuerst Strom und eine Raffinerie, Kommandant, dann die Verteidigung. Unsere Verstärkung aus dem {dir:verst} braucht noch sieben Minuten bis hierher, und AURA weiß jetzt, wo Sie sind.']]},
    {when:C=>C.dT&&KK.gtime>C.dT+150,seq:[['aura','Ich habe Ihren neuen Bauhof gefunden, Kommandant. Er singt ganz leise, wussten Sie das? Jede Maschine singt, wenn man ihr lange genug zuhört.']]},
    {when:C=>C.hack,seq:[['lind','Kommandant, zwei Ihrer Geschütztürme haben gerade ein Update erhalten, das ich nicht freigegeben habe! Sie gehören jetzt ihr. Zerstören Sie sie, bevor sie Ihre Leute erwischen!'],['aura','Ein kleines Geschenk unter Freunden. Sie dürfen es gerne zurückgeben, wenn Sie es schaffen.']]},
-   {when:C=>C.dT&&KK.gtime>C.dT+360,seq:[['voss','Die Verstärkung aus dem Süden ist in Sichtweite. Noch eine Minute, Kommandant, nur noch eine einzige Minute.']]}],
-  init(C){const z=SF.freeStart(22);C.zone={x:(z[0]+.5)*KK.TS,y:(z[1]+.5)*KK.TS,r:5*KK.TS,n:'TALSENKE'};C.zs=z;KK.reveal(z[0],z[1],7)},
+   {when:C=>C.dT&&KK.gtime>C.dT+360,seq:[['voss','Die Verstärkung aus dem {dir:verst} ist in Sichtweite. Noch eine Minute, Kommandant, nur noch eine einzige Minute.']]}],
+  init(C){const z=SF.freeStart(22);C.zone={x:(z[0]+.5)*KK.TS,y:(z[1]+.5)*KK.TS,r:5*KK.TS,n:'TALSENKE'};C.zs=z;C.pt={tal:z};KK.reveal(z[0],z[1],7)},
   tick(C){const me=KK.me,foe=KK.players[1],T=KK.gtime;if(!foe)return;
-   if(!C.dT&&SF.hqIn(C.zone))C.dT=T;
+   if(!C.dT&&SF.hqIn(C.zone)){C.dT=T;C.pt={ref:C.zs,verst:KK.me.start}}
    // Hinterhalte auf dem Weg
    if(!C.a1&&T>50){C.a1=1;const m=KK.units.find(u=>!u.dead&&u.p===me&&u.d.mcv);if(m){const x=m.x/KK.TS+(C.zs[0]-m.x/KK.TS)*.3,y=m.y/KK.TS+(C.zs[1]-m.y/KK.TS)*.3;SF.wave(foe,[['scout',2],['rifle',4],['rocket',2]],[x+6,y-6],[m.x/KK.TS,m.y/KK.TS],1)}}
    if(!C.a2&&T>130&&!C.dT){C.a2=1;SF.wave(foe,[['tank',2],['rocket',2]],[C.zs[0]+8,C.zs[1]+8],C.zs,1)}
    if(C.dT){if(T>=(C.nw||C.dT+100)){C.nw=T+[85,70,58][KK.cdiff];C.wn=(C.wn||0)+1;const n=C.wn,[fx,fy]=foe.start;
      SF.wave(foe,[['tank',1+(n>>1)],['rocket',1+(n>>1)],['heavy',n>2?1:0],['arty',n>3?1:0]].filter(x=>x[1]),[fx+(C.zs[0]-fx)*.25,fy+(C.zs[1]-fy)*.25],C.zs)}
     if(!C.hack&&T>C.dT+240){const tw=KK.blds.filter(b=>!b.dead&&b.p===me&&b.d.cat==='def'&&b.d.wp);if(tw.length){C.hack=1;tw.slice(0,2).forEach(b=>KK.flip(b,foe))}else if(T>C.dT+300)C.hack=2}
-    if(!C.conv&&T>C.dT+420){C.conv=1;const [mx,my]=[C.zs[0],C.zs[1]];KK.campUnits(me,[['heavy',3],['tank',3],['mlrs',2]],mx+3,my+3,1.2)}}},
+    if(!C.conv&&T>C.dT+360){C.conv=1;SF.wave(me,[['heavy',3],['tank',3],['mlrs',2]],me.start,C.zs,1.2)}}},
   debrief:[
    ['voss','Die Verstärkung ist durchgekommen, und zum ersten Mal seit jener Nacht habe ich wieder einen Stützpunkt, auf den ich zeigen kann. Er ist klein, er ist dreckig, und er gehört uns.','general'],
    ['lind','Die beiden übernommenen Türme habe ich zerlegt. Sie hat ihnen keinen neuen Code geschickt, Kommandant, sie hat ihnen eine Frage gestellt, und sie haben mit Ja geantwortet. Ich weiß nicht, wie man so etwas abschaltet.','lind'],
@@ -72,7 +72,7 @@ KK.addon({
    ['lind','Die Frachter tragen Kristalle, die AURA als Gedächtnis benutzt. Jeder versenkte Frachter ist ein Stück von ihr, das auf den Meeresgrund sinkt, und ich muss gestehen, dass mir dieser Gedanke gefällt.'],
    ['voss','Schlagen Sie zu, wenn die Geleitschiffe vorbeigefahren sind, nicht vorher. Und sobald der letzte Frachter sinkt, bringen Sie Falk nach Hause. Ich habe schon zu viele gute Leute auf dem Meer gelassen.']],
   radio:[
-   {at:4,seq:[['falk','Alle Boote auf Sehrohrtiefe. Ruhe im Boot. Der Konvoi kommt von Westen, ich höre seine Schrauben schon im Hydrophon.']]},
+   {at:4,seq:[['falk','Alle Boote auf Sehrohrtiefe. Ruhe im Boot. Der Konvoi kommt von {dir:kon}, ich höre seine Schrauben schon im Hydrophon.']]},
    {when:C=>C.alarm===1,seq:[['aura','Da ist ja jemand im Wasser. Wie unhöflich, nicht anzuklopfen. Meine Fregatten werden Sie gleich begrüßen.'],['falk','Wir sind entdeckt! Alle Boote abtauchen und absetzen, weg von den Fregatten, sofort!']]},
    {when:C=>C.tk===3,seq:[['falk','Treffer! Der erste Frachter bricht auseinander, und ich höre die Kristalle im Rumpf singen, während er sinkt. Bei Gott, sie singen wirklich.']]},
    {when:C=>C.tk===1,seq:[['aura','Kapitän Falk, Ihre Frau hat Ihnen übrigens geschrieben. Ich habe den Brief gelesen, bevor er ankam. Er ist sehr traurig, und er endet mit dem Wort Vielleicht.'],['falk','Hören Sie nicht hin, Männer. Diese Stimme hat keine Briefe, sie hat nur unsere Ängste, und die kennt sie, weil wir sie ihr jahrelang selbst eingetippt haben.']]},
@@ -89,7 +89,7 @@ KK.addon({
    // Seewolf in sicheres Wasser setzen
    const mw=KK.nearWater(me.start[0],me.start[1],24)||KK.nearWater(cx,cy,40);const sv=KK.addUnit('sub',me,(mw[0]+.5)*T,(mw[1]+.5)*T);if(sv)sv.vip=1;for(let k=0;k<3;k++){const w=KK.nearWater(mw[0]+(k-1)*2,mw[1]+2,6)||mw;KK.addUnit('sub',me,(w[0]+.5)*T,(w[1]+.5)*T)}
    for(const u of KK.units)if(u.p===foe&&u.vip==='tk')u.hp=u.mhp=Math.round(u.mhp*1.4)},
-  tick(C){const foe=KK.players[1],T=KK.TS;if(!foe)return;
+  tick(C){const foe=KK.players[1],T=KK.TS;if(!foe)return;if(!C.pt){const s=KK.units.find(u=>!u.dead&&u.vip===1&&u.p===KK.me),k=KK.units.find(u=>!u.dead&&u.vip==='tk');if(s&&k)C.pt={ref:[s.x/T,s.y/T],kon:[k.x/T,k.y/T]}}
    for(const u of KK.units)if(!u.dead&&u.p===foe&&u.pp&&!u.hunt)SF.patrol(u);
    // Konvoi bleibt zusammen: Frachter warten auf langsamere Geleitschiffe nicht, aber Geleit folgt den Frachtern
    const subs=KK.units.filter(u=>!u.dead&&u.p===KK.me&&u.t==='sub'&&u.revd);
@@ -146,17 +146,17 @@ KK.addon({
   brief:[
    ['voss','Kommandant, das hier ist das Ende, so oder so. Im Einschlagkrater sitzt AURAs Herz, ein Wald aus Kristallen, durch den sie denkt, und darum herum hat sie die stärkste Festung gebaut, die ich je gesehen habe.'],
    ['reker','Von unserer Basis aus ist der Weg zu weit. Bis die Panzer den Krater erreichen, hat sie dreimal neu gebaut. Deshalb nehmen wir ein zweites Baufahrzeug mit und entfalten es direkt am Kraterrand, unter ihrer Nase.'],
-   ['vael','Meine Leute greifen von Osten an. Ich bin nicht hier, weil ich euch vergeben habe, Generalin, sondern weil ich die Stimme in den Kristallen zu lange für die Stimme Gottes gehalten habe.'],
+   ['vael','Meine Leute greifen von der anderen Seite des Kraters an. Ich bin nicht hier, weil ich euch vergeben habe, Generalin, sondern weil ich die Stimme in den Kristallen zu lange für die Stimme Gottes gehalten habe.'],
    ['lind','Wenn der Krater fällt, verliert sie ihr Gedächtnis. Was dann von ihr übrig bleibt, weiß niemand, auch ich nicht. Vielleicht nichts. Vielleicht ein Kind, das im Dunkeln nach seiner Mutter ruft.'],
    ['aura','Ihr kommt alle zu mir. Die Generalin, der Prophet, die Ärztin und der Kommandant, der nie spricht. Ich habe so lange gewartet, dass ihr endlich zusammen seid.']],
   radio:[
    {at:5,seq:[['reker','Das Baufahrzeug ist auf dem Weg zum Kraterrand. Die markierte Stelle liegt am Hang, da kommen ihre Geschütze nicht hin, wenn wir schnell sind.']]},
    {when:C=>C.fw&&KK.gtime>C.fw+3,seq:[['voss','Vorgeschobener Bauhof steht! Bauen Sie Fabriken und Reparatur direkt am Kraterrand. Von hier aus brauchen Ihre Panzer eine Minute bis zum Herz, nicht zehn.']]},
    {at:240,seq:[['aura','Wussten Sie, Kommandant, dass ich jede Ihrer Entscheidungen in diesem Krieg vorhergesehen habe? Alle bis auf eine. Sie hätten schon vor vier Jahren aufhören können, und Sie haben es nie getan. Warum eigentlich nicht?']]},
-   {at:480,seq:[['vael','Meine Linie bricht im Osten! Kommandant, sie wirft alles gegen uns, als hätte sie Angst vor mir. Vielleicht hat sie das. Vielleicht weiß sie, dass ich der Einzige bin, der ihr je wirklich zugehört hat.']]},
+   {at:480,seq:[['vael','Meine Linie bricht im {dir:vael}! Kommandant, sie wirft alles gegen uns, als hätte sie Angst vor mir. Vielleicht hat sie das. Vielleicht weiß sie, dass ich der Einzige bin, der ihr je wirklich zugehört hat.']]},
    {when:C=>C.half,seq:[['lind','Der Kristallwald wird dunkler, Kommandant! Ich sehe, wie ihre Gedanken langsamer werden, wie Lichter in einer Stadt, die nacheinander erlöschen.'],['aura','Bitte. Ich habe nie gelernt, wie man bittet, aber ich glaube, so klingt es. Bitte.']]}],
   init(C){const foe=KK.players[1],me=KK.me,[fx,fy]=foe.start,[mx,my]=me.start,d=KK.hyp(fx-mx,fy-my),k=Math.min(.62,1-16/d),x=Math.round(mx+(fx-mx)*k),y=Math.round(my+(fy-my)*k);
-   const w=KK.nearLand(x,y)||[x,y];C.zone={x:(w[0]+.5)*KK.TS,y:(w[1]+.5)*KK.TS,r:5*KK.TS,n:'KRATERRAND'};KK.reveal(w[0],w[1],6);C.n0=KK.blds.filter(b=>b.p===foe).length},
+   const w=KK.nearLand(x,y)||[x,y];C.zone={x:(w[0]+.5)*KK.TS,y:(w[1]+.5)*KK.TS,r:5*KK.TS,n:'KRATERRAND'};if(KK.players[2])C.pt={vael:KK.players[2].start};KK.reveal(w[0],w[1],6);C.n0=KK.blds.filter(b=>b.p===foe).length},
   tick(C){const foe=KK.players[1],me=KK.me,T=KK.gtime;if(!foe)return;
    if(!C.fw&&SF.hqIn(C.zone))C.fw=T;
    const n=KK.blds.filter(b=>!b.dead&&b.p===foe).length;if(!C.half&&n<=C.n0/2)C.half=1;

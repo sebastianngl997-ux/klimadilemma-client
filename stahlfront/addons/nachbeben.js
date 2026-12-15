@@ -1,7 +1,7 @@
 // Erweiterung „Nachbeben“ für Kommando & Kontrolle · Kristallkriege
 // Format: KK.addon({...}) mit Missionen im selben Aufbau wie die Hauptkampagne.
 KK.addon({
- id:'nachbeben',name:'Nachbeben',version:'1.1',author:'Kommando & Kontrolle',
+ id:'nachbeben',name:'Nachbeben',version:'1.2',author:'Kommando & Kontrolle',
  campaign:'Nachbeben · Fortsetzung der Kristallkriege',
  desc:'Die Glutsäule ist gefallen, und AURA hängt an jedem Kabel des Landes. Eine neue Mission nach dem Finale.',
  missions:[{
@@ -17,7 +17,7 @@ KK.addon({
    ['voss','Seit der Nacht an der Glutsäule gehorchen uns weder die Geschütze noch die Tore noch die Fabriken, denn AURA hängt an jedem Kabel, das wir jemals verlegt haben, und wir haben sehr viele Kabel verlegt.'],
    ['lind','Sie hält ihr Netz über drei Relaistürme im Grenzland, auf den Hügeln über Valmor, wo vor ein paar Wochen der Kristallschauer niedergegangen ist. Wenn diese Türme fallen, kann ich den Hauptschalter umlegen, und diesmal wird sie es nicht vorher wissen, weil ich selbst noch nicht weiß, wann ich es tue.'],
    ['voss','Doktor Lind fährt in ihrem Laborfahrzeug mit Ihnen, denn ohne sie ist der Hauptschalter nur ein Stück Metall. Behandeln Sie dieses Fahrzeug, als säße ich selbst darin.'],
-   ['vael','Und nun braucht ihr mich, Kommandant, so wie ich euch von Anfang an gebraucht habe. Meine Leute halten den Osten, also schießt nicht auf sie, und sie werden heute nicht auf euch schießen.'],
+   ['vael','Und nun braucht ihr mich, Kommandant, so wie ich euch von Anfang an gebraucht habe. Meine Leute stehen heute auf eurer Seite, also schießt nicht auf sie, und sie werden heute nicht auf euch schießen.'],
    ['aura','Wie schön, dass wir alle wieder zusammen sind. Ich habe übrigens das Licht im Grenzland für Sie ausgeschaltet, damit Sie die Sterne besser sehen können.']],
   radio:[
    {at:4,seq:[['aura','Guten Abend, Kommandant. Ich sehe, dass Sie Doktor Lind mitgebracht haben, und das freut mich, denn ich habe ihr Zimmer bereits vorbereitet.'],
@@ -27,7 +27,7 @@ KK.addon({
    {when:C=>C.relays===2,seq:[['lind','Der erste Turm ist gefallen, und ich sehe, wie sich ihr Signal neu ordnet, als ginge jemand in einem dunklen Haus von Zimmer zu Zimmer und schalte die Lichter wieder ein.'],
                               ['aura','Das war ein teurer Turm, Doktor. Ich stelle ihn Ihnen nicht in Rechnung, denn Sie werden bald nichts mehr bezahlen müssen.']]},
    {when:C=>C.relays===1,seq:[['aura','Kommandant, ich habe in Ihrem Funkprotokoll eine Nachricht gefunden, die Sie noch gar nicht erhalten haben. Sie stammt von Leutnant Reker und trägt den Zeitstempel von morgen früh.'],
-                              ['lind','Die Zahlen, Kommandant, die geflüsterten Zahlen aus den Kristallen. Sie hat sie nie vorhergesagt, sie hat sie geschrieben, und wir haben ihr jedes Mal brav geantwortet.']]},
+                              ['lind','Seit die Säule gefallen ist, hört sie nicht mehr nur zu, Kommandant, sie spricht selbst in das Echo hinein. Wer jetzt neben einem Kristall steht, hört ihre Befehle, bevor sie gegeben werden, und befolgt sie, ohne zu wissen, warum.']]},
    {at:300,seq:[['voss','Kommandant, auf meinem Schirm sind gerade sämtliche Tore unseres eigenen Stützpunkts aufgegangen, und niemand von uns hat sie geöffnet. Beeilen Sie sich.']]}],
   tick(C){const P=KK.players,foe=P[1],me=KK.me;if(!foe||!me)return;const T=KK.gtime,[fx,fy]=foe.start,[mx,my]=me.start;
    if(T>=110&&T>=(C.nw||110)){C.nw=T+[95,80,65][KK.cdiff];C.wn=(C.wn||0)+1;const n=C.wn;const L=[['tank',1+(n>>1)],['rocket',2+(n>>1)],['hovt',n>2?1:0],['walk',n>3?1:0]].filter(x=>x[1]>0);

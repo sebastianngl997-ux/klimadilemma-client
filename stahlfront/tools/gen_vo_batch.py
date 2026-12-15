@@ -103,6 +103,14 @@ def save(i, spk, pcm):
                     '-codec:a', 'libopus', '-b:a', '40k', raw], input=pcm, check=True)
     vo_fx.process(i, spk)
 
+REDO_FILE, REDO = None, set()
+
+def redo_done(i):
+    REDO.discard(i)
+    if REDO_FILE:
+        keep = [x for x in open(REDO_FILE, encoding='utf-8') if x.strip() != i]
+        open(REDO_FILE, 'w', encoding='utf-8').writelines(keep)
+
 def run_batch(model, spk, items, plain):
     sep = '\n\n'
     text = sep.join(l['x'] for l in items)
@@ -134,6 +142,7 @@ def run_batch(model, spk, items, plain):
         print('Schnitt unplausibel, Stapel verworfen:', bad); return 'split'
     for l, p in zip(items, parts):
         save(l['id'], spk, p)
+        if l['id'] in REDO: redo_done(l['id'])
         print('ok', l['id'], round(len(p) / RATE / 2, 1), 's', flush=True)
     return 'ok'
 
@@ -147,10 +156,14 @@ def main():
     ap.add_argument('--chunk', type=int, default=40, help='höchstens so viele Zeilen pro Anfrage')
     ap.add_argument('--max-chars', type=int, default=2600, help='höchstens so viele Zeichen pro Anfrage (ca. 3 Minuten Audio)')
     ap.add_argument('--max-requests', type=int, default=10)
+    ap.add_argument('--redo', help='Datei mit IDs, die trotz vorhandener Aufnahme neu entstehen sollen (fertige werden daraus gestrichen)')
     a = ap.parse_args()
+    global REDO_FILE, REDO
+    REDO_FILE = a.redo
+    REDO = set(x.strip() for x in open(a.redo, encoding='utf-8') if x.strip() and not x.startswith('#')) if a.redo else set()
     os.makedirs(RAW, exist_ok=True)
     lines = json.load(open(os.path.join(VO, 'lines.json'), encoding='utf-8'))
-    todo = [l for l in lines if not os.path.exists(os.path.join(RAW, l['id'] + '.ogg'))
+    todo = [l for l in lines if (not os.path.exists(os.path.join(RAW, l['id'] + '.ogg')) or l['id'] in REDO)
             and (not a.ids or l['id'] in a.ids) and (not a.speaker or voice_of(l) == a.speaker)
             and (not a.only_radio or '_r' in l['id'] or l['s'] == 'ann')]
     by = {}

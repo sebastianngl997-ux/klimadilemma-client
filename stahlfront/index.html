@@ -730,7 +730,7 @@ function genMap(seed,type='kontinent',F={}){curType=type;curF=F;
  for(const s of starts)for(let dy=-10;dy<=10;dy++)for(let dx=-10;dx<=10;dx++){const x=s[0]+dx,y=s[1]+dy,d=hyp(dx,dy);if(inB(x,y)&&d<(type==='inseln'?7.5:9)+n3(x*.3,y*.3)*1.5)ter[I(x,y)]=d<3&&r()<.5?DI:GR}
  // map-type overlays
  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const i=I(x,y),ax=Math.abs(x-cx0),ay=Math.abs(y-cy0);
-  if(type==='ozean'){const dd=hyp(x-cx0,y-cy0)/(MW/2)+(n3(x*.12,y*.12)-.5)*.14;if(dd<.6)ter[i]=dd<.11?(n2(x*.3,y*.3)>.62?TR:GR):WA;else if(dd<.66&&ter[i]===RO)ter[i]=GR}
+  if(type==='ozean'){const OR=.6+(MW>=200?.15:MW>=160?.08:0),dd=hyp(x-cx0,y-cy0)/(MW/2)+(n3(x*.12,y*.12)-.5)*.14;if(dd<OR)ter[i]=dd<.11?(n2(x*.3,y*.3)>.62?TR:GR):WA;else if(dd<OR+.06&&ter[i]===RO)ter[i]=GR}
   if(type==='fluss'){const rc=2.6*MW/64+Math.sin(y/6)*.8;if(ax<rc)ter[i]=(Math.abs(y-10)<1.6||Math.abs(y-(MH-11))<1.6)?DI:WA;else if(ax<rc+1&&ter[i]===RO)ter[i]=GR}
   if(type==='meerenge'){if(ax<6.5*MW/64){ter[i]=WA;if(hyp(ax,Math.abs(y-12))<3.2||hyp(ax,Math.abs(y-(MH-13)))<3.2)ter[i]=GR}}
   if(type==='krater'){const d=hyp(x-cx0,y-cy0);if(d<8.6)ter[i]=n3(x*.4,y*.4)>.62?DI:GR;else if(d<11.2)ter[i]=(ax<1.8||ay<1.8)?DI:RO}
@@ -2494,7 +2494,7 @@ function renderSlots(){const M=mapById(opts.map),pv=mapPreview(M),NS=pv.st.lengt
 function renderRules(){const el=$('rules');if(!el.children.length){el.innerHTML=Object.keys(OPTS).map(k=>`<label>${OPTN[k]}<select data-o="${k}"></select></label>`).join('');
   el.querySelectorAll('select').forEach(e=>e.onchange=()=>{const k=e.dataset.o,v=e.value;opts[k]=isNaN(+v)?v:+v;buildMenu();sfx('ui')})}
  el.querySelectorAll('select').forEach(e=>{const k=e.dataset.o;e.innerHTML=OPTS[k].map(([v,l])=>o_(v,l,opts[k])).join('')});$('vard').textContent=VARD[opts.var]}
-function renderFilters(){const f=opts.flt;$('fsz').innerHTML=[['alle','Alle Größen'],[80,'Klein (80)'],[104,'Mittel (104)'],[128,'Groß (128)'],[160,'Riesig (160)']].map(([v,l])=>o_(v,l,f.sz)).join('');
+function renderFilters(){const f=opts.flt;$('fsz').innerHTML=[['alle','Alle Größen'],[96,'Klein (96)'],[128,'Mittel (128)'],[160,'Groß (160)'],[200,'Riesig (200)'],[240,'Gigantisch (240, See)']].map(([v,l])=>o_(v,l,f.sz)).join('');
  $('fpl').innerHTML=[['alle','Alle Spielerzahlen'],[2,'ab 2 Spieler'],[4,'bis 4 Spieler'],[6,'bis 6 Spieler']].map(([v,l])=>o_(v,l,f.pl)).join('');
  $('fty').innerHTML=[['alle','Alle Kartentypen'],['Plateaus','★ mit Plateaus'],['Brücken','★ mit Brücken'],['Flüsse','★ mit Flüssen'],['Seekrieg','★ Seekrieg']].concat(Object.entries(MTN)).map(([v,l])=>o_(v,l,f.ty)).join('');
  if(document.activeElement!==$('fq'))$('fq').value=f.q||''}
@@ -2521,7 +2521,7 @@ function buildMenu(){renderSlots();renderRules();renderFilters();renderMapList()
   $('cntT').innerHTML=Object.entries(WP).filter(([k])=>k!=='claw'&&k!=='maul').map(([k,w])=>`<div>${w.n}</div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;font-size:12px">${w.m.map((m,i)=>`<div title="${['Infanterie','leichte Fahrzeuge','Panzer','Gebäude'][i]}"><div class="hb" style="width:${Math.min(m,1.3)/1.3*100}%;background:${m>=.85?'#8fd16a':m<=.35?'#e5533a':'#e9c53a'}"></div>${['Inf.','Leicht','Panzer','Gebäude'][i]}</div>`).join('')}</div>`).join('');
   $('roleT').innerHTML=Object.entries(RN).map(([k,[n]])=>{const ex=Object.keys(ROLE).filter(t=>ROLE[t].includes(k)).map(t=>(U[t]?DEFS[0][t]||DEFS[1][t]:BD[t]).n).filter((v,i,a)=>a.indexOf(v)===i).slice(0,6).join(', ');return`<div><img src="${badgeURL(k)}" style="width:18px;vertical-align:middle"> ${n}</div><div style="font-size:12.5px;color:var(--mut)">${ex}</div>`}).join('')}
  saveOpts()}
-try{const s=JSON.parse(localStorage.getItem('stahlfront-opts2')||'null');if(s){Object.assign(opts,s);if(!Array.isArray(opts.slots)||opts.slots.length!==6)opts.slots=defSlots();if(!MAPS[opts.map])opts.map=0;opts.flt=Object.assign({sz:'alle',pl:'alle',ty:'alle',q:''},opts.flt||{});if(!OPTS.cash.some(c=>c[0]===opts.cash))opts.cash=5000}}catch(e){opts.slots=defSlots()}
+try{const s=JSON.parse(localStorage.getItem('stahlfront-opts2')||'null');if(s){Object.assign(opts,s);if(!Array.isArray(opts.slots)||opts.slots.length!==6)opts.slots=defSlots();if(!MAPS[opts.map])opts.map=0;opts.flt=Object.assign({sz:'alle',pl:'alle',ty:'alle',q:''},opts.flt||{});if(!['alle','96','128','160','200','240'].includes(String(opts.flt.sz)))opts.flt.sz='alle';if(!OPTS.cash.some(c=>c[0]===opts.cash))opts.cash=5000}}catch(e){opts.slots=defSlots()}
 opts.slots[0].ty='du';
 function showPage(pg){if(pg==='mp')setTimeout(netUI,0);document.querySelector('.mshell').classList.toggle('compact',pg!=='home');document.querySelectorAll('.tabsm button[data-p]').forEach(x=>x.classList.toggle('on',x.dataset.p===pg));for(const p of['home','setup','guide','keys','camp','addons','saves','mp'])$('p-'+p).hidden=p!==pg;if(pg==='saves')svPage();if(pg==='setup')buildMenu();if(pg==='camp')buildCamp();if(pg==='addons')buildAddons()}
 document.querySelectorAll('.tabsm button[data-p]').forEach(b=>b.onclick=()=>{showPage(b.dataset.p);initAudio();sfx('ui')});
@@ -2537,7 +2537,7 @@ $('fieldB').onclick=()=>{opts.var='feld';sfx('ui');initAudio();showPage('setup')
 $('saveMB').onclick=()=>{sfx('ui');showPage('saves')};setTimeout(svMenu,0);
 let starting=false;function launch(pre){if(starting)return;if(NET&&NET.live){msg('Erst die Mehrspieler-Partie verlassen','#ff8a6a');return}starting=true;initAudio();if(pre!==campPre)leaveCamp();if(pre)pre();const L=$('loadOv');L.hidden=false;L.querySelector('b').textContent=mapById(opts.map).n;setTimeout(()=>{try{newGame();closeMenu();sfx('ready')}finally{L.hidden=true;starting=false}},40)}
 $('startB').onclick=()=>{if(NET&&NET.host){netGo();return}if(NET&&!NET.host){msg('Als Gast startet der Gastgeber die Partie','#ff8a6a');return}launch()};
-$('quickB').onclick=()=>launch(()=>{const L=MAPS.filter(M=>M.s<=104);opts.map=L[Math.random()*L.length|0].id;opts.slots=defSlots();opts.slots[0].f=opts.fac||0;saveOpts()});
+$('quickB').onclick=()=>launch(()=>{const L=MAPS.filter(M=>M.s<=128);opts.map=L[Math.random()*L.length|0].id;opts.slots=defSlots();opts.slots[0].f=opts.fac||0;saveOpts()});
 $('againB').onclick=()=>{$('end').hidden=true;$('endC').hidden=true;$('againB').textContent='Neues Gefecht';const c=!!CAMP,lob=c&&CAMP.lobby;if(lob)CAMP=null;openMenu();if(lob){showPage('mp');netUI()}else if(c)showPage('camp')};
 
 // ---------------- new game
@@ -2545,7 +2545,7 @@ const WATERM=['inseln','meerenge','seen','ozean'];
 const MAPD2={hochland:'Ein großes Hochplateau beherrscht die Mitte. Nur wenige Rampen führen hinauf. Wer oben steht, sieht weiter und schießt weiter, oben liegen die reichsten Kristalle.',tafelberge:'Viele Tafelberge mit steilen Klippen. Die Wege führen außen herum, die Rampen sind perfekte Verteidigungspunkte.',delta:'Mehrere Flussarme zerschneiden das Land. Brücken und wenige Furten entscheiden, wer wohin kommt. Brücken lassen sich sprengen und mit Pionieren reparieren.'};
 Object.assign(MAPD,MAPD2);
 const MTN={kontinent:'Kontinent',fluss:'Flusstal',inseln:'Inseln',meerenge:'Meerenge',krater:'Krater',festung:'Festung',gebirge:'Gebirge',seen:'Seenplatte',ozean:'Ozean',hochland:'Hochplateau',tafelberge:'Tafelberge',delta:'Flussdelta'};
-const SZN={80:'Klein',104:'Mittel',128:'Groß',160:'Riesig'};
+const SZN={96:'Klein',128:'Mittel',160:'Groß',200:'Riesig',240:'Gigantisch'};
 const MAPS=[
 ['Grenzland','kontinent',80,'gras'],['Kiesgrube','festung',80,'wueste'],['Doppelfurt','fluss',80,'gras'],['Frostkessel','krater',80,'winter'],['Felsentor','gebirge',80,'wueste'],
 ['Tafelland','tafelberge',80,'gras'],['Hügelwacht','hochland',80,'gras'],['Schneefeld','kontinent',80,'winter'],['Dünenmeer','kontinent',80,'wueste'],['Bachlauf','delta',80,'gras',{riv:1}],
@@ -2561,7 +2561,9 @@ const MAPS=[
 ['Korallenriff','inseln',128,'wueste'],
 ['Weltmeer','ozean',160,'gras'],['Kristallkontinent','kontinent',160,'gras',{plat:1}],['Tausend Brücken','delta',160,'gras',{riv:3,br:8}],['Großes Hochland','hochland',160,'winter',{plat:1}],
 ['Wüstensturm','tafelberge',160,'wueste',{plat:1}],['Polarmeer','inseln',160,'winter'],['Große Meerenge','meerenge',160,'gras'],['Gebirgskette','gebirge',160,'winter',{plat:2}]
-].map(([n,t,sz,th,f],i)=>{let h=2166136261;for(const ch of n)h=Math.imul(h^ch.charCodeAt(0),16777619);const F=Object.assign({},f||{});F.max=sz<=80?4:6;
+].map(([n,t,sz0,th,f],i)=>{let h=2166136261;for(const ch of n)h=Math.imul(h^ch.charCodeAt(0),16777619);const F=Object.assign({},f||{});F.max=sz0<=80?4:6;
+ // Größenklassen (Ausgabe 2.5): Karten eine Stufe größer, Seekarten noch eine Stufe darüber, damit offene See wirklich weit ist
+ const CL=[80,104,128,160],NS=[96,128,160,200,240],ci=CL.indexOf(sz0)+(WATERM.includes(t)?1:0),sz=NS[Math.min(4,ci)];
  const tags=[MTN[t]];if(t==='hochland'||t==='tafelberge'||F.plat)tags.push('Plateaus');if(t==='delta'||t==='fluss'||F.riv)tags.push('Flüsse');if(F.br||t==='delta')tags.push('Brücken');if(WATERM.includes(t))tags.push('Seekrieg');
  return{id:i,n,t,s:sz,th,seed:(h>>>0)%1e9,F,max:F.max,tags}});
 const mapById=id=>MAPS[id]||MAPS[0];

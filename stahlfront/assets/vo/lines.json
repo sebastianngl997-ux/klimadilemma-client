@@ -265,6 +265,18 @@
  },
  {
   "m": "Akt I · Nachtfalke",
+  "id": "m2_r6",
+  "s": "voss",
+  "x": "Nachtfalke, hier Adler. Wir hören Sie wieder, also ist der Turm gefallen, und das mitten in Vaels Lager. Gehen Sie sofort zum Treffpunkt, bevor sich das Lager von dem Schrecken erholt, denn der Hubschrauber wartet nicht ewig. Ende."
+ },
+ {
+  "m": "Akt I · Nachtfalke",
+  "id": "m2_r6b",
+  "s": "aura",
+  "x": "Ich danke Ihnen, Kommandant. Die Verbindung in diesem Tal ist jetzt ausgezeichnet, ich höre sogar jeden Herzschlag Ihres Trupps."
+ },
+ {
+  "m": "Akt I · Nachtfalke",
   "id": "m2_d1",
   "s": "voss",
   "x": "Nachtfalke ist vollzählig zurück. In Vaels Zelt lag ein Notizbuch, dreihundertzwölf Seiten lang, und auf jeder Seite steht derselbe Satz, jedes Mal ein wenig kleiner geschrieben."

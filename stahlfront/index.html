@@ -3373,7 +3373,7 @@ function buildAddons(){const L=adStore();
  .catch(()=>{$('adA').innerHTML='<p class="fdesc">Mitgelieferte Erweiterungen sind nur online abrufbar. Du kannst eine Add-on-Datei aber jederzeit direkt installieren.</p>'})}
 $('adF').onclick=()=>$('adFile').click();$('adFile').onchange=e=>{const fs=[...e.target.files];fs.reduce((pr,f)=>pr.then(()=>f.text().then(t=>adInstall(t,f.name))),Promise.resolve());e.target.value=''};
 // Updates: Spielversion gegen version.json prüfen und mitgelieferte Kampagnen auffrischen
-const GAME_VER='2.4.0';
+const GAME_VER='2.5.0';
 function verCmp(a,b){const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
 $('updV').textContent=GAME_VER;
 $('updB').onclick=()=>{const S=$('updS');S.innerHTML='Suche nach Updates …';$('updR').hidden=true;

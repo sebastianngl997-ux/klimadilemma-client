@@ -1074,7 +1074,7 @@ function isoBake(C,cx,cy){const X0=cx*CHK,Y0=cy*CHK;let cv=C.cv;if(!cv){cv=C.cv=
   if(tex===2&&wallP&&gl>1e-4){// Blender-Felswand: u läuft entlang der Höhenlinie, v von der Oberkante (h=1) zum Fuß (h=0)
    const ta=((b2-b1)*(y3-y1)-(b3-b1)*(y2-y1))/d,tb=((x2-x1)*(b3-b1)-(x3-x1)*(b2-b1))/d,tc=b1-ta*x1-tb*y1,tl=Math.hypot(ta,tb)||1e-4,k=64/TS,m=new DOMMatrix([-tb/tl*k,-ta*62,ta/tl*k,-tb*62,0,(1-tc)*62+1]);wallP.setTransform(m.inverse());g.fillStyle=wallP;g.fill()}
   else if(tex&&rockP){g.fillStyle=rockP;g.fill()}else{g.save();g.clip();g.drawImage(terrCv,sx*TSF,sy*TSF,sw*TSF,sh*TSF,sx,sy,sw,sh);g.restore()}
-  const u=mx/TS,v=my/TS,wf=tex===2||CK===2||!tex?0:.4,ga=(hSm(u+.5,v)-hSm(u-.5,v))*(1-wf)+a*TS*wf,gb=(hSm(u,v+.5)-hSm(u,v-.5))*(1-wf)+b*TS*wf,nx=-ga*1.9,ny=-gb*1.9,l=Math.hypot(nx,ny,1),s=clamp((nx*-.35+ny*.6+.72)/l/.72,.56,1.3);if(tex===2)g.fillStyle=s<1?`rgba(12,10,8,${(1-s)*.55})`:`rgba(255,236,205,${(s-1)*.5})`;else if(tex)g.fillStyle=s<1?`rgba(12,10,8,${(1-s)*.5})`:`rgba(255,240,214,${(s-1)*.6})`;else{const kk=CK===2?1.15:CK===3?.95:1;g.fillStyle=s<1?`rgba(12,10,8,${Math.min(.8,(1-s)*.6*kk)})`:`rgba(255,244,222,${(s-1)*.3*kk})`}g.fill();
+  const u=mx/TS,v=my/TS,wf=tex===2||CK===2||!tex?0:.4,ga=(hSm(u+.5,v)-hSm(u-.5,v))*(1-wf)+a*TS*wf,gb=(hSm(u,v+.5)-hSm(u,v-.5))*(1-wf)+b*TS*wf,nx=-ga*1.9,ny=-gb*1.9,l=Math.hypot(nx,ny,1),s=clamp((nx*-.35+ny*.6+.72)/l/.72,.56,1.3);if(tex===2)g.fillStyle=s<1?`rgba(12,10,8,${(1-s)*.55})`:`rgba(255,236,205,${(s-1)*.5})`;else if(tex)g.fillStyle=s<1?`rgba(12,10,8,${(1-s)*.5})`:`rgba(255,240,214,${(s-1)*.6})`;else g.fillStyle='rgba(0,0,0,0)';g.fill();
   if(tex===1&&winter){const sn=vfb(mx/TS*1.8+3,my/TS*1.8+8);g.fillStyle=`rgba(236,241,248,${clamp((sn-.42)*2.2,0,.75)*Math.max(.3,1-Math.hypot(a,b)*TS*.5)})`;g.fill()}};
  // senkrechte Wand an einer Kachelkante (wenn die eigene Kante höher liegt als die des Nachbarn davor)
  const wall=(ax,ay,ha,la,bx,by,hb,lb,east)=>{if(ha-la<.04&&hb-lb<.04)return;const hm=Math.max(ha,hb),k=TS/64;
@@ -1216,6 +1216,11 @@ function renderTerrain(seed){isoReset();
      // Kontaktschatten am Fuß jeder Wand (auch Nord- und Westseite)
      const dd=Math.min(DS[i],DR[qx]);if(dd<AO&&(DS[i]<AO&&qy+DS[i]<CH&&E[i+DS[i]*CW]&&E[i+DS[i]*CW]<3||DR[qx]<AO&&qx+DR[qx]<CW&&E[i+DR[qx]]&&E[i+DR[qx]]<3))sd=Math.max(sd,(1-dd/AO)*.45);
      if(sd){d[k]*=1-sd;d[k+1]*=1-sd;d[k+2]*=1-sd*.9}}}}}
+ // Schrägansicht: Hanglicht einmal für die ganze Karte aus dem geglätteten Höhenfeld in die Bodentextur backen (keine Feldgrenzen)
+ if(opts.view!=='gerade'&&HPS){const G=8,GW=Math.ceil(WX/G)+2,GH=Math.ceil(WY/G)+2,LG=new Float32Array(GW*GH);
+  for(let gy=0;gy<GH;gy++)for(let gx=0;gx<GW;gx++){const u=gx*G/TS,v=gy*G/TS,ga=hSm(u+.5,v)-hSm(u-.5,v),gb=hSm(u,v+.5)-hSm(u,v-.5),nx=-ga*1.9,ny=-gb*1.9,l=Math.hypot(nx,ny,1);LG[gy*GW+gx]=clamp((nx*-.35+ny*.6+.72)/l/.72,.45,1.3)}
+  for(let qy=0;qy<CH;qy++){const fy=qy/TSF/G,y0=fy|0,ty=fy-y0;for(let qx=0;qx<CW;qx++){const fx=qx/TSF/G,x0=fx|0,tx=fx-x0,o=y0*GW+x0,sv=(LG[o]*(1-tx)+LG[o+1]*tx)*(1-ty)+(LG[o+GW]*(1-tx)+LG[o+GW+1]*tx)*ty;if(sv>.995&&sv<1.005)continue;const k=(qy*CW+qx)*4;
+   if(sv<1){const f=1-(1-sv)*.62;d[k]*=f;d[k+1]*=f;d[k+2]*=f}else{const f=(sv-1)*.32;d[k]+=(255-d[k])*f;d[k+1]+=(255-d[k+1])*f;d[k+2]+=(255-d[k+2])*f}}}}
  terrCx.putImageData(img,0,0);
  const c=terrCx;
  if(plat){const P=(x,y)=>inB(x,y)?plat[I(x,y)]:0,top=v=>v===2,K=TH.k,rk=(v,a)=>`rgba(${v+K[0]},${v-4+K[1]},${v-10+K[2]},${a})`;

@@ -1069,7 +1069,7 @@ function isoBake(C,cx,cy){const X0=cx*CHK,Y0=cy*CHK;let cv=C.cv;if(!cv){cv=C.cv=
   if(tex===2&&wallP&&gl>1e-4){// Blender-Felswand: u läuft entlang der Höhenlinie, v von der Oberkante (h=1) zum Fuß (h=0)
    const ta=((b2-b1)*(y3-y1)-(b3-b1)*(y2-y1))/d,tb=((x2-x1)*(b3-b1)-(x3-x1)*(b2-b1))/d,tc=b1-ta*x1-tb*y1,tl=Math.hypot(ta,tb)||1e-4,k=64/TS,m=new DOMMatrix([-tb/tl*k,-ta*62,ta/tl*k,-tb*62,0,(1-tc)*62+1]);wallP.setTransform(m.inverse());g.fillStyle=wallP;g.fill()}
   else if(tex&&rockP){g.fillStyle=rockP;g.fill()}else{g.save();g.clip();g.drawImage(terrCv,sx*TSF,sy*TSF,sw*TSF,sh*TSF,sx,sy,sw,sh);g.restore()}
-  const u=mx/TS,v=my/TS,wf=tex===2||CK===2?0:.4,ga=(hSm(u+.5,v)-hSm(u-.5,v))*(1-wf)+a*TS*wf,gb=(hSm(u,v+.5)-hSm(u,v-.5))*(1-wf)+b*TS*wf,nx=-ga*1.9,ny=-gb*1.9,l=Math.hypot(nx,ny,1),s=clamp((nx*-.35+ny*.6+.72)/l/.72,.56,1.3);if(tex===2)g.fillStyle=s<1?`rgba(12,10,8,${(1-s)*.55})`:`rgba(255,236,205,${(s-1)*.5})`;else if(tex)g.fillStyle=s<1?`rgba(12,10,8,${(1-s)*.5})`:`rgba(255,240,214,${(s-1)*.6})`;else{const kk=CK===2?1.15:CK===3?.95:1;g.fillStyle=s<1?`rgba(12,10,8,${Math.min(.8,(1-s)*.6*kk)})`:`rgba(255,244,222,${(s-1)*.3*kk})`}g.fill();
+  const u=mx/TS,v=my/TS,wf=tex===2||CK===2||!tex?0:.4,ga=(hSm(u+.5,v)-hSm(u-.5,v))*(1-wf)+a*TS*wf,gb=(hSm(u,v+.5)-hSm(u,v-.5))*(1-wf)+b*TS*wf,nx=-ga*1.9,ny=-gb*1.9,l=Math.hypot(nx,ny,1),s=clamp((nx*-.35+ny*.6+.72)/l/.72,.56,1.3);if(tex===2)g.fillStyle=s<1?`rgba(12,10,8,${(1-s)*.55})`:`rgba(255,236,205,${(s-1)*.5})`;else if(tex)g.fillStyle=s<1?`rgba(12,10,8,${(1-s)*.5})`:`rgba(255,240,214,${(s-1)*.6})`;else{const kk=CK===2?1.15:CK===3?.95:1;g.fillStyle=s<1?`rgba(12,10,8,${Math.min(.8,(1-s)*.6*kk)})`:`rgba(255,244,222,${(s-1)*.3*kk})`}g.fill();
   if(tex===1&&winter){const sn=vfb(mx/TS*1.8+3,my/TS*1.8+8);g.fillStyle=`rgba(236,241,248,${clamp((sn-.42)*2.2,0,.75)*Math.max(.3,1-Math.hypot(a,b)*TS*.5)})`;g.fill()}};
  // senkrechte Wand an einer Kachelkante (wenn die eigene Kante höher liegt als die des Nachbarn davor)
  const wall=(ax,ay,ha,la,bx,by,hb,lb,east)=>{if(ha-la<.04&&hb-lb<.04)return;const hm=Math.max(ha,hb),k=TS/64;
@@ -1083,8 +1083,9 @@ function isoBake(C,cx,cy){const X0=cx*CHK,Y0=cy*CHK;let cv=C.cv;if(!cv){cv=C.cv=
  for(let s=tx0+ty0;s<=tx1+ty1;s++)for(let x=Math.max(tx0,s-ty1);x<=Math.min(tx1,s-ty0);x++){const y=s-x,i=y*MW+x,k=CK=HKD[i],o=i*4,c0=HC[o],c1=HC[o+1],c2=HC[o+2],c3=HC[o+3],m=HM[i],xa=x*TS,ya=y*TS,xb=xa+TS,yb=ya+TS;
   if(!scr(xa+TS/2,ya+TS/2,m))continue;
   const flat=c0===c1&&c1===c2&&c2===c3&&c3===m;
-  if(!flat||m>0){const A=[xa-1,ya-1,TS+2,TS+2];
-   if(flat&&k<3){GRD(m);g.drawImage(terrCv,A[0]*TSF,A[1]*TSF,A[2]*TSF,A[3]*TSF,...A);if(m>=1){g.fillStyle='rgba(255,246,228,.07)';g.fillRect(xa-1,ya-1,TS+2,TS+2)}}
+  let nearS=false;if(flat&&k<3)for(let dy=-1;dy<=1&&!nearS;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=MW||Y>=MH)continue;const j=(Y*MW+X)*4;if(HKD[Y*MW+X]>=2&&!(HC[j]===HC[j+1]&&HC[j]===HC[j+2]&&HC[j]===HC[j+3])){nearS=true;break}}
+  if(!flat||m>0||nearS){const A=[xa-1,ya-1,TS+2,TS+2];
+   if(flat&&k<3&&!nearS){GRD(m);g.drawImage(terrCv,A[0]*TSF,A[1]*TSF,A[2]*TSF,A[3]*TSF,...A);if(m>=1){g.fillStyle='rgba(255,246,228,.07)';g.fillRect(xa-1,ya-1,TS+2,TS+2)}}
    else{// Kachel in 3×3 Felder unterteilen; Felsflächen werden aufgeraut (an Tal- und Hochflächenkanten bleibt alles bündig)
     let RN=false;if(k===3)for(let dy=-1;dy<=1&&!RN;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<MW&&Y<MH&&HKD[Y*MW+X]===2){RN=true;break}}
     const od=k===4?-1:hOdd(c0,c1,c2,c3),n=k===2?4:5,

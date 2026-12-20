@@ -16,8 +16,9 @@ for j in range(NV+1):
         u=L*i/NU
         r1=pn(u,z*.06,3.2,1);r2=pn(u,z*.1,7.5,2)
         col=(1-abs(r1))**3*.2+(1-abs(r2))**4*.1                            # senkrechte Rippen mit scharfen Graten
-        blk=math.floor((z+pn(u,0,1.3,3)*.3)*4)/4*pn(u,0,2,7)*.08              # Blockstufen
-        y=col+blk+pn(u,z*.5,18,5)*.015
+        blk=math.floor((z+pn(u,0,1.3,3)*.3)*4)/4*pn(u,0,2,7)*.16              # Blockstufen
+        led=max(0,math.sin(z*11+pn(u,0,1.1,8)*3))**6*.05                  # waagerechte Absätze
+        y=col*.8+blk+led+pn(u,z*.5,18,5)*.015
         if z>H-.06: y+= (z-(H-.06))*1.2                                  # Abbruchkante kragt leicht vor
         if z<.12: y+=(.12-z)*.9+max(0,pn(u,z,8,6))*.12                    # Schuttfuß
         row.append(bm.verts.new((u,-y,z)))

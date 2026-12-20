@@ -823,7 +823,7 @@ function genMap(seed,type='kontinent',F={}){curType=type;curF=F;TUN=[];TUNE=null
   if(starts.some(s=>!rc[I(s[0],s[1])]))for(const s of starts)carve(s,C,1.3,4)}
  for(let i=0;i<MW*MH;i++){if(plat[i]===1&&ter[i]!==RO)plat[i]=3;if(plat[i]===2&&ter[i]===RO)plat[i]=1}
  // keine Bäume direkt an Abbruchkanten (oben wie unten)
- for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const i=I(x,y);if(ter[i]!==TR)continue;let n=false;for(let dy=-1;dy<=1&&!n;dy++)for(let dx=-1;dx<=1;dx++)if(inB(x+dx,y+dy)&&plat[I(x+dx,y+dy)]===1){n=true;break}if(n)ter[i]=GR}
+ for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const i=I(x,y);if(ter[i]!==TR)continue;let n=false;for(let dy=-1;dy<=1&&!n;dy++)for(let dx=-1;dx<=1;dx++)if(inB(x+dx,y+dy)&&(plat[I(x+dx,y+dy)]===1||ter[I(x+dx,y+dy)]===RO)){n=true;break}if(n)ter[i]=GR}
  const reach=new Uint8Array(MW*MH),st=starts.map(s=>I(s[0],s[1]));st.forEach(i=>reach[i]=1);
  while(st.length){const i=st.pop(),x=i%MW,y=i/MW|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(walkT(nx,ny)&&!reach[I(nx,ny)]){reach[I(nx,ny)]=1;st.push(I(nx,ny))}}}
  for(let i=0;i<MW*MH;i++){if(!reach[i])ore[i]=0;if(ore[i]>0)oreTiles.push(i)}
@@ -997,11 +997,15 @@ winter:{g:[206,214,222,22,20,16,10],d:[150,152,154],k:[-24,-20,-12],s:[188,196,2
 const HZ=40,CHK=512;const hOdd=(a,b,c,d)=>a!==b&&b===c&&c===d?0:b!==a&&a===c&&c===d?1:c!==a&&a===b&&b===d?2:d!==a&&a===b&&b===c?3:-1;let HC=null,HM=null,HKD=null,HPS=null,isoCh=new Map(),isoRock=null,isoWall=null,isoRk=null;
 function buildHeights(MASS){const N=MW*MH;HC=new Float32Array(N*4);HM=new Float32Array(N);HKD=new Uint8Array(N);
  for(let i=0;i<N;i++){const p=plat?plat[i]:0;HKD[i]=p===2?1:p===3?2:p===1?3:MASS[i]===1?4:0}
+ // winzige Plateaus (kaum Hochfläche, keine Rampe) werden zu natürlichen Felsmassiven statt Kästen
+ {const seen=new Uint8Array(N);for(let i0=0;i0<N;i0++){if(seen[i0]||HKD[i0]!==1&&HKD[i0]!==3)continue;const q=[i0],reg=[];seen[i0]=1;let top=0,ramp=false;
+  while(q.length){const i=q.pop();reg.push(i);if(HKD[i]===1)top++;const x=i%MW,y=i/MW|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=MW||Y>=MH)continue;const j=Y*MW+X;if(HKD[j]===2)ramp=true;if(!seen[j]&&(HKD[j]===1||HKD[j]===3)){seen[j]=1;q.push(j)}}}
+  if(top<6&&!ramp)for(const i of reg)HKD[i]=4}}
  // Rampen: Höhe zwischen Tal (0) und Hochfläche (1) ausgleichen
  const hr=new Float32Array(N).fill(.5);for(let it=0;it<80;it++)for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const i=y*MW+x;if(HKD[i]!==2)continue;let a=0,n=0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=MW||Y>=MH)continue;const k=HKD[Y*MW+X];if(k===0){n++}else if(k===1){a+=1;n++}else if(k===2){a+=hr[Y*MW+X];n++}}if(n)hr[i]=a/n}
  // Felsmassive: je weiter innen, desto höher
  const dM=new Uint8Array(N);for(let i=0;i<N;i++)if(HKD[i]===4)dM[i]=9;for(let it=1;it<=3;it++)for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const i=y*MW+x;if(dM[i]!==9)continue;let e=false;for(let dy=-1;dy<=1&&!e;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=MW||Y>=MH)continue;const j=Y*MW+X;if(it===1?(HKD[j]!==4):dM[j]===it-1){e=true;break}}if(e)dM[i]=it+10}
- const cM=i=>{const d=dM[i]>10?dM[i]-10:4,hs=((i*2654435761)>>>0)%1000/1000;return(d===1?.45:d===2?.7:.9)+hs*.2};
+ const cM=i=>{const d=dM[i]>10?dM[i]-10:4,hs=((i*2654435761)>>>0)%1000/1000;return(d===1?.3:d===2?.45:.6)+hs*.15};
  // gemeinsame Eckhöhen (durchgehendes Höhenfeld): Tal 0, Hochfläche 1, dazwischen Hang; schräge Kanten laufen glatt durch
  const PW=MW+1,PT=new Float32Array(PW*(MH+1));for(let cy=0;cy<=MH;cy++)for(let cx=0;cx<=MW;cx++){let g=0,t=0,ra=0,rn=0,mm=9,nm=0,rim=0;
    for(const[dx,dy]of[[-1,-1],[0,-1],[-1,0],[0,0]]){const X=cx+dx,Y=cy+dy;if(X<0||Y<0||X>=MW||Y>=MH)continue;const j=Y*MW+X,kk=HKD[j];if(kk===0)g++;else if(kk===1)t++;else if(kk===2){ra+=hr[j];rn++}else if(kk===3)rim++;else{mm=Math.min(mm,cM(j));nm++}}
@@ -1025,7 +1029,7 @@ function isoTex(){if(isoRock)return;const mk=(im,mul,w,h)=>{const c=document.cre
  // Felsgruppen (Blender) je Klima einfärben
  isoRk={cliff:[],low:[],peak:[]};const tint=th==='wueste'?'rgba(150,108,62,.42)':th==='winter'?'rgba(215,228,245,.32)':'rgba(92,88,64,.3)';
  for(const kd in isoRk)for(let i=0;i<8;i++){const k='iso_rock_'+kd+i,im=IMG[k];if(!im)break;const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.filter='contrast(1.35) brightness(.92)';g.drawImage(im,0,0);g.filter='none';g.globalCompositeOperation='source-atop';g.fillStyle=tint;g.fillRect(0,0,c.width,c.height);
-  {const D=g.getImageData(0,0,c.width,c.height),a=D.data,Wd=c.width;for(let y=0;y<c.height;y++)for(let x=0;x<Wd;x++){const o=(y*Wd+x)*4;if(!a[o+3])continue;const h1=(((x*73856093)^(y*19349663))>>>0)%1000/1000,h2=(((x*2654435761)>>>0)%997)/997,col=.86+.28*Math.abs(Math.sin(x*.9+h2*6+((y/7)|0)*.35)),f=col*(.8+h1*.4);a[o]=a[o]*f;a[o+1]=a[o+1]*f;a[o+2]=a[o+2]*f*.97}g.putImageData(D,0,0)}
+  {const D=g.getImageData(0,0,c.width,c.height),a=D.data,Wd=c.width;for(let y=0;y<c.height;y++)for(let x=0;x<Wd;x++){const o=(y*Wd+x)*4;if(!a[o+3])continue;const h1=(((x*73856093)^(y*19349663))>>>0)%1000/1000,h2=(((x*2654435761)>>>0)%997)/997,col=.94+.12*Math.abs(Math.sin(x*.9+h2*6+((y/7)|0)*.35)),f=col*(.82+h1*.36);a[o]=a[o]*f;a[o+1]=a[o+1]*f;a[o+2]=a[o+2]*f*.97}g.putImageData(D,0,0)}
   isoRk[kd].push({c,m:ASSETS[k]})}}
 function isoBake(C,cx,cy){const X0=cx*CHK,Y0=cy*CHK;let cv=C.cv;if(!cv){cv=C.cv=document.createElement('canvas');cv.width=cv.height=CHK}const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,CHK,CHK);isoTex();
  const inv=(sx,sy)=>[(sx/IA+sy/IB)/2,(sy/IB-sx/IA)/2],P=[inv(X0-120,Y0),inv(X0+CHK+120,Y0),inv(X0-120,Y0+CHK+HZ*2.2+110),inv(X0+CHK+120,Y0+CHK+HZ*2.2+110)];
@@ -1042,8 +1046,8 @@ function isoBake(C,cx,cy){const X0=cx*CHK,Y0=cy*CHK;let cv=C.cv;if(!cv){cv=C.cv=
   if(tex===2&&wallP&&gl>1e-4){// Blender-Felswand: u läuft entlang der Höhenlinie, v von der Oberkante (h=1) zum Fuß (h=0)
    const ta=((b2-b1)*(y3-y1)-(b3-b1)*(y2-y1))/d,tb=((x2-x1)*(b3-b1)-(x3-x1)*(b2-b1))/d,tc=b1-ta*x1-tb*y1,tl=Math.hypot(ta,tb)||1e-4,k=64/TS,m=new DOMMatrix([-tb/tl*k,-ta*62,ta/tl*k,-tb*62,0,(1-tc)*62+1]);wallP.setTransform(m.inverse());g.fillStyle=wallP;g.fill()}
   else if(tex&&rockP){g.fillStyle=rockP;g.fill()}else{g.save();g.clip();g.drawImage(terrCv,sx*TSF,sy*TSF,sw*TSF,sh*TSF,sx,sy,sw,sh);g.restore()}
-  const u=mx/TS,v=my/TS,wf=tex===2||CK===2?0:.4,ga=(hSm(u+.5,v)-hSm(u-.5,v))*(1-wf)+a*TS*wf,gb=(hSm(u,v+.5)-hSm(u,v-.5))*(1-wf)+b*TS*wf,nx=-ga*1.9,ny=-gb*1.9,l=Math.hypot(nx,ny,1),s=clamp((nx*-.35+ny*.6+.72)/l/.72,.56,1.3);if(tex===2)g.fillStyle=s<1?`rgba(12,10,8,${(1-s)*.55})`:`rgba(255,236,205,${(s-1)*.5})`;else if(tex)g.fillStyle=s<1?`rgba(12,10,8,${(1-s)*.85})`:`rgba(255,240,214,${(s-1)*.75})`;else{const kk=CK===2?1.15:1;g.fillStyle=s<1?`rgba(12,10,8,${Math.min(.8,(1-s)*.6*kk)})`:`rgba(255,244,222,${(s-1)*.3*kk})`}g.fill();
-  if(tex&&winter&&Math.hypot(a,b)*TS<.75){g.fillStyle=`rgba(240,244,250,${.75-Math.hypot(a,b)*TS*.7})`;g.fill()}};
+  const u=mx/TS,v=my/TS,wf=tex===2||CK===2?0:.4,ga=(hSm(u+.5,v)-hSm(u-.5,v))*(1-wf)+a*TS*wf,gb=(hSm(u,v+.5)-hSm(u,v-.5))*(1-wf)+b*TS*wf,nx=-ga*1.9,ny=-gb*1.9,l=Math.hypot(nx,ny,1),s=clamp((nx*-.35+ny*.6+.72)/l/.72,.56,1.3);if(tex===2)g.fillStyle=s<1?`rgba(12,10,8,${(1-s)*.55})`:`rgba(255,236,205,${(s-1)*.5})`;else if(tex)g.fillStyle=s<1?`rgba(12,10,8,${(1-s)*.5})`:`rgba(255,240,214,${(s-1)*.6})`;else{const kk=CK===2?1.15:CK===3?.5:1;g.fillStyle=s<1?`rgba(12,10,8,${Math.min(.8,(1-s)*.6*kk)})`:`rgba(255,244,222,${(s-1)*.3*kk})`}g.fill();
+  if(tex===1&&winter){g.fillStyle=`rgba(236,241,248,${Math.max(.38,.8-Math.hypot(a,b)*TS*.35)})`;g.fill()}};
  // senkrechte Wand an einer Kachelkante (wenn die eigene Kante höher liegt als die des Nachbarn davor)
  const wall=(ax,ay,ha,la,bx,by,hb,lb,east)=>{if(ha-la<.04&&hb-lb<.04)return;const hm=Math.max(ha,hb),k=TS/64;
   if(east)g.setTransform(-IA*k,IB*k,0,HZ*1.7/64,IA*ax-X0,IB*ax-HZ*hm-Y0);else g.setTransform(IA*k,IB*k,0,HZ*1.7/64,-IA*ay-X0,IB*ay-HZ*hm-Y0);
@@ -1056,6 +1060,7 @@ function isoBake(C,cx,cy){const X0=cx*CHK,Y0=cy*CHK;let cv=C.cv;if(!cv){cv=C.cv=
   if(!flat||m>0){const A=[xa-1,ya-1,TS+2,TS+2];
    if(flat&&k<3){GRD(m);g.drawImage(terrCv,A[0]*TSF,A[1]*TSF,A[2]*TSF,A[3]*TSF,...A);if(m>=1){g.fillStyle='rgba(255,246,228,.07)';g.fillRect(xa-1,ya-1,TS+2,TS+2)}}
    else{// Kachel in 3×3 Felder unterteilen; Felsflächen werden aufgeraut (an Tal- und Hochflächenkanten bleibt alles bündig)
+    let RN=false;if(k===3)for(let dy=-1;dy<=1&&!RN;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<MW&&Y<MH&&HKD[Y*MW+X]===2){RN=true;break}}
     const od=k===4?-1:hOdd(c0,c1,c2,c3),n=3,
      bh=(fx,fy)=>{if(od===0||od===2)return fx+fy<1?c0+(c1-c0)*fx+(c3-c0)*fy:c2+(c3-c2)*(1-fx)+(c1-c2)*(1-fy);if(od>0)return fx>=fy?c0+(c1-c0)*fx+(c2-c1)*fy:c0+(c2-c3)*fx+(c3-c0)*fy;
       if(fy<=fx&&fy<=1-fx)return c0+(c1-c0)*fx+(m-(c0+c1)/2)*fy*2;if(fx>=fy&&fx>=1-fy)return c1+(c2-c1)*fy+(m-(c1+c2)/2)*(1-fx)*2;if(fy>=fx&&fy>=1-fx)return c3+(c2-c3)*fx+(m-(c3+c2)/2)*(1-fy)*2;return c0+(c3-c0)*fy+(m-(c0+c3)/2)*fx*2},
@@ -1063,10 +1068,10 @@ function isoBake(C,cx,cy){const X0=cx*CHK,Y0=cy*CHK;let cv=C.cv;if(!cv){cv=C.cv=
     for(let j=0;j<=n;j++)for(let q=0;q<=n;q++){const fx=q/n,fy=j/n,gx=x*3+q*3/n,gy=y*3+j*3/n;let h=bh(fx,fy),amp=.3*sat(3*h)*sat(3*Math.abs(h-1));
      if(amp>0){// neben Rampen nicht aufrauen, damit die Fahrbahn bündig anschließt
       const X0=q===0?x-1:x,X1=q===n?x+1:x,Y0=j===0?y-1:y,Y1=j===n?y+1:y;for(let Y=Y0;Y<=Y1&&amp;Y++)for(let X=X0;X<=X1;X++)if(X>=0&&Y>=0&&X<MW&&Y<MH&&HKD[Y*MW+X]===2){amp=0;break}}
-     if(k===3&&h>0&&h<1){const t=clamp((h-.34)/.32,0,1);h=t*t*(3-2*t);amp=.3*sat(3*h)*sat(3*Math.abs(h-1))*.5}
+     if(k===3&&h>0&&h<1&&!RN){const t=clamp((h-.26)/.62,0,1);if(t<.5){const q=t/.5;h=.86*q*q*(3-2*q)}else{const q=(t-.5)/.5;h=.86+.14*(1-(1-q)*(1-q))}amp=.3*sat(3*h)*sat(3*Math.abs(h-1))*.5}
      const hs=(((gx*73856093)^(gy*19349663)^0x5bd1e995)>>>0)%1000/1000-.5,jt=h>.02&&h<.98&&k!==2?TS*.16:0,h2=(((gx*19349663)^(gy*83492791))>>>0)%1000/1000-.5,h3=(((gx*83492791)^(gy*73856093))>>>0)%1000/1000-.5;B.push(h);D.push(h+hs*2*amp);JX.push(h2*2*jt);JY.push(h3*2*jt)}
     const V=(q,j)=>j*(n+1)+q,T3=(q1,j1,q2,j2,q3,j3)=>{const i1=V(q1,j1),i2=V(q2,j2),i3=V(q3,j3),b1=B[i1],b2=B[i2],b3=B[i3],rg=Math.max(b1,b2,b3)-Math.min(b1,b2,b3),
-      tex=k===2?0:k===4?(rg>.12&&(b1+b2+b3)/3>.3?2:0):rg>.04&&(b1+b2+b3)/3>.12?2:k===3&&b1>.3&&b1<.99?1:0,X=(q,i)=>xa+q*TS/n+JX[i],Y=(j,i)=>ya+j*TS/n+JY[i];tri(X(q1,i1),Y(j1,i1),D[i1],X(q2,i2),Y(j2,i2),D[i2],X(q3,i3),Y(j3,i3),D[i3],tex,A[0],A[1],A[2],A[3],b1,b2,b3)};
+      av=(b1+b2+b3)/3,tex=k===2||RN?0:k===4?1:av>.84&&rg<.13?1:rg>.04&&av>.1?2:k===3&&b1>.3&&b1<.99?1:0,X=(q,i)=>xa+q*TS/n+JX[i],Y=(j,i)=>ya+j*TS/n+JY[i];tri(X(q1,i1),Y(j1,i1),D[i1],X(q2,i2),Y(j2,i2),D[i2],X(q3,i3),Y(j3,i3),D[i3],tex,A[0],A[1],A[2],A[3],b1,b2,b3)};
     for(let j=0;j<n;j++)for(let q=0;q<n;q++){if((q+j+x+y)&1){T3(q,j,q+1,j,q,j+1);T3(q+1,j,q+1,j+1,q,j+1)}else{T3(q,j,q+1,j,q+1,j+1);T3(q,j,q+1,j+1,q,j+1)}}}}
   // Felsgruppen auf Hängen und Massiven: vorn hohe Säulen, auf der abgewandten Seite flache Brocken, innen Gipfel
   if(isoRk){const hs=q=>(((i+1)*2654435761^(q+1)*40503)>>>0)%10007/10007,u=x+.5,v=y+.5,ga=hSm(u+.5,v)-hSm(u-.5,v),gb=hSm(u,v+.5)-hSm(u,v-.5),gl=Math.hypot(ga,gb)||1,face=-(ga+gb);
@@ -1079,15 +1084,15 @@ function isoBake(C,cx,cy){const X0=cx*CHK,Y0=cy*CHK;let cv=C.cv;if(!cv){cv=C.cv=
     if(face>.1&&isoRk.cliff.length){const n=hs(2)<.55?1:0;for(let q=0;q<n;q++){const S=isoRk.cliff[(hs(3+q)*isoRk.cliff.length)|0],o=(hs(5+q)-.5)*.8,px=xa+TS*(.5+dX*.12-dY*o),py=ya+TS*(.5+dY*.12+dX*o),hh=0,need=(top-hh)*HZ*1.02,sc=clamp(need/(S.m.ay*.82),.3,.75);rk(S,px,py,hh,sc*(.85+hs(13+q)*.2),q)}}
     else if(isoRk.low.length&&hs(1)<.35){const S=isoRk.low[(hs(3)*isoRk.low.length)|0],px=xa+TS*(.5+dX*.15),py=ya+TS*(.5+dY*.15);rk(S,px,py,Math.max(0,hAt(px,py)-.05),.38,0)}}
    // Felsmassiv: Gipfelgruppen, die vom Boden aus hochwachsen
-   else if(k===4&&isoRk.peak.length&&hs(2)<.95){const S=(m>1.5?isoRk.peak:isoRk.cliff)[(hs(3)*(m>1.5?isoRk.peak:isoRk.cliff).length)|0],px=xa+TS*(.3+hs(5)*.4),py=ya+TS*(.3+hs(7)*.4),hh=Math.max(0,bot0(x,y)),need=(m-hh)*HZ+HZ*.9,sc=clamp(need/(S.m.ay*.85),.5,1.5);rk(S,px,py,hh,sc,0)}
+   else if(k===4&&isoRk.peak.length&&hs(2)<.6){const LL=hs(4)<.4?isoRk.peak:isoRk.low,S=LL[(hs(3)*LL.length)|0],px=xa+TS*(.3+hs(5)*.4),py=ya+TS*(.3+hs(7)*.4),hh=Math.max(0,bot0(x,y)),sc=LL===isoRk.peak?.32+hs(9)*.12:.38+hs(9)*.14;rk(S,px,py,Math.max(0,hAt(px,py)-.1),sc,0)}
    // Hochfläche an der Kante: Felsbrocken auf dem Rand, damit der Hang ins Plateau übergeht
    else if(k===1&&flat&&isoRk.low.length){let e=0;for(const[dx,dy]of[[1,0],[0,1],[1,1],[-1,1],[1,-1]]){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<MW&&Y<MH&&HKD[Y*MW+X]===3)e++}
     if(e&&hs(1)<.3){const S=isoRk.low[(hs(3)*isoRk.low.length)|0];rk(S,xa+TS*(.5+hs(5)*.4),ya+TS*(.5+hs(7)*.4),1,.26+hs(9)*.1,0)}}}
   // Schlagschatten nach Osten und Kontaktschatten unter Hängen (auf ebenen Kacheln)
-  if(flat&&k<=1){const h0=m,wN=Math.max(hc(x-1,y,1),hc(x-1,y,2))-h0,nN=Math.max(hc(x,y-1,3),hc(x,y-1,2))-h0;
-   if(wN>.3){GRD(h0);const gr=g.createLinearGradient(xa,0,xa+TS*Math.min(1,.55+wN*.35),0);gr.addColorStop(0,'rgba(8,8,12,.34)');gr.addColorStop(1,'rgba(8,8,12,0)');g.fillStyle=gr;g.fillRect(xa,ya,TS,TS)}
-   else if(x>1){const w2=Math.max(hc(x-2,y,1),hc(x-2,y,2))-h0;if(w2>1.1&&Math.max(hc(x-1,y,0),hc(x-1,y,3))-h0<.3){GRD(h0);const gr=g.createLinearGradient(xa,0,xa+TS*.5,0);gr.addColorStop(0,'rgba(8,8,12,.28)');gr.addColorStop(1,'rgba(8,8,12,0)');g.fillStyle=gr;g.fillRect(xa,ya,TS,TS)}}
-   if(nN>.3){GRD(h0);const gr=g.createLinearGradient(0,ya,0,ya+TS*.35);gr.addColorStop(0,'rgba(8,8,12,.38)');gr.addColorStop(1,'rgba(8,8,12,0)');g.fillStyle=gr;g.fillRect(xa,ya,TS,TS)}}}
+  if(false){const h0=m,wN=Math.max(hc(x-1,y,1),hc(x-1,y,2))-h0,nN=Math.max(hc(x,y-1,3),hc(x,y-1,2))-h0;
+   if(wN>.3){GRD(h0);const gr=g.createLinearGradient(xa,0,xa+TS*Math.min(1,.55+wN*.35),0);gr.addColorStop(0,'rgba(8,8,12,.12)');gr.addColorStop(1,'rgba(8,8,12,0)');g.fillStyle=gr;g.fillRect(xa,ya,TS,TS)}
+   else if(x>1){const w2=Math.max(hc(x-2,y,1),hc(x-2,y,2))-h0;if(w2>1.1&&Math.max(hc(x-1,y,0),hc(x-1,y,3))-h0<.3){GRD(h0);const gr=g.createLinearGradient(xa,0,xa+TS*.5,0);gr.addColorStop(0,'rgba(8,8,12,.08)');gr.addColorStop(1,'rgba(8,8,12,0)');g.fillStyle=gr;g.fillRect(xa,ya,TS,TS)}}
+   if(nN>.3){GRD(h0);const gr=g.createLinearGradient(0,ya,0,ya+TS*.35);gr.addColorStop(0,'rgba(8,8,12,.16)');gr.addColorStop(1,'rgba(8,8,12,0)');g.fillStyle=gr;g.fillRect(xa,ya,TS,TS)}}}
  g.setTransform(1,0,0,1,0,0)}
 function isoDrawTerrain(z,sx,sy){const x0=Math.floor(camX/CHK),x1=Math.floor((camX+W/zoom)/CHK),y0=Math.floor(camY/CHK),y1=Math.floor((camY+H/zoom)/CHK),now=performance.now();let budget=isoCh.size?4:99,re=1;
  ctx.setTransform(z,0,0,z,(-camX+sx)*z,(-camY+sy)*z);
@@ -1101,6 +1106,7 @@ function renderTerrain(seed){isoReset();
  const gRp=new Float32Array(MW*MH),gEd=new Float32Array(MW*MH),gW=new Float32Array(MW*MH),gR=new Float32Array(MW*MH),gD=new Float32Array(MW*MH),gM=new Float32Array(MW*MH),gP=new Float32Array(MW*MH);
  const MASS=new Uint8Array(MW*MH);{const seen=new Uint8Array(MW*MH);for(let i0=0;i0<MW*MH;i0++){if(seen[i0]||ter[i0]!==RO||plat&&plat[i0])continue;const q=[i0],reg=[];seen[i0]=1;while(q.length){const i=q.pop();reg.push(i);const x=i%MW,y=i/MW|0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nx=x+dx,ny=y+dy;if(!inB(nx,ny))continue;const j=I(nx,ny);if(!seen[j]&&ter[j]===RO&&!(plat&&plat[j])){seen[j]=1;q.push(j)}}}let tp=false;if(plat&&reg.length<5)for(const i of reg){const x=i%MW,y=i/MW|0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(inB(x+dx,y+dy)&&plat[I(x+dx,y+dy)]===1)tp=true}if(reg.length>=5||tp)for(const i of reg)MASS[i]=1}}
  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const i=I(x,y),t=ter[i];gW[i]=t===WA?1:0;gR[i]=t===RO&&!MASS[i]&&!(plat&&plat[i]===1)?1:0;gD[i]=t===DI?1:ore[i]>0?.55:0;gM[i]=fbm(nA,x/7,y/7,3);gP[i]=plat?[0,.8,1,.45][plat[i]]:0;gEd[i]=plat&&plat[i]===1||MASS[i]===1?1:0;gRp[i]=plat&&plat[i]===3?1:0}
+ {const bl=(g,n)=>{for(let it=0;it<n;it++){const t=new Float32Array(g.length);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){let a=0,c=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=MW||Y>=MH)continue;const w=dx&&dy?1:dx||dy?2:4;a+=g[Y*MW+X]*w;c+=w}t[y*MW+x]=a/c}g.set(t)}};bl(gEd,2);bl(gRp,2)}
  const smp=(g,fx,fy)=>{fx-=.5;fy-=.5;const x0=Math.floor(fx),y0=Math.floor(fy),tx=fx-x0,ty=fy-y0;const xa=clamp(x0,0,MW-1),xb=clamp(x0+1,0,MW-1),ya=clamp(y0,0,MH-1),yb=clamp(y0+1,0,MH-1);return(g[ya*MW+xa]*(1-tx)+g[ya*MW+xb]*tx)*(1-ty)+(g[yb*MW+xa]*(1-tx)+g[yb*MW+xb]*tx)*ty};
  const hgt=new Float32Array(CW*CH),cols=new Uint8ClampedArray(CW*CH*4);const BW8=(WX>>3)+2,BH8=(WY>>3)+2,blG=new Float32Array(BW8*BH8);if(TG)for(let y=0;y<BH8;y++)for(let x=0;x<BW8;x++)blG[y*BW8+x]=clamp(fbm(nA,x*8/90,y*8/90,2)*1.6-.3,0,1);
  const blAt=(px,py)=>{const fx=px/8,fy=py/8,x0=fx|0,y0=fy|0,tx=fx-x0,ty=fy-y0,i=y0*BW8+x0;return(blG[i]*(1-tx)+blG[i+1]*tx)*(1-ty)+(blG[i+BW8]*(1-tx)+blG[i+BW8+1]*tx)*ty};
@@ -1120,10 +1126,10 @@ function renderTerrain(seed){isoReset();
    const v=nA(px/60+70,py/60+30),cl=Math.abs(v-.5),msk=clamp((nA(px/150+3,py/150+90)-.5)*3,0,1)*(1-dd*.5);
    if(msk>0){if(cl<.011){const a=(1-cl/.011)*msk*.34;R*=1-a;G*=1-a;B*=1-a*.9}else if(cl<.028&&v>.5){const a=(1-(cl-.014)/.014)*msk*.22;R+=a*70;G+=a*62;B+=a*48}}
    if(tf>.975){const a=(tf-.975)*40;R=lerp(R,R*.55,a*.6);G=lerp(G,G*.55,a*.6);B=lerp(B,B*.55,a*.6)}else if(tf<.02){R+=22;G+=20;B+=16}}
-  if(opts.view!=='gerade'&&plat){const rp=smp(gRp,fx0,fy0);if(rp>.15){const f=clamp((rp-.15)*1.6,0,1);R=lerp(R,R*.82+4,f);G=lerp(G,G*.8+3,f);B=lerp(B,B*.78+2,f);
+  if(opts.view!=='gerade'&&plat){const rp=smp(gRp,fx0+(nA(px/40+5,py/40)-.5)*.9,fy0+(nA(px/40,py/40+5)-.5)*.9);if(rp>.15){const f=clamp((rp-.15)*1.6,0,1);R=lerp(R,R*.82+4,f);G=lerp(G,G*.8+3,f);B=lerp(B,B*.78+2,f);
     // zwei Spurrillen in Gefällerichtung
-    const gx=smp(gRp,fx0+.5,fy0)-smp(gRp,fx0-.5,fy0),gy=smp(gRp,fx0,fy0+.5)-smp(gRp,fx0,fy0-.5),gl=Math.hypot(gx,gy);if(gl>.05){const t=((px*-gy+py*gx)/gl/TS)%1.1,tt=t<0?t+1.1:t,tr=Math.min(Math.abs(tt-.35),Math.abs(tt-.75));if(tr<.05){const a=(1-tr/.05)*f*.35;R*=1-a;G*=1-a;B*=1-a}}}}
-  if(opts.view!=='gerade'){const ed=smp(gEd,jx,jy)*.85;if(ed>.05){const bl=nA(px/26,py/26)*.7+nA(px/9+40,py/9)*.3,f=clamp((ed-.05)*2.6,0,1)*clamp((bl-.22)*2.6,0,1);R=lerp(R,R*.46+6,f*.9);G=lerp(G,G*.46+5,f*.9);B=lerp(B,B*.5+4,f*.9);if(tf>.9&&ed>.25){const st=(tf-.9)*10;R+=st*50;G+=st*46;B+=st*40}else if(tf<.06&&ed>.25){R*=.6;G*=.6;B*=.6}}}
+    const gx=smp(gRp,fx0+.5,fy0)-smp(gRp,fx0-.5,fy0),gy=smp(gRp,fx0,fy0+.5)-smp(gRp,fx0,fy0-.5),gl=Math.hypot(gx,gy);if(gl>.05){const t=((px*-gy+py*gx)/gl/TS)%1.1,tt=t<0?t+1.1:t,tr=Math.min(Math.abs(tt-.35),Math.abs(tt-.75));if(tr<.07){const a=(1-tr/.07)*f*.5;R*=1-a;G*=1-a;B*=1-a}}}}
+  if(opts.view!=='gerade'){const ex=fx0+(nA(px/45+13,py/45)-.5)*1.1,ey=fy0+(nA(px/45,py/45+71)-.5)*1.1,ed=smp(gEd,ex,ey)*1.25;if(ed>.05){const bl=nA(px/26,py/26)*.7+nA(px/9+40,py/9)*.3,f=clamp((ed-.05)*2.6,0,1)*clamp((bl-.22)*2.6,0,1);R=lerp(R,R*.46+6,f*.9);G=lerp(G,G*.46+5,f*.9);B=lerp(B,B*.5+4,f*.9);if(tf>.9&&ed>.25){const st=(tf-.9)*10;R+=st*50;G+=st*46;B+=st*40}else if(tf<.06&&ed>.25){R*=.6;G*=.6;B*=.6}}}
   const k=(qy*CW+qx)*4;cols[k]=R;cols[k+1]=G;cols[k+2]=B;cols[k+3]=255;hgt[qy*CW+qx]=h}}
  tileCol=new Uint8Array(MW*MH*3);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const qx=Math.min(CW-1,((x+.5)*TS*TSF)|0),qy=Math.min(CH-1,((y+.5)*TS*TSF)|0),k=(qy*CW+qx)*4,j=(y*MW+x)*3;tileCol[j]=cols[k];tileCol[j+1]=cols[k+1];tileCol[j+2]=cols[k+2]}
  const img=terrCx.createImageData(CW,CH),d=img.data,SK=95/TSF,SK2=20/TSF;

@@ -17,7 +17,7 @@ def windows(cx,cy,sx,sy,z,n,m='dark',w=.14,hh=.2,sides='se'):
         if 'e' in sides:box(cx+sx/2+.005,cy+f*sy*.86,z,.03,w,hh,m,bev=0)
 @bld
 def civ3():   # Kirchenruine 2x3: Turm im Norden, ausgebranntes Schiff
-    box(0,-1.0,0,.78,.78,2.1,'stone');box(0,-1.0,2.1,.86,.86,.08,'stone');pyramid(0,-1.0,2.18,.84,.75,'rooftile')
+    box(0,-1.0,0,.78,.78,2.1,'stone');box(0,-1.0,2.1,.86,.86,.08,'stone');o=pyramid(0,-1.0,2.18,.84,.75,'rooftile');o.rotation_euler=(.12,-.08,0);box(.25,-.7,2.0,.3,.3,.35,'soot',bev=0)
     box(0,-1.0,2.93,.03,.03,.3,'dark',bev=0);box(0,-1.0,3.08,.16,.03,.03,'dark',bev=0)
     windows(0,-1.0,.78,.78,1.45,1,w=.16,hh=.34);windows(0,-1.0,.78,.78,.7,1,w=.12,hh=.24)
     walls(0,.35,1.5,2.0,.95,'stone',t=.1,gaps=('n',))
@@ -27,14 +27,26 @@ def civ3():   # Kirchenruine 2x3: Turm im Norden, ausgebranntes Schiff
     for i,y in enumerate((-.4,.1,.6)):          # verkohlte Sparren
         o=box(-.3,y,1.15+i*.02,.9,.05,.05,'soot',bev=0);o.rotation_euler=(0,math.radians(-28),0)
     o=box(.2,.3,.25,1.1,.06,.06,'soot',bev=0);o.rotation_euler=(.2,math.radians(14),.5)
-    box(0,.35,0,1.3,1.8,.03,'soot',bev=0);rubble(0,.4,.6,16,'stone',3);rubble(.75,1.2,.35,8,'stone',5)
+    box(0,.35,0,1.3,1.8,.03,'soot',bev=0);rubble(0,.4,.7,26,'stone',3);rubble(.5,-.1,.3,8,'soot',8,.07);rubble(.75,1.2,.35,8,'stone',5)
 @bld
-def civ1():   # Wohnhaus-Ruine 2x2
-    walls(0,0,1.6,1.5,1.25,'plaster',t=.09);box(0,0,.62,1.5,1.4,.05,'wood')
-    windows(0,0,1.6,1.5,.2,3,hh=.26);windows(0,0,1.6,1.5,.82,3,hh=.26);box(-.1,.76,0,.2,.03,.4,'wood',bev=0)
-    o=gable(-.25,0,1.25,1.0,1.5,.55,'rooftile',along='y');o=gable(.55,-.35,1.25,.5,.7,.3,'rooftile',along='y')
-    for y in (.1,.4,.65):o=box(.5,y,1.3,.6,.04,.04,'wood',bev=0);o.rotation_euler=(0,math.radians(20),0)
-    box(.62,-.5,1.25,.2,.2,.6,'brick');rubble(.75,.6,.4,12,'plaster',7);rubble(-.6,.85,.3,6,'brick',9)
+def civ1():   # Wohnhaus-Ruine 2x2: Dach eingestürzt, Ostwand halb weg, ausgebrannt
+    box(0,0,0,1.6,1.5,.03,'soot',bev=0)
+    box(0,-.71,0,1.6,.09,1.25,'plaster');box(-.76,0,0,.09,1.5,1.1,'plaster')            # Nord- und Westwand stehen
+    box(-.35,.71,0,.9,.09,1.0,'plaster');box(.45,.71,0,.5,.09,.45,'plaster')              # Südwand teils eingestürzt
+    box(.76,-.4,0,.09,.7,.85,'plaster');box(.76,.35,0,.09,.5,.3,'plaster')                # Ostwand Reste
+    box(-.1,-.71,1.25,.8,.09,.25,'plaster');box(-.76,-.3,1.1,.09,.6,.3,'plaster')        # Giebelreste
+    windows(0,0,1.6,1.5,.2,3,'soot',hh=.26,sides='s');windows(0,0,1.6,1.5,.82,2,'soot',hh=.26,sides='s')
+    for o in (box(-.3,-.2,.75,1.3,.06,.05,'soot',bev=0),box(.1,.1,.55,1.2,.06,.05,'soot',bev=0),box(-.2,.3,.4,.05,1.0,.05,'soot',bev=0)):o.rotation_euler=(random.Random(id(o)).random()*.6-.3,random.Random(id(o)+1).random()*.5,0)
+    o=gable(-.4,-.35,1.0,.8,.7,.25,'rooftile',along='y');o.rotation_euler=(.35,-.25,0)
+    box(.62,-.5,1.0,.2,.2,.45,'brick');rubble(.3,.3,.55,22,'plaster',7);rubble(.9,.6,.4,12,'brick',9);rubble(-.2,.95,.3,8,'rooftile',4,.07)
+@bld
+def civ2():   # Lagerhallen-Ruine 3x2: Dach weggerissen, nur Gerippe, verrostet
+    base(3,2,'conc2',.03);box(0,-.78,0,2.6,.07,.8,'olive');box(-1.27,0,0,.07,1.6,.8,'olive');box(-.7,.78,0,1.2,.07,.8,'olive');box(.9,.78,0,.6,.07,.35,'olive');box(1.27,-.4,0,.07,.8,.6,'olive')
+    for x in (-1.0,-.4,.2,.8):
+        o=box(x,0,.82,.05,1.7,.05,'rust',bev=0)
+        if x>0:o.rotation_euler=(0,.2,.15)
+    o=box(-.8,-.3,.72,.9,1.0,.03,'rust',bev=0);o.rotation_euler=(.25,.1,0);o=box(.5,.2,.15,.9,.8,.03,'rust',bev=0);o.rotation_euler=(.5,-.2,.3)
+    box(0,0,0,2.4,1.5,.02,'soot',bev=0);rubble(.6,.3,.7,24,'conc',11);rubble(-.5,.5,.4,10,'rust',3,.08);box(-1.0,.95,0,.3,.3,.3,'wood');cyl(1.1,.95,0,.12,.3,'rust')
 @bld
 def pow():    # Kraftwerk 2x2: Reaktorhalle, zwei Kühltürme, Leitungen
     box(0,0,0,1.84,1.84,.06,'conc2');box(-.25,.2,.06,1.2,1.2,.62,'conc');box(-.25,.2,.68,1.26,1.26,.07,'team')
@@ -62,12 +74,6 @@ def sandbags(cx,cy,r,n=10,a0=0,a1=360,z=0,rows=2):
             a=math.radians(a0+(a1-a0)*(i+.5*(k%2))/n);o=box(cx+math.cos(a)*r,cy+math.sin(a)*r,z+k*.085,.2,.11,.085,'sand',rot=math.degrees(a)+90,bev=.03)
 def socket(r=.36,h=.22,m='conc'):   # runder Sockel für drehbare Waffen (Turm wird im Spiel darübergezeichnet)
     cyl(0,0,0,r+.06,.08,'conc2',seg=10);cyl(0,0,.08,r,h-.08,m,seg=10);cyl(0,0,h,r*.72,.04,'team')
-@bld
-def civ2():   # Lagerhallen-Ruine 3x2
-    base(3,2,'conc2',.03);walls(0,0,2.6,1.6,.8,'olive',t=.07);box(.2,.82,0,.9,.03,.6,'dark',bev=0)
-    for x in (-1.0,-.4,.2,.8):o=box(x,0,.86,.05,1.7,.05,'rust',bev=0)
-    o=gable(-.7,0,.8,1.2,1.6,.4,'rust',along='x');o=box(.7,-.3,.75,1.0,.9,.03,'rust',bev=0);o.rotation_euler=(.25,.1,0)
-    rubble(.9,.5,.5,14,'conc',11);box(-1.0,.95,0,.3,.3,.3,'wood');box(-.6,1.0,0,.25,.25,.2,'rust')
 @bld
 def mast():   # Schweigeturm 2x2: Gittermast mit Sendern
     base(2,2);box(0,0,.06,.8,.8,.3,'conc')

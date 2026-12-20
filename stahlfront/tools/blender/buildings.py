@@ -3,6 +3,44 @@ import sys,os,json,math,random
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from iso_lib import *
 B={}
+
+def ruinwall(x0,y0,x1,y1,h,m,t=.09,seed=1,keep=(1,1),holes=()):
+    """Bruchwand als zusammenhängendes, aufgerautes Netz: fließende Bruchlinie mit Ausbrüchen, Löcher für Fenster/Türen."""
+    import random as _r;from mathutils import noise as _n;rn=_r.Random(seed);L=math.hypot(x1-x0,y1-y0);ang=math.atan2(y1-y0,x1-x0)
+    NU=max(16,int(L/.025));NZ=40;brk=[(rn.uniform(.2,.8),rn.uniform(.12,.3),rn.uniform(.3,.6)) for _ in range(rn.randint(1,2))];sd=rn.random()*100
+    def top(u):
+        z=h*(keep[0]*(1-u)+keep[1]*u)+h*(_n.noise(Vector((u*L*2.2+sd,0,0)))*.16+_n.noise(Vector((u*L*9+sd,3,0)))*.05)
+        for c,w,d in brk:
+            q=abs(u-c)/w
+            if q<1:z-=h*d*(1-q)**1.4
+        return max(.08,z)
+    bm=bmesh.new();V=[]
+    for i in range(NU+1):
+        u=i/NU;tz=top(u);row=[]
+        for j in range(NZ+1):
+            z=tz*j/NZ;lx=u*L;row.append(bm.verts.new((x0+math.cos(ang)*lx,-(y0+math.sin(ang)*lx),z)))
+        V.append(row)
+    for i in range(NU):
+        for j in range(NZ):
+            uc=(i+.5)/NU;zc=top(uc)*(j+.5)/NZ
+            if any(abs(uc-hh[0])*L<hh[1]/2+_n.noise(Vector((uc*30,zc*30,sd)))*.03 and hh[2]<zc<hh[2]+hh[3]+_n.noise(Vector((zc*30,uc*30,sd)))*.03 for hh in holes):continue
+            bm.faces.new((V[i][j],V[i+1][j],V[i+1][j+1],V[i][j+1]))
+    me=bpy.data.meshes.new('w');bm.to_mesh(me);bm.free();o=bpy.data.objects.new('w',me);bpy.context.scene.collection.objects.link(o);o.data.materials.append(M(m))
+    so=o.modifiers.new('s','SOLIDIFY');so.thickness=t;so.offset=0
+    rough(o,.028)
+    u=min(range(NU+1),key=lambda i:top(i/NU))/NU;cx,cy=x0+(x1-x0)*u,y0+(y1-y0)*u
+    rubble(cx-math.sin(ang)*.18,cy+math.cos(ang)*.18,.35,int(10+h*14),m,seed+7,.08)
+    return o
+def rough(o,st=.02,sc=.06):
+    """Kanten und Flächen aufrauen: unterteilen und mit Rauschen verschieben (keine geraden Kanten)"""
+    if not any(md.type=='SUBSURF' for md in o.modifiers):sub=o.modifiers.new('u','SUBSURF');sub.subdivision_type='SIMPLE';sub.levels=sub.render_levels=3
+    tx=bpy.data.textures.new('n','CLOUDS');tx.noise_scale=sc;tx.noise_depth=2;d=o.modifiers.new('r','DISPLACE');d.texture=tx;d.strength=st;d.texture_coords='GLOBAL'
+def roughall(st=.02):
+    for o in list(bpy.context.scene.objects):
+        if o.type=='MESH' and not o.is_shadow_catcher and not any(md.type=='DISPLACE' for md in o.modifiers):
+            for md in list(o.modifiers):
+                if md.type=='BEVEL':o.modifiers.remove(md)
+            rough(o,st)
 def bld(f):B[f.__name__]=f;return f
 def walls(cx,cy,sx,sy,h,m,t=.08,gaps=()):
     """vier Außenwände eines Hauses; gaps: Seiten, die fehlen ('n','s','e','w')"""
@@ -16,37 +54,43 @@ def windows(cx,cy,sx,sy,z,n,m='dark',w=.14,hh=.2,sides='se'):
         if 's' in sides:box(cx+f*sx*.86,cy+sy/2+.005,z,w,.03,hh,m,bev=0)
         if 'e' in sides:box(cx+sx/2+.005,cy+f*sy*.86,z,.03,w,hh,m,bev=0)
 @bld
-def civ3():   # Kirchenruine 2x3: Turm im Norden, ausgebranntes Schiff
-    box(0,-1.0,0,.78,.78,2.1,'stone');box(0,-1.0,2.1,.86,.86,.08,'stone');o=pyramid(0,-1.0,2.18,.84,.75,'rooftile');o.rotation_euler=(.12,-.08,0);box(.25,-.7,2.0,.3,.3,.35,'soot',bev=0)
-    box(0,-1.0,2.93,.03,.03,.3,'dark',bev=0);box(0,-1.0,3.08,.16,.03,.03,'dark',bev=0)
-    windows(0,-1.0,.78,.78,1.45,1,w=.16,hh=.34);windows(0,-1.0,.78,.78,.7,1,w=.12,hh=.24)
-    walls(0,.35,1.5,2.0,.95,'stone',t=.1,gaps=('n',))
-    box(-.7,.35,.95,.1,2.0,.35,'stone');box(.7,-.3,.95,.1,.7,.3,'stone');box(.7,.9,.95,.1,.5,.18,'stone')   # ungleich hohe Mauerreste
-    box(0,1.3,.95,1.5,.1,.25,'stone');box(0,1.3,1.2,.7,.1,.4,'stone');box(0,1.3,1.6,.3,.1,.25,'stone')       # Giebelrest Süd
-    windows(0,.35,1.5,2.0,.3,3,w=.16,hh=.42,sides='e');box(0,1.36,0,.3,.03,.5,'dark',bev=0)
-    for i,y in enumerate((-.4,.1,.6)):          # verkohlte Sparren
-        o=box(-.3,y,1.15+i*.02,.9,.05,.05,'soot',bev=0);o.rotation_euler=(0,math.radians(-28),0)
-    o=box(.2,.3,.25,1.1,.06,.06,'soot',bev=0);o.rotation_euler=(.2,math.radians(14),.5)
-    box(0,.35,0,1.3,1.8,.03,'soot',bev=0);rubble(0,.4,.7,26,'stone',3);rubble(.5,-.1,.3,8,'soot',8,.07);rubble(.75,1.2,.35,8,'stone',5)
+def civ3():   # Kirchenruine 2x3 nach Bombentreffer: Turm mit abgebrochener Krone, dachloses Schiff, Schuttberg, angelehnte Balken
+    box(0,-1.0,0,.78,.78,1.65,'stone')
+    for (ax,ay,bx,by,sd,kp) in ((-.39,-1.39,.39,-1.39,41,(.9,.35)),(.39,-1.39,.39,-.61,42,(.4,1)),(.39,-.61,-.39,-.61,43,(1,.5)),(-.39,-.61,-.39,-1.39,44,(.6,.95))):
+        ruinwall(ax,ay,bx,by,.75,'stone',t=.12,seed=sd,keep=kp,holes=[(.5,.16,.15,.32)] if sd in (42,43) else ()).location.z+=1.65
+    windows(0,-1.0,.78,.78,.7,1,w=.12,hh=.26)
+    ruinwall(-.75,-.6,-.75,1.35,1.3,'stone',t=.1,seed=31,keep=(1,.8),holes=[(.3,.2,.35,.5),(.68,.2,.35,.5)])
+    ruinwall(.75,-.6,.75,1.35,1.2,'stone',t=.1,seed=32,keep=(.95,.35),holes=[(.3,.2,.35,.5),(.68,.2,.35,.5)])
+    ruinwall(-.75,1.35,.75,1.35,1.8,'stone',t=.1,seed=33,keep=(.75,.3),holes=[(.5,.3,0,.62)])
+    box(0,.35,0,1.4,1.9,.03,'soot',bev=0)
+    rubble(.1,.5,.6,46,'stone',3,.12);rubble(.45,1.1,.35,14,'stone',5,.1);rubble(-.2,-.1,.3,10,'soot',8,.08)
+    # verkohlte Balken liegen auf: ein Ende auf der Mauerkrone, das andere auf dem Schutt/Boden
+    pipe([(-.72,-.2,1.1),(-.05,.15,.18)],.035,'soot');pipe([(-.72,.6,1.0),(.0,.9,.12)],.035,'soot');pipe([(.72,-.3,1.05),(.25,.2,.2)],.03,'soot');pipe([(-.3,.3,.08),(.4,.6,.1)],.03,'soot')
+    roughall(.022)
 @bld
-def civ1():   # Wohnhaus-Ruine 2x2: Dach eingestürzt, Ostwand halb weg, ausgebrannt
+def civ1():   # Wohnhaus-Ruine 2x2
     box(0,0,0,1.6,1.5,.03,'soot',bev=0)
-    box(0,-.71,0,1.6,.09,1.25,'plaster');box(-.76,0,0,.09,1.5,1.1,'plaster')            # Nord- und Westwand stehen
-    box(-.35,.71,0,.9,.09,1.0,'plaster');box(.45,.71,0,.5,.09,.45,'plaster')              # Südwand teils eingestürzt
-    box(.76,-.4,0,.09,.7,.85,'plaster');box(.76,.35,0,.09,.5,.3,'plaster')                # Ostwand Reste
-    box(-.1,-.71,1.25,.8,.09,.25,'plaster');box(-.76,-.3,1.1,.09,.6,.3,'plaster')        # Giebelreste
-    windows(0,0,1.6,1.5,.2,3,'soot',hh=.26,sides='s');windows(0,0,1.6,1.5,.82,2,'soot',hh=.26,sides='s')
-    for o in (box(-.3,-.2,.75,1.3,.06,.05,'soot',bev=0),box(.1,.1,.55,1.2,.06,.05,'soot',bev=0),box(-.2,.3,.4,.05,1.0,.05,'soot',bev=0)):o.rotation_euler=(random.Random(id(o)).random()*.6-.3,random.Random(id(o)+1).random()*.5,0)
-    o=gable(-.4,-.35,1.0,.8,.7,.25,'rooftile',along='y');o.rotation_euler=(.35,-.25,0)
-    box(.62,-.5,1.0,.2,.2,.45,'brick');rubble(.3,.3,.55,22,'plaster',7);rubble(.9,.6,.4,12,'brick',9);rubble(-.2,.95,.3,8,'rooftile',4,.07)
+    ruinwall(-.8,-.72,.8,-.72,1.5,'plaster',seed=3,keep=(1,.75),holes=[(.25,.22,.9,.3),(.7,.22,.9,.3),(.5,.22,.25,.3)])
+    ruinwall(-.76,-.72,-.76,.72,1.3,'plaster',seed=5,keep=(1,.7),holes=[(.5,.22,.3,.3)])
+    ruinwall(-.8,.72,.8,.72,1.1,'plaster',seed=8,keep=(.9,.25),holes=[(.2,.22,.3,.3),(.45,.25,0,.55)])
+    ruinwall(.76,-.72,.76,.72,1.0,'plaster',seed=11,keep=(.85,.15))
+    o=box(-.3,-.2,.0,.9,.9,.04,'rooftile');o.rotation_euler=(.62,0,.1);o.location.z=.45      # eingestürzte Dachfläche lehnt an der Nordwand
+    pipe([(-.7,-.6,1.2),(.2,.3,.1)],.03,'soot');pipe([(-.7,.1,1.0),(.3,.5,.12)],.03,'soot');pipe([(.7,-.5,.85),(.1,-.1,.15)],.03,'soot')
+    box(.55,-.55,0,.22,.22,1.3,'brick');rubble(.5,.45,.5,24,'plaster',7);rubble(.9,.1,.3,10,'brick',9);rubble(-.1,.95,.3,10,'rooftile',4,.06)
+    roughall(.022)
 @bld
-def civ2():   # Lagerhallen-Ruine 3x2: Dach weggerissen, nur Gerippe, verrostet
-    base(3,2,'conc2',.03);box(0,-.78,0,2.6,.07,.8,'olive');box(-1.27,0,0,.07,1.6,.8,'olive');box(-.7,.78,0,1.2,.07,.8,'olive');box(.9,.78,0,.6,.07,.35,'olive');box(1.27,-.4,0,.07,.8,.6,'olive')
-    for x in (-1.0,-.4,.2,.8):
-        o=box(x,0,.82,.05,1.7,.05,'rust',bev=0)
-        if x>0:o.rotation_euler=(0,.2,.15)
-    o=box(-.8,-.3,.72,.9,1.0,.03,'rust',bev=0);o.rotation_euler=(.25,.1,0);o=box(.5,.2,.15,.9,.8,.03,'rust',bev=0);o.rotation_euler=(.5,-.2,.3)
-    box(0,0,0,2.4,1.5,.02,'soot',bev=0);rubble(.6,.3,.7,24,'conc',11);rubble(-.5,.5,.4,10,'rust',3,.08);box(-1.0,.95,0,.3,.3,.3,'wood');cyl(1.1,.95,0,.12,.3,'rust')
+def civ2():   # Lagerhallen-Ruine 3x2
+    base(3,2,'conc2',.03)
+    ruinwall(-1.3,-.8,1.3,-.8,.85,'olive',seed=21,keep=(1,.8))
+    ruinwall(-1.27,-.8,-1.27,.8,.85,'olive',seed=22,keep=(1,.9))
+    ruinwall(-1.3,.8,1.3,.8,.85,'olive',seed=23,keep=(.9,.2),holes=[(.35,.7,0,.6)])
+    ruinwall(1.27,-.8,1.27,.8,.8,'olive',seed=24,keep=(.85,.1))
+    pipe([(-1.0,-.78,.8),(-1.0,.78,.78)],.03,'rust')                                  # ein Träger liegt noch auf beiden Wänden (Westseite steht)
+    pipe([(-.4,-.78,.78),(-.2,.5,.05)],.03,'rust');pipe([(.2,-.78,.7),(.45,.4,.04)],.03,'rust');pipe([(.8,-.78,.62),(.9,.2,.05)],.03,'rust')   # eingestürzte Träger
+    o=box(-.6,-.1,0,.9,1.0,.03,'rust',bev=0);o.rotation_euler=(-.55,0,.1);o.location.z=.32          # Dachblech lehnt an der Nordwand
+    o=box(.5,.3,.03,.9,.8,.03,'rust',bev=0);o.rotation_euler=(.12,-.1,.3)                              # Dachblech liegt am Boden
+    box(0,0,0,2.4,1.5,.02,'soot',bev=0);rubble(.7,.4,.7,26,'conc',11);rubble(-.5,.5,.4,10,'rust',3,.08);box(-1.0,.95,0,.3,.3,.3,'wood')
+    roughall(.022)
 @bld
 def pow():    # Kraftwerk 2x2: Reaktorhalle, zwei Kühltürme, Leitungen
     box(0,0,0,1.84,1.84,.06,'conc2');box(-.25,.2,.06,1.2,1.2,.62,'conc');box(-.25,.2,.68,1.26,1.26,.07,'team')

@@ -75,9 +75,14 @@ def pipe(pts,r=.04,m='metal'):
     for p,(x,y,z) in zip(sp.points,pts):p.co=(x,-y,z,1)
     cu.bevel_depth=r;cu.bevel_resolution=3;o=bpy.data.objects.new('c',cu);bpy.context.scene.collection.objects.link(o);o.data.materials.append(M(m));return o
 def rubble(gx,gy,r,n=14,m='stone',seed=1,s=.09):
-    import random;rn=random.Random(seed)
+    """Schutthaufen aus unregelmäßigen Brocken (verformte Kugeln, keine Würfel), zur Mitte hin aufgehäuft"""
+    import random;from mathutils import noise as _n;rn=random.Random(seed)
     for i in range(n):
-        a=rn.random()*6.28;d=r*rn.random()**.6;q=s*(.5+rn.random());o=box(gx+math.cos(a)*d,gy+math.sin(a)*d,-q*.2,q*1.4,q,q*.9,m,rot=rn.random()*90,bev=.01);o.rotation_euler=(rn.random(),rn.random(),rn.random())
+        a=rn.random()*6.28;d=r*rn.random()**.6;q=s*(.5+rn.random())*(1.3-d/max(r,.01)*.6)
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=q,location=(gx+math.cos(a)*d,-(gy+math.sin(a)*d),q*.25))
+        o=bpy.context.object;sd=rn.random()*50
+        for v in o.data.vertices:v.co*=1+_n.noise(v.co*9+Vector((sd,sd,sd)))*.35
+        o.scale=(1.3,1,.6);o.rotation_euler=(rn.random()*.6,rn.random()*.6,rn.random()*3);o.data.materials.append(M(m))
 def render(name,outdir,meta):
     """Rendert, schneidet auf den Inhalt zu und merkt sich den Fußpunkt (Feldmitte der Grundfläche) im Bild"""
     sc=bpy.context.scene;tmp=os.path.join(outdir,'_'+name+'.png');sc.render.filepath=tmp;bpy.ops.render.render(write_still=True)

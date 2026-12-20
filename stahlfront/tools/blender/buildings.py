@@ -92,32 +92,32 @@ def civ2():   # Lagerhallen-Ruine 3x2
     box(0,0,0,2.4,1.5,.02,'soot',bev=0);rubble(.7,.4,.7,26,'conc',11);rubble(-.5,.5,.4,10,'rust',3,.08);box(-1.0,.95,0,.3,.3,.3,'wood')
     roughall(.022)
 @bld
-def pow():    # Kraftwerk 2x2: Reaktorhalle, zwei Kühltürme, Leitungen
-    box(0,0,0,1.84,1.84,.06,'conc2');box(-.25,.2,.06,1.2,1.2,.62,'conc');box(-.25,.2,.68,1.26,1.26,.07,'team')
-    box(-.25,.84,.1,.5,.04,.36,'dark',bev=0);box(-.25,.2,.75,.7,.5,.18,'steel');windows(-.25,.2,1.2,1.2,.36,3,'glass',w=.2,hh=.1,sides='e')
-    for y in (-.6,.0):
-        cyl(.62,y+.0,.06,.3,.75,'conc',r2=.21);cyl(.62,y,.81,.22,.05,'team');cyl(.62,y,.8,.17,.04,'dark',bev=0)
-    cyl(-.6,-.62,.06,.16,.9,'steel');cyl(-.6,-.62,.96,.18,.06,'warn');cyl(-.2,-.62,.06,.16,.7,'steel');cyl(-.2,-.62,.76,.18,.06,'warn')
-    pipe([(.3,-.3,.3),(.3,-.3,.9),(-.2,-.3,.9),(-.2,0,.9)],.045,'steel');pipe([(.35,.3,.2),(.62,.3,.2),(.62,.5,.2)],.05,'rust')
-    box(.55,.72,.06,.4,.3,.3,'metal');box(.55,.72,.36,.3,.2,.04,'warn')
-@bld
-def hq():     # Bauhof 3x3: Hauptgebäude, Kran, Turm
-    box(0,0,0,2.86,2.86,.07,'conc2');box(-.35,-.3,.07,1.7,1.6,.8,'conc');box(-.35,-.3,.87,1.78,1.68,.08,'team')
-    box(-.35,-.3,.95,1.1,1.0,.35,'steel');box(-.35,-.3,1.3,1.16,1.06,.06,'team');windows(-.35,-.3,1.1,1.0,1.05,3,'glass',w=.22,hh=.12)
-    box(-.35,.51,.1,.7,.04,.5,'dark',bev=0);box(-.35,.53,.6,.8,.05,.06,'warn');windows(-.35,-.3,1.7,1.6,.4,4,'glass',w=.2,hh=.12,sides='e')
-    box(.95,-.9,.07,.6,.6,1.5,'conc');box(.95,-.9,1.57,.7,.7,.25,'team');box(.95,-.9,1.82,.5,.5,.06,'steel');cyl(.95,-.9,1.88,.02,.6,'steel',bev=0);dome(1.1,-.75,1.88,.12,'white')
-    # Kran
-    box(.9,.75,.07,.5,.5,.25,'metal');cyl(.9,.75,.32,.07,1.15,'warn');o=box(.55,.75,1.42,1.5,.08,.08,'warn');box(1.2,.75,1.36,.3,.16,.2,'metal');pipe([(-.1,.75,1.42),(-.1,.75,.8)],.012,'dark');box(-.1,.75,.72,.12,.12,.08,'metal')
-    box(-.9,1.0,.07,.5,.4,.3,'olive');box(-.3,1.05,.07,.4,.3,.22,'rust');box(.2,1.15,.07,.3,.3,.3,'wood')
-    for x in (-1.3,1.3):box(x,1.3,.07,.1,.1,.35,'warn')
+def pow():    # Kraftwerk 2x2: Reaktorhalle, zwei Kühltürme mit Dampf-Rohren, Trafos
+    box(0,0,0,1.9,1.9,.05,'conc2',bev=.01)
+    t=block(-.3,.25,.05,1.05,1.05,.55,'conc',seed=11)
+    box(-.3,.25,t+.012,.5,.4,.12,'team',bev=.01);vent(-.6,.0,t+.012,.14)
+    for y in (-.62,.02):
+        cyl(.6,y,.05,.29,.72,'conc',seg=32,r2=.2);cyl(.6,y,.77,.21,.035,'steel',seg=32);cyl(.6,y,.77,.17,.03,'dark',seg=32,bev=0)
+        for z in (.2,.45):cyl(.6,y,.05+z,.29-z*.12+.006,.012,'steel',seg=32,bev=0)
+    for x in (-.75,-.35):box(x,-.65,.05,.22,.18,.26,'metal',bev=.01);cyl(x-.05,-.65,.31,.018,.12,'white',seg=8,bev=0);cyl(x+.05,-.65,.31,.018,.12,'white',seg=8,bev=0)
+    pipes([(.25,.45,.25),(.42,.45,.25),(.42,.02,.25)],2,.03,'rust');pipe([(.25,-.1,.4),(.38,-.45,.4),(.38,-.62,.4)],.035,'steel')
+    door(-.3,.775,'s',.26,.28,'corr');railing(-.82,.78,.22,.78,.6);ladder(.22,.4,.05,.6,'e')
 
-def base(w,h,m='conc2',z=.06):box(0,0,0,w-.14,h-.14,z,m)
-def sandbags(cx,cy,r,n=10,a0=0,a1=360,z=0,rows=2):
-    for k in range(rows):
-        for i in range(n):
-            a=math.radians(a0+(a1-a0)*(i+.5*(k%2))/n);o=box(cx+math.cos(a)*r,cy+math.sin(a)*r,z+k*.085,.2,.11,.085,'sand',rot=math.degrees(a)+90,bev=.03)
-def socket(r=.36,h=.22,m='conc'):   # runder Sockel für drehbare Waffen (Turm wird im Spiel darübergezeichnet)
-    cyl(0,0,0,r+.06,.08,'conc2',seg=10);cyl(0,0,.08,r,h-.08,m,seg=10);cyl(0,0,h,r*.72,.04,'team')
+@bld
+def hq():     # Bauhof 3x3: Hauptgebäude mit Kommandoturm, Kran, Lagerfläche
+    box(0,0,0,2.9,2.9,.05,'conc2',bev=.01)
+    t=block(-.35,-.3,.05,1.7,1.55,.62,'conc',seed=3,mat_roof='conc2')
+    block(-.5,-.4,t,1.0,.95,.3,'team',seed=4)
+    pipes([(.52,.5,.08),(.52,.5,.55),(.52,-.2,.55)],3,.016,'steel')
+    door(-.35,.475,'s',.42,.36,'corr');box(-.35,.49,.42,.52,.04,.05,'warn',bev=.004)
+    ladder(.5,-.1,.05,.67,'e');railing(-1.2,.48,.5,.48,.67);railing(.5,-1.07,.5,.48,.67)
+    tz=block(.95,-.9,.05,.55,.55,1.25,'conc',seed=5,wins=0);block(.95,-.9,tz,.62,.62,.22,'glass',seed=6,roof=False,wins=0);box(.95,-.9,tz+.22,.66,.66,.03,'team',bev=.006)
+    cyl(.95,-.9,tz+.25,.012,.55,'steel',seg=6,bev=0);dome(1.08,-.78,tz+.25,.08,'white');lamp(.95,-.9,tz+.82,'red')
+    box(.9,.75,.05,.42,.42,.2,'metal');cyl(.9,.75,.25,.06,1.1,'warn',seg=8);box(.55,.75,1.35,1.5,.07,.07,'warn');box(1.22,.75,1.28,.26,.16,.2,'metal')
+    pipe([(-.1,.75,1.35),(-.1,.75,.62)],.008,'dark');box(-.1,.75,.55,.12,.12,.07,'metal')
+    for i,(x,y,m) in enumerate(((-.95,1.0,'olive'),(-.6,1.05,'rust'),(-.25,1.08,'corr'),(-.95,.72,'olive'))):box(x,y,.05,.3,.22,.24,m,bev=.008)
+    for x in (-1.32,1.32):cyl(x,1.32,.05,.025,.3,'warn',seg=8,bev=0)
+
 @bld
 def mast():   # Schweigeturm 2x2: Gittermast mit Sendern
     base(2,2);box(0,0,.06,.8,.8,.3,'conc')
@@ -126,12 +126,20 @@ def mast():   # Schweigeturm 2x2: Gittermast mit Sendern
         r=.32-(z-.36)*.107;pipe([(-r,-r,z),(r,-r,z),(r,r,z),(-r,r,z),(-r,-r,z)],.018,'steel')
     cyl(0,0,2.6,.03,.6,'red',bev=0);dome(.25,.2,1.6,.16,'white');dome(-.2,.25,2.0,.12,'white');box(.6,.6,.06,.4,.4,.35,'metal');box(.6,.6,.41,.3,.3,.04,'team')
 @bld
-def ref():    # Raffinerie 3x2: Verarbeitungshalle, Silos, Andockplatte im Süden
-    base(3,2);box(-.55,-.25,.06,1.5,1.1,.7,'conc');box(-.55,-.25,.76,1.56,1.16,.07,'team');box(-.55,-.25,.83,.9,.5,.2,'steel')
-    box(-.55,.32,.1,.8,.04,.45,'dark',bev=0);box(-.55,.36,.56,.9,.06,.05,'warn')
-    for x,y in ((.75,-.5),(1.15,-.5),(.95,-.1)):cyl(x,y,.06,.19,1.05,'steel');cyl(x,y,1.11,.2,.05,'team');dome(x,y,1.16,.19,'steel',.5)
-    pipe([(.75,-.5,.6),(.4,-.5,.6),(.4,-.25,.6),(.2,-.25,.6)],.05,'rust');pipe([(.95,-.1,.3),(.95,.35,.3)],.05,'rust')
-    box(.3,.62,.06,2.0,.5,.03,'warn');box(.3,.62,.09,1.8,.36,.01,'dark',bev=0);cyl(-1.1,.6,.06,.1,.9,'metal');cyl(-1.1,.6,.96,.13,.05,'warn');box(1.15,.5,.06,.3,.3,.4,'metal')
+def ref():    # Raffinerie 3x2: Aufbereitungshalle, drei Silos mit Ringen, Andockplatte
+    box(0,0,0,2.9,1.9,.05,'conc2',bev=.01)
+    t=block(-.55,-.25,.05,1.5,1.1,.6,'corr',seed=21,wins=1)
+    box(-.55,-.25,t+.012,.9,.5,.18,'team',bev=.01);vent(-1.0,-.55,t+.012)
+    door(-.55,.3,'s',.6,.42,'metal');box(-.55,.315,.48,.7,.04,.04,'warn',bev=0)
+    for x,y in ((.75,-.5),(1.15,-.5),(.95,-.1)):
+        cyl(x,y,.05,.19,1.0,'steel',seg=32);dome(x,y,1.05,.19,'steel',.45)
+        for z in (.25,.55,.85):cyl(x,y,z,.198,.02,'metal',seg=32,bev=0)
+        ladder(x,y+.19,.05,1.05,'s')
+    pipes([(.75,-.5,.6),(.35,-.5,.6),(.35,-.25,.6),(.2,-.25,.6)],2,.035,'rust');pipe([(.95,-.1,.3),(.95,.35,.3),(.6,.35,.3)],.04,'rust')
+    box(.25,.6,.05,2.0,.5,.02,'conc2',bev=0);box(.25,.6,.07,1.8,.36,.008,'dark',bev=0)
+    for x in (-.7,1.2):box(x,.6,.07,.06,.4,.01,'warn',bev=0)
+    cyl(-1.1,.6,.05,.08,.85,'metal',seg=12);cyl(-1.1,.6,.9,.1,.04,'warn',seg=12);lamp(-1.1,.6,.97,'red')
+
 @bld
 def bar():    # Kaserne 2x2: Mannschaftsbau mit Tonnendach, Fahne, Sandsäcke
     base(2,2);box(-.1,-.15,.06,1.4,1.1,.5,'conc');o=cyl(-.1,-.15,.56,.55,1.4,'olive',axis='x',seg=24);o.scale=(.55,1,1)

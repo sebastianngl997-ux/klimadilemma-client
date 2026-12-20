@@ -7,15 +7,15 @@ RES=640
 MATS={}
 def reset():
     bpy.ops.wm.read_factory_settings(use_empty=True);MATS.clear()
-    sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=72;sc.cycles.use_denoising=False
+    sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=96;sc.cycles.use_denoising=False
     sc.render.film_transparent=True;sc.render.image_settings.color_mode='RGBA';sc.view_settings.view_transform='Standard'
     sc.render.resolution_x=sc.render.resolution_y=RES
     cam=bpy.data.cameras.new('c');cam.type='ORTHO';cam.ortho_scale=RES/(40*R);co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co
     co.rotation_euler=(math.radians(60),0,math.radians(45));look=Vector((-1,1,0)).normalized()*math.cos(math.radians(30))+Vector((0,0,-math.sin(math.radians(30))))
     co.location=Vector((0,0,0))-look*40;cam.shift_y=.18   # Fußpunkt unterhalb der Bildmitte, damit hohe Gebäude Platz haben
-    sun=bpy.data.lights.new('s','SUN');sun.energy=3.6;sun.angle=.06;so=bpy.data.objects.new('s',sun);sc.collection.objects.link(so)
+    sun=bpy.data.lights.new('s','SUN');sun.energy=4.2;sun.angle=.1;so=bpy.data.objects.new('s',sun);sc.collection.objects.link(so)
     so.rotation_euler=Vector((.34,.5,-.82)).to_track_quat('-Z','Y').to_euler()
-    w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;bg=w.node_tree.nodes['Background'];bg.inputs[1].default_value=.75;bg.inputs[0].default_value=(.62,.68,.8,1)
+    w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;bg=w.node_tree.nodes['Background'];bg.inputs[1].default_value=.9;bg.inputs[0].default_value=(.62,.68,.8,1)
     bpy.ops.mesh.primitive_plane_add(size=60);g=bpy.context.object;g.is_shadow_catcher=True
     return sc
 def mat(name,col,rough=.8,metal=0,noise=.25,scale=6,emit=0,panel=0):
@@ -34,12 +34,45 @@ def mat(name,col,rough=.8,metal=0,noise=.25,scale=6,emit=0,panel=0):
     if emit:bs.inputs['Emission Color'].default_value=col+(1,);bs.inputs['Emission Strength'].default_value=emit
     bmp=N.new('ShaderNodeBump');bmp.inputs['Strength'].default_value=.25;bmp.inputs['Distance'].default_value=.02;L.new(n.outputs['Fac'],bmp.inputs['Height']);L.new(bmp.outputs[0],bs.inputs['Normal'])
     MATS[name]=m;return m
+TEX=os.environ.get('KK_TEX','')
+# Foto-Materialien (CC0, polyhaven.com, Download mit fetch_textures.py): Schlüssel -> (Textur, Kacheln pro Feld, Farbton, Metall)
+PBR={'conc':('concrete_slab_wall',1.6,(1,1,1),0),'conc2':('concrete_floor_worn_001',1.4,(1,1,1),0),'stone':('concrete_wall_006',2.2,(1,1,1),0),
+     'metal':('metal_plate_02',2.0,(.55,.56,.58),.6),'steel':('metal_plate',2.0,(1.25,1.25,1.25),.5),'team':('blue_metal_plate',1.8,(1,1,1),.4),
+     'rust':('rusty_metal_02',2.0,(1,1,1),.3),'olive':('green_metal_rust',1.8,(1,1,1),.3),'plaster':('plastered_wall_04',1.6,(1,1,1),0),
+     'brick':('red_brick_03',2.4,(1,1,1),0),'corr':('corrugated_iron_02',2.4,(1,1,1),.5),'dark':('factory_wall',2.0,(.25,.25,.27),.2),
+     'warn':('painted_metal_shutter',2.0,(1.0,.8,.35),.3),'white':('container_side',1.6,(1.1,1.1,1.05),.2),'grate':('metal_grate_rusty',4.0,(1,1,1),.6)}
+def pbr(name,tex,sc,tint,metal):
+    m=bpy.data.materials.new(name);m.use_nodes=True;nt=m.node_tree;N=nt.nodes;L=nt.links;bs=N['Principled BSDF'];bs.inputs['Metallic'].default_value=metal
+    tc=N.new('ShaderNodeTexCoord');mp=N.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(sc,sc,sc);L.new(tc.outputs['Object'],mp.inputs[0])
+    def img(kind,col=False):
+        f=os.path.join(TEX,f'{tex}_{kind}.jpg')
+        if not os.path.exists(f):return None
+        n=N.new('ShaderNodeTexImage');n.image=bpy.data.images.load(f,check_existing=True);n.projection='BOX';n.projection_blend=.25
+        if not col:n.image.colorspace_settings.name='Non-Color'
+        L.new(mp.outputs[0],n.inputs[0]);return n
+    d=img('diff',True);ao=img('ao');r=img('rough');nr=img('nor')
+    col=d.outputs['Color'] if d else None
+    if col is not None:
+        t=N.new('ShaderNodeMixRGB');t.blend_type='MULTIPLY';t.inputs[0].default_value=1;t.inputs[2].default_value=tint+(1,);L.new(col,t.inputs[1]);col=t.outputs[0]
+        if ao:a2=N.new('ShaderNodeMixRGB');a2.blend_type='MULTIPLY';a2.inputs[0].default_value=.8;L.new(col,a2.inputs[1]);L.new(ao.outputs['Color'],a2.inputs[2]);col=a2.outputs[0]
+        # Kantenabrieb (helle Kanten) und Schmutz in Vertiefungen
+        geo=N.new('ShaderNodeNewGeometry');pr=N.new('ShaderNodeValToRGB');e=pr.color_ramp.elements;e[0].position=.45;e[0].color=(.6,.58,.55,1);e[1].position=.55;e[1].color=(1.15,1.13,1.1,1);L.new(geo.outputs['Pointiness'],pr.inputs[0])
+        w=N.new('ShaderNodeMixRGB');w.blend_type='MULTIPLY';w.inputs[0].default_value=.7;L.new(col,w.inputs[1]);L.new(pr.outputs['Color'],w.inputs[2]);col=w.outputs[0]
+        # Schmutz von unten (Spritzwasser/Staub)
+        sep=N.new('ShaderNodeSeparateXYZ');L.new(tc.outputs['Object'],sep.inputs[0]);gr=N.new('ShaderNodeMapRange');gr.inputs['From Min'].default_value=0;gr.inputs['From Max'].default_value=.35;gr.inputs['To Min'].default_value=.55;gr.inputs['To Max'].default_value=1;L.new(sep.outputs[2],gr.inputs[0])
+        dz=N.new('ShaderNodeMixRGB');dz.blend_type='MULTIPLY';dz.inputs[0].default_value=1;L.new(col,dz.inputs[1]);L.new(gr.outputs[0],dz.inputs[2]);col=dz.outputs[0]
+        L.new(col,bs.inputs['Base Color'])
+    if r:L.new(r.outputs['Color'],bs.inputs['Roughness'])
+    if nr:nm=N.new('ShaderNodeNormalMap');nm.inputs['Strength'].default_value=1.2;L.new(nr.outputs['Color'],nm.inputs['Color']);L.new(nm.outputs[0],bs.inputs['Normal'])
+    return m
 def M(k):
+    if k in MATS:return MATS[k]
+    if TEX and k in PBR and os.path.exists(os.path.join(TEX,PBR[k][0]+'_diff.jpg')):MATS[k]=pbr(k,*PBR[k]);return MATS[k]
     D={'conc':((.42,.41,.38),.9,0,.32,7,0,.75),'conc2':((.3,.3,.29),.9,0,.32,7,0,1.0),'metal':((.2,.21,.22),.55,.8,.3,9,0,0),'steel':((.44,.45,.46),.5,.7,.3,9,0,0),
-       'team':((.13,.22,.42),.55,.35,.25,8,0,0),'glass':((.2,.45,.55),.2,0,.1,4,.5,0),'warn':((.52,.4,.14),.75,.1,.35,9,0,0),'dark':((.06,.06,.065),.7,.3,.2,9,0,0),
+       'team':((.13,.22,.42),.55,.35,.25,8,0,0),'glass':((.12,.2,.24),.15,0,.1,4,.08,0),'warn':((.52,.4,.14),.75,.1,.35,9,0,0),'dark':((.06,.06,.065),.7,.3,.2,9,0,0),
        'rust':((.36,.2,.11),.9,.3,.4,12,0,0),'plaster':((.72,.66,.56),.95,0,.3,5,0,0),'brick':((.45,.24,.17),.95,0,.3,9,0,9),'rooftile':((.5,.2,.13),.9,0,.35,10,0,12),
        'wood':((.3,.2,.12),.9,0,.4,10,0,0),'stone':((.5,.47,.42),.95,0,.35,6,0,5),'soot':((.08,.07,.065),.95,0,.3,8,0,0),'red':((.8,.1,.08),.5,0,.1,5,.6,0),'green':((.2,.9,.3),.4,0,.1,5,1.5,0),
-       'sand':((.62,.52,.36),.95,0,.3,10,0,0),'olive':((.27,.3,.2),.7,.3,.25,9,0,4),'white':((.68,.67,.63),.7,0,.25,6,0,0),'plasma':((.6,.3,.95),.2,0,.1,4,2.2,0),'fire':((1,.45,.08),.3,0,.1,4,2.5,0)}[k]
+       'sand':((.62,.52,.36),.95,0,.3,10,0,0),'olive':((.27,.3,.2),.7,.3,.25,9,0,4),'white':((.68,.67,.63),.7,0,.25,6,0,0),'plasma':((.6,.3,.95),.2,0,.1,4,2.2,0),'fire':((1,.45,.08),.3,0,.1,4,2.5,0),'corr':((.4,.4,.38),.6,.5,.3,9,0,0)}[k]
     return mat(k,*D)
 def _fin(o,m,bev):
     o.data.materials.append(M(m) if isinstance(m,str) else m)
@@ -83,6 +116,48 @@ def rubble(gx,gy,r,n=14,m='stone',seed=1,s=.09):
         o=bpy.context.object;sd=rn.random()*50
         for v in o.data.vertices:v.co*=1+_n.noise(v.co*9+Vector((sd,sd,sd)))*.35
         o.scale=(1.3,1,.6);o.rotation_euler=(rn.random()*.6,rn.random()*.6,rn.random()*3);o.data.materials.append(M(m))
+# ---------------- Detailbibliothek: macht aus Kisten glaubwürdige Industriebauten ----------------
+import random as _R
+def railing(x0,y0,x1,y1,z,h=.11,m='steel'):
+    L=math.hypot(x1-x0,y1-y0);n=max(2,int(L/.18))
+    for i in range(n+1):u=i/n;cyl(x0+(x1-x0)*u,y0+(y1-y0)*u,z,.008,h,m,seg=6,bev=0)
+    pipe([(x0,y0,z+h),(x1,y1,z+h)],.009,m);pipe([(x0,y0,z+h*.5),(x1,y1,z+h*.5)],.006,m)
+def ladder(x,y,z0,z1,face='s',m='steel'):
+    dx,dy={'s':(0,.012),'e':(.012,0)}[face]
+    for s_ in (-.035,.035):pipe([(x+(s_ if face=='s' else 0)+dx,y+(s_ if face=='e' else 0)+dy,z0),(x+(s_ if face=='s' else 0)+dx,y+(s_ if face=='e' else 0)+dy,z1)],.006,m)
+    k=z0
+    while k<z1:pipe([(x-(.035 if face=='s' else 0)+dx,y-(.035 if face=='e' else 0)+dy,k),(x+(.035 if face=='s' else 0)+dx,y+(.035 if face=='e' else 0)+dy,k)],.004,m);k+=.05
+def vent(x,y,z,s=.12):box(x,y,z,s,s*.8,s*.45,'metal',bev=.008);box(x,y,z+s*.45,s*.92,s*.72,.01,'grate',bev=0)
+def acunit(x,y,z):box(x,y,z,.16,.12,.09,'white',bev=.01);cyl(x,y,z+.09,.045,.012,'grate',seg=16,bev=0);box(x+.06,y,z,.03,.12,.05,'metal',bev=0)
+def lamp(x,y,z,c='glass'):box(x,y,z,.025,.025,.012,'metal',bev=0);box(x,y,z-.012,.02,.02,.008,c,bev=0)
+def pipes(pts,n=3,r=.018,m='steel',off=.04):
+    for i in range(n):pipe([(p[0]+i*off*.7,p[1]+i*off*.7,p[2]) for p in pts],r,m)
+def door(x,y,face,w=.14,h=.22,m='metal'):
+    if face=='s':box(x,y+.004,0,w+.04,.02,h+.03,'steel',bev=.004);box(x,y+.012,0,w,.02,h,m,bev=0);lamp(x,y+.03,h+.07)
+    else:box(x+.004,y,0,.02,w+.04,h+.03,'steel',bev=.004);box(x+.012,y,0,.02,w,h,m,bev=0);lamp(x+.03,y,h+.07)
+def winstrip(cx,cy,z,L,face,n,h=.06,w=.09):
+    for i in range(n):
+        f=(i+.5)/n-.5
+        if face=='s':box(cx+f*L,cy+.006,z,w+.02,.012,h+.02,'steel',bev=0);box(cx+f*L,cy+.012,z+.01,w,.012,h,'glass',bev=0)
+        else:box(cx+.006,cy+f*L,z,.012,w+.02,h+.02,'steel',bev=0);box(cx+.012,cy+f*L,z+.01,.012,w,h,'glass',bev=0)
+def block(cx,cy,z,sx,sy,h,m='conc',seed=0,roof=True,par=.05,wins=1,mat_roof='conc2'):
+    """Gebäudekörper mit Sockel, Wandfeldern, Brüstung, Fensterbändern und Dachaufbauten (sichtbare Seiten: Süd und Ost)"""
+    rn=_R.Random(seed);box(cx,cy,z,sx+.03,sy+.03,.04,'conc2',bev=.006)
+    box(cx,cy,z+.04,sx,sy,h-.04,m,bev=.012)
+    # Wandfelder: flache Lisenen an Süd- und Ostseite
+    for i in range(1,max(2,int(sx/.32))):box(cx-sx/2+i*sx/max(2,int(sx/.32)),cy+sy/2+.008,z+.04,.035,.016,h-.06,m,bev=.004)
+    for i in range(1,max(2,int(sy/.32))):box(cx+sx/2+.008,cy-sy/2+i*sy/max(2,int(sy/.32)),z+.04,.016,.035,h-.06,m,bev=.004)
+    if wins:
+        for zz in [z+h*.55] if h<.6 else [z+h*.3,z+h*.66]:
+            winstrip(cx,cy+sy/2,zz,sx*.8,'s',max(2,int(sx/.16)));winstrip(cx+sx/2,cy,zz,sy*.8,'e',max(2,int(sy/.16)))
+    if roof:
+        box(cx,cy,z+h,sx,sy,.012,mat_roof,bev=0)
+        for (ax,ay,bx,by) in ((cx-sx/2,cy-sy/2,cx+sx/2,cy-sy/2),(cx-sx/2,cy+sy/2,cx+sx/2,cy+sy/2)):box((ax+bx)/2,ay,z+h,sx+.02,.035,par,m,bev=.006)
+        for (ax,ay,bx,by) in ((cx-sx/2,cy-sy/2,cx-sx/2,cy+sy/2),(cx+sx/2,cy-sy/2,cx+sx/2,cy+sy/2)):box(ax,(ay+by)/2,z+h,.035,sy+.02,par,m,bev=.006)
+        for k in range(int(sx*sy*6)+1):
+            x=cx+(rn.random()-.5)*sx*.7;y=cy+(rn.random()-.5)*sy*.7
+            (vent if rn.random()<.55 else acunit)(x,y,z+h+.012)
+    return z+h
 def render(name,outdir,meta):
     """Rendert, schneidet auf den Inhalt zu und merkt sich den Fußpunkt (Feldmitte der Grundfläche) im Bild"""
     sc=bpy.context.scene;tmp=os.path.join(outdir,'_'+name+'.png');sc.render.filepath=tmp;bpy.ops.render.render(write_still=True)

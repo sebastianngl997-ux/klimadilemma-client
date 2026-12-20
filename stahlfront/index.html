@@ -943,7 +943,7 @@ function findTunnels(){TUN=[];TUNE=null;if(CAMP||curF.noTun||['inseln','ozean','
   if(L<3||L>maxL||!rock||!land(bx,by)||nearStart(x,y)||nearStart(bx,by))continue;if(!land(x-dx,y-dy)||!land(bx+dx,by+dy))continue;
   const d=gd(I(x,y),I(bx,by),L*4+70);if(d<Math.max(L*4+20,36))continue;   // nur bei extremem Umweg
   const nearOre=(px,py)=>{for(let j=-7;j<=7;j++)for(let i=-7;i<=7;i++)if(inB(px+i,py+j)&&ore[I(px+i,py+j)]>0)return true;return false},nearHi=(px,py)=>{for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++)if(inB(px+i,py+j)&&P(I(px+i,py+j))===2)return true;return false};
-  const val=(nearOre(x,y)||nearOre(bx,by)?20:0)+(hyp(bx-H,by-H)<H*.45||hyp(x-H,y-H)<H*.45?15:0)+(nearHi(x,y)||nearHi(bx,by)?10:0);if(!val)continue;
+  const val=(nearOre(x,y)||nearOre(bx,by)?20:0)+(hyp(bx-H,by-H)<H*.45||hyp(x-H,y-H)<H*.45?15:0)+(nearHi(x,y)||nearHi(bx,by)?10:0);   // strategischer Wert nur noch Bonus fürs Ranking
   cand.push({x,y,dx,dy,L,bx,by,g:Math.min(d,L*4+70)-L+val})}
  cand.sort((a,b)=>b.g-a.g||a.L-b.L);const pick=[];for(const c of cand){if(pick.length>=1)break;if(pick.some(p=>hyp(p.x-c.x,p.y-c.y)<14))continue;pick.push(c)}
  // höchstens 2 Tunnel (punktgespiegelt, fair für gegenüberliegende Starts), auf sehr großen Karten 4 (alle Viertel)

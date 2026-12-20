@@ -260,5 +260,7 @@ for nm,d in (('tport_s',(0,1)),('tport_n',(0,-1)),('tport_e',(1,0)),('tport_w',(
 if __name__=='__main__':
     a=sys.argv[sys.argv.index('--')+1:];out=a[0];names=a[1:] or list(B);mf=os.path.join(out,'meta.json');meta=json.load(open(mf)) if os.path.exists(mf) else {}
     for n in names:
-        reset();B[n]();render('iso_'+n,out,meta)
+        reset();B[n]()
+        if not n.startswith('civ'):roughall(.006)      # leichte Abnutzung: keine messerscharfen Kanten
+        render('iso_'+n,out,meta)
     json.dump(meta,open(mf,'w'),indent=0)

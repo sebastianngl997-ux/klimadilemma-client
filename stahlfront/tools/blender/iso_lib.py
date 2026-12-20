@@ -26,7 +26,7 @@ def mat(name,col,rough=.8,metal=0,noise=.25,scale=6,emit=0,panel=0):
     cr=N.new('ShaderNodeValToRGB');e=cr.color_ramp.elements;e[0].position=.3;e[1].position=.75
     e[0].color=tuple(c*(1-noise) for c in col)+(1,);e[1].color=tuple(min(1,c*(1+noise*.5)) for c in col)+(1,);L.new(n.outputs['Fac'],cr.inputs[0]);out=cr.outputs['Color']
     if panel:   # Plattenfugen
-        b=N.new('ShaderNodeTexBrick');b.inputs['Scale'].default_value=panel;b.inputs['Mortar Size'].default_value=.012;b.inputs['Color1'].default_value=(1,1,1,1);b.inputs['Color2'].default_value=(.9,.9,.9,1);b.inputs['Mortar'].default_value=(.35,.35,.35,1);sx=N.new('ShaderNodeSeparateXYZ');L.new(tc.outputs['Object'],sx.inputs[0]);ad=N.new('ShaderNodeMath');L.new(sx.outputs[0],ad.inputs[0]);L.new(sx.outputs[1],ad.inputs[1]);cb=N.new('ShaderNodeCombineXYZ');L.new(ad.outputs[0],cb.inputs[0]);L.new(sx.outputs[2],cb.inputs[1]);L.new(cb.outputs[0],b.inputs['Vector'])
+        b=N.new('ShaderNodeTexBrick');b.inputs['Scale'].default_value=panel;b.inputs['Mortar Size'].default_value=.006;b.inputs['Color1'].default_value=(1,1,1,1);b.inputs['Color2'].default_value=(.9,.9,.9,1);b.inputs['Mortar'].default_value=(.62,.62,.62,1);sx=N.new('ShaderNodeSeparateXYZ');L.new(tc.outputs['Object'],sx.inputs[0]);ad=N.new('ShaderNodeMath');L.new(sx.outputs[0],ad.inputs[0]);L.new(sx.outputs[1],ad.inputs[1]);cb=N.new('ShaderNodeCombineXYZ');L.new(ad.outputs[0],cb.inputs[0]);L.new(sx.outputs[2],cb.inputs[1]);L.new(cb.outputs[0],b.inputs['Vector'])
         mx=N.new('ShaderNodeMixRGB');mx.blend_type='MULTIPLY';mx.inputs[0].default_value=1;L.new(out,mx.inputs[1]);L.new(b.outputs['Color'],mx.inputs[2]);out=mx.outputs[0]
     # Schmutz in Ritzen und helle Kanten
     geo=N.new('ShaderNodeNewGeometry');pr=N.new('ShaderNodeValToRGB');pe=pr.color_ramp.elements;pe[0].position=.44;pe[0].color=(.55,.52,.48,1);pe[1].position=.56;pe[1].color=(1.25,1.25,1.25,1);L.new(geo.outputs['Pointiness'],pr.inputs[0])
@@ -35,11 +35,11 @@ def mat(name,col,rough=.8,metal=0,noise=.25,scale=6,emit=0,panel=0):
     bmp=N.new('ShaderNodeBump');bmp.inputs['Strength'].default_value=.25;bmp.inputs['Distance'].default_value=.02;L.new(n.outputs['Fac'],bmp.inputs['Height']);L.new(bmp.outputs[0],bs.inputs['Normal'])
     MATS[name]=m;return m
 def M(k):
-    D={'conc':((.43,.42,.39),.9,0,.3,7,0,1.7),'conc2':((.3,.3,.29),.9,0,.3,7,0,2.2),'metal':((.20,.21,.23),.5,.8,.25,9,0,5),'steel':((.52,.54,.56),.45,.7,.2,9,0,5),
-       'team':((.05,.2,.85),.5,.2,.15,8,0,4),'glass':((.25,.8,.95),.2,0,.1,4,1.6,0),'warn':((.85,.62,.08),.7,0,.2,9,0,0),'dark':((.06,.06,.065),.7,.3,.2,9,0,0),
+    D={'conc':((.42,.41,.38),.9,0,.32,7,0,.75),'conc2':((.3,.3,.29),.9,0,.32,7,0,1.0),'metal':((.2,.21,.22),.55,.8,.3,9,0,0),'steel':((.44,.45,.46),.5,.7,.3,9,0,0),
+       'team':((.13,.22,.42),.55,.35,.25,8,0,0),'glass':((.2,.45,.55),.2,0,.1,4,.5,0),'warn':((.52,.4,.14),.75,.1,.35,9,0,0),'dark':((.06,.06,.065),.7,.3,.2,9,0,0),
        'rust':((.36,.2,.11),.9,.3,.4,12,0,0),'plaster':((.72,.66,.56),.95,0,.3,5,0,0),'brick':((.45,.24,.17),.95,0,.3,9,0,9),'rooftile':((.5,.2,.13),.9,0,.35,10,0,12),
        'wood':((.3,.2,.12),.9,0,.4,10,0,0),'stone':((.5,.47,.42),.95,0,.35,6,0,5),'soot':((.08,.07,.065),.95,0,.3,8,0,0),'red':((.8,.1,.08),.5,0,.1,5,.6,0),'green':((.2,.9,.3),.4,0,.1,5,1.5,0),
-       'sand':((.62,.52,.36),.95,0,.3,10,0,0),'olive':((.27,.3,.2),.7,.3,.25,9,0,4),'white':((.85,.85,.83),.6,0,.15,6,0,4),'plasma':((.6,.3,.95),.2,0,.1,4,2.2,0),'fire':((1,.45,.08),.3,0,.1,4,2.5,0)}[k]
+       'sand':((.62,.52,.36),.95,0,.3,10,0,0),'olive':((.27,.3,.2),.7,.3,.25,9,0,4),'white':((.68,.67,.63),.7,0,.25,6,0,0),'plasma':((.6,.3,.95),.2,0,.1,4,2.2,0),'fire':((1,.45,.08),.3,0,.1,4,2.5,0)}[k]
     return mat(k,*D)
 def _fin(o,m,bev):
     o.data.materials.append(M(m) if isinstance(m,str) else m)

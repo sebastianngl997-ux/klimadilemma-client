@@ -941,13 +941,23 @@ function findTunnels(){TUN=[];TUNE=null;if(CAMP||curF.noTun||['inseln','ozean','
  const nearStart=(x,y)=>starts.some(([sx,sy])=>hyp(sx-x,sy-y)<9),cand=[];
  for(let y=4;y<=H;y++)for(let x=4;x<=H;x++)for(const[dx,dy]of[[1,0],[0,1]]){if(!land(x,y)||!solid(x+dx,y+dy))continue;let k=1,rock=0;while(k<=maxL+1&&solid(x+dx*k,y+dy*k)){if(ter[I(x+dx*k,y+dy*k)]===RO)rock++;k++}const L=k-1,bx=x+dx*k,by=y+dy*k;
   if(L<3||L>maxL||!rock||!land(bx,by)||nearStart(x,y)||nearStart(bx,by))continue;if(!land(x-dx,y-dy)||!land(bx+dx,by+dy))continue;
-  const d=gd(I(x,y),I(bx,by),L*4+70);if(d<L*2.6+14)continue;cand.push({x,y,dx,dy,L,bx,by,g:Math.min(d,L*4+70)-L})}
- cand.sort((a,b)=>b.g-a.g||a.L-b.L);const pick=[];for(const c of cand){if(pick.length>=(MW>=160?2:1))break;if(pick.some(p=>hyp(p.x-c.x,p.y-c.y)<14))continue;pick.push(c)}
- const made=new Set();for(const c of pick)for(const[fx,fy]of[[0,0],[1,0],[0,1],[1,1]]){const mx=v=>fx?MW-1-v:v,my=v=>fy?MH-1-v:v;let ax=mx(c.x),ay=my(c.y),bx=mx(c.bx),by=my(c.by);const key=[Math.min(ax,bx),Math.min(ay,by),Math.max(ax,bx),Math.max(ay,by)].join(',');if(made.has(key))continue;
+  const d=gd(I(x,y),I(bx,by),L*4+70);if(d<Math.max(L*4+20,36))continue;   // nur bei extremem Umweg
+  const nearOre=(px,py)=>{for(let j=-7;j<=7;j++)for(let i=-7;i<=7;i++)if(inB(px+i,py+j)&&ore[I(px+i,py+j)]>0)return true;return false},nearHi=(px,py)=>{for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++)if(inB(px+i,py+j)&&P(I(px+i,py+j))===2)return true;return false};
+  const val=(nearOre(x,y)||nearOre(bx,by)?20:0)+(hyp(bx-H,by-H)<H*.45||hyp(x-H,y-H)<H*.45?15:0)+(nearHi(x,y)||nearHi(bx,by)?10:0);if(!val)continue;
+  cand.push({x,y,dx,dy,L,bx,by,g:Math.min(d,L*4+70)-L+val})}
+ cand.sort((a,b)=>b.g-a.g||a.L-b.L);const pick=[];for(const c of cand){if(pick.length>=1)break;if(pick.some(p=>hyp(p.x-c.x,p.y-c.y)<14))continue;pick.push(c)}
+ // höchstens 2 Tunnel (punktgespiegelt, fair für gegenüberliegende Starts), auf sehr großen Karten 4 (alle Viertel)
+ const made=new Set();for(const c of pick)for(const[fx,fy]of(MW>=160?[[0,0],[1,0],[0,1],[1,1]]:[[0,0],[1,1]])){const mx=v=>fx?MW-1-v:v,my=v=>fy?MH-1-v:v;let ax=mx(c.x),ay=my(c.y),bx=mx(c.bx),by=my(c.by);const key=[Math.min(ax,bx),Math.min(ay,by),Math.max(ax,bx),Math.max(ay,by)].join(',');if(made.has(key))continue;
   if(!land(ax,ay)||!land(bx,by))continue;made.add(key);const sx=Math.sign(bx-ax),sy=Math.sign(by-ay);
   const mk=(ex,ey,px,py)=>{const b=addBld('tport',NEU,px,py,false)||blds[blds.length-1];b.ex=(ex+.5)*TS;b.ey=(ey+.5)*TS;b.fx=ex-px;b.fy=ey-py;return b};
   const A=mk(ax,ay,ax+sx,ay+sy),B=mk(bx,by,bx-sx,by-sy),t={a:A,b:B,ia:I(ax,ay),ib:I(bx,by),len:c.L+1,q:[]};A.tun=t;B.tun=t;TUN.push(t)}
+ if(terrCx)for(const t of TUN)for(const b of[t.a,t.b])tunDecal(b);
  tunIdx();recomputeComp()}
+// ausgefahrene Erde und Fahrspuren vor dem Portal, weich auslaufend
+function tunDecal(b){const c=terrCx,x=b.ex,y=b.ey,dx=-b.fx,dy=-b.fy;let h=((b.tx*73856093)^(b.ty*19349663))>>>0;const rn=()=>{h=(h*1103515245+12345)>>>0;return h/4294967296};c.save();
+ for(let k=0;k<26;k++){const t=rn()*2.6,px=x+dx*t*TS+(rn()-.5)*TS*(.6+t*.4),py=y+dy*t*TS+(rn()-.5)*TS*(.6+t*.4),r=TS*(.35+rn()*.35)*(1-t*.22),g=c.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,`rgba(40,32,22,${.22*(1-t/2.8)})`);g.addColorStop(1,'rgba(40,32,22,0)');c.fillStyle=g;c.fillRect(px-r,py-r,2*r,2*r)}
+ c.strokeStyle='rgba(30,24,16,.22)';c.lineWidth=2.2;for(const o of[-.22,.22]){c.beginPath();for(let k=0;k<=12;k++){const t=k/12*3,px=x+dx*t*TS-dy*o*TS+(rn()-.5)*2,py=y+dy*t*TS+dx*o*TS+(rn()-.5)*2;k?c.lineTo(px,py):c.moveTo(px,py)}c.stroke()}
+ c.restore();isoTouch(x,y,TS*4,true)}
 function breakPortal(b){if(b.broken)return;b.broken=true;b.hp=0;b.tg=null;boom(b.x,b.y,1.1);for(let k=0;k<14;k++)parts.push({t:'smoke',x:b.x+(Math.random()-.5)*30,y:b.y+(Math.random()-.5)*24,vx:(Math.random()-.5)*30,vy:-10-Math.random()*20,life:1.6,max:1.6,s:7,c:'110,96,80'});if(seen(b))msg('Ein Tunnelportal wurde verschüttet!','#ff8a6a');tunIdx();recomputeComp()}
 function repairPortal(b){b.broken=false;b.hp=b.mhp;tunIdx();recomputeComp()}
 function tunOf(from,to){const L=TUNE&&TUNE.get(from);if(L)for(const e of L)if(e.j===to)return e.t;return null}
@@ -2210,7 +2220,10 @@ function getSpr(t,pc){const k=t+pc.c+opts.theme;if(spr[k])return spr[k];const d=
   x.globalAlpha=.42;x.drawImage(shadowOf('bld_'+t),ox+3,oy+4,ww+16*ww/im.width,hh+16*hh/im.height);x.globalAlpha=1;{const by=EX+PAD+H+3,g2=x.createRadialGradient(W/2+10,by,4,W/2+10,by,W*.62);g2.addColorStop(0,'rgba(0,0,0,.42)');g2.addColorStop(1,'rgba(0,0,0,0)');x.save();x.translate(0,by);x.scale(1,.28);x.translate(0,-by);x.fillStyle=g2;x.fillRect(0,by-W,W+20,W*2);x.restore()}x.drawImage(tm,ox,oy);cn.ww=ww;return spr[k]=cn}
 cn.width=d.w*TS+20;cn.height=d.h*TS+PAD+20;bArt(cn.getContext('2d'),t,pc,d.w*TS,d.h*TS);return spr[k]=cn}
 // Gebäude als vorgerendertes Iso-Bild (Blender): Fußpunkt = Mitte der Grundfläche, 1 Feldkante = 80 Bildpunkte
-function drawIsoB(c,b,k){const m=ASSETS[k],im=b.d.civ?IMG[k]:tinted(k,b.p.pc),w=m.w/2,h=m.h/2/TY,x=b.x-m.ax/2,y=b.y-m.ay/2/TY;c.save();if(b.hid)c.globalAlpha=.55;if(b.off)c.filter='brightness(.55) saturate(.4)';
+const TUNC={};function tunImg(k){const key=k+opts.theme;if(TUNC[key])return TUNC[key];const im=IMG[k],cv=document.createElement('canvas');cv.width=im.width;cv.height=im.height;const g=cv.getContext('2d');g.drawImage(im,0,0);
+ const tint={winter:'rgba(200,215,235,.35)',gras:'rgba(95,105,70,.28)'}[opts.theme];if(tint){g.globalCompositeOperation='source-atop';g.fillStyle=tint;g.fillRect(0,0,cv.width,cv.height)}
+ g.globalCompositeOperation='destination-out';const gr=g.createLinearGradient(0,cv.height*.72,0,cv.height);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.85)');g.fillStyle=gr;g.fillRect(0,0,cv.width,cv.height);return TUNC[key]=cv}
+function drawIsoB(c,b,k){const m=ASSETS[k],im=b.t==='tport'?tunImg(k):b.d.civ?IMG[k]:tinted(k,b.p.pc),w=m.w/2,h=m.h/2/TY,x=b.x-m.ax/2,y=b.y-m.ay/2/TY;c.save();if(b.hid)c.globalAlpha=.55;if(b.off)c.filter='brightness(.55) saturate(.4)';
  if(b.build<1){const hh=h*b.build;c.globalAlpha=.25;c.drawImage(im,x,y,w,h);c.globalAlpha=1;c.drawImage(im,0,m.h*(1-b.build),m.w,m.h*b.build,x,y+h-hh,w,hh)}else c.drawImage(im,x,y,w,h);c.filter='none';
  if(b.build>=1){const dm=1-b.hp/b.mhp;if(dm>.3){const hs=q=>((b.id*9301+q*49297)%233280)/233280;for(let q=0;q<(dm-.2)*8;q++){const px=b.x+(hs(q)-.5)*b.w*TS*.7,py=b.y-(hs(q+7)*b.h*TS*.5)/TY,rr=5+hs(q+3)*9,g=c.createRadialGradient(px,py,1,px,py,rr);g.addColorStop(0,`rgba(12,10,8,${.4+dm*.3})`);g.addColorStop(1,'rgba(12,10,8,0)');c.fillStyle=g;c.fillRect(px-rr,py-rr,rr*2,rr*2)}}
   const tk='bld_'+b.t+'_turret';if(IMG[tk]&&!ISOGUN[b.t]){const ti=tinted(tk,b.p.pc),mm=ASSETS[tk]||{},ts=b.w*TS*(b.w>1?.4:.62)/(mm.bw||ti.width*.4),tw=ti.width*ts;c.translate(b.x,b.y-(ISOTH[b.t]||14)/TY);c.scale(1,.62/TY);c.rotate(b.tur);c.drawImage(ti,-tw/2,-tw/2,tw,tw)}}

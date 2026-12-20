@@ -2,6 +2,7 @@
 import sys,os,json,math,random
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from iso_lib import *
+from iso_lib import DAMAGE
 B={}
 
 def ruinwall(x0,y0,x1,y1,h,m,t=.09,seed=1,keep=(1,1),holes=()):
@@ -92,31 +93,33 @@ def civ2():   # Lagerhallen-Ruine 3x2
     box(0,0,0,2.4,1.5,.02,'soot',bev=0);rubble(.7,.4,.7,26,'conc',11);rubble(-.5,.5,.4,10,'rust',3,.08);box(-1.0,.95,0,.3,.3,.3,'wood')
     roughall(.022)
 @bld
-def pow():    # Kraftwerk 2x2: Reaktorhalle, zwei Kühltürme mit Dampf-Rohren, Trafos
-    box(0,0,0,1.9,1.9,.05,'conc2',bev=.01)
-    t=block(-.3,.25,.05,1.05,1.05,.55,'conc',seed=11)
-    box(-.3,.25,t+.012,.5,.4,.12,'team',bev=.01);vent(-.6,.0,t+.012,.14)
-    for y in (-.62,.02):
-        cyl(.6,y,.05,.29,.72,'conc',seg=32,r2=.2);cyl(.6,y,.77,.21,.035,'steel',seg=32);cyl(.6,y,.77,.17,.03,'dark',seg=32,bev=0)
-        for z in (.2,.45):cyl(.6,y,.05+z,.29-z*.12+.006,.012,'steel',seg=32,bev=0)
-    for x in (-.75,-.35):box(x,-.65,.05,.22,.18,.26,'metal',bev=.01);cyl(x-.05,-.65,.31,.018,.12,'white',seg=8,bev=0);cyl(x+.05,-.65,.31,.018,.12,'white',seg=8,bev=0)
-    pipes([(.25,.45,.25),(.42,.45,.25),(.42,.02,.25)],2,.03,'rust');pipe([(.25,-.1,.4),(.38,-.45,.4),(.38,-.62,.4)],.035,'steel')
-    door(-.3,.775,'s',.26,.28,'corr');railing(-.82,.78,.22,.78,.6);ladder(.22,.4,.05,.6,'e')
+def pow():    # Kraftwerk 2x2: gepanzerter Reaktorblock mit Kühltürmen und Lamellen
+    prism(0,0,0,1.9,1.9,.06,(.03,.03,.03,.03),'conc2',.01)
+    prism(-.3,.25,.06,1.1,1.1,.5,(.18,.18,.18,.22),'armor')
+    prism(-.3,.25,.56,.6,.55,.14,(.06,.06,.06,.08),'armorT');louver(-.3,.62,.2,'s',.3,.16);louver(.13,.25,.2,'e',.3,.16)
+    buttress(-.75,.8,'s',.38,.2,.07);buttress(.15,.8,'s',.38,.2,.07)
+    for y in (-.6,.02):
+        cyl(.62,y,.06,.29,.7,'armor',seg=32,r2=.2);cyl(.62,y,.76,.21,.03,'armor2',seg=32);cyl(.62,y,.76,.17,.025,'dark',seg=32,bev=0)
+        cyl(.62,y,.06,.3,.08,'hazard',seg=32,bev=0)
+    for x in (-.75,-.35):prism(x,-.62,.06,.24,.2,.26,(.03,.03,.03,.03),'armor2');cyl(x-.05,-.62,.32,.018,.12,'white',seg=8,bev=0);cyl(x+.05,-.62,.32,.018,.12,'white',seg=8,bev=0)
+    pipes([(.2,.45,.25),(.4,.45,.25),(.4,.02,.25)],2,.03,'rust');hatch(-.55,.75,.06,'s',.2,.22)
 
 @bld
-def hq():     # Bauhof 3x3: Hauptgebäude mit Kommandoturm, Kran, Lagerfläche
-    box(0,0,0,2.9,2.9,.05,'conc2',bev=.01)
-    t=block(-.35,-.3,.05,1.7,1.55,.62,'conc',seed=3,mat_roof='conc2')
-    block(-.5,-.4,t,1.0,.95,.3,'team',seed=4)
-    pipes([(.52,.5,.08),(.52,.5,.55),(.52,-.2,.55)],3,.016,'steel')
-    door(-.35,.475,'s',.42,.36,'corr');box(-.35,.49,.42,.52,.04,.05,'warn',bev=.004)
-    ladder(.5,-.1,.05,.67,'e');railing(-1.2,.48,.5,.48,.67);railing(.5,-1.07,.5,.48,.67)
-    tz=block(.95,-.9,.05,.55,.55,1.25,'conc',seed=5,wins=0);block(.95,-.9,tz,.62,.62,.22,'glass',seed=6,roof=False,wins=0);box(.95,-.9,tz+.22,.66,.66,.03,'team',bev=.006)
-    cyl(.95,-.9,tz+.25,.012,.55,'steel',seg=6,bev=0);dome(1.08,-.78,tz+.25,.08,'white');lamp(.95,-.9,tz+.82,'red')
-    box(.9,.75,.05,.42,.42,.2,'metal');cyl(.9,.75,.25,.06,1.1,'warn',seg=8);box(.55,.75,1.35,1.5,.07,.07,'warn');box(1.22,.75,1.28,.26,.16,.2,'metal')
-    pipe([(-.1,.75,1.35),(-.1,.75,.62)],.008,'dark');box(-.1,.75,.55,.12,.12,.07,'metal')
-    for i,(x,y,m) in enumerate(((-.95,1.0,'olive'),(-.6,1.05,'rust'),(-.25,1.08,'corr'),(-.95,.72,'olive'))):box(x,y,.05,.3,.22,.24,m,bev=.008)
-    for x in (-1.32,1.32):cyl(x,1.32,.05,.025,.3,'warn',seg=8,bev=0)
+def hq():     # Bauhof 3x3: gepanzerter Hauptbau mit schrägen Flanken, Kommandoaufsatz, Kranarm, Warnfeld
+    prism(0,0,0,2.9,2.9,.06,(.04,.04,.04,.04),'conc2',.01)
+    prism(-.3,-.25,.06,2.0,1.8,.55,(.22,.22,.22,.26),'armor')
+    for x in (-1.05,.45):buttress(x,.65,'s',.45,.28,.09)
+    for y in (-.75,.3):buttress(.7,y,'e',.45,.28,.09)
+    prism(-.35,-.35,.61,1.15,1.0,.32,(.12,.12,.12,.16),'armorT')
+    prism(-.45,-.45,.93,.55,.5,.16,(.08,.08,.08,.1),'armor2');cyl(-.45,-.45,1.09,.012,.5,'steel',seg=6,bev=0);cyl(-.3,-.5,1.09,.008,.32,'steel',seg=6,bev=0);lamp(-.45,-.45,1.6,'red')
+    slits(-.35,.15,.72,.8,'s',4);slits(.22,-.35,.72,.7,'e',3)
+    hatch(-.3,.42,.06,'s',.5,.3);box(-.3,.47,.06,.62,.06,.012,'hazard',bev=0)
+    louver(.5,-.6,.2,'e',.25,.14);louver(-.9,.42,.2,'s',.2,.12)
+    vent(-.1,-.7,.93);acunit(.05,-.2,.61)
+    prism(.95,-.95,.06,.6,.6,.95,(.08,.08,.08,.08),'armor');prism(.95,-.95,1.01,.48,.48,.18,(.04,.04,.04,.04),'armorT');slits(.95,-.68,.8,.3,'s',2);dome(1.02,-.9,1.19,.08,'steel')
+    box(.9,.8,.06,.4,.4,.18,'armor2');cyl(.9,.8,.24,.05,1.0,'hazard',seg=8);box(.55,.8,1.24,1.45,.07,.07,'armor2');box(1.2,.8,1.18,.24,.15,.18,'metal');pipe([(-.1,.8,1.24),(-.1,.8,.6)],.008,'dark');box(-.1,.8,.53,.12,.12,.07,'metal')
+    box(-.6,1.05,.06,1.4,.5,.01,'hazard',bev=0)
+    for (x,y,m) in ((-1.05,1.05,'olive'),(-.7,1.1,'rust'),(-1.05,.8,'armor2')):box(x,y,.07,.26,.2,.22,m,bev=.008)
 
 @bld
 def mast():   # Schweigeturm 2x2: Gittermast mit Sendern
@@ -141,10 +144,16 @@ def ref():    # Raffinerie 3x2: Aufbereitungshalle, drei Silos mit Ringen, Andoc
     cyl(-1.1,.6,.05,.08,.85,'metal',seg=12);cyl(-1.1,.6,.9,.1,.04,'warn',seg=12);lamp(-1.1,.6,.97,'red')
 
 @bld
-def bar():    # Kaserne 2x2: Mannschaftsbau mit Tonnendach, Fahne, Sandsäcke
-    base(2,2);box(-.1,-.15,.06,1.4,1.1,.5,'conc');o=cyl(-.1,-.15,.56,.55,1.4,'olive',axis='x',seg=24);o.scale=(.55,1,1)
-    box(-.1,.41,.1,.3,.03,.36,'dark',bev=0);windows(-.1,-.15,1.4,1.1,.3,3,'glass',w=.14,hh=.1,sides='e');box(-.1,-.15,.5,1.46,1.16,.06,'team')
-    cyl(.7,.65,.06,.02,1.1,'steel',bev=0);box(.82,.65,.95,.22,.02,.14,'team',bev=0);sandbags(.25,.75,.3,6,180,360);box(-.75,.7,.06,.3,.2,.2,'olive')
+def bar():    # Kaserne 2x2: zwei Mannschaftsbunker mit Schrägdach, Verbindungsgang, Scharten
+    prism(0,0,0,1.9,1.9,.06,(.03,.03,.03,.03),'conc2',.01)
+    for x in (-.45,.45):
+        prism(x,-.1,.06,.75,1.35,.42,(.18,.18,.08,.12),'armor');prism(x,-.1,.48,.35,1.1,.08,(.04,.04,.04,.04),'armorT')
+        slits(x,.53,.25,.4,'s',3);hatch(x,.55,.06,'s',.18,.2)
+    box(0,-.2,.06,.3,.45,.26,'armor2');louver(0,.03,.12,'s',.2,.1)
+    buttress(.83,-.4,'e',.3,.18,.07);buttress(.83,.2,'e',.3,.18,.07)
+    cyl(.75,.75,.06,.015,.9,'steel',seg=6,bev=0);box(.84,.75,.8,.18,.01,.12,'armorT',bev=0)
+    for i in range(6):box(-.7+i*.13,.82,.06,.12,.08,.07,'sand',bev=.02)
+
 @bld
 def fac():    # Fahrzeugwerk 3x2: Montagehalle mit großem Tor nach Süden
     base(3,2);box(-.2,-.2,.06,2.2,1.3,.85,'conc');box(-.2,-.2,.91,2.28,1.38,.08,'team');box(-.2,.455,.1,1.1,.04,.6,'dark',bev=0);box(-.2,.47,.7,1.2,.06,.07,'warn')
@@ -265,10 +274,22 @@ def tport(dx,dy):   # Tunnelportal 1x1, Öffnung in Richtung (dx,dy)
     box(dx*.5,dy*.5,.56,.74 if dy else .1,.1 if dy else .74,.08,'warn');box(-dx*.3,-dy*.3,.85,.5,.5,.15,'stone')
     for s in (-1,1):box(dx*.52+(s*.36 if dy else 0),dy*.52+(0 if dy else s*.36),0,.1,.1,.6,'warn')
 for nm,d in (('tport_s',(0,1)),('tport_n',(0,-1)),('tport_e',(1,0)),('tport_w',(-1,0))):B[nm]=(lambda d=d:tport(*d))
+def base(w,h,m='conc2',z=.06):box(0,0,0,w-.14,h-.14,z,m)
+def sandbags(cx,cy,r,n=10,a0=0,a1=360,z=0,rows=2):
+    for k in range(rows):
+        for i in range(n):
+            a=math.radians(a0+(a1-a0)*(i+.5*(k%2))/n);o=box(cx+math.cos(a)*r,cy+math.sin(a)*r,z+k*.085,.2,.11,.085,'sand',rot=math.degrees(a)+90,bev=.03)
+def socket(r=.36,h=.22,m='conc'):   # runder Sockel für drehbare Waffen (Turm wird im Spiel darübergezeichnet)
+    cyl(0,0,0,r+.06,.08,'conc2',seg=10);cyl(0,0,.08,r,h-.08,m,seg=10);cyl(0,0,h,r*.72,.04,'team')
 if __name__=='__main__':
     a=sys.argv[sys.argv.index('--')+1:];out=a[0];names=a[1:] or list(B);mf=os.path.join(out,'meta.json');meta=json.load(open(mf)) if os.path.exists(mf) else {}
     for n in names:
         reset();B[n]()
-        if not n.startswith('civ'):roughall(.006)      # leichte Abnutzung: keine messerscharfen Kanten
-        render('iso_'+n,out,meta)
+        if not n.startswith('civ'):
+            roughall(.006)      # leichte Abnutzung: keine messerscharfen Kanten
+            if n not in('wall','sand','slab') and not n.startswith(('gate','tport')):imperfect(hash(n)%997)
+            if DAMAGE>0:
+                import iso_lib;fp=[o for o in bpy.context.scene.objects if o.type=='MESH' and not o.is_shadow_catcher];bx=max((abs(v) for o in fp for v in (o.location.x,o.location.y)),default=.5)
+                wreck(bx*2,bx*2,hash(n)%97)
+        render('iso_'+n+('_d' if DAMAGE>0 else ''),out,meta)
     json.dump(meta,open(mf,'w'),indent=0)

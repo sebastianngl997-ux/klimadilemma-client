@@ -992,7 +992,7 @@ winter:{g:[206,214,222,22,20,16,10],d:[150,152,154],k:[-24,-20,-12],s:[188,196,2
 // ================= Höhengelände für die Schrägansicht (wie Tiberian Sun) =================
 // Jede Kachel hat vier Eckhöhen und eine Mittelhöhe (in Stufen). Plateauflächen liegen auf Stufe 1, ihre Randfelder
 // sind Felshänge (außen 0, innen 1), Felsmassive sind Gipfel. Gezeichnet wird in Bildschirm-Kacheln (Chunks), von hinten nach vorn.
-const HZ=22,CHK=512;const hOdd=(a,b,c,d)=>a!==b&&b===c&&c===d?0:b!==a&&a===c&&c===d?1:c!==a&&a===b&&b===d?2:d!==a&&a===b&&b===c?3:-1;let HC=null,HM=null,HKD=null,HPS=null,isoCh=new Map(),isoRock=null,isoWall=null,isoRk=null;
+const HZ=40,CHK=512;const hOdd=(a,b,c,d)=>a!==b&&b===c&&c===d?0:b!==a&&a===c&&c===d?1:c!==a&&a===b&&b===d?2:d!==a&&a===b&&b===c?3:-1;let HC=null,HM=null,HKD=null,HPS=null,isoCh=new Map(),isoRock=null,isoWall=null,isoRk=null;
 function buildHeights(MASS){const N=MW*MH;HC=new Float32Array(N*4);HM=new Float32Array(N);HKD=new Uint8Array(N);
  for(let i=0;i<N;i++){const p=plat?plat[i]:0;HKD[i]=p===2?1:p===3?2:p===1?3:MASS[i]===1?4:0}
  // Rampen: Höhe zwischen Tal (0) und Hochfläche (1) ausgleichen
@@ -1045,12 +1045,12 @@ function isoBake(C,cx,cy){const X0=cx*CHK,Y0=cy*CHK;let cv=C.cv;if(!cv){cv=C.cv=
   if(east)g.setTransform(-IA*k,IB*k,0,HZ*1.7/64,IA*ax-X0,IB*ax-HZ*hm-Y0);else g.setTransform(IA*k,IB*k,0,HZ*1.7/64,-IA*ay-X0,IB*ay-HZ*hm-Y0);
   const U=(x,y)=>(east?y:x)/k,V=h=>(hm-h)*64/1.7;g.beginPath();g.moveTo(U(ax,ay)-.5,V(ha)-.6);g.lineTo(U(bx,by)+.5,V(hb)-.6);g.lineTo(U(bx,by)+.5,V(lb)+.6);g.lineTo(U(ax,ay)-.5,V(la)+.6);g.closePath();
   if(wallP){g.fillStyle=wallP;g.fill()}else{g.fillStyle='#4a443c';g.fill()}g.fillStyle=east?'rgba(8,7,6,.5)':'rgba(255,240,215,.06)';g.fill();const gr=g.createLinearGradient(0,V(hm),0,V(Math.min(la,lb)));gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.4)');g.fillStyle=gr;g.fill()};
- const hc=(x,y,c)=>x<0||y<0||x>=MW||y>=MH?0:HC[(y*MW+x)*4+c];
+ const hc=(x,y,c)=>x<0||y<0||x>=MW||y>=MH?0:HC[(y*MW+x)*4+c],bot0=(x,y)=>Math.min(hc(x,y,0),hc(x,y,1),hc(x,y,2),hc(x,y,3));
  for(let s=tx0+ty0;s<=tx1+ty1;s++)for(let x=Math.max(tx0,s-ty1);x<=Math.min(tx1,s-ty0);x++){const y=s-x,i=y*MW+x,k=HKD[i],o=i*4,c0=HC[o],c1=HC[o+1],c2=HC[o+2],c3=HC[o+3],m=HM[i],xa=x*TS,ya=y*TS,xb=xa+TS,yb=ya+TS;
   if(!scr(xa+TS/2,ya+TS/2,m))continue;
   const flat=c0===c1&&c1===c2&&c2===c3&&c3===m;
   if(!flat||m>0){const A=[xa-1,ya-1,TS+2,TS+2];
-   if(flat&&k<3){GRD(m);g.drawImage(terrCv,A[0]*TSF,A[1]*TSF,A[2]*TSF,A[3]*TSF,...A)}
+   if(flat&&k<3){GRD(m);g.drawImage(terrCv,A[0]*TSF,A[1]*TSF,A[2]*TSF,A[3]*TSF,...A);if(m>=1){g.fillStyle='rgba(255,246,228,.07)';g.fillRect(xa-1,ya-1,TS+2,TS+2)}}
    else{// Kachel in 3×3 Felder unterteilen; Felsflächen werden aufgeraut (an Tal- und Hochflächenkanten bleibt alles bündig)
     const od=k===4?-1:hOdd(c0,c1,c2,c3),n=k===2?1:3,
      bh=(fx,fy)=>{if(od===0||od===2)return fx+fy<1?c0+(c1-c0)*fx+(c3-c0)*fy:c2+(c3-c2)*(1-fx)+(c1-c2)*(1-fy);if(od>0)return fx>=fy?c0+(c1-c0)*fx+(c2-c1)*fy:c0+(c2-c3)*fx+(c3-c0)*fy;
@@ -1064,11 +1064,18 @@ function isoBake(C,cx,cy){const X0=cx*CHK,Y0=cy*CHK;let cv=C.cv;if(!cv){cv=C.cv=
       tex=k===2?0:k===4?1:rg>.04?2:k===3&&b1>.3&&b1<.99?1:0,X=q=>xa+q*TS/n,Y=j=>ya+j*TS/n;tri(X(q1),Y(j1),D[i1],X(q2),Y(j2),D[i2],X(q3),Y(j3),D[i3],tex,A[0],A[1],A[2],A[3],b1,b2,b3)};
     for(let j=0;j<n;j++)for(let q=0;q<n;q++){if((q+j+x+y)&1){T3(q,j,q+1,j,q,j+1);T3(q+1,j,q+1,j+1,q,j+1)}else{T3(q,j,q+1,j,q+1,j+1);T3(q,j,q+1,j+1,q,j+1)}}}}
   // Felsgruppen auf Hängen und Massiven: vorn hohe Säulen, auf der abgewandten Seite flache Brocken, innen Gipfel
-  if(isoRk&&k>=3&&!flat){const hs=q=>(((i+1)*2654435761^(q+1)*40503)>>>0)%10007/10007,u=x+.5,v=y+.5,ga=hSm(u+.5,v)-hSm(u-.5,v),gb=hSm(u,v+.5)-hSm(u,v-.5),face=-(ga+gb);
-   let near2=false;for(let dy=-1;dy<=1&&!near2;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<MW&&Y<MH&&HKD[Y*MW+X]===2){near2=true;break}}
-   const L=k===4&&m>1.5?isoRk.peak:face>.12?isoRk.cliff:isoRk.low,n=L.length?(L===isoRk.low?(hs(1)<.6?1:0):near2?0:hs(2)<.85?1:0):0;
-   for(let q=0;q<n;q++){const S=L[(hs(3+q)*L.length)|0],px=xa+TS*(.3+hs(5+q)*.4),py=ya+TS*(.3+hs(7+q)*.4),hh=Math.max(0,hAt(px,py)-(L===isoRk.cliff?.38:.1)),sc=(L===isoRk.low?.5:.5+hs(9+q)*.16),X=isoX(px,py)-X0,Y=isoY(px,py)-hh*HZ-Y0;g.setTransform(1,0,0,1,0,0);
-    if(hs(11+q)<.5)g.drawImage(S.c,X-S.m.ax*sc,Y-S.m.ay*sc,S.m.w*sc,S.m.h*sc);else{g.setTransform(-1,0,0,1,2*X,0);g.drawImage(S.c,X-(S.m.w-S.m.ax)*sc,Y-S.m.ay*sc,S.m.w*sc,S.m.h*sc)}}}
+  if(isoRk){const hs=q=>(((i+1)*2654435761^(q+1)*40503)>>>0)%10007/10007,u=x+.5,v=y+.5,ga=hSm(u+.5,v)-hSm(u-.5,v),gb=hSm(u,v+.5)-hSm(u,v-.5),gl=Math.hypot(ga,gb)||1,face=-(ga+gb);
+   const rk=(S,px,py,hh,sc,q)=>{const X=isoX(px,py)-X0,Y=isoY(px,py)-hh*HZ-Y0;g.setTransform(1,0,0,1,0,0);if(hs(11+q)<.5)g.drawImage(S.c,X-S.m.ax*sc,Y-S.m.ay*sc,S.m.w*sc,S.m.h*sc);else{g.setTransform(-1,0,0,1,2*X,0);g.drawImage(S.c,X-(S.m.w-S.m.ax)*sc,Y-S.m.ay*sc,S.m.w*sc,S.m.h*sc)}};
+   let near2=false;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<MW&&Y<MH&&HKD[Y*MW+X]===2){near2=true;break}}
+   // Hangfeld: Felssäulen stehen am Fuß und reichen bis über die Oberkante (sichtbare Seite), auf der Rückseite flache Brocken
+   if(k===3&&!flat&&!near2){const top=Math.max(c0,c1,c2,c3),bot=Math.min(c0,c1,c2,c3),dX=-ga/gl,dY=-gb/gl;
+    if(face>.1&&isoRk.cliff.length){const n=1+(hs(2)<.6?1:0);for(let q=0;q<n;q++){const S=isoRk.cliff[(hs(3+q)*isoRk.cliff.length)|0],o=(hs(5+q)-.5)*.8,px=xa+TS*(.5+dX*.28-dY*o),py=ya+TS*(.5+dY*.28+dX*o),hh=Math.max(0,hAt(px,py)-.12),need=(top-hh)*HZ+HZ*.25,sc=clamp(need/(S.m.ay*.82),.45,1.3);rk(S,px,py,hh,sc,q)}}
+    else if(isoRk.low.length&&hs(1)<.7){const S=isoRk.low[(hs(3)*isoRk.low.length)|0],px=xa+TS*(.5+dX*.15),py=ya+TS*(.5+dY*.15);rk(S,px,py,Math.max(0,hAt(px,py)-.05),.55,0)}}
+   // Felsmassiv: Gipfelgruppen, die vom Boden aus hochwachsen
+   else if(k===4&&isoRk.peak.length&&hs(2)<.8){const S=(m>1.5?isoRk.peak:isoRk.cliff)[(hs(3)*(m>1.5?isoRk.peak:isoRk.cliff).length)|0],px=xa+TS*(.3+hs(5)*.4),py=ya+TS*(.3+hs(7)*.4),hh=Math.max(0,bot0(x,y)),need=(m-hh)*HZ+HZ*.3,sc=clamp(need/(S.m.ay*.85),.45,1.5);rk(S,px,py,hh,sc,0)}
+   // Hochfläche an der Kante: Felsbrocken auf dem Rand, damit der Hang ins Plateau übergeht
+   else if(k===1&&flat&&isoRk.low.length){let e=0;for(const[dx,dy]of[[1,0],[0,1],[1,1],[-1,1],[1,-1]]){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<MW&&Y<MH&&HKD[Y*MW+X]===3)e++}
+    if(e&&hs(1)<.75){const S=isoRk.low[(hs(3)*isoRk.low.length)|0];rk(S,xa+TS*(.55+hs(5)*.3),ya+TS*(.55+hs(7)*.3),1,.42+hs(9)*.15,0)}}}
   // Schlagschatten nach Osten und Kontaktschatten unter Hängen (auf ebenen Kacheln)
   if(flat&&k<=1){const h0=m,wN=Math.max(hc(x-1,y,1),hc(x-1,y,2))-h0,nN=Math.max(hc(x,y-1,3),hc(x,y-1,2))-h0;
    if(wN>.3){GRD(h0);const gr=g.createLinearGradient(xa,0,xa+TS*Math.min(1,.55+wN*.35),0);gr.addColorStop(0,'rgba(8,8,12,.34)');gr.addColorStop(1,'rgba(8,8,12,0)');g.fillStyle=gr;g.fillRect(xa,ya,TS,TS)}

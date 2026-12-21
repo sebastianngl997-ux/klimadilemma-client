@@ -194,6 +194,13 @@ if opt.get('walk'):
     import numpy as np
     hz=float(opt['walk'])*H;me=hull.data;co0=np.zeros(len(me.vertices)*3);me.vertices.foreach_get('co',co0);co0=co0.reshape(-1,3)
     for p in range(NA):
+        if opt.get('gait')=='spider':
+            # Spinnengang: zwei Beingruppen (über Kreuz) schwenken abwechselnd um die Hochachse und heben dabei an
+            c=co0.copy();r=np.hypot(c[:,0],c[:,1]);r0=float(opt.get('r0','.2'));w=np.clip((r-r0)/.18,0,1)*np.clip((hz-c[:,2])/(.12*H),0,1)
+            grp=np.sign(c[:,0]*c[:,1]+1e-9);ph=2*math.pi*p/NA;a=math.radians(16)*math.sin(ph)*grp*w
+            x,y=c[:,0],c[:,1];c[:,0]=x*np.cos(a)-y*np.sin(a);c[:,1]=x*np.sin(a)+y*np.cos(a)
+            c[:,2]+=.045*np.maximum(0,grp*math.cos(ph))*w
+            me.vertices.foreach_set('co',c.ravel());me.update();hf+=frames([hull],[],[hull],'h');continue
         th=math.radians(24)*math.sin(2*math.pi*p/NA);c=co0.copy();leg=c[:,2]<hz;sd=np.sign(c[:,1]);a=th*sd
         x,z=c[:,0],c[:,2]-hz;nx=x*np.cos(a)+z*np.sin(a);nz=-x*np.sin(a)+z*np.cos(a)
         lift=np.where(sd*np.sin(2*math.pi*p/NA)>0,0,0)

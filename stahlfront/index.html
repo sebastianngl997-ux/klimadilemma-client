@@ -2225,10 +2225,10 @@ function drawUVox(c,t,pc,ang,tur,recoil,trk,mov){const vk='unit_'+t+'_v',m=ASSET
  if(d.cat==='sea'&&mov)wake(c,ang,fw*f*.55,VSUB);
  c.save();c.translate(0,-al+bob);
  if(VSUB){c.globalAlpha=.42;c.drawImage(vShadow(vk),fx,row*fh,fw,fh,-m.ax*f,-m.ay*f/TY,fw*f,fh*f/TY);c.globalAlpha=1;c.restore();return true}
- c.drawImage(tinted(vk,pc),fx,row*fh,fw,fh,-m.ax*f,-m.ay*f/TY,fw*f,fh*f/TY);
+ const sq=c.imageSmoothingQuality;c.imageSmoothingQuality='high';c.drawImage(tinted(vk,pc),fx,row*fh,fw,fh,-m.ax*f,-m.ay*f/TY,fw*f,fh*f/TY);
  if(t==='heli')tur=ang+gtime*21;
  const tk=vk+'t',mt=ASSETS[tk];if(mt&&IMG[tk]){if(recoil)c.translate(-Math.cos(tur)*recoil*.6,-Math.sin(tur)*recoil*.6);c.drawImage(tinted(tk,pc),fr(invIsoA(tur))*mt.fw,0,mt.fw,mt.h,-mt.ax*f,-mt.ay*f/TY,mt.fw*f,mt.h*f/TY)}
- c.restore();return true}
+ c.imageSmoothingQuality=sq;c.restore();return true}
 function onAssets(){for(const k in spr)delete spr[k];for(const k in icons)delete icons[k];if(running){buildGrid();renderTerrainKeep()}}
 function renderTerrainKeep(){}
 

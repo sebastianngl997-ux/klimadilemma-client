@@ -20,13 +20,13 @@ for r, _, fs in os.walk(SRC):
 os.makedirs(os.path.join(DST, 'assets', 'vopack'), exist_ok=True)
 for pk, L in packs.items():
     off = 0
-    with open(os.path.join(DST, 'assets', 'vopack', pk + '.bin'), 'wb') as o:
+    with open(os.path.join(DST, 'assets', 'vopack', pk + '.mp3'), 'wb') as o:
         for name, full in sorted(L):
             b = open(full, 'rb').read(); o.write(b); idx[name] = [pk, off, len(b)]; off += len(b)
 json.dump(idx, open(os.path.join(DST, 'assets', 'vopack.json'), 'w'), separators=(',', ':'))
 pc = os.path.join(DST, 'precache.json')
 if os.path.exists(pc):
     L = [u for u in json.load(open(pc)) if not u.startswith('assets/vo/')]
-    json.dump(L + ['assets/vopack.json'] + ['assets/vopack/%s.bin' % p for p in packs], open(pc, 'w'))
+    json.dump(L + ['assets/vopack.json'] + ['assets/vopack/%s.mp3' % p for p in packs], open(pc, 'w'))
 n = sum(len(fs) for _, _, fs in os.walk(DST))
 print('Online-Fassung: %d Dateien, %d Sprachpakete -> %s' % (n, len(packs), os.path.normpath(DST)))

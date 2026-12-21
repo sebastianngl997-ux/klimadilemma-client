@@ -2,7 +2,7 @@
 # Gleiche Kamera und gleiches Licht wie die Gebäude (iso_lib). Wanne und Turm werden getrennt gerendert,
 # damit sich der Turm im Spiel unabhängig drehen kann. Beide Blätter haben denselben Bezugspunkt (Turmdrehpunkt am Boden).
 # Aufruf:
-#   blender -b -P veh_render.py -- <modell> <ausgabeordner> <name> [n=32] [turm=zmin,xmin,xmax] [front=+x|-x|+y|-y] [team=.35]
+#   blender -b -P veh_render.py -- <modell> <ausgabeordner> <name> [n=32] [turm=zmin,xmin,xmax] [front=+x|-x|+y|-y] [team=.35] [bw=.06 halbe Rohrbreite] [air=1 ohne Bodenschatten] [paint=1 Wüstentarnung für weiße Modelle] [tex=bild.png für OBJ ohne Material]
 # turm: Ecken oberhalb zmin (relativ, 0=Boden 1=Dach) und x zwischen xmin..xmax (relativ zur Länge, -0.5..0.5) gehören zum Turm.
 import sys,os,math,json,bpy,bmesh
 sys.path.insert(0,os.path.dirname(__file__))
@@ -12,15 +12,18 @@ from mathutils import Vector,Matrix
 from bpy_extras.object_utils import world_to_camera_view
 
 a=sys.argv[sys.argv.index('--')+1:];src,out,name=a[0],a[1],a[2];opt=dict(x.split('=',1) for x in a[3:])
-N=int(opt.get('n',32));BR=float(opt.get('hell','1.0'));front=opt.get('front','+x');team=float(opt.get('team','.85'))
+N=int(opt.get('n',32));BR=float(opt.get('hell','1.0'));front=opt.get('front','+x');team=float(opt.get('team','.85'));BW=float(opt.get('bw','.06'))
 tur=[float(v) for v in opt['turm'].split(',')] if 'turm' in opt else None
 iso_lib.RES=int(opt.get('res','240'))
 os.makedirs(out,exist_ok=True)
 
 def load():
     sc=reset()
+    if opt.get('air'):
+        for g in [x for x in sc.objects if x.type=='MESH' and x.is_shadow_catcher]:bpy.data.objects.remove(g)   # Flieger: Schatten zeichnet das Spiel am Boden
     bg=sc.world.node_tree.nodes['Background'];bg.inputs[0].default_value=(.66,.64,.6,1);bg.inputs[1].default_value=.55   # neutrales Umgebungslicht: kein Blaustich
     if src.lower().endswith('.obj'):bpy.ops.wm.obj_import(filepath=src)
+    elif src.lower().endswith('.fbx'):bpy.ops.import_scene.fbx(filepath=src)
     else:bpy.ops.import_scene.gltf(filepath=src)
     ms=[o for o in sc.objects if o.type=='MESH' and not o.is_shadow_catcher]
     for o in ms:o.select_set(True)
@@ -40,13 +43,13 @@ def split(o,H):
     """Turm als eigenes Objekt abtrennen; Drehpunkt = Mitte der Turmecken (x,y), Modell so verschieben, dass er auf (0,0) liegt"""
     if not tur:return o,None,(0,0)
     zmin,xmin,xmax=tur;bm=bmesh.new();bm.from_mesh(o.data)
-    sel=[f for f in bm.faces if all(v.co.z>zmin*H and xmin<=v.co.x<=xmax or v.co.z>zmin*H and v.co.x>xmax and abs(v.co.y)<.06 for v in f.verts)]
+    sel=[f for f in bm.faces if all(v.co.z>zmin*H and xmin<=v.co.x<=xmax or v.co.z>zmin*H and v.co.x>xmax and abs(v.co.y)<BW for v in f.verts)]
     for f in bm.faces:f.select=False
     for f in sel:f.select=True
     pts=[v.co for f in sel for v in f.verts if xmin<=v.co.x<=xmax];px=(min(p.x for p in pts)+max(p.x for p in pts))/2;py=(min(p.y for p in pts)+max(p.y for p in pts))/2
     bm.to_mesh(o.data);bm.free()
     bpy.context.view_layer.objects.active=o;bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.separate(type='SELECTED');bpy.ops.object.mode_set(mode='OBJECT')
-    t=[x for x in bpy.context.selected_objects if x!=o][0]
+    t=[x for x in bpy.context.selected_objects if x!=o and x.type=='MESH'][0]
     for x in(o,t):x.data.transform(Matrix.Translation(Vector((-px,-py,0))))
     return o,t,(px,py)
 
@@ -84,11 +87,49 @@ def frames(objs,hide,rotobj,tag):
         ims.append(Image.open(p).convert('RGBA'))
     return ims
 
+def demag(im):
+    """Magenta-Reste vom Freistell-Hintergrund der KI-Generatoren (Rotoren, Raketen) zu Grau entsättigen"""
+    import numpy as np
+    a=np.asarray(im).astype(np.float32);r,g,b=a[...,0],a[...,1],a[...,2]
+    m=(r-g>14)&(b-g>14)
+    y=r*.3+g*.59+b*.11
+    for c in range(3):a[...,c]=np.where(m,y,a[...,c])
+    return Image.fromarray(a.clip(0,255).astype(np.uint8),'RGBA')
+
+def paint(o):
+    """Weiße Rohmodelle (ohne Farbtextur) mit Wüstentarnung bemalen: Tarnflecken × vorhandene Textur (behält dunkle Details)"""
+    if not o.data.materials:
+        m=bpy.data.materials.new('roh');m.use_nodes=True;m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.85,.85,.82,1);o.data.materials.append(m)
+    for m in o.data.materials:
+        if not m or not m.use_nodes:continue
+        nt=m.node_tree;bs=next((n for n in nt.nodes if n.type=='BSDF_PRINCIPLED'),None)
+        if not bs:continue
+        inp=bs.inputs['Base Color'];src_l=inp.links[0].from_socket if inp.links else None
+        tc=nt.nodes.new('ShaderNodeTexCoord');nz=nt.nodes.new('ShaderNodeTexNoise');nz.inputs['Scale'].default_value=7;nz.inputs['Detail'].default_value=2
+        nt.links.new(tc.outputs['Object'],nz.inputs['Vector'])
+        cr=nt.nodes.new('ShaderNodeValToRGB');cr.color_ramp.interpolation='CONSTANT'
+        cr.color_ramp.elements[0].position=0;cr.color_ramp.elements[0].color=(.50,.43,.30,1)
+        cr.color_ramp.elements[1].position=.56;cr.color_ramp.elements[1].color=(.36,.31,.21,1)
+        nt.links.new(nz.outputs['Fac'],cr.inputs['Fac'])
+        mu=nt.nodes.new('ShaderNodeMixRGB');mu.blend_type='MULTIPLY';mu.inputs[0].default_value=1
+        nt.links.new(cr.outputs['Color'],mu.inputs[1])
+        if src_l:nt.links.new(src_l,mu.inputs[2])
+        else:mu.inputs[2].default_value=inp.default_value
+        nt.links.new(mu.outputs[0],inp)
+
+def addtex(o,png):
+    """OBJ ohne Materialdatei: Farbtextur über die UVs zuweisen"""
+    m=bpy.data.materials.new('tex');m.use_nodes=True;nt=m.node_tree;bs=nt.nodes['Principled BSDF']
+    t=nt.nodes.new('ShaderNodeTexImage');t.image=bpy.data.images.load(png);nt.links.new(t.outputs['Color'],bs.inputs['Base Color'])
+    o.data.materials.clear();o.data.materials.append(m)
+
 o,H=load()
+if opt.get('tex'):addtex(o,opt['tex'])
+if opt.get('paint'):paint(o)
 hull,turret,piv=split(o,H)
 if turret:
     for i,m in enumerate(turret.data.materials):turret.data.materials[i]=m.copy()
-    teamify(hull,0);teamify(turret,team)
+    teamify(hull,float(opt.get('hteam','0')));teamify(turret,team)
 else:teamify(hull,team*.6)
 ax,ay=iso_lib.RES/2,iso_lib.RES/2+.18*iso_lib.RES
 from PIL import Image
@@ -104,6 +145,7 @@ for ims,key in((hf,'unit_'+name+'_v'),(tf,'unit_'+name+'_vt')):
     if not ims:continue
     sh=Image.new('RGBA',(fw*N,fh))
     for k,im in enumerate(ims):sh.paste(im.crop(bb),(k*fw,0))
+    sh=demag(sh)
     sh.save(os.path.join(out,key+'.png'));meta[key]={'w':fw*N,'h':fh,'n':N,'fw':fw,'ax':round(ax-bb[0],1),'ay':round(ay-bb[1],1),'piv':[round(piv[0],3),round(piv[1],3)]}
     print('OK',key,meta[key])
 os.remove(os.path.join(out,'_f.png'))

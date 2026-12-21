@@ -2,7 +2,7 @@
 # Gleiche Kamera und gleiches Licht wie die Gebäude (iso_lib). Wanne und Turm werden getrennt gerendert,
 # damit sich der Turm im Spiel unabhängig drehen kann. Beide Blätter haben denselben Bezugspunkt (Turmdrehpunkt am Boden).
 # Aufruf:
-#   blender -b -P veh_render.py -- <modell> <ausgabeordner> <name> [n=32] [turm=zmin,xmin,xmax] [front=+x|-x|+y|-y] [team=.35] [bw=.06 halbe Rohrbreite] [air=1 ohne Bodenschatten] [paint=1 Wüstentarnung für weiße Modelle] [tex=bild.png für OBJ ohne Material]
+#   blender -b -P veh_render.py -- <modell> <ausgabeordner> <name> [n=32] [turm=zmin,xmin,xmax] [front=+x|-x|+y|-y] [team=.35] [bw=.06 halbe Rohrbreite] [air=1 ohne Bodenschatten] [paint=1 Wüstentarnung für weiße Modelle] [tex=bild.png für OBJ ohne Material] [sink=.15 Wasserlinie] [noshadow=1] [walk=.37 na=4 Laufphasen]
 # turm: Ecken oberhalb zmin (relativ, 0=Boden 1=Dach) und x zwischen xmin..xmax (relativ zur Länge, -0.5..0.5) gehören zum Turm.
 import sys,os,math,json,bpy,bmesh
 sys.path.insert(0,os.path.dirname(__file__))
@@ -19,7 +19,7 @@ os.makedirs(out,exist_ok=True)
 
 def load():
     sc=reset()
-    if opt.get('air'):
+    if opt.get('air') or opt.get('sink') or opt.get('noshadow'):
         for g in [x for x in sc.objects if x.type=='MESH' and x.is_shadow_catcher]:bpy.data.objects.remove(g)   # Flieger: Schatten zeichnet das Spiel am Boden
     bg=sc.world.node_tree.nodes['Background'];bg.inputs[0].default_value=(.66,.64,.6,1);bg.inputs[1].default_value=.55   # neutrales Umgebungslicht: kein Blaustich
     if src.lower().endswith('.obj'):bpy.ops.wm.obj_import(filepath=src)
@@ -124,6 +124,13 @@ def addtex(o,png):
     o.data.materials.clear();o.data.materials.append(m)
 
 o,H=load()
+if opt.get('sink'):
+    # Schiffe: um sink*H absenken und alles unter der Wasserlinie abschneiden (der rote Rumpf liegt im Wasser)
+    import bmesh as _bm
+    o.data.transform(Matrix.Translation(Vector((0,0,-float(opt['sink'])*H))))
+    b=_bm.new();b.from_mesh(o.data);g=b.verts[:]+b.edges[:]+b.faces[:]
+    _bm.ops.bisect_plane(b,geom=g,plane_co=(0,0,0),plane_no=(0,0,1),clear_inner=True);b.to_mesh(o.data);b.free()
+    H=H*(1-float(opt['sink']))
 if opt.get('tex'):addtex(o,opt['tex'])
 if opt.get('paint'):paint(o)
 hull,turret,piv=split(o,H)
@@ -133,7 +140,19 @@ if turret:
 else:teamify(hull,team*.6)
 ax,ay=iso_lib.RES/2,iso_lib.RES/2+.18*iso_lib.RES
 from PIL import Image
-hf=frames([hull],[turret] if turret else [],[hull]+([turret] if turret else []),'h')
+NA=int(opt.get('na','1'));hf=[]
+if opt.get('walk'):
+    # Kampfläufer: Beine unterhalb der Hüfte gegenläufig um die Hüftachse schwingen, NA Phasen = Bildzeilen
+    import numpy as np
+    hz=float(opt['walk'])*H;me=hull.data;co0=np.zeros(len(me.vertices)*3);me.vertices.foreach_get('co',co0);co0=co0.reshape(-1,3)
+    for p in range(NA):
+        th=math.radians(24)*math.sin(2*math.pi*p/NA);c=co0.copy();leg=c[:,2]<hz;sd=np.sign(c[:,1]);a=th*sd
+        x,z=c[:,0],c[:,2]-hz;nx=x*np.cos(a)+z*np.sin(a);nz=-x*np.sin(a)+z*np.cos(a)
+        lift=np.where(sd*np.sin(2*math.pi*p/NA)>0,0,0)
+        c[leg,0]=nx[leg];c[leg,2]=nz[leg]+hz
+        me.vertices.foreach_set('co',c.ravel());me.update()
+        hf+=frames([hull],[],[hull],'h')
+else:hf=frames([hull],[turret] if turret else [],[hull]+([turret] if turret else []),'h')
 tf=frames([turret],[hull],[turret],'t') if turret else []
 # gemeinsamer Zuschnitt über alle Bilder
 bb=None
@@ -143,10 +162,10 @@ for im in hf+tf:
 fw,fh=bb[2]-bb[0],bb[3]-bb[1];meta={}
 for ims,key in((hf,'unit_'+name+'_v'),(tf,'unit_'+name+'_vt')):
     if not ims:continue
-    sh=Image.new('RGBA',(fw*N,fh))
-    for k,im in enumerate(ims):sh.paste(im.crop(bb),(k*fw,0))
+    na=len(ims)//N;sh=Image.new('RGBA',(fw*N,fh*na))
+    for k,im in enumerate(ims):sh.paste(im.crop(bb),((k%N)*fw,(k//N)*fh))
     sh=demag(sh)
-    sh.save(os.path.join(out,key+'.png'));meta[key]={'w':fw*N,'h':fh,'n':N,'fw':fw,'ax':round(ax-bb[0],1),'ay':round(ay-bb[1],1),'piv':[round(piv[0],3),round(piv[1],3)]}
+    sh.save(os.path.join(out,key+'.png'));meta[key]={'w':fw*N,'h':fh,'na':na,'n':N,'fw':fw,'ax':round(ax-bb[0],1),'ay':round(ay-bb[1],1),'piv':[round(piv[0],3),round(piv[1],3)]}
     print('OK',key,meta[key])
 os.remove(os.path.join(out,'_f.png'))
 mf=os.path.join(out,'meta.json');M=json.load(open(mf)) if os.path.exists(mf) else {};M.update(meta);json.dump(M,open(mf,'w'),indent=0)

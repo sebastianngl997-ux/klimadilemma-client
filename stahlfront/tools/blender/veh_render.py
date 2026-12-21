@@ -74,6 +74,31 @@ def teamify(o,f):
         mix.inputs[2].default_value=(.12,.2,.62,1)
         dk=nt.nodes.new('ShaderNodeMixRGB');dk.blend_type='MULTIPLY';dk.inputs[0].default_value=1;dk.inputs[2].default_value=(BR,BR,BR*.96,1);nt.links.new(mix.outputs[0],dk.inputs[1]);nt.links.new(dk.outputs[0],inp)
 
+def project(objs,png):
+    """Altes Draufsicht-Bild (Gemini) von oben auf das Modell projizieren: Fotodetail und Markierungen statt Plastikoberfläche"""
+    from PIL import Image as _I
+    im=_I.open(png);W,Hh=im.size;b=im.split()[3].point(lambda v:255 if v>8 else 0).getbbox()
+    img=bpy.data.images.load(png)
+    m=bpy.data.materials.new('proj');m.use_nodes=True;nt=m.node_tree;bs=nt.nodes['Principled BSDF']
+    t=nt.nodes.new('ShaderNodeTexImage');t.image=img;t.interpolation='Cubic';t.extension='EXTEND'
+    uvn=nt.nodes.new('ShaderNodeUVMap');uvn.uv_map='proj';nt.links.new(uvn.outputs[0],t.inputs[0])
+    # Seitenflächen etwas dunkler (Projektion zieht dort Streifen)
+    geo=nt.nodes.new('ShaderNodeNewGeometry');sep=nt.nodes.new('ShaderNodeSeparateXYZ');nt.links.new(geo.outputs['Normal'],sep.inputs[0])
+    mr=nt.nodes.new('ShaderNodeMapRange');mr.inputs[1].default_value=.2;mr.inputs[2].default_value=.8;mr.inputs[3].default_value=.62;mr.inputs[4].default_value=1;nt.links.new(sep.outputs[2],mr.inputs[0])
+    hs=nt.nodes.new('ShaderNodeHueSaturation');nt.links.new(t.outputs['Color'],hs.inputs['Color'])
+    ms=nt.nodes.new('ShaderNodeMapRange');ms.inputs[1].default_value=.55;ms.inputs[2].default_value=.85;ms.inputs[3].default_value=0;ms.inputs[4].default_value=1;nt.links.new(sep.outputs[2],ms.inputs[0]);nt.links.new(ms.outputs[0],hs.inputs['Saturation'])   # Seiten grau: keine Teamfarben-Streifen
+    mu=nt.nodes.new('ShaderNodeMixRGB');mu.blend_type='MULTIPLY';mu.inputs[0].default_value=1;nt.links.new(hs.outputs['Color'],mu.inputs[1])
+    cmb=nt.nodes.new('ShaderNodeCombineXYZ');[nt.links.new(mr.outputs[0],cmb.inputs[i]) for i in range(3)];nt.links.new(cmb.outputs[0],mu.inputs[2])
+    nt.links.new(mu.outputs[0],bs.inputs['Base Color']);bs.inputs['Roughness'].default_value=.82;bs.inputs['Specular IOR Level'].default_value=.15
+    for o in objs:
+        me=o.data;V=[v.co for v in me.vertices];x0=min(v.x for v in V);x1=max(v.x for v in V);y0=min(v.y for v in V);y1=max(v.y for v in V)
+        uv=me.uv_layers.get('proj') or me.uv_layers.new(name='proj');me.uv_layers.active=uv
+        for lp in me.loops:
+            c=me.vertices[lp.vertex_index].co
+            px=b[0]+(c.x-x0)/(x1-x0)*(b[2]-b[0]);py=b[1]+(y1-c.y)/(y1-y0)*(b[3]-b[1])   # Bildzeilen nach unten = Süden = -y
+            uv.data[lp.index].uv=(px/W,1-py/Hh)
+        me.materials.clear();me.materials.append(m)
+
 def frames(objs,hide,rotobj,tag):
     sc=bpy.context.scene;cam=sc.camera;R=iso_lib.RES
     for h in hide:h.hide_render=True
@@ -133,8 +158,11 @@ if opt.get('sink'):
     H=H*(1-float(opt['sink']))
 if opt.get('tex'):addtex(o,opt['tex'])
 if opt.get('paint'):paint(o)
+if opt.get('proj'):project([o],opt['proj'])
 hull,turret,piv=split(o,H)
-if turret:
+if opt.get('projt') and turret:project([turret],opt['projt'])
+if opt.get('proj'):pass
+elif turret:
     for i,m in enumerate(turret.data.materials):turret.data.materials[i]=m.copy()
     teamify(hull,float(opt.get('hteam','0')));teamify(turret,team)
 else:teamify(hull,team*.6)

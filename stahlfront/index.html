@@ -1081,7 +1081,7 @@ function isoReset(){isoCh.clear();isoRock=null;isoWall=null;isoRk=null}
 // Stelle der Geländegrafik hat sich geändert (Krater, Spuren, Fundamente): betroffene Chunks neu backen
 function isoTouch(x,y,r=TS,now=false){if(!ISO||!isoCh.size)return;const sx=isoX(x,y),sy=isoY(x,y);for(let cy=Math.floor((sy-r-HZ*2)/CHK);cy<=Math.floor((sy+r)/CHK);cy++)for(let cx=Math.floor((sx-r)/CHK);cx<=Math.floor((sx+r)/CHK);cx++){const c=isoCh.get(cx+','+cy);if(c&&(!c.dirty||now))c.dirty=now?1:performance.now()}}
 function isoTex(){if(isoRock)return;const mk=(im,mul,w,h)=>{const c=document.createElement('canvas');c.width=w||im.width;c.height=h||im.height;const g=c.getContext('2d');g.drawImage(im,0,0,c.width,c.height);if(mul){g.globalCompositeOperation='multiply';g.fillStyle=mul;g.fillRect(0,0,c.width,c.height)}return c};
- const th=opts.theme,rt=IMG.ter_rocktop;isoRock=rt?mk(rt,th==='wueste'?'#d9b48a':th==='winter'?'#b9c0cc':'#bdbbb0'):null;const w=IMG['ter_face_'+th]||IMG['ter_cliff_s_'+th];isoWall=w?mk(w,th==='wueste'?'#d8c3a6':th==='gras'?'#c9c3b4':null):null;
+ const th=opts.theme,rt=IMG.ter_rocktop;isoRock=rt?mk(rt,th==='wueste'?'#bf9468':th==='winter'?'#aab2be':'#a09b8e'):null;const w=IMG['ter_face_'+th]||IMG['ter_cliff_s_'+th];isoWall=w?mk(w,th==='wueste'?'#d8c3a6':th==='gras'?'#c9c3b4':null):null;
  // Felsgruppen (Blender) je Klima einfärben
  isoRk={cliff:[],low:[],peak:[]};let WAV=null;if(isoWall){const q=document.createElement('canvas');q.width=q.height=1;const qg=q.getContext('2d');qg.drawImage(isoWall,0,0,1,1);const d=qg.getImageData(0,0,1,1).data,mx=Math.max(d[0],d[1],d[2])||1,f=v=>Math.min(255,Math.round(v/mx*255*.92));WAV=`rgb(${f(d[0])},${f(d[1])},${f(d[2])})`}const tint=th==='wueste'?'rgba(150,108,62,0)':th==='winter'?'rgba(215,228,245,.28)':'rgba(92,88,64,.22)',flt=th==='wueste'?'contrast(1.05)':th==='winter'?'saturate(.25) brightness(1.05)':'saturate(.4) brightness(.9)';   // übermalte Felsen sind Sandstein: nur in Gras/Winter entsättigen
  for(const kd in isoRk)for(let i=0;i<8;i++){const k='iso_rock_'+kd+i,im=IMG[k];if(!im)break;const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.filter=flt;g.drawImage(im,0,0);g.filter='none';g.globalCompositeOperation='source-atop';g.fillStyle=tint;g.fillRect(0,0,c.width,c.height);if(WAV){g.globalCompositeOperation='multiply';g.fillStyle=WAV;g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='destination-in';g.drawImage(im,0,0)}
@@ -1133,10 +1133,11 @@ function isoBake(C,cx,cy){const X0=cx*CHK,Y0=cy*CHK;let cv=C.cv;if(!cv){cv=C.cv=
      let amp=k===4?.22*sat(h*3):.3*sat(3*h)*sat(3*Math.abs(h-1));
      if(amp>0){// neben Rampen nicht aufrauen, damit die Fahrbahn bündig anschließt
       const X0=q===0?x-1:x,X1=q===n?x+1:x,Y0=j===0?y-1:y,Y1=j===n?y+1:y;for(let Y=Y0;Y<=Y1&&amp;Y++)for(let X=X0;X<=X1;X++)if(X>=0&&Y>=0&&X<MW&&Y<MH&&HKD[Y*MW+X]===2){amp=0;break}}
+     if(k===3&&!RN)h=clamp((hSm(gu,gv)-.5)*1.5+.5+(vfb(gu*1.3+40,gv*1.3+11)-.5)*.3,0,1);   // Kante folgt dem geglätteten Höhenfeld: keine Treppen an schrägen Kanten
      if(k===3&&h>0&&h<1&&!RN){const t=clamp((h-.34)/.32,0,1);h=t*t*(3-2*t);amp=.05*sat(4*h)*sat(4*(1-h))}   // TS-Klippe: fast senkrechte Wand in schmalem Band
      const rn=vfb(gu*2.6+7,gv*2.6+91)-.5;B.push(h);D.push(h+rn*2*amp);JX.push(0);JY.push(0)}
     const V=(q,j)=>j*(n+1)+q,T3=(q1,j1,q2,j2,q3,j3)=>{const i1=V(q1,j1),i2=V(q2,j2),i3=V(q3,j3),b1=B[i1],b2=B[i2],b3=B[i3],rg=Math.max(b1,b2,b3)-Math.min(b1,b2,b3),
-      av=(b1+b2+b3)/3,tex=k===2||RN?0:k===4?(Math.max(b1,b2,b3)<.04?0:1):k===3&&!RN&&rg>.02?2:av>.8?0:rg>.04&&av>.1?2:k===3&&b1>.3&&b1<.99?1:0,X=(q,i)=>xa+q*TS/n+JX[i],Y=(j,i)=>ya+j*TS/n+JY[i];tri(X(q1,i1),Y(j1,i1),D[i1],X(q2,i2),Y(j2,i2),D[i2],X(q3,i3),Y(j3,i3),D[i3],tex,A[0],A[1],A[2],A[3],b1,b2,b3)};
+      av=(b1+b2+b3)/3,tex=k===2||RN?0:k===4?(Math.max(b1,b2,b3)<.04?0:1):k===3&&!RN&&rg>.02?2:av>.8?((k===3||k===1)&&!RN&&hSm(x+(q1+q2+q3)/3/n,y+(j1+j2+j3)/3/n)+(vfb(x*2.1+(q1+q2+q3)/n*.7,y*2.1+(j1+j2+j3)/n*.7)-.5)*.12<.9?1:0):rg>.04&&av>.1?2:k===3&&b1>.3&&b1<.99?1:0,X=(q,i)=>xa+q*TS/n+JX[i],Y=(j,i)=>ya+j*TS/n+JY[i];tri(X(q1,i1),Y(j1,i1),D[i1],X(q2,i2),Y(j2,i2),D[i2],X(q3,i3),Y(j3,i3),D[i3],tex,A[0],A[1],A[2],A[3],b1,b2,b3)};
     for(let j=0;j<n;j++)for(let q=0;q<n;q++){if((q+j+x+y)&1){T3(q,j,q+1,j,q,j+1);T3(q+1,j,q+1,j+1,q,j+1)}else{T3(q,j,q+1,j,q+1,j+1);T3(q,j,q+1,j+1,q,j+1)}}}}
   // Felsgruppen auf Hängen und Massiven: vorn hohe Säulen, auf der abgewandten Seite flache Brocken, innen Gipfel
   if(isoRk){const hs=q=>(((i+1)*2654435761^(q+1)*40503)>>>0)%10007/10007,u=x+.5,v=y+.5,ga=hSm(u+.5,v)-hSm(u-.5,v),gb=hSm(u,v+.5)-hSm(u,v-.5),gl=Math.hypot(ga,gb)||1,face=-(ga+gb);
@@ -1152,7 +1153,7 @@ function isoBake(C,cx,cy){const X0=cx*CHK,Y0=cy*CHK;let cv=C.cv;if(!cv){cv=C.cv=
    // Felsmassiv: Gipfelgruppen, die vom Boden aus hochwachsen
    else if(k===4&&isoRk.peak.length&&hs(2)<.6){const LL=hs(4)<.15&&m>.5?isoRk.peak:isoRk.low,S=LL[(hs(3)*LL.length)|0],px=xa+TS*(.3+hs(5)*.4),py=ya+TS*(.3+hs(7)*.4),hh=Math.max(0,bot0(x,y)),sc=LL===isoRk.peak?.32+hs(9)*.12:.38+hs(9)*.14;rk(S,px,py,Math.max(0,hAt(px,py)-.1),sc,0)}
    // Hochfläche an der Kante: Felsbrocken auf dem Rand, damit der Hang ins Plateau übergeht
-   else if(k===1&&flat&&isoRk.low.length){let e=0;for(const[dx,dy]of[[1,0],[0,1],[1,1],[-1,1],[1,-1]]){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<MW&&Y<MH&&HKD[Y*MW+X]===3)e++}
+   else if(k===1&&flat&&isoRk.low.length){let e=0;for(const[dx,dy]of[[1,0],[0,1],[1,1],[-1,1],[1,-1],[-1,0],[0,-1],[-1,-1]]){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<MW&&Y<MH&&HKD[Y*MW+X]===3)e++}
     if(e){const n=2+(hs(1)*4|0);for(let q=0;q<n;q++)peb(xa+TS*(.25+hs(5+q)*.75),ya+TS*(.25+hs(7+q)*.75),1,1.4+hs(9+q)*2.4,hs(11+q)*7.3);if(hs(2)<.12){const S=isoRk.low[(hs(3)*isoRk.low.length)|0];rk(S,xa+TS*(.5+hs(5)*.4),ya+TS*(.5+hs(7)*.4),1,.22,0)}}}}
   // Schlagschatten nach Osten und Kontaktschatten unter Hängen (auf ebenen Kacheln)
   if(false){const h0=m,wN=Math.max(hc(x-1,y,1),hc(x-1,y,2))-h0,nN=Math.max(hc(x,y-1,3),hc(x,y-1,2))-h0;
@@ -2895,7 +2896,7 @@ setInterval(()=>{const n=performance.now(),h=HALT();if(!h)actT+=n-actLast;actLas
  // Story hat Vorrang: Geräusche, Musik und Ansagen leiser, solange eine Story-Stimme spricht
  {const st=storyOn()&&!h;if(AC&&master&&st!==DUCK){DUCK=st;master.gain.setTargetAtTime(st?.42*.38:.42,AC.currentTime,.25)}for(const a of VOA)if(a.ann)a.volume=st?.35:.9}
  for(let i=HTQ.length-1;i>=0;i--)if(HTQ[i].d<=actT){const t=HTQ.splice(i,1)[0];try{t.f()}catch(e){}}},100);
-function voNext(){if(voBusy&&actT-voT<5000||!voQ.length)return;if(HALT()){hT(voNext,300);return}const t=voQ.shift(),aid=ANNID(t);if(VOF.has(aid)){const a=new Audio('assets/vo/'+aid+'.mp3');a.ann=1;a.volume=storyOn()?.35:.9;VOA.add(a);voBusy=true;voT=actT;a.onended=a.onerror=()=>{voBusy=false;setTimeout(voNext,120)};a.play().catch(()=>{voBusy=false;setTimeout(voNext,120)});return}if(!window.speechSynthesis||storyOn()||STTS)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(voVoice)u.voice=voVoice;u.rate=1.08;u.pitch=.8;u.volume=1;voBusy=true;voT=actT;u.onend=u.onerror=()=>{voBusy=false;setTimeout(voNext,150)};setTimeout(()=>speechSynthesis.speak(u),160)}catch(e){voBusy=false}}
+function voNext(){if(voBusy&&actT-voT<5000||!voQ.length)return;if(HALT()){hT(voNext,300);return}const t=voQ.shift(),aid=ANNID(t);if(VOF.has(aid)){const a=new Audio();a.ann=1;a.volume=storyOn()?.35:.9;VOA.add(a);voBusy=true;voT=actT;const nx=()=>{voBusy=false;setTimeout(voNext,120)};a.onended=a.onerror=nx;voURL(aid).then(u=>{a.src=u;return a.play()}).catch(nx);return}if(!window.speechSynthesis||storyOn()||STTS)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(voVoice)u.voice=voVoice;u.rate=1.08;u.pitch=.8;u.volume=1;voBusy=true;voT=actT;u.onend=u.onerror=()=>{voBusy=false;setTimeout(voNext,150)};setTimeout(()=>speechSynthesis.speak(u),160)}catch(e){voBusy=false}}
 // ---------------- power & radar
 let wasLow=false,radWas=false,mmO=0;
 const lowP=p=>p.pw.use>p.pw.prod||p.blackT>gtime;
@@ -3672,7 +3673,10 @@ function campMini(S){const z=CAMP&&CAMP.zone;if(!z)return;const x=z.x/TS*S,y=z.y
 // ---- Sprache & Funk
 function spVoice(spk){try{const q=v=>(/natural|neural|online|premium|enhanced/i.test(v.name)?0:2)+(/multilingual/i.test(v.name)?1:0);const vs=speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang)).sort((a,b)=>q(a)-q(b));if(!vs.length)return null;const male=vs.filter(v=>/stefan|markus|yannick|conrad|klaus|hans|jonas|florian|killian|bernd|ralf|male|mann/i.test(v.name)&&!/female/i.test(v.name)),fem=vs.filter(v=>!male.includes(v));if(spk==='aura')return fem.find(v=>/amala|seraphina|google/i.test(v.name))||fem[1]||fem[0]||vs[0];
  if(spk==='vael')return male[0]||vs[vs.length-1];if(CSPK[spk]&&CSPK[spk].male)return male[2]||male[1]||male[0]||vs[0];if(spk==='reker')return male[1]||male[0]||vs[0];if(spk==='lind')return fem[2]||fem[1]||fem[0]||vs[0];return fem[0]||vs[0]}catch(e){return null}}
-const SPRB={};function sprBlob(b){return SPRB[b]||(SPRB[b]=fetch('assets/vo/'+b+'_dirs.mp3').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(x=>URL.createObjectURL(x)).catch(e=>{delete SPRB[b];throw e}))}
+// Sprachaufnahmen: einzeln (assets/vo) oder gebündelt in Paketen (assets/vopack, Online-Fassung mit Dateigrenze)
+const VOPKP=fetch('assets/vopack.json').then(r=>r.ok?r.json():null).catch(()=>null),VOPB={},VOU={};
+function voURL(n){return VOU[n]||(VOU[n]=VOPKP.then(ix=>{const e=ix&&ix[n];if(!e)return'assets/vo/'+n+'.mp3';const pk=VOPB[e[0]]||(VOPB[e[0]]=fetch('assets/vopack/'+e[0]+'.bin').then(r=>{if(!r.ok)throw 0;return r.blob()}).catch(x=>{delete VOPB[e[0]];throw x}));return pk.then(b=>URL.createObjectURL(new Blob([b.slice(e[1],e[1]+e[2])],{type:'audio/mpeg'})))}).catch(x=>{delete VOU[n];throw x}))}
+const SPRB={};function sprBlob(b){return SPRB[b]||(SPRB[b]=voURL(b+'_dirs').then(u=>u.startsWith('blob:')?u:fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(x=>URL.createObjectURL(x))).catch(e=>{delete SPRB[b];throw e}))}
 // Sprach-Regie: Es spricht immer nur EINE Story-Stimme. Ein neuer Story-Spruch beendet den alten vollständig
 // (der alte meldet sich danach nicht mehr zurück). Fällt die Aufnahme aus, springt die Browserstimme ein.
 let STOK=0,STTS=false;
@@ -3689,7 +3693,7 @@ function campSpeak(spk,text,cb,cancel,id){storyStop();const tok=STOK;let fired=f
    a.onended=()=>hT(fin,200);a.onerror=tts;
    if(spr){sprBlob(sm[1]).then(u=>{if(fired||fb||tok!==STOK)return;a.src=u;a.addEventListener('loadedmetadata',()=>{try{a.currentTime=spr[0]}catch(e){}start()},{once:true})}).catch(tts);
     const iv=setInterval(()=>{if(fired||fb||!a||a.error){clearInterval(iv);return}if(a.currentTime>=spr[0]+spr[1]+.05){clearInterval(iv);a.pause();a.dead=1;VOA.delete(a);hT(fin,200)}},40);hT(guard,spr[1]*1000+8000)}
-   else{a.src='assets/vo/'+id+'.mp3';start();hT(guard,est*2+4000)}return}catch(e){}}
+   else{voURL(id).then(u=>{if(fired||fb||tok!==STOK)return;a.src=u;start()}).catch(tts);hT(guard,est*2+4000)}return}catch(e){}}
  campTTS(spk,text,fin,S,est)}
 function campTTS(spk,text,fin,S,est){
  text=spkTxt(text);

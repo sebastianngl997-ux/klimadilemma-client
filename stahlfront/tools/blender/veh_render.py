@@ -2,7 +2,7 @@
 # Gleiche Kamera und gleiches Licht wie die Gebäude (iso_lib). Wanne und Turm werden getrennt gerendert,
 # damit sich der Turm im Spiel unabhängig drehen kann. Beide Blätter haben denselben Bezugspunkt (Turmdrehpunkt am Boden).
 # Aufruf:
-#   blender -b -P veh_render.py -- <modell> <ausgabeordner> <name> [n=32] [turm=zmin,xmin,xmax] [front=+x|-x|+y|-y] [team=.35] [bw=.06 halbe Rohrbreite] [air=1 ohne Bodenschatten] [paint=1 Wüstentarnung für weiße Modelle] [tex=bild.png für OBJ ohne Material] [sink=.15 Wasserlinie] [noshadow=1] [walk=.37 na=4 Laufphasen]
+#   blender -b -P veh_render.py -- <modell> <ausgabeordner> <name> [n=32] [turm=zmin,xmin,xmax] [front=+x|-x|+y|-y|auto|auto-] [roof=.8 Teamfarbe nur oberhalb roof*Höhe] [team=.35] [bw=.06 halbe Rohrbreite] [air=1 ohne Bodenschatten] [paint=1 Wüstentarnung für weiße Modelle] [tex=bild.png für OBJ ohne Material] [sink=.15 Wasserlinie] [noshadow=1] [walk=.37 na=4 Laufphasen]
 # turm: Ecken oberhalb zmin (relativ, 0=Boden 1=Dach) und x zwischen xmin..xmax (relativ zur Länge, -0.5..0.5) gehören zum Turm.
 import sys,os,math,json,bpy,bmesh
 sys.path.insert(0,os.path.dirname(__file__))
@@ -28,14 +28,29 @@ def load():
     ms=[o for o in sc.objects if o.type=='MESH' and not o.is_shadow_catcher]
     for o in ms:o.select_set(True)
     bpy.context.view_layer.objects.active=ms[0]
+    bpy.ops.object.convert(target='MESH')   # Skelett/Modifikatoren anwenden: sichtbare Form statt Ruhepose-Rohdaten
+    ms=[o for o in sc.objects if o.type=='MESH' and not o.is_shadow_catcher]
+    for o in sc.objects:o.select_set(o in ms)
+    bpy.context.view_layer.objects.active=ms[0]
     if len(ms)>1:bpy.ops.object.join()
-    o=bpy.context.object;o.parent=None
+    o=bpy.context.object;mw=o.matrix_world.copy();o.parent=None;o.matrix_world=mw   # Elterndrehung (Sketchfab: Y-oben) behalten
     bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
     # Front nach +x drehen
-    r={'+x':0,'-x':math.pi,'+y':-math.pi/2,'-y':math.pi/2}[front]
+    if front.startswith('auto'):   # Längsachse = längere Grundrissachse; auto- dreht um 180°
+        import numpy as _n;V0=_n.array([v.co[:] for v in o.data.vertices]);q=_n.percentile(V0,[1,99],axis=0);ex,ey=q[1][0]-q[0][0],q[1][1]-q[0][1]
+        fr=('+x' if ex>=ey else '+y');fr=fr if not front.endswith('-') else {'+x':'-x','+y':'-y'}[fr]
+    else:fr=front
+    r={'+x':0,'-x':math.pi,'+y':-math.pi/2,'-y':math.pi/2}[fr]
     o.data.transform(Matrix.Rotation(r,4,'Z'))
-    V=[v.co for v in o.data.vertices];mn=Vector((min(v.x for v in V),min(v.y for v in V),min(v.z for v in V)));mx=Vector((max(v.x for v in V),max(v.y for v in V),max(v.z for v in V)))
+    # lose Punkte/Kanten löschen (blähen sonst die Größe auf), Größe robust über Perzentile der Flächenpunkte
+    b=bmesh.new();b.from_mesh(o.data);lv=[v for v in b.verts if not v.link_faces]
+    if lv:bmesh.ops.delete(b,geom=lv,context='VERTS')
+    b.to_mesh(o.data);b.free()
+    import numpy as _np
+    V=_np.array([v.co[:] for v in o.data.vertices]);lo=_np.percentile(V,.3,axis=0);hi=_np.percentile(V,99.7,axis=0);zlo=V[:,2].min()
+    mn=Vector((lo[0],lo[1],zlo));mx=Vector((hi[0],hi[1],V[:,2].max()))
     L=mx.x-mn.x;s=1.0/L      # Länge = 1 Feld
+    print("DIM",round(L,3),round(mx.y-mn.y,3),round(mx.z-mn.z,3),[m.type for m in o.modifiers])
     o.data.transform(Matrix.Translation(Vector((-(mn.x+mx.x)/2,-(mn.y+mx.y)/2,-mn.z))));o.data.transform(Matrix.Scale(s,4))
     return o,(mx.z-mn.z)*s
 
@@ -68,7 +83,12 @@ def teamify(o,f):
         inp=bs.inputs['Base Color'];src_l=inp.links[0].from_socket if inp.links else None
         geo=nt.nodes.new('ShaderNodeNewGeometry');sep=nt.nodes.new('ShaderNodeSeparateXYZ');nt.links.new(geo.outputs['Normal'],sep.inputs[0])
         rmp=nt.nodes.new('ShaderNodeMapRange');rmp.inputs[1].default_value=.7;rmp.inputs[2].default_value=.85;rmp.inputs[3].default_value=0;rmp.inputs[4].default_value=f;nt.links.new(sep.outputs[2],rmp.inputs[0])
-        mix=nt.nodes.new('ShaderNodeMixRGB');mix.blend_type='MIX';nt.links.new(rmp.outputs[0],mix.inputs[0])
+        mix=nt.nodes.new('ShaderNodeMixRGB');mix.blend_type='MIX'
+        if ROOF:   # Teamfarbe nur auf den obersten Dachflächen (wie die Remap-Flächen bei TS), nicht auf dem ganzen Fahrzeug
+            pos=nt.nodes.new('ShaderNodeNewGeometry');sp=nt.nodes.new('ShaderNodeSeparateXYZ');nt.links.new(pos.outputs['Position'],sp.inputs[0])
+            rz=nt.nodes.new('ShaderNodeMapRange');rz.inputs[1].default_value=ROOF*HH-.004;rz.inputs[2].default_value=ROOF*HH+.004;rz.inputs[3].default_value=0;rz.inputs[4].default_value=1;nt.links.new(sp.outputs[2],rz.inputs[0])
+            ml=nt.nodes.new('ShaderNodeMath');ml.operation='MULTIPLY';nt.links.new(rmp.outputs[0],ml.inputs[0]);nt.links.new(rz.outputs[0],ml.inputs[1]);nt.links.new(ml.outputs[0],mix.inputs[0])
+        else:nt.links.new(rmp.outputs[0],mix.inputs[0])
         if src_l:nt.links.new(src_l,mix.inputs[1])
         else:mix.inputs[1].default_value=inp.default_value
         mix.inputs[2].default_value=(.12,.2,.62,1)
@@ -148,7 +168,7 @@ def addtex(o,png):
     t=nt.nodes.new('ShaderNodeTexImage');t.image=bpy.data.images.load(png);nt.links.new(t.outputs['Color'],bs.inputs['Base Color'])
     o.data.materials.clear();o.data.materials.append(m)
 
-o,H=load()
+o,H=load();ROOF=float(opt.get('roof','0'));HH=H
 if opt.get('sink'):
     # Schiffe: um sink*H absenken und alles unter der Wasserlinie abschneiden (der rote Rumpf liegt im Wasser)
     import bmesh as _bm
@@ -184,8 +204,14 @@ else:hf=frames([hull],[turret] if turret else [],[hull]+([turret] if turret else
 tf=frames([turret],[hull],[turret],'t') if turret else []
 # gemeinsamer Zuschnitt über alle Bilder
 bb=None
+def _clean(im):
+    # Rauschen des Schattenfängers (vereinzelte schwache Pixel) entfernen, sonst wird der Zuschnitt riesig
+    r,g,b_,a=im.split();a=a.point(lambda v:0 if v<20 else v);im.putalpha(a);return im
+hf=[_clean(i) for i in hf];tf=[_clean(i) for i in tf]
+from PIL import ImageFilter as _IF
 for im in hf+tf:
-    b=im.split()[3].point(lambda v:255 if v>8 else 0).getbbox()
+    b=im.split()[3].point(lambda v:255 if v>8 else 0).filter(_IF.MinFilter(3)).getbbox()
+    if b:b=(max(0,b[0]-2),max(0,b[1]-2),min(im.size[0],b[2]+2),min(im.size[1],b[3]+2))
     if b:bb=b if not bb else (min(bb[0],b[0]),min(bb[1],b[1]),max(bb[2],b[2]),max(bb[3],b[3]))
 fw,fh=bb[2]-bb[0],bb[3]-bb[1];meta={}
 for ims,key in((hf,'unit_'+name+'_v'),(tf,'unit_'+name+'_vt')):

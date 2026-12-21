@@ -48,21 +48,33 @@ def sand(ori,piece):
             if not keep(cx,piece,(lo,hi)):continue
             r=random.Random(hash((L,qy,(i+k*4)%12,ori))&0xffff)
             o=sack(cx+r.uniform(-.012,.012),qy+r.uniform(-.012,.012),L*.082,.25*r.uniform(.95,1.04),.17*r.uniform(.94,1.05),.085*r.uniform(.9,1.06),ms[r.randrange(5)],r.uniform(-6,6),r);place(o,ori)
+def wlims(piece):
+    return {'a':(0,.5),'b':(-.5,0),'c':(0,.5),'d':(-.5,0),'s':(-.32,.32)}.get(piece,(-.5,.5))
 def wall(ori,piece):
-    # Blöcke werden exakt an der Feldgrenze geschnitten: kein Stück ragt ins Nachbarfeld (sonst übermalt es dessen Deckel)
-    k=int(piece) if piece.isdigit() else 0
-    def run(lo,hi,ph,z,h,w,mf,seedL,ln=.5,gap=.008,bev=.018):
+    # Metallmauer im Stil der Torflügel (gleiche Höhe ~0.95), Teile exakt an der Feldgrenze geschnitten.
+    # Enden, Ecken und Einzelstück bekommen einen Pfosten wie die Torpfosten (nur kleiner).
+    k=int(piece) if piece.isdigit() else 0;lo,hi=wlims(piece)
+    def seg(z,h,w,m,ln=.5,ph=0,gap=.006,bev=.012):
         for i in range(-3,4):
             a,b=i*ln+ph-ln/2,i*ln+ph+ln/2;a,b=max(a,lo),min(b,hi)
-            if b-a<.05:continue
-            r=random.Random(hash((seedL,(i+k*2)%6,ori))&0xffff)
-            box((a+b)/2,0,z,b-a-gap,w,h,mf(r),bev=bev);place(bpy.context.object,ori)
-    for L in range(3):
-        lo,hi=lims(piece,L,'wall')
-        run(lo,hi,.25 if L%2 else 0,.1+L*.15,.148,.3-L*.02,lambda r:'conc' if r.random()<.92 else 'conc2',L)
-    lo,hi=lims(piece,0,'wall')
-    run(lo,hi,.125,.55,.05,.34,lambda r:'conc2',9,gap=.004,bev=.012)
-    run(lo,hi,0,0,.1,.36,lambda r:'conc2',8,gap=0,bev=.015)
+            if b-a<.04:continue
+            box((a+b)/2,0,z,b-a-gap,w,h,m,bev=bev);place(bpy.context.object,ori)
+    seg(0,.07,.34,'conc2',gap=0,bev=.015)                 # Sockel
+    seg(.07,.42,.2,'conc',ln=.5,ph=.25)                    # untere Panzerplatten
+    seg(.12,.05,.215,'warn',ln=1,gap=0,bev=.005)           # Warnstreifen unten
+    seg(.49,.05,.23,'metal',ln=1,gap=0,bev=.01)            # Mittelrippe
+    seg(.54,.36,.2,'conc',ln=.5,ph=0)                      # obere Panzerplatten (versetzt)
+    seg(.9,.06,.25,'metal',ln=1,gap=0,bev=.012)            # Abschlussschiene
+    posts=[]
+    if piece in'abcd':posts=[0]
+    if piece=='s':posts=[-.32,.32]
+    if piece.isdigit() or piece in'bd':                    # Stütze auf der Feldgrenze zum hinteren Nachbarn: verdeckt die Naht (wird nach ihm gezeichnet)
+        box(-.5,0,.04,.12,.28,.9,'conc',bev=.012);place(bpy.context.object,ori)
+        box(-.5,0,.94,.15,.3,.04,'metal',bev=.008);place(bpy.context.object,ori)
+    for px in posts:
+        box(px,0,0,.4,.4,.1,'conc2',bev=.015);place(bpy.context.object,ori)
+        box(px,0,.1,.32,.32,1.05,'conc',bev=.02);place(bpy.context.object,ori)
+        box(px,0,1.15,.36,.36,.07,'team',bev=.012);place(bpy.context.object,ori)
 if __name__=='__main__':
     a=sys.argv[sys.argv.index('--')+1:];out=a[0];kinds=a[1:] or['sand','wall'];os.makedirs(out,exist_ok=True)
     mf=os.path.join(out,'meta.json');meta=json.load(open(mf)) if os.path.exists(mf) else {}

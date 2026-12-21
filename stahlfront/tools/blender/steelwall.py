@@ -17,19 +17,20 @@ def place(o):
 def prism(prof,a,b,m,bev=.008):
     """Profil [(y,z)...] (y quer zur Mauer, Felder) entlang x von a bis b ausziehen"""
     me=bpy.data.meshes.new('p');bm=bmesh.new()
-    v0=[bm.verts.new((a,y,z)) for y,z in prof];v1=[bm.verts.new((b,y,z)) for y,z in prof];n=len(prof)
+    T=(lambda x,y,z:(-y,-x,z)) if ORI=='y' else (lambda x,y,z:(x,y,z))   # wie place(): Spiegelung an der Diagonale direkt auf die Ecken
+    v0=[bm.verts.new(T(a,y,z)) for y,z in prof];v1=[bm.verts.new(T(b,y,z)) for y,z in prof];n=len(prof)
     bm.faces.new(v0[::-1]);bm.faces.new(v1)
     for i in range(n):j=(i+1)%n;bm.faces.new((v0[i],v0[j],v1[j],v1[i]))
     bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(me);bm.free()
     o=bpy.data.objects.new('p',me);bpy.context.scene.collection.objects.link(o);bpy.context.view_layer.objects.active=o
     o.data.materials.append(M(m))
     if bev:bv=o.modifiers.new('b','BEVEL');bv.width=bev;bv.segments=2;bv.limit_method='ANGLE'
-    return place(o)
+    return o
 def sym(half):   # halbes Profil (y>=0, von unten nach oben) spiegeln -> geschlossenes Profil
     return [(-y,z) for y,z in half]+[(y,z) for y,z in half[::-1]]
 BODY=sym([(.25,0),(.25,.06),(.23,.07),(.16,.5),(.15,.5),(.15,.82)])
 STRIPE=sym([(.158,.64),(.158,.7)])
-RIB=sym([(.28,0),(.28,.08),(.26,.09),(.19,.5),(.18,.52),(.18,.88)])
+RIB=sym([(.262,0),(.262,.065),(.242,.075),(.172,.5),(.163,.5),(.163,.835)])
 H=.82
 def wl(piece):
     return {'a':(0,.5),'b':(-.5,0),'c':(0,.5),'d':(-.5,0),'s':(-.34,.34)}.get(piece,(-.5,.5))
@@ -55,16 +56,15 @@ def wall_run(a,b,k=0,ends=(),rail_on=True):
         for s in(-1,1):bx(.05,s*.153,.74,.18,.01,.05,'steeldk',bev=.002)
     if rail_on and b-a>.3:rail(a,b,.12)
     for e in ends:   # Endkappe: Klammerblock + Warnleuchte
-        prism(RIB,e-.056,e+.056,'steelfr',bev=.01)
-        bx(e,0,.88,.1,.36,.04,'steelw')
-        for s in(-1,1):beacon(e,s*.13,.92)
+        prism(RIB,e-.045,e+.045,'steelw',bev=.008)
+        for s in(-1,1):beacon(e,s*.12,.835)
 def wall(piece):
     k=int(piece) if piece.isdigit() else 0;lo,hi=wl(piece)
-    ends={'a':(lo+.045,),'b':(hi-.045,),'s':(lo+.045,hi-.045)}.get(piece,())
+    ends={'a':(lo+.04,),'b':(hi-.04,),'s':(lo+.04,hi-.04)}.get(piece,())
     wall_run(lo,hi,k,ends)
     if piece.isdigit() or piece in'bd':   # Rippe auf der Feldgrenze zum hinteren Nachbarn (verdeckt die Naht)
-        prism(RIB,-.55,-.45,'steelfr',bev=.01);bx(-.5,0,.86,.1,.34,.03,'steellt',bev=.004)
-    if piece in'cd':prism(RIB,-.06,.06,'steelfr',bev=.01)
+        prism(RIB,-.535,-.465,'steelw',bev=.006)
+    if piece in'cd':bx(0,0,0,.36,.36,.835,'steelw',bev=.01)
 # ---------- Waffenköpfe auf dem Turmblock ----------
 def tower():
     wall_run(-.5,-.3,rail_on=False);wall_run(.3,.5,rail_on=False)

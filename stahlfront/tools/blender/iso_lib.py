@@ -7,7 +7,7 @@ RES=640
 MATS={}
 def reset():
     bpy.ops.wm.read_factory_settings(use_empty=True);MATS.clear()
-    sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=96;sc.cycles.use_denoising=False
+    sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=int(os.environ.get('KK_SAMPLES','96'));sc.cycles.use_denoising=False
     sc.render.film_transparent=True;sc.render.image_settings.color_mode='RGBA';sc.view_settings.view_transform='Standard'
     sc.render.resolution_x=sc.render.resolution_y=RES
     cam=bpy.data.cameras.new('c');cam.type='ORTHO';cam.ortho_scale=RES/(40*R);co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co

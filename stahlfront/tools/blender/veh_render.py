@@ -1,0 +1,110 @@
+# 3D-Fahrzeugmodell (GLB/OBJ) -> Richtungs-Sprites für die Schrägansicht.
+# Gleiche Kamera und gleiches Licht wie die Gebäude (iso_lib). Wanne und Turm werden getrennt gerendert,
+# damit sich der Turm im Spiel unabhängig drehen kann. Beide Blätter haben denselben Bezugspunkt (Turmdrehpunkt am Boden).
+# Aufruf:
+#   blender -b -P veh_render.py -- <modell> <ausgabeordner> <name> [n=32] [turm=zmin,xmin,xmax] [front=+x|-x|+y|-y] [team=.35]
+# turm: Ecken oberhalb zmin (relativ, 0=Boden 1=Dach) und x zwischen xmin..xmax (relativ zur Länge, -0.5..0.5) gehören zum Turm.
+import sys,os,math,json,bpy,bmesh
+sys.path.insert(0,os.path.dirname(__file__))
+import iso_lib
+from iso_lib import reset
+from mathutils import Vector,Matrix
+from bpy_extras.object_utils import world_to_camera_view
+
+a=sys.argv[sys.argv.index('--')+1:];src,out,name=a[0],a[1],a[2];opt=dict(x.split('=',1) for x in a[3:])
+N=int(opt.get('n',32));BR=float(opt.get('hell','1.0'));front=opt.get('front','+x');team=float(opt.get('team','.85'))
+tur=[float(v) for v in opt['turm'].split(',')] if 'turm' in opt else None
+iso_lib.RES=int(opt.get('res','240'))
+os.makedirs(out,exist_ok=True)
+
+def load():
+    sc=reset()
+    bg=sc.world.node_tree.nodes['Background'];bg.inputs[0].default_value=(.66,.64,.6,1);bg.inputs[1].default_value=.55   # neutrales Umgebungslicht: kein Blaustich
+    if src.lower().endswith('.obj'):bpy.ops.wm.obj_import(filepath=src)
+    else:bpy.ops.import_scene.gltf(filepath=src)
+    ms=[o for o in sc.objects if o.type=='MESH' and not o.is_shadow_catcher]
+    for o in ms:o.select_set(True)
+    bpy.context.view_layer.objects.active=ms[0]
+    if len(ms)>1:bpy.ops.object.join()
+    o=bpy.context.object;o.parent=None
+    bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
+    # Front nach +x drehen
+    r={'+x':0,'-x':math.pi,'+y':-math.pi/2,'-y':math.pi/2}[front]
+    o.data.transform(Matrix.Rotation(r,4,'Z'))
+    V=[v.co for v in o.data.vertices];mn=Vector((min(v.x for v in V),min(v.y for v in V),min(v.z for v in V)));mx=Vector((max(v.x for v in V),max(v.y for v in V),max(v.z for v in V)))
+    L=mx.x-mn.x;s=1.0/L      # Länge = 1 Feld
+    o.data.transform(Matrix.Translation(Vector((-(mn.x+mx.x)/2,-(mn.y+mx.y)/2,-mn.z))));o.data.transform(Matrix.Scale(s,4))
+    return o,(mx.z-mn.z)*s
+
+def split(o,H):
+    """Turm als eigenes Objekt abtrennen; Drehpunkt = Mitte der Turmecken (x,y), Modell so verschieben, dass er auf (0,0) liegt"""
+    if not tur:return o,None,(0,0)
+    zmin,xmin,xmax=tur;bm=bmesh.new();bm.from_mesh(o.data)
+    sel=[f for f in bm.faces if all(v.co.z>zmin*H and xmin<=v.co.x<=xmax or v.co.z>zmin*H and v.co.x>xmax and abs(v.co.y)<.06 for v in f.verts)]
+    for f in bm.faces:f.select=False
+    for f in sel:f.select=True
+    pts=[v.co for f in sel for v in f.verts if xmin<=v.co.x<=xmax];px=(min(p.x for p in pts)+max(p.x for p in pts))/2;py=(min(p.y for p in pts)+max(p.y for p in pts))/2
+    bm.to_mesh(o.data);bm.free()
+    bpy.context.view_layer.objects.active=o;bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.separate(type='SELECTED');bpy.ops.object.mode_set(mode='OBJECT')
+    t=[x for x in bpy.context.selected_objects if x!=o][0]
+    for x in(o,t):x.data.transform(Matrix.Translation(Vector((-px,-py,0))))
+    return o,t,(px,py)
+
+def teamify(o,f):
+    """Grundfarbe an die Gebäude angleichen (abdunkeln) und Oberseiten leicht blau mischen: das Spiel färbt blaue Töne in die Teamfarbe um"""
+    if not o:return
+    for m in o.data.materials:
+        if not m or not m.use_nodes:continue
+        nt=m.node_tree;bs=next((n for n in nt.nodes if n.type=='BSDF_PRINCIPLED'),None)
+        if not bs:continue
+        for l in list(bs.inputs['Metallic'].links):nt.links.remove(l)
+        bs.inputs['Metallic'].default_value=.08   # KI-Modelle melden oft Metall: spiegelt sonst den Himmel blau
+        bs.inputs['Specular IOR Level'].default_value=.18
+        for l in list(bs.inputs['Roughness'].links):nt.links.remove(l)
+        bs.inputs['Roughness'].default_value=.78
+        inp=bs.inputs['Base Color'];src_l=inp.links[0].from_socket if inp.links else None
+        geo=nt.nodes.new('ShaderNodeNewGeometry');sep=nt.nodes.new('ShaderNodeSeparateXYZ');nt.links.new(geo.outputs['Normal'],sep.inputs[0])
+        rmp=nt.nodes.new('ShaderNodeMapRange');rmp.inputs[1].default_value=.7;rmp.inputs[2].default_value=.85;rmp.inputs[3].default_value=0;rmp.inputs[4].default_value=f;nt.links.new(sep.outputs[2],rmp.inputs[0])
+        mix=nt.nodes.new('ShaderNodeMixRGB');mix.blend_type='MIX';nt.links.new(rmp.outputs[0],mix.inputs[0])
+        if src_l:nt.links.new(src_l,mix.inputs[1])
+        else:mix.inputs[1].default_value=inp.default_value
+        mix.inputs[2].default_value=(.12,.2,.62,1)
+        dk=nt.nodes.new('ShaderNodeMixRGB');dk.blend_type='MULTIPLY';dk.inputs[0].default_value=1;dk.inputs[2].default_value=(BR,BR,BR*.96,1);nt.links.new(mix.outputs[0],dk.inputs[1]);nt.links.new(dk.outputs[0],inp)
+
+def frames(objs,hide,rotobj,tag):
+    sc=bpy.context.scene;cam=sc.camera;R=iso_lib.RES
+    for h in hide:h.hide_render=True
+    for o in objs:o.hide_render=False
+    ims=[]
+    for k in range(N):
+        a=2*math.pi*k/N      # Spielwinkel: 0 = Osten (+x), im Uhrzeigersinn (y zeigt nach Süden)
+        for o in rotobj:o.rotation_mode='XYZ';o.rotation_euler=(0,0,-a)
+        p=os.path.join(out,'_f.png');sc.render.filepath=p;bpy.ops.render.render(write_still=True)
+        from PIL import Image
+        ims.append(Image.open(p).convert('RGBA'))
+    return ims
+
+o,H=load()
+hull,turret,piv=split(o,H)
+if turret:
+    for i,m in enumerate(turret.data.materials):turret.data.materials[i]=m.copy()
+    teamify(hull,0);teamify(turret,team)
+else:teamify(hull,team*.6)
+ax,ay=iso_lib.RES/2,iso_lib.RES/2+.18*iso_lib.RES
+from PIL import Image
+hf=frames([hull],[turret] if turret else [],[hull]+([turret] if turret else []),'h')
+tf=frames([turret],[hull],[turret],'t') if turret else []
+# gemeinsamer Zuschnitt über alle Bilder
+bb=None
+for im in hf+tf:
+    b=im.split()[3].point(lambda v:255 if v>8 else 0).getbbox()
+    if b:bb=b if not bb else (min(bb[0],b[0]),min(bb[1],b[1]),max(bb[2],b[2]),max(bb[3],b[3]))
+fw,fh=bb[2]-bb[0],bb[3]-bb[1];meta={}
+for ims,key in((hf,'unit_'+name+'_v'),(tf,'unit_'+name+'_vt')):
+    if not ims:continue
+    sh=Image.new('RGBA',(fw*N,fh))
+    for k,im in enumerate(ims):sh.paste(im.crop(bb),(k*fw,0))
+    sh.save(os.path.join(out,key+'.png'));meta[key]={'w':fw*N,'h':fh,'n':N,'fw':fw,'ax':round(ax-bb[0],1),'ay':round(ay-bb[1],1),'piv':[round(piv[0],3),round(piv[1],3)]}
+    print('OK',key,meta[key])
+os.remove(os.path.join(out,'_f.png'))
+mf=os.path.join(out,'meta.json');M=json.load(open(mf)) if os.path.exists(mf) else {};M.update(meta);json.dump(M,open(mf,'w'),indent=0)

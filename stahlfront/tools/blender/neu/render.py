@@ -31,7 +31,7 @@ def rahmen(sc):
     from bpy_extras.object_utils import world_to_camera_view as wc
     X=[];Y=[]
     for o in sc.objects:
-        if o.type in('MESH','CURVE') and not o.hide_render and o.visible_camera and o.name!='boden':
+        if o.type in('MESH','CURVE') and not o.hide_render and o.visible_camera and not o.is_holdout and o.name!='boden':
             for c in o.bound_box:
                 v=wc(sc,sc.camera,o.matrix_world@Vector(c));X.append(v.x);Y.append(v.y)
     r=sc.render;r.use_border=bool(X)
@@ -65,8 +65,9 @@ def under(sh,im):b=sh.copy();b.alpha_composite(im);return b
 def show(L,cam,shadow=True):
     for o in L:
         o.visible_camera=cam;o.hide_render=not(cam or shadow)
+t0=lambda n:n.partition('_f')[0]
 def build(name):
-    import units
+    import units,inf
     t,_,f=name.partition('_f');kit.style({'0':'A','1':'G','':units.STY.get(t,'A')}[f]);H=kit.group([]);T=[];B=[]
     r=units.V[t](T,B) or {}
     if 'anim' not in r:H=kit.fuse(H)
@@ -76,6 +77,12 @@ if __name__=='__main__':
     a=sys.argv[sys.argv.index('--')+1:];out,nd,names=a[0],a[1],a[2:];os.makedirs(out,exist_ok=True)
     for name in names:
         tmp=os.path.join(out,'_%s.png'%name)
+        if nd=='i':   # Vorschau Infanterie: vier Haltungen
+            sc,g=scene(300,300,300,12);H,T,B,r=build(name);piv=bpy.data.objects.new('p',None);sc.collection.objects.link(piv);W=Image.new('RGBA',(1200,300),(116,120,92,255))
+            for o in H:o.parent=piv
+            piv.scale=[r['s']*1.7]*3
+            for k,(d,p) in enumerate(((.6,0),(1.2,2),(.3,7),(2.6,8))):r['anim'](p,9);piv.rotation_euler.z=-d;im=shoot(sc,tmp);W.alpha_composite(under(shadow(sc,g,H,piv,tmp,300,anim=True),im),(k*300,0))
+            W.convert('RGB').save(os.path.join(out,'i_%s.png'%name));os.remove(tmp);print('OK',name);continue
         if nd=='p':
             sc,g=scene(360,560,470,24);H,T,B,r=build(name);piv=bpy.data.objects.new('p',None);sc.collection.objects.link(piv)
             for o in H+T+B:o.parent=piv
@@ -103,7 +110,7 @@ if __name__=='__main__':
                     for o in c:o.hide_render=i!=(4 if k==0 else 1)
                 piv.rotation_euler.z=-d;bpy.context.view_layer.update();im=shoot(sc,tmp);ims.append(im if r.get('air') or r.get('sea') else under(shadow(sc,g,H+T+B,piv,tmp,230,anim='anim' in r),im))
             W=Image.new('RGBA',(800,360),(70,100,120,255) if r.get('sea') else (116,120,92,255));W.alpha_composite(ims[0],(0,0));W.alpha_composite(ims[1],(400,0));W.convert('RGB').save(os.path.join(out,'q_%s.png'%name));os.remove(tmp);print('OK',name,flush=True);continue
-        N=int(nd);SZ,PX=BIG.get(name,(360,128));sc,g=scene(PX,SZ,SZ,40);H,T,B,r=build(name);C=r.get('cargo',[]);NA=r.get('na',1);px,py=r.get('piv',(0,0));piv=bpy.data.objects.new('p',None);sc.collection.objects.link(piv)
+        INF=t0(name) in __import__('inf').W or t0(name)=='dog';N=16 if INF else int(nd);SZ,PX=(170,160) if INF else BIG.get(name,(360,128));sc,g=scene(PX,SZ,SZ,40);H,T,B,r=build(name);C=r.get('cargo',[]);NA=r.get('na',1);px,py=r.get('piv',(0,0));piv=bpy.data.objects.new('p',None);sc.collection.objects.link(piv)
         for o in H+T+B+[o for c in C for o in c]:o.parent=piv;o.location.x-=px;o.location.y-=py
         s=r.get('s',1);piv.scale=(s,s,s);nosh=r.get('air') or r.get('sea');ax,ay=SZ/2,SZ/2+.12*SZ;S={}
         def run(key,rows,setup,N=N):

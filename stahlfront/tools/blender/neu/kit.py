@@ -1,6 +1,6 @@
 # Modellbaukasten der neuen Grafik: alle Formen entstehen hier per Code (keine fremden Modelle).
 # Koordinaten: x = vorn, y = links, z = oben. 1 Einheit = 1 Feldkante.
-import bpy,bmesh,math,random
+import bpy,bmesh,math,random,os
 from mathutils import Vector,Matrix
 MATS={};CUR=[];STYLE='A'
 def group(L):
@@ -14,15 +14,18 @@ def _n(nt,t,**k):
     n=nt.nodes.new(t)
     for a,b in k.items():setattr(n,a,b)
     return n
-def paint(name,col,rough=.5,metal=.0,wear=.5,dust=.5,var=.12,edge=(.62,.6,.56),dustc=(.36,.3,.22),grime=.85,stripes=None,emit=None,es=0,seam=0,camo=None,run=0):
-    """Lack: Farbschwankung, abgeriebene Kanten (Bevel-Knoten), Schmutz in Ecken (AO), Staub von unten"""
+TEX=os.environ.get('KK_TEX','/tmp/claude-0/s/390339142346/scratchpad/tex')
+def paint(name,col,rough=.55,metal=.0,wear=.5,dust=.5,var=.12,edge=(.5,.48,.44),dustc=(.3,.25,.18),grime=.85,stripes=None,emit=None,es=0,seam=0,camo=None,run=0,oil=None,chip=None):
+    """Lack wie bei echtem Gerät: Tarnflecken, Bleche mit feinen Fugen, Abplatzer und Kratzer (Foto-Masken), Öl, Laufspuren, Staub"""
     m=bpy.data.materials.new(name);m.use_nodes=True;nt=m.node_tree;L=nt.links;b=nt.nodes['Principled BSDF']
     b.inputs['Roughness'].default_value=rough;b.inputs['Metallic'].default_value=metal
     if emit:
         b.inputs['Base Color'].default_value=(*col,1);b.inputs['Emission Color'].default_value=(*emit,1);b.inputs['Emission Strength'].default_value=es;return m
-    geo=_n(nt,'ShaderNodeNewGeometry');tc=_n(nt,'ShaderNodeTexCoord');P=tc.outputs['Object']
-    def noise(s,d=5,r=.55):
-        n=_n(nt,'ShaderNodeTexNoise');n.inputs['Scale'].default_value=s;n.inputs['Detail'].default_value=d;n.inputs['Roughness'].default_value=r;L.new(P,n.inputs['Vector']);return n.outputs['Fac']
+    geo=_n(nt,'ShaderNodeNewGeometry');tc=_n(nt,'ShaderNodeTexCoord');P=tc.outputs['Object'];oil=(.5 if seam else .25) if oil is None else oil
+    def noise(s,d=5,r=.55,scl=None,rot=None):
+        n=_n(nt,'ShaderNodeTexNoise');n.inputs['Scale'].default_value=s;n.inputs['Detail'].default_value=d;n.inputs['Roughness'].default_value=r;v=P
+        if scl:mp=_n(nt,'ShaderNodeMapping');mp.inputs['Scale'].default_value=scl;mp.inputs['Rotation'].default_value=rot or (0,0,0);L.new(P,mp.inputs[0]);v=mp.outputs[0]
+        L.new(v,n.inputs['Vector']);return n.outputs['Fac']
     def rng(v,a,b_,c=0,d=1):
         n=_n(nt,'ShaderNodeMapRange');n.inputs[1].default_value=a;n.inputs[2].default_value=b_;n.inputs[3].default_value=c;n.inputs[4].default_value=d;L.new(v,n.inputs[0]);return n.outputs[0]
     def mix(f,a,c,mode='MIX'):
@@ -32,71 +35,86 @@ def paint(name,col,rough=.5,metal=.0,wear=.5,dust=.5,var=.12,edge=(.62,.6,.56),d
             elif isinstance(v,tuple):n.inputs[i].default_value=(*v,1)
             else:L.new(v,n.inputs[i])
         return n.outputs[0]
-    def mul(a,c):
-        n=_n(nt,'ShaderNodeMath',operation='MULTIPLY')
+    def mul(a,c,op='MULTIPLY'):
+        n=_n(nt,'ShaderNodeMath',operation=op)
         for i,v in((0,a),(1,c)):
             if isinstance(v,(int,float)):n.inputs[i].default_value=v
             else:L.new(v,n.inputs[i])
         return n.outputs[0]
+    def photo(f,s,off=0):
+        p=os.path.join(TEX,f+'.jpg')
+        if not os.path.exists(p):return noise(18*s,8,.7)
+        im=bpy.data.images.load(p,check_existing=True);im.colorspace_settings.name='Non-Color';t=_n(nt,'ShaderNodeTexImage',projection='BOX',projection_blend=.15);t.image=im
+        mp=_n(nt,'ShaderNodeMapping');mp.inputs['Scale'].default_value=(s,s,s);mp.inputs['Location'].default_value=(off,off*.7,off*.4);L.new(P,mp.inputs[0]);L.new(mp.outputs[0],t.inputs[0]);bw=_n(nt,'ShaderNodeRGBToBW');L.new(t.outputs[0],bw.inputs[0]);return bw.outputs[0]
     base=(*col,)
     if stripes:
         w=_n(nt,'ShaderNodeTexWave',wave_type='BANDS',bands_direction='DIAGONAL');w.inputs['Scale'].default_value=stripes[1];L.new(P,w.inputs['Vector'])
         r=_n(nt,'ShaderNodeValToRGB');r.color_ramp.interpolation='CONSTANT';e=r.color_ramp.elements;e[0].color=(*col,1);e[1].position=.5;e[1].color=(*stripes[0],1);L.new(w.outputs['Color'],r.inputs[0]);base=r.outputs[0]
     c=mix(rng(noise(3.2),.35,.65),tuple(x*(1-var) for x in col) if not stripes else base,tuple(min(1,x*(1+var)) for x in col) if not stripes else base)
-    if camo:   # großflächige, weiche Tarnflecken im zweiten Farbton
-        c=mix(mul(rng(noise(2.6,3,.45),.53,.57),camo[1]),c,camo[0])
+    for i,q in enumerate(camo or ()):   # Tarnmuster: scharf begrenzte, gestreckte Flecken je Farbton
+        fl=noise(q[1],2.2,.42,(1,1.7,1.5),(.3+i,.2,.5+i*1.3));c=mix(rng(fl,q[2],q[2]+.012),c,q[0])
     bfac=None
-    if seam:   # Panzerplatten: Fugen, Helligkeit je Platte, Nieten; Ebene je nach Flächenrichtung
+    if seam:   # Bleche: feine Fugen, kaum sichtbarer Helligkeitsversatz je Platte
         so=_n(nt,'ShaderNodeSeparateXYZ');L.new(P,so.inputs[0]);sn=_n(nt,'ShaderNodeSeparateXYZ');L.new(tc.outputs['Normal'],sn.inputs[0])
-        def ab(o):n=_n(nt,'ShaderNodeMath',operation='ABSOLUTE');L.new(o,n.inputs[0]);return n.outputs[0]
-        def br(a,b_):
-            cb=_n(nt,'ShaderNodeCombineXYZ');L.new(a,cb.inputs[0]);L.new(b_,cb.inputs[1]);k=_n(nt,'ShaderNodeTexBrick');k.offset=0;k.squash=.62;k.squash_frequency=2
-            for i,v in(('Scale',1),('Mortar Size',.0032),('Mortar Smooth',.1),('Bias',0),('Brick Width',.27*seam),('Row Height',.158*seam)):k.inputs[i].default_value=v
-            k.inputs['Color1'].default_value=(.84,.84,.84,1);k.inputs['Color2'].default_value=(1.1,1.1,1.1,1);k.inputs['Mortar'].default_value=(.46,.45,.43,1);L.new(cb.outputs[0],k.inputs['Vector'])
-            # Nieten: Punktraster entlang der Plattenreihen
-            v=_n(nt,'ShaderNodeTexVoronoi');v.inputs['Randomness'].default_value=0;v.inputs['Scale'].default_value=1/.0394/seam;L.new(cb.outputs[0],v.inputs['Vector']);return k.outputs['Color'],k.outputs['Fac'],rng(v.outputs['Distance'],.16,.24)
-        T=br(so.outputs[0],so.outputs[1]);Q=br(so.outputs[0],so.outputs[2]);F=br(so.outputs[1],so.outputs[2]);mz=rng(ab(sn.outputs[2]),.55,.6);my=rng(ab(sn.outputs[0]),.68,.72)
-        pc=mix(mz,mix(my,Q[0],F[0]),T[0]);bfac=mix(mz,mix(my,Q[1],F[1]),T[1]);c=mix(.9,c,pc,'MULTIPLY')
-        rv=mix(mz,mix(my,Q[2],F[2]),T[2]);c=mix(mul(rng(noise(4,2),.5,.56),.35),c,mix(1,c,mix(rv,(.45,.44,.42),(1,1,1)),'MULTIPLY'))
-        # senkrechte Laufspuren
-        mp=_n(nt,'ShaderNodeMapping');mp.inputs['Scale'].default_value=(38,38,3);L.new(P,mp.inputs[0]);st=_n(nt,'ShaderNodeTexNoise');st.inputs['Scale'].default_value=1;st.inputs['Detail'].default_value=3;L.new(mp.outputs[0],st.inputs['Vector']);c=mix(mul(rng(st.outputs['Fac'],.54,.7),.5),c,tuple(x*.42 for x in col))
-    if run:   # Rostfahnen und Salzränder
-        mp=_n(nt,'ShaderNodeMapping');mp.inputs['Scale'].default_value=(24,24,2.2);L.new(P,mp.inputs[0]);st=_n(nt,'ShaderNodeTexNoise');st.inputs['Scale'].default_value=1;st.inputs['Detail'].default_value=5;L.new(mp.outputs[0],st.inputs['Vector']);c=mix(mul(mul(rng(st.outputs['Fac'],.5,.66),rng(noise(3,4),.42,.6)),run),c,(.23,.1,.045))
-        c=mix(mul(rng(noise(1.7,7,.65),.52,.66),run*.6),c,(.12,.115,.1))
-    # Kantenabrieb
-    bv=_n(nt,'ShaderNodeBevel',samples=3);bv.inputs['Radius'].default_value=.017
-    d=_n(nt,'ShaderNodeVectorMath',operation='DOT_PRODUCT');L.new(bv.outputs[0],d.inputs[0]);L.new(geo.outputs['Normal'],d.inputs[1])
-    ed=mul(rng(d.outputs['Value'],.97,.82),rng(noise(16,6),.38,.6,.25,1))
-    c=mix(mul(ed,wear),c,edge)
-    # Kratzer/Abplatzer
-    if wear>.2:c=mix(mul(rng(noise(24,8,.7),.66,.72),wear*.6),c,tuple(x*.45 for x in col))
+        ab=lambda o:mul(o,0,'ABSOLUTE')
+        def br(a,b_,k0):
+            cb=_n(nt,'ShaderNodeCombineXYZ');L.new(a,cb.inputs[0]);L.new(b_,cb.inputs[1]);k=_n(nt,'ShaderNodeTexBrick');k.offset=.31;k.offset_frequency=3;k.squash=.55;k.squash_frequency=2
+            for i,v in(('Scale',1),('Mortar Size',.0021),('Mortar Smooth',.25),('Bias',0),('Brick Width',.31*seam*k0),('Row Height',.172*seam)):k.inputs[i].default_value=v
+            k.inputs['Color1'].default_value=(.93,.93,.93,1);k.inputs['Color2'].default_value=(1.05,1.05,1.05,1);k.inputs['Mortar'].default_value=(.52,.51,.49,1);L.new(cb.outputs[0],k.inputs['Vector'])
+            v=_n(nt,'ShaderNodeTexVoronoi');v.inputs['Randomness'].default_value=0;v.inputs['Scale'].default_value=1/.0344/seam;L.new(cb.outputs[0],v.inputs['Vector']);return k.outputs['Color'],k.outputs['Fac'],rng(v.outputs['Distance'],.1,.17)
+        T=br(so.outputs[0],so.outputs[1],1);Q=br(so.outputs[0],so.outputs[2],.8);F=br(so.outputs[1],so.outputs[2],.9);mz=rng(ab(sn.outputs[2]),.55,.6);my=rng(ab(sn.outputs[0]),.68,.72)
+        pc=mix(mz,mix(my,Q[0],F[0]),T[0]);bfac=mix(mz,mix(my,Q[1],F[1]),T[1]);c=mix(.85,c,pc,'MULTIPLY')
+        rv=mix(mz,mix(my,Q[2],F[2]),T[2]);c=mix(mul(rng(noise(5,2),.54,.58),.55),c,mix(1,c,mix(rv,(.5,.49,.47),(1,1,1)),'MULTIPLY'))
+    dirt=photo('metal_plate_02_rough',1.15);fein=photo('concrete_floor_worn_001_rough',2.3,.3)
+    # Ausbleichen und Flecken aus der Fotomaske
+    c=mix(.75 if seam else .5,c,mix(rng(dirt,.2,.95),(.62,.6,.57),(1.16,1.15,1.12)),'MULTIPLY')
+    # senkrechte Laufspuren
+    sr=noise(1,4,.6,(46,46,2.6));c=mix(mul(mul(rng(sr,.54,.68),rng(noise(3.4,3),.42,.6)),.5 if seam else .3),c,tuple(x*.38 for x in col))
+    if run:
+        c=mix(mul(mul(rng(noise(1,5,.6,(30,30,2.2),(0,0,.4)),.52,.66),rng(noise(3,4),.47,.6)),run),c,(.17,.075,.035))
+    # Abplatzer: Grundierung/blankes Metall, vor allem an Kanten
+    bv=_n(nt,'ShaderNodeBevel',samples=4);bv.inputs['Radius'].default_value=.012
+    d=_n(nt,'ShaderNodeVectorMath',operation='DOT_PRODUCT');L.new(bv.outputs[0],d.inputs[0]);L.new(geo.outputs['Normal'],d.inputs[1]);kn=rng(d.outputs['Value'],.985,.88)
+    ed=mul(kn,rng(noise(26,8,.7),.42,.58,.05,1));c=mix(mul(ed,wear),c,edge)
+    if wear>.2:
+        cp=chip or tuple(x*.4+.02 for x in col);c=mix(mul(mul(rng(noise(30,9,.75),.645,.67),rng(noise(4,3),.45,.6)),wear*.9),c,cp)
+        # Kratzer: hauchdünn, in zwei Richtungen
+        for q,(r_,t_) in enumerate(((.7,.665),(-.45,.675))):c=mix(mul(rng(noise(1,2,.5,(9,150,60),(0,.2,r_)),t_,t_+.02),wear*.6),c,edge)
+        c=mix(mul(rng(fein,.62,.8),wear*.55),c,edge)
     # Schmutz in Ecken
-    ao=_n(nt,'ShaderNodeAmbientOcclusion',samples=3);ao.inputs['Distance'].default_value=.09
-    c=mix(1,c,mix(rng(ao.outputs['AO'],.35,.95),(1-grime,1-grime,(1-grime)*.95),(1,1,1)),'MULTIPLY')
-    # Staub
+    ao=_n(nt,'ShaderNodeAmbientOcclusion',samples=4);ao.inputs['Distance'].default_value=.075
+    c=mix(1,c,mix(rng(ao.outputs['AO'],.3,.95),(1-grime,1-grime,(1-grime)*.95),(1,1,1)),'MULTIPLY')
+    # Öl: dunkle, glänzende Schmierer
+    ol=None
+    if oil:ol=mul(mul(rng(noise(5.5,5,.62,(1,1,.5),(.4,.1,.9)),.6,.66),rng(noise(2.1,1),.5,.6)),oil);c=mix(ol,c,(.025,.022,.018))
+    # Staub von unten und auf waagerechten Flächen
     sp=_n(nt,'ShaderNodeSeparateXYZ');L.new(geo.outputs['Position'],sp.inputs[0])
-    if dust:c=mix(mul(mul(rng(sp.outputs[2],.26,.0),rng(noise(7,6),.3,.6,.35,1)),dust),c,dustc)
+    if dust:
+        c=mix(mul(mul(rng(sp.outputs[2],.24,.0),rng(noise(7,6),.3,.6,.35,1)),dust),c,dustc)
+        up=_n(nt,'ShaderNodeSeparateXYZ');L.new(geo.outputs['Normal'],up.inputs[0]);c=mix(mul(mul(rng(up.outputs[2],.7,1),rng(noise(4.4,7,.65),.45,.72)),dust*.5),c,dustc)
     if bfac is not None:
-        bp=_n(nt,'ShaderNodeBump',invert=True);bp.inputs['Strength'].default_value=.7;bp.inputs['Distance'].default_value=.006;L.new(bfac,bp.inputs['Height']);L.new(bp.outputs[0],b.inputs['Normal'])
-        L.new(rng(noise(5,4),.35,.65,rough-.14,rough+.2),b.inputs['Roughness'])
-    L.new(c,b.inputs['Base Color']);return m
+        bp=_n(nt,'ShaderNodeBump',invert=True);bp.inputs['Strength'].default_value=.6;bp.inputs['Distance'].default_value=.004;L.new(bfac,bp.inputs['Height']);b2=_n(nt,'ShaderNodeBump');b2.inputs['Strength'].default_value=.22;b2.inputs['Distance'].default_value=.004;L.new(dirt,b2.inputs['Height']);L.new(bp.outputs[0],b2.inputs['Normal']);L.new(b2.outputs[0],b.inputs['Normal'])
+    ro=rng(dirt,.2,.9,rough+.14,rough-.12)
+    if ol:ro=mix(ol,ro,.16)
+    L.new(ro,b.inputs['Roughness']);L.new(c,b.inputs['Base Color']);return m
 DEF={
- 'A':dict(run=.4,seam=1,camo=((.2,.185,.125),.62),col=(.36,.32,.24),rough=.5,wear=.75,edge=(.7,.66,.56),var=.2,dust=.65),
- 'A2':dict(seam=.8,col=(.125,.115,.092),rough=.6,wear=.6,edge=(.42,.4,.34)),
- 'G':dict(run=.5,seam=1.1,camo=((.1,.045,.032),.55),col=(.062,.056,.054),rough=.42,metal=.35,wear=.6,edge=(.46,.42,.38)),
- 'G2':dict(col=(.17,.055,.03),rough=.6,wear=.5,edge=(.5,.34,.24)),
- 'N':dict(run=.85,seam=.9,camo=((.24,.245,.24),.5),col=(.33,.335,.32),rough=.5,wear=.35,edge=(.62,.62,.6),dust=0),     # Marine/Luft
- 'N2':dict(col=(.15,.15,.145),rough=.6,wear=.3,edge=(.4,.4,.39),dust=0),
- 'team':dict(col=(.015,.09,.72),rough=.36,wear=.4,edge=(.25,.42,1.0),dust=.25,var=.06,grime=.5),
- 'gun':dict(col=(.07,.068,.064),rough=.35,metal=.6,wear=.6,edge=(.38,.37,.35),dust=.2),
- 'steel':dict(col=(.33,.32,.3),rough=.35,metal=.75,wear=.5,edge=(.75,.73,.7),dust=.3),
+ 'A':dict(run=.35,seam=1,camo=(((.115,.1,.062),2.3,.56),((.05,.058,.045),2.9,.61)),col=(.3,.255,.17),rough=.62,wear=.62,edge=(.46,.42,.34),var=.1,dust=.6,chip=(.1,.075,.05)),
+ 'A2':dict(col=(.085,.082,.066),rough=.65,wear=.5,edge=(.3,.29,.25)),
+ 'G':dict(run=.5,seam=1.1,camo=(((.085,.03,.02),2.4,.555),((.017,.017,.018),3.1,.6)),col=(.06,.054,.049),rough=.52,metal=.25,wear=.6,edge=(.36,.32,.28),var=.12,chip=(.16,.07,.035)),
+ 'G2':dict(col=(.095,.036,.022),rough=.68,wear=.5,edge=(.32,.2,.14)),
+ 'N':dict(run=.8,seam=.9,camo=(((.15,.165,.175),1.5,.57),((.075,.085,.095),1.9,.63)),col=(.25,.262,.265),rough=.55,wear=.35,edge=(.5,.5,.5),dust=0,chip=(.2,.08,.04)),
+ 'N2':dict(col=(.11,.115,.118),rough=.62,wear=.3,edge=(.32,.32,.32),dust=0,run=.4),
+ 'team':dict(col=(.009,.042,.33),rough=.62,wear=.7,edge=(.2,.28,.5),dust=.35,var=.1,grime=.7,chip=(.05,.055,.07),oil=.35),
+ 'gun':dict(col=(.045,.044,.042),rough=.42,metal=.55,wear=.55,edge=(.25,.245,.235),dust=.25,oil=.5),
+ 'steel':dict(col=(.19,.185,.175),rough=.45,metal=.7,wear=.5,edge=(.45,.44,.42),dust=.3,oil=.5),
  'track':dict(col=(.085,.075,.065),rough=.55,metal=.5,wear=.9,edge=(.42,.39,.34),dust=.55),
  'rub':dict(col=(.03,.029,.028),rough=.85,wear=.25,edge=(.12,.11,.1),dust=.55),
  'dark':dict(col=(.018,.017,.016),rough=.8,wear=0,dust=.1),
  'glass':dict(col=(.03,.045,.05),rough=.08,metal=.4,wear=0,dust=0,grime=.3),
- 'rust':dict(col=(.2,.09,.045),rough=.85,wear=.4,edge=(.36,.2,.1)),
+ 'rust':dict(col=(.12,.06,.036),rough=.85,wear=.4,edge=(.24,.13,.08)),
+ 'cell':dict(col=(.02,.026,.034),rough=.3,metal=.3,wear=.25,edge=(.12,.13,.15),dust=.1),
  'canv':dict(col=(.2,.18,.11),rough=.95,wear=.1,edge=(.3,.27,.2)),
- 'white':dict(col=(.72,.7,.66),rough=.5,wear=.3,edge=(.95,.93,.9)),
+ 'white':dict(col=(.5,.49,.46),rough=.6,wear=.4,edge=(.7,.69,.66)),
  'haz':dict(col=(.72,.42,.03),rough=.55,wear=.4,edge=(.8,.7,.5),stripes=((.03,.03,.03),5.5)),
  'yel':dict(col=(.72,.42,.03),rough=.5,wear=.45,edge=(.85,.75,.5)),
  'red':dict(col=(.5,.03,.02),rough=.5,wear=.35,edge=(.8,.5,.4)),
@@ -104,12 +122,12 @@ DEF={
  'conc2':dict(col=(.2,.19,.17),rough=.95,wear=.2,edge=(.4,.38,.34),dust=.4,var=.2),
  'crane':dict(col=(.4,.25,.06),rough=.55,wear=.55,edge=(.7,.62,.45),run=.5),
  'deck':dict(col=(.13,.13,.125),rough=.9,wear=.2,edge=(.3,.3,.29),dust=0,seam=1.2,run=.45,var=.2),
- 'crG':dict(col=(.8,.4,.03),rough=.12,wear=.75,edge=(1,.88,.45),dust=0,grime=.7,var=.35),
- 'crB':dict(col=(.03,.3,.75),rough=.12,wear=.75,edge=(.5,.95,1),dust=0,grime=.7,var=.35),
- 'amb':dict(col=(1,.5,.1),emit=(1,.36,.04),es=1.7),
- 'lit':dict(col=(1,.9,.7),emit=(1,.8,.5),es=1.6),
- 'hot':dict(col=(1,.25,.03),emit=(1,.13,.01),es=2.1),
- 'grn':dict(col=(.2,1,.2),emit=(.25,1,.12),es=1.4),
+ 'crG':dict(col=(.5,.23,.02),rough=.1,wear=.7,edge=(.95,.72,.3),dust=0,grime=.85,var=.5,oil=0),
+ 'crB':dict(col=(.02,.17,.48),rough=.1,wear=.7,edge=(.35,.78,.95),dust=0,grime=.85,var=.5,oil=0),
+ 'amb':dict(col=(.7,.28,.04),emit=(1,.33,.03),es=.55),
+ 'lit':dict(col=(.6,.6,.55),emit=(1,.88,.68),es=.32),
+ 'hot':dict(col=(.5,.1,.02),emit=(1,.14,.012),es=1.0),
+ 'grn':dict(col=(.1,.5,.1),emit=(.25,1,.12),es=.7),
 }
 def mat(k):
     if k=='b':k=STYLE

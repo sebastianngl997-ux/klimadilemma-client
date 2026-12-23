@@ -15,9 +15,9 @@ def scene(px,W,H,spp):
     sc.render.use_persistent_data=True;sc.render.film_transparent=True;sc.render.image_settings.color_mode='RGBA';sc.view_settings.view_transform='Standard';sc.render.filter_size=1.2
     sc.render.resolution_x=W;sc.render.resolution_y=H;cam=bpy.data.cameras.new('c');cam.type='ORTHO';cam.ortho_scale=max(W,H)/(px);co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co
     co.rotation_euler=(math.radians(60),0,math.radians(45));look=Vector((-1,1,0)).normalized()*math.cos(math.radians(30))+Vector((0,0,-.5));co.location=-look*40;cam.shift_y=.12
-    s=bpy.data.lights.new('s','SUN');s.energy=4.6;s.angle=.06;s.color=(1,.95,.86);so=bpy.data.objects.new('s',s);sc.collection.objects.link(so);so.rotation_euler=Vector(SUN).to_track_quat('-Z','Y').to_euler()
-    f=bpy.data.lights.new('f','SUN');f.energy=.9;f.angle=.6;f.color=(1,.97,.92);f.use_shadow=False;fo=bpy.data.objects.new('f',f);sc.collection.objects.link(fo);fo.rotation_euler=Vector((-.75,.35,-.5)).to_track_quat('-Z','Y').to_euler()
-    w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;b=w.node_tree.nodes['Background'];b.inputs[0].default_value=(.62,.62,.6,1);b.inputs[1].default_value=.5
+    s=bpy.data.lights.new('s','SUN');s.energy=5.6;s.angle=.03;s.color=(1,.95,.86);so=bpy.data.objects.new('s',s);sc.collection.objects.link(so);so.rotation_euler=Vector(SUN).to_track_quat('-Z','Y').to_euler()
+    f=bpy.data.lights.new('f','SUN');f.energy=.55;f.angle=.6;f.color=(1,.97,.92);f.use_shadow=False;fo=bpy.data.objects.new('f',f);sc.collection.objects.link(fo);fo.rotation_euler=Vector((-.75,.35,-.5)).to_track_quat('-Z','Y').to_euler()
+    w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;b=w.node_tree.nodes['Background'];b.inputs[0].default_value=(.62,.62,.6,1);b.inputs[1].default_value=.55
     bpy.ops.mesh.primitive_plane_add(size=40);g=bpy.context.object;g.name='boden';g.visible_camera=False;gm=bpy.data.materials.new('g');gm.use_nodes=True;gm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.13,.11,.075,1);g.data.materials.append(gm);return sc,g
 def shoot(sc,tmp):sc.render.filepath=tmp;bpy.ops.render.render(write_still=True);im=Image.open(tmp).convert('RGBA');im.load();return im
 def shadow(sc,g,L,piv,tmp,px,op=.62,co=.5,anim=False):

@@ -12,7 +12,7 @@ def skirt(s,x0,x1,y,z0,z1,n=4,m='b',tm='team',tk=(1,),th=.022):
         x=x0+w*(i+.5);d=.02 if i in(0,n-1) else 0
         prof([(x-w*.47,z1),(x+w*.47,z1),(x+w*.47-(.05 if i==n-1 else 0),z0+d),(x-w*.47+(.05 if i==0 else 0),z0+d)],s*y-th/2,s*y+th/2,tm if i in tk else m,.004)
         for q in(-.28,.28):cyl(x+q*w,s*(y+th/2-.002),z1-.025,.007,.008,'y' ,'steel',6,cx=True,bev=0)
-def spikes(P,h=.05,r=.014,m='steel'):
+def spikes(P,h=.05,r=.014,m='gun'):
     for x,y,z,ang in P:cyl(x,y,z,r,h,Matrix.Rotation(math.radians(ang),4,'Y'),m,6,r2=.001,bev=0)
 
 def tankhullA(L=.98,W=.56,h=.19,tw=.125):
@@ -66,7 +66,7 @@ def heavy(T,B):
         box(-.36,0,.31,.08,.3,.09,'b2',.008);roll(-.37,0,.4,.26,.024);ant(-.26,.16,.45,.36);ant(-.27,-.15,.45,.28);box(-.18,0,.452,.12,.2,.012,'team',.004)
         T_(B);both(lambda s:(barrel(.22,s*.075,.365,.5,.024),));box(.24,0,.315,.12,.25,.1,'b2',.016)
     else:
-        L=1.1;tankhullG(L,.7,.23,.165);both(lambda s:(prof([(.62,.1),(.5,.24),(.3,.27),(.34,.12)],s*.05,s*.2,'team',.006),spikes([(.56,s*.12,.2,75)],.1,.02)));T_(T)
+        L=1.1;tankhullG(L,.7,.23,.165);both(lambda s:(prof([(.62,.1),(.5,.24),(.3,.27),(.34,.12)],s*.05,s*.2,'b2',.006),box(.42,s*.125,.262,.1,.05,.008,'team',.002,(0,14,0)),spikes([(.56,s*.12,.2,75)],.1,.02)));T_(T)
         cyl(-.05,0,.28,.2,.035,'z','gun',28);plan([(.24,.08),(.1,.24),(-.22,.25),(-.38,.14)],.31,.46,'b',top=[(.08,.05),(.02,.14),(-.2,.16),(-.31,.1)],bev=.012)
         both(lambda s:(prof([(.12,.33),(-.2,.34),(-.42,.42),(-.44,.52),(-.22,.43),(.02,.42)],s*.24,s*.27,'team',.005),spikes([(-.38,s*.18,.42,-60),(-.3,s*.2,.44,-45)],.12,.02),cyl(-.3,s*.08,.4,.03,.14,'z','rust',12)))
         hatch(-.06,.0,.46,.065);grille(-.2,0,.452,.08,.16,5,glow='hot');ant(-.2,.14,.44,.34)
@@ -78,6 +78,8 @@ def cab(x,w,z,h,L=.2,m='b'):
     a=w/2;prof([(x-L/2,z),(x+L/2,z),(x+L/2+.02,z+h*.35),(x+L*.28,z+h),(x-L/2,z+h)],-a,a,m,.012)
     prof([(x+L/2+.024,z+h*.4),(x+L*.3,z+h*.92),(x+L*.27,z+h*.92),(x+L/2-.02,z+h*.4)],-a*.86,a*.86,'glass',.002)
     both(lambda s:prof([(x-L*.3,z+h*.45),(x+L*.3,z+h*.45),(x+L*.16,z+h*.86),(x-L*.3,z+h*.86)],s*a-.004,s*a+.004,'glass',0))
+    prof([(x+L/2+.027,z+h*.36),(x+L*.3+.004,z+h*.94),(x+L*.27,z+h*.94),(x+L/2-.02,z+h*.36)],-.009,.009,m,.002);prof([(x+L*.28,z+h*.98),(x+L*.44,z+h*.93),(x+L*.44,z+h*.96),(x+L*.28,z+h*1.02)],-a*.92,a*.92,'b2',.003)
+    box(x+L/2+.03,0,z+h*.02,.03,w*.92,h*.16,'b2',.006);both(lambda s:tube([(x+L/2+.026,s*a*.2,z+h*.42),(x+L*.4,s*a*.55,z+h*.7)],.003,'dark',1))
     both(lambda s:(box(x+L*.42,s*(a+.03),z+h*.5,.015,.03,.05,'gun',.003),lamp(x+L/2+.018,s*a*.75,z+h*.2,.017)))
 def frame(x0,x1,w,z,h=.05):box((x0+x1)/2,0,z,x1-x0,w,h,'gun',.006)
 def wheels(X,W,r,w):both(lambda s:[wheel(x,s*(W/2-w/2),r,w) for x in X])
@@ -119,7 +121,7 @@ def harv(T,B):
     """Kristallsammler: gepanzerter Schwerlaster mit hohler Mulde; die Ladung ist ein eigenes Blatt (5 Füllstufen)"""
     g=G();W=.62;wheels([-.42,-.18,.42],W,.125,.12);frame(-.58,.56,.3,.13,.06);x0,x1,fl=-.62,.2,.3
     if not g:
-        cab(.42,.46,.2,.3,.26);box(.44,0,.505,.12,.3,.02,'team',.005);guard([.42],W,.125,.12);both(lambda s:box(.42,s*.2,.505,.05,.05,.022,'amb',.004))
+        cab(.42,.46,.2,.3,.26);box(.44,0,.505,.13,.3,.018,'b2',.005);box(.44,0,.52,.035,.28,.006,'team',.002);guard([.42],W,.125,.12);both(lambda s:cyl(.38,s*.19,.505,.016,.025,'z','amb',12))
         both(lambda s:(prof([(x0,.24),(x1,.22),(x1,.52),(x0,.52)],s*.255,s*.295,'b',.008),[box(-.55+i*.23,s*.302,.27,.03,.025,.25,'b2',.004) for i in range(4)],box(-.205,s*.303,.36,.4,.012,.11,'team',.003),box(-.21,s*.275,.515,.86,.055,.025,'b2',.006)))
         [box(q,0,.24,.04,.52,.28,'b',.008) for q in(x0,x1)];[box(q,0,.515,.05,.6,.025,'b2',.006) for q in(x0,x1)];box(x0-.025,0,.3,.012,.34,.12,'team',.004);both(lambda s:box(x0-.03,s*.2,.28,.02,.03,.2,'b2',.004))
         prof([(.56,.1),(.68,.05),(.72,.09),(.62,.22)],-.24,.24,'b2',.01);[tube([(.6,y,.16),(.78,y,.05)],.016,'steel') for y in(-.18,-.06,.06,.18)];cyl(.76,0,.075,.04,.46,'y','gun',14,cx=True)
@@ -131,7 +133,7 @@ def harv(T,B):
     box((x0+x1)/2,0,fl-.05,x1-x0,.52,.05,'dark',0);[box(x0+.1+i*.14,0,fl,.02,.5,.012,'gun',.002) for i in range(5)]
     C=[]
     for lv in range(1,6):
-        A=[];group(A);rn=random.Random(7);top=.075*lv;cx=(x0+x1)/2;hx=(x1-x0)/2-.024;hy=.242;NX,NY=16,10
+        A=[];group(A);rn=random.Random(7);top=.075*lv;cx=(x0+x1)/2;hx=(x1-x0)/2-.024;hy=.242;NX,NY=23,14
         def hz(x,y):d=((x-cx)/hx)**2*.55+(y/hy)**2*.45;return fl+top*(1-.55*min(1,d))-.012
         v=[];f=[]
         for i in range(NX+1):
@@ -141,7 +143,7 @@ def harv(T,B):
         mesh(v,f,'crG',0)
         for i in range(NX):
             for j in range(NY):
-                x=cx+hx*(2*(i+rn.random())/NX-1);y=hy*(2*(j+rn.random())/NY-1);r=rn.uniform(.022,.038);h=rn.uniform(.03,.06)*(1+.12*lv);o=cyl(0,0,-.02,r,h,'z','crG' if rn.random()<.5 else 'crB',rn.choice((5,6)),r2=r*.45,bev=0)
+                x=cx+hx*(2*(i+rn.random())/NX-1);y=hy*(2*(j+rn.random())/NY-1);r=rn.uniform(.012,.026);h=rn.uniform(.02,.055)*(1+.1*lv);o=cyl(0,0,-.02,r,h,'z','crG' if rn.random()<.5 else 'crB',rn.choice((4,5,6)),r2=r*.12,bev=0)
                 for p in o.data.polygons:p.use_smooth=False
                 o.data.transform(Matrix.Translation((x,y,hz(x,y)))@eul(rn.uniform(-.8,.8),rn.uniform(-.8,.8),rn.uniform(0,6)))
         C.append(A)
@@ -204,9 +206,9 @@ def bm(T,B):
         def roc():
             box(.42,0,.0,.86,.09,.04,'gun',.006);[box(q,0,.02,.05,.2,.05,'b2',.006) for q in(.1,.45,.78)]
             if t<.9:[tube([(q,math.cos(a*.314)*.088,.125+math.sin(a*.314)*.088) for a in range(0,11)],.01,'b2') for q in(.45,.78)]
-            cyl(.02,0,.125,.078,.72,'x','white' if not g else 'G2',24);cyl(.74,0,.125,.078,.24,'x','team',24,r2=.008);cyl(.6,0,.125,.081,.05,'x','team',24);cyl(.12,0,.125,.081,.03,'x','dark',24);cyl(-.02,0,.125,.05,.05,'x','dark',18,r2=.06)
+            cyl(.02,0,.125,.078,.72,'x','canv' if not g else 'G2',24);cyl(.74,0,.125,.078,.24,'x','gun',24,r2=.008);cyl(.6,0,.125,.081,.09,'x','team',24);cyl(.4,0,.125,.0795,.012,'x','dark',24);cyl(.12,0,.125,.081,.03,'x','dark',24);cyl(-.02,0,.125,.05,.05,'x','dark',18,r2=.06)
             for k in range(4):
-                a=k*math.pi/2+math.pi/4;o=prof([(.0,.07),(.18,.07),(.06,.16),(.0,.16)],-.006,.006,'team',.002);o.data.transform(Matrix.Translation((0,0,.125))@Matrix.Rotation(a,4,'X'))
+                a=k*math.pi/2+math.pi/4;o=prof([(.0,.07),(.18,.07),(.06,.16),(.0,.16)],-.006,.006,'gun',.002);o.data.transform(Matrix.Translation((0,0,.125))@Matrix.Rotation(a,4,'X'))
         a=math.radians(9+t*81);xf(roc,Matrix.Translation((-.56-t*.02,0,.27))@Matrix.Rotation(-a,4,'Y'));tube([(-.22,0,.22),(-.56+math.cos(a)*.4,0,.27+math.sin(a)*.4)],.022,'steel');tube([(-.22,0,.22),(-.56+math.cos(a)*.2-.1*t,0,.25+math.sin(a)*.2)],.03,'gun')
         both(lambda s:[(tube([(x,s*.2,.17),(x,s*(.27+t*.1),.15)],.02,'steel'),cyl(x,s*(.27+t*.1),.15-t*.13,.018,.05+t*.13,'z','steel',12),cyl(x,s*(.27+t*.1),.12-t*.12,.05,.02,'z','b2',14)) for x in(.2,-.58)])
     return dict(s=1.1,anim=kit.states(H,n,f),na=n,dp=[0,n])
@@ -255,16 +257,30 @@ DEF['soil']=dict(col=(.15,.095,.055),rough=1,wear=0,dust=0,var=.35);DEF['soil2']
 DEF['st']=dict(col=(.085,.088,.083),rough=.35,metal=.2,wear=.45,edge=(.45,.45,.43),dust=.35)
 @unit
 def mgen(T,B):
-    """Schleierwagen: Generatormast fährt aus, Schirmsegmente klappen auf (6 Stufen)"""
+    """Schleierwagen: Störsender-Lkw; Teleskopmast fährt hoch, vier Flächenantennen klappen auf (6 Stufen)"""
     H=kit.CUR;n=6
     def f(i):
-        t=i/(n-1);truckbase(.56,1.06,(-.4,-.16,.38));plan([(.14,.2),(.08,.25),(-.46,.25),(-.52,.2)],.18,.3,'b',top=.92);both(lambda s:(box(-.2,s*.245,.2,.36,.014,.07,'team',.003),spikes([(-.48,s*.22,.3,-30),(.06,s*.22,.3,20)],.12,.02)))
-        cyl(-.2,0,.3,.17,.05,'z','b2',28);top=.42+t*.5;cyl(-.2,0,.35,.055,.12,'z','gun',18);cyl(-.2,0,.4,.035,top-.36,'z','steel',16)
-        for k,r in enumerate((.15,.125,.1,.075)):
-            z=.37+k*(.03+t*.11);tube([(-.2+math.cos(a*math.pi/14)*r,math.sin(a*math.pi/14)*r,z) for a in range(28)],.017,'hot' if t>.75 else 'rust',2,True);[tube([(-.2,0,z),(-.2+math.cos(q)*r,math.sin(q)*r,z)],.008,'steel') for q in(0,2.09,4.19)]
-        for k in range(6):   # Schirmblätter
-            a=k*math.pi/3+.5;xf(lambda:(plan([(.02,.02),(.2,.055),(.27,.0)],-.005,.008,'team' if k%2 else 'b2',mirror=True,bev=.002),),Matrix.Translation((-.2,0,top+.04))@Matrix.Rotation(a,4,'Z')@Matrix.Rotation(math.radians(78-t*92),4,'Y'))
-        ball(-.2,0,top+.05,.05,'hot' if t>.75 else 'rust');both(lambda s:[(cyl(x,s*(.26+t*.08),.14-t*.13,.016,.05+t*.12,'z','steel',10),cyl(x,s*(.26+t*.08),.11-t*.11,.045,.02,'z','b2',12),tube([(x,s*.2,.17),(x,s*(.26+t*.08),.15)],.016,'steel')) for x in(.05,-.48)])
+        t=i/(n-1);truckbase(.56,1.08,(-.42,-.18,.38));box(-.2,0,.18,.74,.5,.03,'b2',.006)
+        # Aggregatkoffer mit Lüftern, Türen, Kabeltrommel
+        box(.06,0,.21,.17,.46,.2,'b',.012);both(lambda s:(grille(.06,s*.1,.412,.11,.12,6),box(.06,s*.232,.24,.12,.012,.13,'b2',.003),box(.06,s*.24,.3,.02,.012,.02,'steel',0)));tube([(.0,.17,.41),(.0,.17,.5),(-.03,.17,.52)],.016,'gun')
+        box(-.5,0,.21,.12,.46,.14,'b',.012);both(lambda s:(cyl(-.5,s*.14,.4,.045,.09,'y','gun',16,cx=True),cyl(-.5,s*.14,.4,.053,.014,'y','b2',16,cx=True),box(-.2,s*.243,.2,.32,.014,.055,'team',.003),box(-.5,s*.233,.235,.08,.01,.08,'team',.002)))
+        cx=-.23;box(cx,0,.21,.2,.24,.08,'b2',.01);z0=.29;hs=.12+t*.17;w=.052
+        for k in range(3):   # Gittermast, drei Schüsse
+            z=z0+k*(.02+t*.15);q=w-k*.011
+            for sx in(-1,1):
+                for sy in(-1,1):tube([(cx+sx*q,sy*q,z),(cx+sx*q,sy*q,z+hs)],.0065,'steel',1)
+            for j in range(4):
+                za=z+hs*j/4;zb=z+hs*(j+1)/4
+                for sx,sy,ex,ey in((-1,-1,1,-1),(1,-1,1,1),(1,1,-1,1),(-1,1,-1,-1)):tube([(cx+sx*q,sy*q,za),(cx+ex*q,ey*q,zb)],.0035,'gun',1)
+            box(cx,0,z+hs-.008,2*q+.02,2*q+.02,.014,'gun',.002)
+        top=z0+2*(.02+t*.15)+hs;box(cx,0,top,.09,.09,.06,'b2',.008);tube([(cx+.05,.05,.25),(cx+.07,.03,z0+.1+t*.1),(cx+.04,.03,top)],.006,'dark',1)
+        for k in range(4):   # Flächenantennen mit Strahlerzellen
+            a=k*math.pi/2+math.pi/4;tl=math.radians(-86+t*78)
+            def pan():
+                box(.015,0,-.015,.022,.2,.27,'b',.006);box(.0285,0,.0,.006,.18,.24,'cell',0);[box(.032,-.075+j*.03,.0,.004,.003,.24,'gun',0) for j in range(6)];[box(.032,0,.0+j*.03,.004,.18,.003,'gun',0) for j in range(1,8)];box(.004,0,.03,.03,.06,.16,'gun',.004);box(.0285,.0,.243,.008,.1,.01,'team',0)
+            xf(pan,Matrix.Translation((cx,0,top+.03))@Matrix.Rotation(a,4,'Z')@Matrix.Translation((.05+t*.03,0,0))@Matrix.Rotation(-tl*.0+math.radians(-(1-t)*4),4,'Y')@Matrix.Translation((0,0,-.0-(1-t)*.23)))
+        cyl(cx,0,top+.06,.012,.05+t*.14,'z','gun',8);ball(cx,0,top+.12+t*.14,.016,'red',seg=10);ant(-.5,.2,.34,.32);ant(-.5,-.2,.34,.26)
+        both(lambda s:[(cyl(x,s*(.26+t*.08),.14-t*.13,.014,.05+t*.12,'z','steel',10),cyl(x,s*(.26+t*.08),.11-t*.11,.036,.014,'z','b2',12),box(x,s*(.22+t*.04),.15,.03,.1+t*.08,.03,'gun',.004)) for x in(-.05,-.5)])
     return dict(s=1.06,anim=kit.states(H,n,f),na=n,dp=[0,n])
 @unit
 def demo(T,B):
@@ -378,12 +394,12 @@ def hover(T,B):
     """Luftkissenboot: segmentierte Schürze, Staurohre, zwei Schwenkpropeller im Ring"""
     P=[(.56,.1),(.42,.27),(-.46,.31),(-.58,.24)];plan([(x*1.05,y*1.08) for x,y in P],.0,.05,'rub',top=[(x*1.06,y*1.1) for x,y in P],bev=.02);plan([(x*1.06,y*1.1) for x,y in P],.05,.13,'rub',top=P,bev=.02)
     both(lambda s:[box(-.5+i*.07,s*.318,.015,.012,.03,.1,'dark',.003,(s*8,0,0)) for i in range(14)]);plan(P,.13,.175,'b2',bev=.008);plan([(x*.97,y*.97) for x,y in P],.175,.2,'b',top=.98,bev=.008);box(-.0,0,.2,.56,.3,.006,'dark',0);[box(-.22+i*.09,0,.205,.012,.28,.006,'b2',0) for i in range(6)]
-    both(lambda s:(prof([(-.42,.2),(.3,.2),(.24,.29),(-.36,.3)],s*.19,s*.275,'b',.012),box(-.06,s*.279,.215,.42,.012,.05,'team',.003),box(-.02,s*.232,.298,.3,.03,.008,'lit',0),cyl(-.16,s*.232,.29,.03,.03,'z','gun',14),box(-.47,s*.16,.2,.09,.05,.12,'b2',.01),lamp(.5,s*.1,.17,.016)))
+    both(lambda s:(prof([(-.42,.2),(.3,.2),(.24,.29),(-.36,.3)],s*.19,s*.275,'b',.012),box(-.06,s*.279,.215,.42,.012,.05,'team',.003),box(-.02,s*.232,.298,.3,.03,.008,'cell',0),cyl(-.16,s*.232,.29,.03,.03,'z','gun',14),box(-.47,s*.16,.2,.09,.05,.12,'b2',.01),lamp(.5,s*.1,.17,.016)))
     for s in(-1,1):
         m=24;v=[];fa=[];y,z,r=s*.16,.41,.14
         for k in range(m):a=2*math.pi*k/m;c_,s_=math.cos(a),math.sin(a);v+=[(-.54,y+c_*r,z+s_*r),(-.53,y+c_*(r+.025),z+s_*(r+.025)),(-.42,y+c_*(r+.03),z+s_*(r+.03)),(-.41,y+c_*r,z+s_*r)]
         for k in range(m):q=k*4;w=((k+1)%m)*4;fa+=[(q+j,q+(j+1)%4,w+(j+1)%4,w+j) for j in range(4)]
-        mesh(v,fa,'team',.003,2,True)
+        mesh(v,fa,'b2',.003,2,True);prof([(-.55,.545),(-.4,.545),(-.42,.575),(-.53,.575)],y-.06,y+.06,'team',.004)
         for k in range(6):o=box(0,0,0,.014,.034,.13,'gun',.002);o.data.transform(Matrix.Translation((-.47,y,z))@Matrix.Rotation(k*math.pi/3+.3,4,'X')@Matrix.Rotation(.4,4,'Z'))
         ball(-.46,y,z,.034,'b2',(1.6,1,1),12);[box(-.555,y,z+q,.03,.27,.008,'b2',0) for q in(-.05,.05)]
     prof([(.5,.17),(.66,.05),(.69,.07),(.53,.21)],-.11,.11,'gun',.005);both(lambda s:box(.6,s*.1,.11,.2,.012,.02,'team',.002,(0,38,0)))
@@ -424,7 +440,7 @@ def trans(T,B):
                     a=2*math.pi*k/m;c_,s_=math.cos(a),math.sin(a);v+=[(x+c_*r,y+s_*r,z+.02),(x+c_*(r+.03),y+s_*(r+.03),z+.045),(x+c_*(r+.024),y+s_*(r+.024),z+.12),(x+c_*(r-.004),y+s_*(r-.004),z+.13)]
                 for k in range(m):q=k*4;w=((k+1)%m)*4;fa+=[(q+j,q+(j+1)%4,w+(j+1)%4,w+j) for j in range(4)]
                 mesh(v,fa,'b',.003,2,True);tube([(x+math.cos(a*math.pi/12)*(r+.028),y+math.sin(a*math.pi/12)*(r+.028),z+.085) for a in range(24)],.008,'team',1,True)
-                [box(x+math.cos(a)*r*.5,y+math.sin(a)*r*.5,z+.045,r,.02,.02,'b2',.002,(0,0,math.degrees(a))) for a in(.6,2.69,4.78)];cyl(x,y,z+.04,.035,.07,'z','b2',14);cyl(x,y,z+.11,.03,.012,'z','amb',12)
+                [box(x+math.cos(a)*r*.5,y+math.sin(a)*r*.5,z+.045,r,.02,.02,'b2',.002,(0,0,math.degrees(a))) for a in(.6,2.69,4.78)];cyl(x,y,z+.04,.035,.07,'z','b2',14);cyl(x,y,z+.11,.03,.012,'z','gun',12)
         # Greifarme: vier Paare Klauen
         for x in(.2,-.2):
             for s in(-1,1):
@@ -508,7 +524,7 @@ def boat(T,B):
     h=shipL(.95,.27,.1);shipD(0.95,0.27,h);bridge(.0,h,.24,.16,.1);both(lambda s:(box(-.0,s*.135,.045,.4,.008,.04,'team',.002),cyl(-.28,s*.09,h+.03,.028,.26,'x','b2',12,bev=.006)));mast(-.06,h+.1,.16);box(-.4,0,h,.1,.18,.05,'b2',.01);T_(T);gunT(.24,h+.02,.8,2,tm=True);return dict(sea=1,s=.95,piv=(.24,0))
 @unit
 def dest(T,B):
-    h=shipL(1.35,.3);shipD(1.35,0.3,h);bridge(.12,h,.24,.2,.13);bridge(.08,h+.13,.13,.14,.07);box(-.2,0,h,.34,.17,.07,'b',.008);funnel(-.1,0,h+.07,.13,.045);funnel(-.27,0,h+.07,.11,.038);mast(.03,h+.2,.2);both(lambda s:(box(-.1,s*.152,.06,.6,.008,.045,'team',.002),xf(lambda:[cyl(-.06,(i-1)*.03,.02,.014,.17,'x','steel',10) for i in range(3)],Matrix.Translation((-.38,s*.1,h+.01))@Matrix.Rotation(s*.5,4,'Z'))));rails(1.35,.3,h);gunT(-.52,h+.01,.95,2,180);cyl(-.44,0,h,.05,.004,'z','white',18);T_(T);gunT(.39,h+.035,1.1,2,tm=True);return dict(sea=1,s=1.0,piv=(.39,0))
+    h=shipL(1.35,.3);shipD(1.35,0.3,h);bridge(.12,h,.24,.2,.13);bridge(.08,h+.13,.13,.14,.07);box(-.2,0,h,.34,.17,.07,'b',.008);funnel(-.1,0,h+.07,.13,.045);funnel(-.27,0,h+.07,.11,.038);mast(.03,h+.2,.2);both(lambda s:(box(-.1,s*.152,.06,.6,.008,.045,'team',.002),xf(lambda:[cyl(-.06,(i-1)*.03,.02,.014,.17,'x','steel',10) for i in range(3)],Matrix.Translation((-.38,s*.1,h+.01))@Matrix.Rotation(s*.5,4,'Z'))));rails(1.35,.3,h);gunT(-.52,h+.01,.95,2,180);cyl(-.44,0,h,.05,.004,'z','crane',18);T_(T);gunT(.39,h+.035,1.1,2,tm=True);return dict(sea=1,s=1.0,piv=(.39,0))
 @unit
 def frig(T,B):
     h=shipL(1.25,.28);shipD(1.25,0.28,h);bridge(.1,h,.26,.2,.12);box(-.16,0,h,.24,.2,.1,'b',.01);funnel(-.18,0,h+.1,.09,.045);cyl(.06,0,h+.12,.05,.06,'z','b2',16);ball(.06,0,h+.21,.055,'white');mast(-.03,h+.12,.2);box(-.45,0,h,.28,.24,.006,'b2',.002);tube([(-.45+math.cos(a*math.pi/10)*.08,math.sin(a*math.pi/10)*.08,h+.008) for a in range(20)],.005,'white',1,True);both(lambda s:(box(-.08,s*.143,.055,.5,.008,.045,'team',.002),));rails(1.25,.28,h);T_(T);cyl(.37,0,h+.03,.05,.05,'z','gun',16);both(lambda s:pod(.37,s*.06,h+.12,2,2,.017,.18,'b','red',el=20));box(.36,0,h+.07,.08,.06,.07,'team',.008);return dict(sea=1,s=1.0,piv=(.37,0))

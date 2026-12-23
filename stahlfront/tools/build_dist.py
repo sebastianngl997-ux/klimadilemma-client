@@ -30,7 +30,7 @@ for f in os.listdir(os.path.join(B, 'addons')):
 assets = []
 import re
 DIRX = re.compile(r'_(Norden|Nordosten|Osten|Südosten|Süden|Südwesten|Westen|Nordwesten)\.mp3$')  # stecken in <basis>_dirs.mp3
-for sub, ext in [('assets/gen', '.png'), ('assets/cine', '.jpg'), ('assets/ui', ('.png', '.jpg')), ('assets/vo', '.mp3')]:
+for sub, ext in [('assets/gen', ('.png', '.webp')), ('assets/cine', '.jpg'), ('assets/ui', ('.png', '.jpg')), ('assets/vo', '.mp3')]:
     for f in sorted(os.listdir(os.path.join(B, sub))):
         if f.endswith(ext) and not DIRX.search(f):
             cp(f'{sub}/{f}'); assets.append(f'{sub}/{f}')
@@ -59,7 +59,7 @@ with zipfile.ZipFile(Z, 'w', zipfile.ZIP_DEFLATED) as z:
             zi = zipfile.ZipInfo.from_file(full, arc)
             if f.endswith('.sh'):
                 zi.external_attr = 0o100755 << 16
-            zi.compress_type = zipfile.ZIP_STORED if f.endswith(('.mp3', '.png', '.jpg')) else zipfile.ZIP_DEFLATED
+            zi.compress_type = zipfile.ZIP_STORED if f.endswith(('.mp3', '.png', '.jpg', '.webp')) else zipfile.ZIP_DEFLATED
             with open(full, 'rb') as fh:
                 z.writestr(zi, fh.read())
 n = sum(len(fs) for _, _, fs in os.walk(OUT))

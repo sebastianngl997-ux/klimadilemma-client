@@ -1,0 +1,121 @@
+# Fahrzeugmodelle -> Richtungsblätter fürs Spiel oder Vorschau
+#   blender -b -P render.py -- <ausgabe> <n Richtungen|p> <name[_f0|_f1]> ...      p = große Vorschau
+import sys,os,math,json,bpy
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import kit
+from mathutils import Vector
+from PIL import Image,ImageFilter
+from mathutils import Matrix
+SUN=(.40,.46,-.76)
+BIG={'carr':(420,104),'hcar':(380,112)}
+DN=bool(getattr(bpy.app.build_options,'openimagedenoise',False)) and os.environ.get('DN','1')=='1'
+print('OIDN',DN)
+def scene(px,W,H,spp):
+    bpy.ops.wm.read_factory_settings(use_empty=True);kit.MATS.clear();sc=bpy.context.scene;sc.render.engine='CYCLES';c=sc.cycles;c.samples=spp;c.use_denoising=DN;c.max_bounces=4;c.use_adaptive_sampling=True;c.adaptive_threshold=.03
+    sc.render.use_persistent_data=True;sc.render.film_transparent=True;sc.render.image_settings.color_mode='RGBA';sc.view_settings.view_transform='Standard';sc.render.filter_size=1.2
+    sc.render.resolution_x=W;sc.render.resolution_y=H;cam=bpy.data.cameras.new('c');cam.type='ORTHO';cam.ortho_scale=max(W,H)/(px);co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co
+    co.rotation_euler=(math.radians(60),0,math.radians(45));look=Vector((-1,1,0)).normalized()*math.cos(math.radians(30))+Vector((0,0,-.5));co.location=-look*40;cam.shift_y=.12
+    s=bpy.data.lights.new('s','SUN');s.energy=4.6;s.angle=.06;s.color=(1,.95,.86);so=bpy.data.objects.new('s',s);sc.collection.objects.link(so);so.rotation_euler=Vector(SUN).to_track_quat('-Z','Y').to_euler()
+    f=bpy.data.lights.new('f','SUN');f.energy=.9;f.angle=.6;f.color=(1,.97,.92);f.use_shadow=False;fo=bpy.data.objects.new('f',f);sc.collection.objects.link(fo);fo.rotation_euler=Vector((-.75,.35,-.5)).to_track_quat('-Z','Y').to_euler()
+    w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;b=w.node_tree.nodes['Background'];b.inputs[0].default_value=(.62,.62,.6,1);b.inputs[1].default_value=.5
+    bpy.ops.mesh.primitive_plane_add(size=40);g=bpy.context.object;g.name='boden';g.visible_camera=False;gm=bpy.data.materials.new('g');gm.use_nodes=True;gm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.13,.11,.075,1);g.data.materials.append(gm);return sc,g
+def shoot(sc,tmp):sc.render.filepath=tmp;bpy.ops.render.render(write_still=True);im=Image.open(tmp).convert('RGBA');im.load();return im
+def shadow(sc,g,L,piv,tmp,px,op=.62,co=.5,anim=False):
+    """Bodenschatten: Modell entlang der Sonne auf z=0 geschert (Schlagschatten) und senkrecht (Kontaktschatten); zurück als weiche Maske"""
+    L=[o for o in L if not(anim and o.hide_render)];m=bpy.data.materials.get('blk')
+    if not m:
+        m=bpy.data.materials.new('blk');m.use_nodes=True;nt=m.node_tree;e=nt.nodes.new('ShaderNodeEmission');e.inputs[0].default_value=(0,0,0,1);nt.links.new(e.outputs[0],nt.nodes['Material Output'].inputs[0])
+    vl=sc.view_layers[0];vl.material_override=m;n=sc.cycles.samples;sc.cycles.samples=6;st=[(o,o.matrix_parent_inverse.copy(),o.visible_camera,o.hide_render) for o in L];gh=g.hide_render;g.hide_render=True;hid=[(o,o.hide_render) for o in sc.objects if o.type in('MESH','CURVE') and o not in L]
+    for o,_ in hid:o.hide_render=True
+    M=[];PI=piv.matrix_world.inverted()
+    for sx,sy,bl,q in((SUN[0]/-SUN[2],SUN[1]/-SUN[2],px*.012,op),(.12,.14,px*.045,co)):
+        P=Matrix(((1,0,sx,0),(0,1,sy,0),(0,0,.0005,0),(0,0,0,1)))
+        for o,w,_,_ in st:o.hide_render=False;o.visible_camera=True;o.matrix_parent_inverse=PI@P@piv.matrix_world@w
+        a=shoot(sc,tmp).split()[3].filter(ImageFilter.GaussianBlur(bl));M.append((a,q))
+    for o,w,c,h in st:o.matrix_parent_inverse=w;o.visible_camera=c;o.hide_render=h
+    for o,h in hid:o.hide_render=h
+    g.hide_render=gh;sc.cycles.samples=n;vl.material_override=None
+    A=[p.point(lambda v,q=q:int(v*q)) for p,q in M];from PIL import ImageChops
+    al=ImageChops.screen(A[0],A[1]);im=Image.new('RGBA',al.size,(14,12,10,0));im.putalpha(al);return im
+def under(sh,im):b=sh.copy();b.alpha_composite(im);return b
+def show(L,cam,shadow=True):
+    for o in L:
+        o.visible_camera=cam;o.hide_render=not(cam or shadow)
+def build(name):
+    import units
+    t,_,f=name.partition('_f');kit.style({'0':'A','1':'G','':units.STY.get(t,'A')}[f]);H=kit.group([]);T=[];B=[]
+    r=units.V[t](T,B) or {}
+    if 'anim' not in r:H=kit.fuse(H)
+    if 'cargo' in r:r['cargo']=[kit.fuse(c) for c in r['cargo']]
+    return H,kit.fuse(T),kit.fuse(B),r
+if __name__=='__main__':
+    a=sys.argv[sys.argv.index('--')+1:];out,nd,names=a[0],a[1],a[2:];os.makedirs(out,exist_ok=True)
+    for name in names:
+        tmp=os.path.join(out,'_%s.png'%name)
+        if nd=='p':
+            sc,g=scene(360,560,470,24);H,T,B,r=build(name);piv=bpy.data.objects.new('p',None);sc.collection.objects.link(piv)
+            for o in H+T+B:o.parent=piv
+            piv.scale=[r.get('s',1)]*3
+            if r.get('air'):g.hide_render=True
+            if 'anim' in r:r['anim'](1,r['na'])
+            ims=[]
+            for d in(.35,2.0,4.1):
+                piv.rotation_euler.z=-d;bpy.context.view_layer.update();im=shoot(sc,tmp);ims.append(im if r.get('air') or r.get('sea') else under(shadow(sc,g,H+T+B,piv,tmp,360,anim='anim' in r),im))
+            W=Image.new('RGBA',(sum(i.width for i in ims),ims[0].height),(116,120,92,255));x=0
+            for i in ims:W.alpha_composite(i,(x,0));x+=i.width
+            W.convert('RGB').save(os.path.join(out,'p_%s.png'%name));os.remove(tmp);print('OK',name);continue
+        if nd=='q':
+            sc,g=scene(230 if name not in('carr','hcar') else 125,400,360,24);H,T,B,r=build(name);piv=bpy.data.objects.new('p',None);sc.collection.objects.link(piv)
+            for o in H+T+B:o.parent=piv
+            piv.scale=[r.get('s',1)]*3;ims=[]
+            if 'anim' in r:r['anim'](1,r['na'])
+            if r.get('air'):g.hide_render=True
+            C=[o for c in r.get('cargo',[]) for o in c]
+            for o in C:o.parent=piv
+            if r.get('cut'):g.visible_camera=True;g.is_holdout=True
+            for k,d in enumerate((.5,3.4)):
+                if 'dp' in r:r['anim'](r['dp'][0]+(0 if k==0 else r['dp'][1]-1-(3 if r.get('cut') else 0)),0)
+                for i,c in enumerate(r.get('cargo',[])):
+                    for o in c:o.hide_render=i!=(4 if k==0 else 1)
+                piv.rotation_euler.z=-d;bpy.context.view_layer.update();im=shoot(sc,tmp);ims.append(im if r.get('air') or r.get('sea') else under(shadow(sc,g,H+T+B,piv,tmp,230,anim='anim' in r),im))
+            W=Image.new('RGBA',(800,360),(70,100,120,255) if r.get('sea') else (116,120,92,255));W.alpha_composite(ims[0],(0,0));W.alpha_composite(ims[1],(400,0));W.convert('RGB').save(os.path.join(out,'q_%s.png'%name));os.remove(tmp);print('OK',name,flush=True);continue
+        N=int(nd);SZ,PX=BIG.get(name,(360,128));sc,g=scene(PX,SZ,SZ,40);H,T,B,r=build(name);C=r.get('cargo',[]);NA=r.get('na',1);px,py=r.get('piv',(0,0));piv=bpy.data.objects.new('p',None);sc.collection.objects.link(piv)
+        for o in H+T+B+[o for c in C for o in c]:o.parent=piv;o.location.x-=px;o.location.y-=py
+        s=r.get('s',1);piv.scale=(s,s,s);nosh=r.get('air') or r.get('sea');ax,ay=SZ/2,SZ/2+.12*SZ;S={}
+        def run(key,rows,setup,N=N):
+            fr=[]
+            for p in range(rows):
+                setup(p)
+                for i in range(N):
+                    piv.rotation_euler.z=-2*math.pi*i/N;bpy.context.view_layer.update();im=shoot(sc,tmp)
+                    if key[-2:] in('_v','vd') and not nosh:im=under(shadow(sc,g,H+T,piv,tmp,PX,anim='anim' in r),im)
+                    r_,g_,b_,al=im.split();im.putalpha(al.point(lambda v:0 if v<10 else v));fr.append(im)
+            S[key]=(fr,rows,N)
+        def hull(p):
+            for c in C:show(c,False,False)
+            show(H,True);show(T,False);show(B,False,False);g.hide_render=bool(r.get('air'));g.visible_camera=bool(r.get('cut'));g.is_holdout=bool(r.get('cut'))
+            if 'anim' in r:r['anim'](p,NA)
+        def tur(p):show(H,False,False);show(T,True);show(B,True);g.hide_render=True
+        dp=r.get('dp')
+        run('unit_%s_v'%name,r.get('walk',1) if dp else NA,hull)
+        if dp:run('unit_%s_vd'%name,dp[1],lambda p:hull(dp[0]+p),16)
+        if T:run('unit_%s_vt'%name,1,tur)
+        if C:
+            def carg(p):
+                show(H,True);g.hide_render=True
+                for o in H:o.is_holdout=True
+                for i,c in enumerate(C):show(c,i==p,False)
+            run('unit_%s_vc'%name,len(C),carg)
+        M={}
+        for key,(fr,rows,n_) in S.items():
+            bb=None
+            for im in fr:
+                b=im.split()[3].getbbox()
+                if b:bb=b if not bb else(min(bb[0],b[0]),min(bb[1],b[1]),max(bb[2],b[2]),max(bb[3],b[3]))
+            if min(bb[0],bb[1],SZ-bb[2],SZ-bb[3])<1:print('RAND',key,bb,flush=True)
+            bb=(max(0,bb[0]-1),max(0,bb[1]-1),min(SZ,bb[2]+1),min(SZ,bb[3]+1));fw,fh=bb[2]-bb[0],bb[3]-bb[1]
+            sh=Image.new('RGBA',(fw*n_,fh*rows))
+            for k,im in enumerate(fr):sh.paste(im.crop(bb),((k%n_)*fw,(k//n_)*fh))
+            sh.save(os.path.join(out,key+'.webp'),quality=88,alpha_quality=92,method=6)
+            M[key]=dict(w=fw*n_,h=fh,na=rows,n=n_,fw=fw,ax=round(ax-bb[0],1),ay=round(ay-bb[1],1),px=PX,g=2,**({'air':1} if r.get('air') else {}))
+        json.dump(M,open(os.path.join(out,name+'.meta.json'),'w'));os.remove(tmp);print('OK',name,M,flush=True)

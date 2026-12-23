@@ -110,7 +110,7 @@ if __name__=='__main__':
                     for o in c:o.hide_render=i!=(4 if k==0 else 1)
                 piv.rotation_euler.z=-d;bpy.context.view_layer.update();im=shoot(sc,tmp);ims.append(im if r.get('air') or r.get('sea') else under(shadow(sc,g,H+T+B,piv,tmp,230,anim='anim' in r),im))
             W=Image.new('RGBA',(800,360),(70,100,120,255) if r.get('sea') else (116,120,92,255));W.alpha_composite(ims[0],(0,0));W.alpha_composite(ims[1],(400,0));W.convert('RGB').save(os.path.join(out,'q_%s.png'%name));os.remove(tmp);print('OK',name,flush=True);continue
-        INF=t0(name) in __import__('inf').W or t0(name)=='dog';N=16 if INF else int(nd);SZ,PX=(170,160) if INF else BIG.get(name,(360,128));sc,g=scene(PX,SZ,SZ,40);H,T,B,r=build(name);C=r.get('cargo',[]);NA=r.get('na',1);px,py=r.get('piv',(0,0));piv=bpy.data.objects.new('p',None);sc.collection.objects.link(piv)
+        INF=t0(name) in __import__('inf').W or t0(name)=='dog';N=16 if INF else int(nd);SZ,PX=(204,160) if INF else BIG.get(name,(360,128));sc,g=scene(PX,SZ,SZ,40);H,T,B,r=build(name);C=r.get('cargo',[]);NA=r.get('na',1);px,py=r.get('piv',(0,0));piv=bpy.data.objects.new('p',None);sc.collection.objects.link(piv)
         for o in H+T+B+[o for c in C for o in c]:o.parent=piv;o.location.x-=px;o.location.y-=py
         s=r.get('s',1);piv.scale=(s,s,s);nosh=r.get('air') or r.get('sea');ax,ay=SZ/2,SZ/2+.12*SZ;S={}
         def run(key,rows,setup,N=N):

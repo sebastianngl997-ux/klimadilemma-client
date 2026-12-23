@@ -141,9 +141,10 @@ def harv(T,B):
         for i in range(NX):
             for j in range(NY):q=i*(NY+1)+j;f.append((q,q+NY+1,q+NY+2,q+1))
         mesh(v,f,'crG',0)
-        for i in range(NX):
-            for j in range(NY):
-                x=cx+hx*(2*(i+rn.random())/NX-1);y=hy*(2*(j+rn.random())/NY-1);r=rn.uniform(.012,.026);h=rn.uniform(.02,.055)*(1+.1*lv);o=cyl(0,0,-.02,r,h,'z','crG' if rn.random()<.5 else 'crB',rn.choice((4,5,6)),r2=r*.12,bev=0)
+        KX,KY=11,7
+        for i in range(KX):
+            for j in range(KY):
+                x=cx+hx*.93*(2*(i+rn.random())/KX-1);y=hy*.88*(2*(j+rn.random())/KY-1);r=rn.uniform(.03,.058);h=rn.uniform(.07,.15)*(1+.12*lv);o=cyl(0,0,-.02,r,h,'z','crG' if rn.random()<.5 else 'crB',rn.choice((4,5,6)),r2=r*.12,bev=0)
                 for p in o.data.polygons:p.use_smooth=False
                 o.data.transform(Matrix.Translation((x,y,hz(x,y)))@eul(rn.uniform(-.8,.8),rn.uniform(-.8,.8),rn.uniform(0,6)))
         C.append(A)

@@ -9,7 +9,8 @@ def build(name,bare=False):
     t,_,f=name.partition('_f');kit.style('G' if f=='1' else 'A');bau.BARE[0]=bare;H=kit.group([]);T=[];A=[];r=bau.V[t](T,A) or {};bau.BARE[0]=False;S=[]
     for n,fn in A[:1]:
         for k in range(n):L=kit.group([]);fn(k);S.append(kit.fuse(L))
-    return t,kit.fuse(H),kit.fuse(T),r,S
+    ap=[o for o in H if o.data.materials[0].name.startswith('apr')];H=kit.fuse([o for o in H if o not in ap]);ap=kit.fuse(ap);[setattr(o,'name','apron') for o in ap]   # die Bodenplatte wirft keinen Schatten
+    return t,H+ap,kit.fuse(T),r,S
 def crop(ims):
     bb=None
     for im in ims:
@@ -33,7 +34,7 @@ if __name__=='__main__':
         for o in T:o.parent=tp;o.matrix_parent_inverse.identity();o.location.x-=px_;o.location.y-=py_
         bpy.context.view_layer.update();ax,ay=SZ/2,SZ/2+.12*SZ
         def body(withT,ang=0,fr_=0,showA=False):
-            tp.rotation_euler.z=-ang;bpy.context.view_layer.update();show(H,True);show(T,withT);[show(L,False,False) for L in S];S and show(S[fr_],showA,showA);im=shoot(sc,tmp);sh=shadow(sc,g,H+(S[0] if S else []),piv,tmp,px)
+            tp.rotation_euler.z=-ang;bpy.context.view_layer.update();show(H,True);show(T,withT);[show(L,False,False) for L in S];S and show(S[fr_],showA,showA);im=shoot(sc,tmp);sh=shadow(sc,g,[o for o in H if not o.name.startswith('apron')]+(S[0] if S else []),piv,tmp,px)
             if T and withT:sh.alpha_composite(shadow(sc,g,T,tp,tmp,px,co=0))
             return clean(under(sh,im))
         if md=='q':

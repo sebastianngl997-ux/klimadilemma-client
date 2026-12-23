@@ -125,7 +125,7 @@ DEF={
  'crG':dict(col=(.5,.23,.02),rough=.1,wear=.7,edge=(.95,.72,.3),dust=0,grime=.85,var=.5,oil=0),
  'crB':dict(col=(.02,.17,.48),rough=.1,wear=.7,edge=(.35,.78,.95),dust=0,grime=.85,var=.5,oil=0),
  'amb':dict(col=(.7,.28,.04),emit=(1,.33,.03),es=.55),
- 'lit':dict(col=(.6,.6,.55),emit=(1,.88,.68),es=.32),
+ 'lit':dict(col=(.42,.27,.10),emit=(1,.66,.30),es=.22),
  'hot':dict(col=(.5,.1,.02),emit=(1,.14,.012),es=1.0),
  'grn':dict(col=(.1,.5,.1),emit=(.25,1,.12),es=.7),
 }

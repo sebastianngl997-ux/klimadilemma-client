@@ -21,7 +21,12 @@ def sheet(out,key,ims,cols,ax,ay):
     bb=crop(ims);bb=(max(0,bb[0]-1),max(0,bb[1]-1),bb[2]+1,bb[3]+1);fw,fh=bb[2]-bb[0],bb[3]-bb[1];rows=(len(ims)+cols-1)//cols;sh=Image.new('RGBA',(fw*cols,fh*rows))
     for i,im in enumerate(ims):sh.paste(im.crop(bb),((i%cols)*fw,(i//cols)*fh))
     sh.save(os.path.join(out,key+'.webp'),quality=89,alpha_quality=92,method=6);return {key:dict(w=fw*cols,h=fh,na=rows,n=cols,fw=fw,ax=round(ax-bb[0],1),ay=round(ay-bb[1],1),px=PX,g=2)}
-def clean(im):r,g,b,a=im.split();im.putalpha(a.point(lambda v:0 if v<8 else v));return im
+import numpy as np
+def farbe(im,sat=1.12,k=.5,warm=(1.02,1.0,.965)):
+    """Bildentwicklung: kräftigere Farben, mehr Tiefe (nur Bildpunkte des Gebäudes)"""
+    a=np.asarray(im).astype(np.float32);c=a[...,:3]/255;l=c@np.array([.3,.59,.11],np.float32);l=l[...,None];blau=(c[...,2:3]>c[...,0:1]*1.3);c=l+(c-l)*sat;c=np.where(blau,c,c*np.array(warm,np.float32));c=c.clip(0,1);s=c*c*(3-2*c);c=c+(s-c)*k;c=c*1.06
+    a[...,:3]=(c*255).clip(0,255);return Image.fromarray(a.astype('uint8'))
+def clean(im):r,g,b,a=im.split();im.putalpha(a.point(lambda v:0 if v<8 else v));return farbe(im)
 if __name__=='__main__':
     a=sys.argv[sys.argv.index('--')+1:];out,md,names=a[0],a[1],a[2:];os.makedirs(out,exist_ok=True)
     for name in names:

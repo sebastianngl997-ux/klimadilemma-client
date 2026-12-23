@@ -10,20 +10,56 @@ def bau(w,h):
 def G():return kit.STYLE=='G'
 def T_(L):return group(L)
 DEF.update({
- 'Aw':dict(run=.3,seam=1.35,col=(.31,.265,.185),rough=.72,wear=.45,edge=(.44,.4,.32),var=.1,dust=.45,chip=(.12,.1,.075),oil=.2),
- 'Ar':dict(seam=1.5,col=(.115,.118,.11),rough=.7,wear=.4,edge=(.3,.3,.27),var=.14,dust=.5,oil=.3),
- 'Gw':dict(run=.6,seam=1.35,col=(.066,.058,.054),rough=.55,metal=.2,wear=.55,edge=(.3,.26,.23),var=.14,dust=.45,chip=(.15,.06,.03)),
- 'Gr':dict(run=.5,seam=1.5,col=(.105,.036,.022),rough=.62,wear=.5,edge=(.32,.19,.13),var=.16,dust=.45,oil=.4),
+ 'Aw':dict(run=.55,seam=1.35,col=(.36,.28,.172),rough=.68,wear=.6,edge=(.62,.52,.36),var=.14,dust=.45,chip=(.12,.1,.075),oil=.2),
+ 'Ar':dict(seam=1.5,col=(.105,.1,.085),rough=.7,wear=.4,edge=(.3,.3,.27),var=.14,dust=.5,oil=.3),
+ 'Gw':dict(run=.8,seam=1.35,col=(.082,.066,.058),rough=.5,metal=.2,wear=.7,edge=(.42,.34,.28),var=.14,dust=.45,chip=(.15,.06,.03)),
+ 'Gr':dict(run=.5,seam=1.5,col=(.15,.042,.022),rough=.62,wear=.5,edge=(.32,.19,.13),var=.16,dust=.45,oil=.4),
  'cy':dict(col=(.05,.4,.45),emit=(.08,.78,.86),es=1.1),
- 'fl':dict(col=(.21,.2,.175),rough=.9,wear=.3,edge=(.34,.33,.29),dust=.55,seam=2.1,run=.2,oil=.7,var=.12),
+ 'fl':dict(col=(.135,.128,.112),rough=.9,wear=.3,edge=(.34,.33,.29),dust=.55,seam=2.1,run=.2,oil=.7,var=.12),
  'sand':dict(col=(.27,.22,.135),rough=.95,wear=.05,edge=(.3,.25,.17),dust=.3,var=.2),
  'cry':dict(col=(.62,.3,.03),rough=.08,wear=.6,edge=(1,.8,.4),dust=0,grime=.5,var=.3,oil=0)})
 BARE=[False]
 def mt(k):return {'w':kit.STYLE+'w','r':kit.STYLE+'r'}.get(k,k)
+def band(P,d,m,bev=.004):
+    """Platte auf einer Wandfläche: P = vier Ecken (u,v), d = Dicke nach außen"""
+    v=[(u,.004,w) for u,w in P]+[(u,-d,w) for u,w in P];return mesh(v,[(0,1,2,3),(4,5,6,7)]+[(i,(i+1)%4,4+(i+1)%4,4+i) for i in range(4)],m,bev,1)
+def wand(x,y,z,side,W,L,k,tilt=0,seed=0):
+    """Panzerwand ausstatten: Eckpfosten, Sockel, Gesims, Platten, Gitter, Leuchtschlitze. W = Breite unten, k = Breite oben/unten, L = Höhe entlang der Wand"""
+    if BARE[0] or W<.3 or L<.16:return
+    rn=random.Random(int(x*977+y*331+z*71+W*53+seed)*7+(side=='r'));e=lambda v:W/2*(1-(1-k)*v/L);d2=mt('r')
+    def f():
+        p=min(.055,W*.07);sk=min(.075,L*.2);tp=min(.05,L*.13)
+        both(lambda s:band([(s*e(0),0),(s*(e(0)-p),0),(s*(e(L)-p*.8),L),(s*e(L),L)],.016,d2,.005))
+        band([(-e(0),0),(e(0),0),(e(sk),sk),(-e(sk),sk)],.02,d2,.006);band([(-e(L-tp),L-tp),(e(L-tp),L-tp),(e(L),L),(-e(L),L)],.02,d2,.005)
+        if W>.5:hz=W*.16;u=rn.choice((-1,1))*W*.27;band([(u-hz,sk*.15),(u+hz,sk*.15),(u+hz,sk*.85),(u-hz,sk*.85)],.0225,'haz',0)
+        h=L-sk-tp;ro=max(1,round(h/.17));n=max(1,round((W*k-2*p)/.17))
+        for j in range(ro):
+            for i in range(n):
+                v0=sk+h*j/ro+.008;v1=sk+h*(j+1)/ro-.008;q=(2*e((v0+v1)/2)-2*p)/n;u0=-q*n/2+i*q+.007;u1=u0+q-.014;r=rn.random();c=(u0+u1)/2;w=(v0+v1)/2
+                if r<.52:band([(u0,v0),(u1,v0),(u1,v1),(u0,v1)],.009,mt('w'),.003)
+                elif r<.66:
+                    band([(u0,v0),(u1,v0),(u1,v1),(u0,v1)],.012,'b2',.003);m=max(3,int((v1-v0)/.022));[band([(u0+.012,v0+.01+a*(v1-v0-.02)/m),(u1-.012,v0+.01+a*(v1-v0-.02)/m),(u1-.012,v0+.01+(a+.5)*(v1-v0-.02)/m),(u0+.012,v0+.01+(a+.5)*(v1-v0-.02)/m)],.018,'gun',0) for a in range(m)]
+                elif r<.76:band([(u0,v0),(u1,v0),(u1,v1),(u0,v1)],.009,mt('w'),.003);band([(c-q*.3,w-.013),(c+q*.3,w-.013),(c+q*.3,w+.013),(c-q*.3,w+.013)],.012,'gun',.002);band([(c-q*.26,w-.007),(c+q*.26,w-.007),(c+q*.26,w+.007),(c-q*.26,w+.007)],.0135,'lit' if not G() else 'hot',0)
+                elif r<.86:box(c,-.014,v0+.02,q*.45,.028,(v1-v0)*.6,'b2',.005);tube([(c,-.02,v0+.01),(c,-.02,sk*.6)],.005,'gun',1)
+        if W>.7 and rn.random()<.8:u=(rn.random()-.5)*W*.5;tube([(u,-.02,.01),(u,-.02,L+.012),(u,.03,L+.012)],.011,'steel',2);[box(u,-.02,L*q,.034,.024,.014,'gun',.002) for q in(.3,.75)]
+    xf(f,Matrix.Translation((x,y,z))@Matrix.Rotation(math.radians(90 if side=='r' else 0),4,'Z')@Matrix.Rotation(-tilt,4,'X'))
+def dach(x,y,z,sx,sy):
+    """Dachtechnik entlang der hinteren Kanten: Lüfter, Leitungen, Kästen, Luken"""
+    if sx*sy<.5:return
+    rn=random.Random(int(x*91+y*37+sx*511+z*13));tube([(x-sx*.44,y-sy*.36,z+.018),(x-sx*.44,y+sy*.42,z+.018),(x+sx*.4,y+sy*.42,z+.018)],.013,'steel',2);tube([(x-sx*.4,y-sy*.3,z+.014),(x-sx*.4,y+sy*.38,z+.014),(x+sx*.42,y+sy*.38,z+.014)],.009,'rust',2)
+    for i in range(int((sx+sy)/.32)):
+        a=rn.random();u=x+(a-.5)*sx*.72;v=y+sy*.3*rn.choice((-1,1));q=rn.random()
+        if q<.4:box(u,v,z,.12,.09,.035,'b2',.006);[box(u,v-.03+.02*j,z+.035,.1,.008,.006,'gun',0) for j in range(4)]
+        elif q<.7:cyl(u,v,z,.035,.05,'z','gun',14);cyl(u,v,z+.05,.05,.014,'z','b2',14)
+        else:box(u,v,z,.15,.12,.012,mt('w'),.004);box(u,v,z+.012,.05,.012,.012,'steel',.002)
 def vol(x,y,z,sx,sy,sz,m='w',t=.92,bev=.016,ty=None):
-    a,b=sx/2,sy/2;q=t if ty is None else ty;return plan([(x+a,y-b),(x+a,y+b),(x-a,y+b),(x-a,y-b)],z,z+sz,mt(m),top=[(x+a*t,y-b*q),(x+a*t,y+b*q),(x-a*t,y+b*q),(x-a*t,y-b*q)],mirror=False,bev=bev)
+    a,b=sx/2,sy/2;q=t if ty is None else ty
+    if m=='w':
+        for sd,W,n,kk,qq in(('f',sx,b,t,q),('r',sy,a,q,t)):o=n*(1-qq);wand(x+(a if sd=='r' else 0),y-(b if sd=='f' else 0),z,sd,W,math.hypot(sz,o),kk,math.atan2(o,sz))
+    return plan([(x+a,y-b),(x+a,y+b),(x-a,y+b),(x-a,y-b)],z,z+sz,mt(m),top=[(x+a*t,y-b*q),(x+a*t,y+b*q),(x-a*t,y+b*q),(x-a*t,y-b*q)],mirror=False,bev=bev)
 def bx(x,y,z,sx,sy,sz,m='r',bev=.008,rot=None):return box(x,y,z,sx,sy,sz,mt(m),bev,rot)
 def rim(x,y,z,sx,sy,w=.045,h=.05,m='r'):
+    dach(x,y,z,sx-2*w,sy-2*w)
     for s in(-1,1):bx(x,y+s*(sy/2-w/2),z,sx,w,h,m,.006);bx(x+s*(sx/2-w/2),y,z,w,sy-2*w,h,m,.006)
 def at(fn,x,y,z,side='f',rz=0):xf(fn,Matrix.Translation((x,y,z))@Matrix.Rotation(math.radians(rz+(90 if side=='r' else 0)),4,'Z'))
 def door(x,y,z,w,h,side='f',m='b2',n=6,lamps=True):
@@ -119,7 +155,8 @@ def slats(x,y,z,w,h,o,m,n=8):
     if o<.99:box(x,y-.006,z+q,w,.024,.035,'haz',0)
 def hall(x,yf,z,w,d,h,ow,oh,m='w',dm='b2'):
     """Hohle Halle mit offener Vorderseite (-y); gibt die Zeichenfunktion des Rolltors zurück"""
-    p=(w-ow)/2;both(lambda s:bx(x+s*(ow/2+p/2),yf+d/2,z,p,d,h,m,.01));bx(x,yf+d-.04,z,ow+.02,.08,h,m,0);bx(x,yf+d/2,z+oh,ow+.02,d,h-oh,m,0);box(x,yf+d/2,z,ow,d-.02,.006,'conc2',0)
+    p=(w-ow)/2;wand(x+w/2,yf+d/2,z,'r',d,h,1);wand(x,yf,z+oh+.05,'f',w,h-oh-.05,1)
+    both(lambda s:bx(x+s*(ow/2+p/2),yf+d/2,z,p,d,h,m,.01));bx(x,yf+d-.04,z,ow+.02,.08,h,m,0);bx(x,yf+d/2,z+oh,ow+.02,d,h-oh,m,0);box(x,yf+d/2,z,ow,d-.02,.006,'conc2',0)
     both(lambda s:[box(x+s*(ow/2-.004),yf+.14+i*.24,z+oh*.72,.008,.12,.03,'lit',0) for i in range(int((d-.2)/.24))]);box(x,yf+d-.085,z+oh*.6,ow*.6,.006,.05,'amb',0);both(lambda s:box(x+s*(ow/2-.05),yf+d/2-.05,z+.006,.03,d-.1,.003,'crane',0))
     both(lambda s:(box(x+s*(ow/2+.03),yf-.02,z,.06,.06,oh+.02,'gun',.005),box(x+s*(ow/2+.03),yf-.052,z,.056,.004,.16,'haz',0),box(x+s*(ow/2+.03),yf-.055,z+oh-.03,.03,.012,.03,'red',0)));box(x,yf-.03,z+oh,ow+.14,.08,.05,'gun',.006)
     return lambda o:slats(x,yf+.012,z+.004,ow,oh-.004,o,dm)
@@ -150,7 +187,7 @@ def hq(T,A):
         mark('t2');vol(-.45,.5,.6,1.1,1.0,.36,'w',.86);rim(-.45,.5,.96,.94,.86)
         mark('t3');vol(-.55,.6,.96,.6,.56,.2,'b2',.95);win(-.55,.315,1.0,.46,.1,'f',6,.6);win(-.262,.6,1.0,.42,.1,'r',5,.6,3);vol(-.55,.6,1.16,.68,.64,.05,'w',.9);teamroof(-.55,.6,1.21,.34,.34);ant(-.75,.8,1.2,.55);ant(-.35,.8,1.2,.4);beacon(-.55,.6,1.22,.1)
         mark('kr');lattice(1.1,.95,0,1.15,.24,7,'crane',.9);vol(1.1,.95,0,.36,.36,.06,'conc2')
-        mark('pr');box(-.23,-.78,.0,.5,.5,.05,'conc2',.01);[crate(.95+.2*(i%2),-.95+.18*(i//2),.02+.0*i,.16,.13,.1,'b' if i%2 else 'b2') for i in range(4)];crate(.97,-.93,.12,.16,.13,.1,'canv');[box(1.2,.05+i*.07,.02+.0*i,.34,.05,.04,'steel',.004) for i in range(4)];[drum(-1.3+.08*i,-.75-.04*(i%2),.02) for i in range(4)];lines([(.55,-1.0,.012,.6),(.1,-1.28,.9,.012)])
+        mark('pr');box(-.23,-.78,.0,.5,.5,.05,'conc2',.01);[crate(.95+.2*(i%2),-.95+.18*(i//2),.02+.0*i,.16,.13,.1,'b' if i%2 else 'b2') for i in range(4)];crate(.97,-.93,.12,.16,.13,.1,'canv');[box(1.2,.05+i*.07,.02+.0*i,.34,.05,.04,'steel',.004) for i in range(4)];[drum(-1.3+.08*i,-.75-.04*(i%2),.02) for i in range(4)]
         T_(T);box(1.1,.95,1.15,.28,.28,.1,'b2',.01);box(1.1,1.12,1.2,.12,.12,.12,'b',.01);tube([(1.06,.5,1.3),(1.06,2.4,1.3)],.012,'crane');tube([(1.14,.5,1.3),(1.14,2.4,1.3)],.012,'crane');tube([(1.1,.55,1.41),(1.1,2.25,1.41),(1.1,2.4,1.31)],.01,'crane');[tube([(1.06,.55+i*.1,1.3),(1.1,.6+i*.1,1.41),(1.14,.65+i*.1,1.3)],.005,'crane',1) for i in range(18)];box(1.1,.55,1.2,.16,.18,.12,'conc2',.01);tube([(1.1,2.0,1.3),(1.1,2.0,.8)],.004,'dark',1);box(1.1,2.0,.72,.2,.14,.08,'steel',.01);return dict(piv=(1.1,.95),lift=1.2)
     mark('base');vol(-.1,.15,0,2.5,2.3,.14,'conc2',.98)
     mark('t1');vol(-.1,.2,.12,2.2,2.0,.45,'w',.78);door(-.1,-.68,.12,.44,.36,'f','rust');both(lambda s:(horn(-.1+s*.42,-.86,.1,.75,0,.22,.075),box(-.1+s*.42,-.86,.05,.2,.2,.12,'b2',.012),box(-.1+s*.42,-.965,.17,.1,.012,.16,'team',.002)))
@@ -211,19 +248,19 @@ def bar(T,A):
             mandoor(.575,y,.03,'r');box(.57,y,.25,.02,.16,.06,'glass',0);both(lambda s:box(.57,y+s*.2,.13,.02,.08,.07,'lit' if s>0 else 'glass',0))
             vent(x-.3,y,.4,.03,.08);vent(x+.35,y,.4,.03,.08)
         vol(-.1,.085,0,.5,.3,.34,'w',.98);ac(-.1,.085,.34,.14);bags(.78,-.28,.17,-70,70,2);box(.8,.42,.02,.1,.3,.05,'canv',.01)
-        lines([(.2,-.82,1.2,.012)],'white');ant(-.75,.1,.3,.7);tube([(.86,.86,0),(.86,.86,.62)],.008,'steel');box(.86,.78,.5,.008,.16,.1,'team',.002);[crate(-.8+.19*i,-.82,.02,.16,.12,.09,'b2' if i%2 else 'canv') for i in range(3)]
+        ant(-.75,.1,.3,.7);tube([(.86,.86,0),(.86,.86,.62)],.008,'steel');box(.86,.78,.5,.008,.16,.1,'team',.002);[crate(-.8+.19*i,-.82,.02,.16,.12,.09,'b2' if i%2 else 'canv') for i in range(3)]
     else:
         vol(-.1,.15,0,1.45,1.3,.1,'conc2',.98);vol(-.1,.2,.08,1.25,1.1,.38,'w',.8);vol(-.1,.25,.46,.7,.6,.18,'r',.7);teamroof(-.1,.25,.64,.32,.28);door(-.1,-.32,.1,.24,.24,'f','rust',5);both(lambda s:(horn(-.1+s*.22,-.42,.08,.6,0,.14,.045),horn(-.1+s*.55,-.3,.08,.8,-s*.12,.1,.055)))
         [horn(.52,y,.08,.62,-.14,0,.045) for y in(-.1,.25,.6)];win(.5,.08,.24,.2,.04,'r',3,.5);win(.5,.43,.24,.2,.04,'r',3,.5,4);both(lambda s:teamroof(-.1+s*.42,.2,.46,.09,.5));stack(-.62,.62,.1,.06,.75,'w',False,True);bags(-.1,-.62,.3,200,250,2);bags(-.1,-.62,.3,290,340,2)
         vol(.65,-.65,0,.4,.36,.2,'w',.86);[crate(-.8+.19*i,-.82,.02,.16,.12,.09,'b2') for i in range(2)];ant(.1,.45,.63,.5);tube([(.86,.0,0),(.86,.0,.7)],.008,'steel');box(.86,-.08,.56,.008,.16,.12,'team',.002)
 @bau(3,2)
 def fac(T,A):
-    apron(3,2);g=G();lines([(-.42,-.8,.02,.3),(.42,-.8,.02,.3)],'crane')
+    apron(3,2);g=G()
     if not g:
         vol(-.05,.2,0,2.5,1.36,.1,'conc2',.99);D=hall(0,-.4,.08,1.1,1.22,.56,.9,.5);A.append((8,lambda k:D(k/7)));vol(-.87,.22,.08,.66,1.2,.56,'w',.97);vol(.82,.22,.08,.56,1.2,.56,'w',.97);
         # Sägezahndach mit Oberlichtern
         for i in range(4):
-            x=-.95+i*.56;prof([(x-.26,.63),(x+.26,.63),(x+.26,.66),(x-.2,.86),(x-.26,.86)],-.34,.8,'Ar',.006);prof([(x-.262,.68),(x-.262,.83),(x-.268,.83),(x-.268,.68)],-.3,.76,'glass',0);box(x+.05,.24,.745,.24,.6 if i in(1,2) else .3,.006,'team' if i in(1,2) else 'b2',0,(0,23.5,0))
+            x=-.95+i*.56;prof([(x-.26,.63),(x+.26,.63),(x+.26,.66),(x-.2,.86),(x-.26,.86)],-.34,.8,'Ar',.006);prof([(x-.262,.68),(x-.262,.83),(x-.268,.83),(x-.268,.68)],-.3,.76,'glass',0);[box(x+.045,yy,.757,.34,.2,.008,'team' if j==2 or j==1 and i in(1,2) else mt('w') if (i*2+j)%3 else 'b2',.003,(0,23.5,0)) for j,yy in enumerate((-.2,.04,.28,.52,.71))];box(x-.23,.23,.86,.07,1.16,.02,'b2',.004);[(cyl(x-.23,yy,.88,.035,.04,'z','gun',12),cyl(x-.23,yy,.92,.05,.012,'z','b2',12)) for yy in((-.1,.5) if i%2 else (.2,))]
         bx(0,-.47,.64,1.1,.18,.05,'r',.01);box(0,-.563,.648,.6,.006,.036,'team',0);both(lambda s:(butt(s*.62,-.37,.08,.5,.15,.1),win(s*.9,-.39,.34,.34,.09,'f',4,.5,3+s),butt(s*1.14,-.37,.08,.5,.15,.08)))
         [butt(1.1,y,.08,.5,.15,.08,'r') for y in(-.2,.25,.7)];win(1.09,.03,.36,.24,.09,'r',3,.5);win(1.09,.48,.36,.24,.09,'r',3,.2,8);mandoor(1.12,-.28,.06,'r')
         for s in(-1,1):tube([(s*.56,-.4,.74),(s*.56,-.94,.74)],.02,'crane')   # Kranbahn
@@ -267,7 +304,7 @@ def tec(T,A):
         for a in range(8):tube([(-.05+math.cos(a*math.pi/4)*math.cos(b*.157)*.405,.12+math.sin(a*math.pi/4)*math.cos(b*.157)*.405,.52+math.sin(b*.157)*.344) for b in range(11)],.01,'steel',1)
         for b in(3,6):r=math.cos(b*.157)*.406;tube([(-.05+math.cos(a*math.pi/14)*r,.12+math.sin(a*math.pi/14)*r,.52+math.sin(b*.157)*.345) for a in range(28)],.008,'steel',1,True)
         cyl(-.05,.12,.86,.05,.05,'z','gun',14);ant(-.05,.12,.9,.4);both(lambda s:(vol(-.05+s*.66,-.52,.04,.24,.24,.62,'w',.85),cyl(-.05+s*.66,-.52,.66,.07,.1,'z','cy',18),cyl(-.05+s*.66,-.52,.76,.09,.03,'z','b2',18)));vol(.61,.72,.04,.24,.24,.62,'w',.85);cyl(.61,.72,.66,.07,.1,'z','cy',18);cyl(.61,.72,.76,.09,.03,'z','b2',18)
-        door(-.05,-.57,.09,.3,.24,'f','b2',5);win(-.4,-.565,.24,.22,.08,'f',3,.7);win(.3,-.565,.24,.22,.08,'f',3,.7,3);win(.63,.1,.24,.6,.09,'r',7,.6,6);lines([(-.05,-.83,.4,.02)],'white');[ac(-.6,.55-.18*i,.44,.12) for i in range(2)]
+        door(-.05,-.57,.09,.3,.24,'f','b2',5);win(-.4,-.565,.24,.22,.08,'f',3,.7);win(.3,-.565,.24,.22,.08,'f',3,.7,3);win(.63,.1,.24,.6,.09,'r',7,.6,6);[ac(-.6,.55-.18*i,.44,.12) for i in range(2)]
     else:
         vol(-.05,.08,0,1.6,1.5,.1,'conc2',.98);vol(-.05,.1,.08,1.4,1.3,.34,'w',.76);[horn(-.05+math.cos(a)*.66,.1+math.sin(a)*.62,.06,1.15,-math.cos(a)*.42,-math.sin(a)*.4,.075) for a in(.785,2.356,3.927,5.498)];cyl(-.05,.1,.42,.34,.16,'z','Gr',28,r2=.26);cyl(-.05,.1,.58,.24,.02,'z','hot',24);ball(-.05,.1,.78,.15,'cry',seg=8);cyl(-.05,.1,1.05,.1,.1,'z','gun',18,r2=.04);tube([(-.05+math.cos(a*math.pi/14)*.26,.1+math.sin(a*math.pi/14)*.26,.78) for a in range(28)],.02,'gun',2,True);tube([(-.05+math.cos(a*math.pi/14)*.32,.1+math.sin(a*math.pi/14)*.32,.5) for a in range(28)],.02,'team',2,True)
         door(-.05,-.5,.09,.28,.22,'f','rust',5);both(lambda s:xf(lambda:grille(0,0,0,.2,.14,5,glow='hot'),Matrix.Translation((-.05+s*.42,-.47,.24))@Matrix.Rotation(math.radians(68),4,'X')));both(lambda s:teamroof(-.05+s*.43,.1,.42,.1,.5));win(.57,.1,.22,.4,.05,'r',5,.4);pipe([(.75,-.5,.02),(.75,-.5,.3),(.5,-.2,.36)],.03,'rust')

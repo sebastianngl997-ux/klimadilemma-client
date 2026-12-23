@@ -96,7 +96,9 @@ def paint(name,col,rough=.55,metal=.0,wear=.5,dust=.5,var=.12,edge=(.5,.48,.44),
         bp=_n(nt,'ShaderNodeBump',invert=True);bp.inputs['Strength'].default_value=.6;bp.inputs['Distance'].default_value=.004;L.new(bfac,bp.inputs['Height']);b2=_n(nt,'ShaderNodeBump');b2.inputs['Strength'].default_value=.22;b2.inputs['Distance'].default_value=.004;L.new(dirt,b2.inputs['Height']);L.new(bp.outputs[0],b2.inputs['Normal']);L.new(b2.outputs[0],b.inputs['Normal'])
     ro=rng(dirt,.2,.9,rough+.14,rough-.12)
     if ol:ro=mix(ol,ro,.16)
-    L.new(ro,b.inputs['Roughness']);L.new(c,b.inputs['Base Color']);return m
+    L.new(ro,b.inputs['Roughness']);L.new(c,b.inputs['Base Color'])
+    if FAST and not m.get('leucht') and b.inputs['Emission Strength'].default_value==0 or FAST and max(b.inputs[('Emission' if 'Emission' in b.inputs else 'Emission Color')].default_value[:3])==0:schnell(m,b,col)
+    return m
 DEF={
  'A':dict(run=.35,seam=1,camo=(((.115,.1,.062),2.3,.56),((.05,.058,.045),2.9,.61)),col=(.3,.255,.17),rough=.62,wear=.62,edge=(.46,.42,.34),var=.1,dust=.6,chip=(.1,.075,.05)),
  'A2':dict(col=(.085,.082,.066),rough=.65,wear=.5,edge=(.3,.29,.25)),
@@ -135,6 +137,15 @@ def mat(k):
     if k not in MATS:MATS[k]=paint(k,**DEF[k])
     return MATS[k]
 # ---------------------------------------------------------------- Grundformen
+FAST=os.environ.get('FAST','1')=='1'
+def schnell(m,b,col):
+    """nur Kamerastrahlen werten das volle Material aus, Streulicht nimmt die Grundfarbe (rechnet viel schneller, sieht gleich aus)"""
+    nt=m.node_tree;ou=next(n for n in nt.nodes if n.type=='OUTPUT_MATERIAL');lp=nt.nodes.new('ShaderNodeLightPath');di=nt.nodes.new('ShaderNodeBsdfDiffuse');di.inputs[0].default_value=(*[x*.85 for x in col[:3]],1);mx=nt.nodes.new('ShaderNodeMixShader')
+    nt.links.new(lp.outputs['Is Camera Ray'],mx.inputs[0]);nt.links.new(di.outputs[0],mx.inputs[1]);nt.links.new(b.outputs[0],mx.inputs[2]);nt.links.new(mx.outputs[0],ou.inputs[0])
+def glatt(me):
+    """weiche Flächen mit harten Kanten ab 38 Grad (Blender 4.0 und ab 4.1)"""
+    if hasattr(me,'use_auto_smooth'):me.use_auto_smooth=True;me.auto_smooth_angle=math.radians(38)
+    else:me.set_sharp_from_angle(angle=math.radians(38))
 def mesh(v,f,m='b',bev=.008,seg=2,smooth=False,loc=(0,0,0),rot=None):
     me=bpy.data.meshes.new('m');me.from_pydata([tuple(p) for p in v],[],f);bm=bmesh.new();bm.from_mesh(me);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(me);bm.free()
     o=bpy.data.objects.new('m',me);bpy.context.scene.collection.objects.link(o);me.materials.append(mat(m))
@@ -143,7 +154,7 @@ def mesh(v,f,m='b',bev=.008,seg=2,smooth=False,loc=(0,0,0),rot=None):
     if bev:b=o.modifiers.new('b','BEVEL');b.width=bev;b.segments=seg;b.limit_method='ANGLE';b.angle_limit=math.radians(28)
     if smooth:
         for p in me.polygons:p.use_smooth=True
-        me.use_auto_smooth=True;me.auto_smooth_angle=math.radians(38)
+        glatt(me)
     CUR.append(o);return o
 def eul(rx=0,ry=0,rz=0):return Matrix.Rotation(rz,4,'Z')@Matrix.Rotation(ry,4,'Y')@Matrix.Rotation(rx,4,'X')
 def box(x,y,z,sx,sy,sz,m='b',bev=.008,rot=None):
@@ -294,13 +305,12 @@ def fuse(L):
         ev=o.evaluated_get(dg);me=bpy.data.meshes.new_from_object(ev);m=me.materials[0];
         if m not in ms:ms.append(m)
         k=ms.index(m);me.transform(o.matrix_world)
-        a=me.use_auto_smooth
         for p in me.polygons:p.material_index=k
         bm.from_mesh(me);bpy.data.meshes.remove(me)
     me=bpy.data.meshes.new('f');bm.to_mesh(me);bm.free()
     for m in ms:me.materials.append(m)
-    me.use_auto_smooth=True;me.auto_smooth_angle=math.radians(38)
     for p in me.polygons:p.use_smooth=me.materials[p.material_index].name!='st'
+    glatt(me)
     for o in L:bpy.data.objects.remove(o)
     n=bpy.data.objects.new('f',me);bpy.context.scene.collection.objects.link(n);return [n]
 

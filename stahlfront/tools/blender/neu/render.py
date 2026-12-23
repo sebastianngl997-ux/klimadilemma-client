@@ -1,6 +1,7 @@
 # Fahrzeugmodelle -> Richtungsblätter fürs Spiel oder Vorschau
 #   blender -b -P render.py -- <ausgabe> <n Richtungen|p> <name[_f0|_f1]> ...      p = große Vorschau
 import sys,os,math,json,bpy
+import numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import kit
 from mathutils import Vector
@@ -8,24 +9,47 @@ from PIL import Image,ImageFilter
 from mathutils import Matrix
 SUN=(.40,.46,-.76)
 BIG={'carr':(420,104),'hcar':(380,112)}
-DN=bool(getattr(bpy.app.build_options,'openimagedenoise',False)) and os.environ.get('DN','1')=='1'
+def _dn():
+    try:bpy.context.scene.cycles.denoiser='OPENIMAGEDENOISE';return os.environ.get('DN','1')=='1'
+    except Exception:return False
+DN=bpy.app.version>=(4,1) and _dn();SPP=int(os.environ.get('SPP','0'));THR=int(os.environ.get('THR','0'))
 print('OIDN',DN)
 def scene(px,W,H,spp):
-    bpy.ops.wm.read_factory_settings(use_empty=True);kit.MATS.clear();sc=bpy.context.scene;sc.render.engine='CYCLES';c=sc.cycles;c.samples=spp;c.use_denoising=DN;c.max_bounces=4;c.use_adaptive_sampling=True;c.adaptive_threshold=.03
-    sc.render.use_persistent_data=True;sc.render.film_transparent=True;sc.render.image_settings.color_mode='RGBA';sc.view_settings.view_transform='Standard';sc.render.filter_size=1.2
+    bpy.ops.wm.read_factory_settings(use_empty=True);kit.MATS.clear();sc=bpy.context.scene;sc.render.engine='CYCLES';c=sc.cycles;c.samples=SPP or spp;c.use_denoising=DN;c.max_bounces=int(os.environ.get('MB','3'));c.use_adaptive_sampling=True;c.adaptive_threshold=.03
+    sc.render.use_persistent_data=True;sc.view_settings.look='None';
+    if DN:c.denoiser='OPENIMAGEDENOISE';c.denoising_input_passes='RGB_ALBEDO_NORMAL';c.denoising_prefilter='FAST'
+    if THR:sc.render.threads_mode='FIXED';sc.render.threads=THR
+    sc.render.film_transparent=True;sc.render.image_settings.color_mode='RGBA';sc.view_settings.view_transform='Standard';sc.render.filter_size=1.2
     sc.render.resolution_x=W;sc.render.resolution_y=H;cam=bpy.data.cameras.new('c');cam.type='ORTHO';cam.ortho_scale=max(W,H)/(px);co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co
     co.rotation_euler=(math.radians(60),0,math.radians(45));look=Vector((-1,1,0)).normalized()*math.cos(math.radians(30))+Vector((0,0,-.5));co.location=-look*40;cam.shift_y=.12
     s=bpy.data.lights.new('s','SUN');s.energy=5.6;s.angle=.03;s.color=(1,.95,.86);so=bpy.data.objects.new('s',s);sc.collection.objects.link(so);so.rotation_euler=Vector(SUN).to_track_quat('-Z','Y').to_euler()
     f=bpy.data.lights.new('f','SUN');f.energy=.55;f.angle=.6;f.color=(1,.97,.92);f.use_shadow=False;fo=bpy.data.objects.new('f',f);sc.collection.objects.link(fo);fo.rotation_euler=Vector((-.75,.35,-.5)).to_track_quat('-Z','Y').to_euler()
     w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;b=w.node_tree.nodes['Background'];b.inputs[0].default_value=(.62,.62,.6,1);b.inputs[1].default_value=.55
     bpy.ops.mesh.primitive_plane_add(size=40);g=bpy.context.object;g.name='boden';g.visible_camera=False;gm=bpy.data.materials.new('g');gm.use_nodes=True;gm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.13,.11,.075,1);g.data.materials.append(gm);return sc,g
-def shoot(sc,tmp):sc.render.filepath=tmp;bpy.ops.render.render(write_still=True);im=Image.open(tmp).convert('RGBA');im.load();return im
+def rahmen(sc):
+    """nur den Bildausschnitt rechnen, in dem etwas zu sehen ist"""
+    from bpy_extras.object_utils import world_to_camera_view as wc
+    X=[];Y=[]
+    for o in sc.objects:
+        if o.type in('MESH','CURVE') and not o.hide_render and o.visible_camera and o.name!='boden':
+            for c in o.bound_box:
+                v=wc(sc,sc.camera,o.matrix_world@Vector(c));X.append(v.x);Y.append(v.y)
+    r=sc.render;r.use_border=bool(X)
+    if X:
+        q=lambda v:min(1,max(0,v));m=.012;r.border_min_x=q(min(X)-m);r.border_max_x=q(max(X)+m);r.border_min_y=q(min(Y)-m);r.border_max_y=q(max(Y)+m)
+        if r.border_max_x-r.border_min_x<.02 or r.border_max_y-r.border_min_y<.02:r.use_border=False
+def scharf(im,k=.55):
+    """feine Oberflächenstruktur nach dem Entrauschen betonen (ohne Saum am Rand)"""
+    a=np.asarray(im).astype(np.float32);al=a[...,3:]/255;bl=lambda x:np.asarray(Image.fromarray(x.clip(0,255).astype('uint8')).filter(ImageFilter.GaussianBlur(1.0))).astype(np.float32)
+    w=bl(np.repeat(al*255,3,2))/255;m=bl(a[...,:3]*al)/np.maximum(w,.02);d=(a[...,:3]-m)*(al>.5)*(w>.5);a[...,:3]=(a[...,:3]+d.clip(-26,26)*k).clip(0,255);return Image.fromarray(a.astype('uint8'))
+def shoot(sc,tmp):
+    bpy.context.view_layer.update();rahmen(sc);sc.render.filepath=tmp;bpy.ops.render.render(write_still=True);im=Image.open(tmp).convert('RGBA');im.load();return scharf(im) if sc.cycles.use_denoising else im
 def shadow(sc,g,L,piv,tmp,px,op=.62,co=.5,anim=False):
     """Bodenschatten: Modell entlang der Sonne auf z=0 geschert (Schlagschatten) und senkrecht (Kontaktschatten); zurück als weiche Maske"""
     L=[o for o in L if not(anim and o.hide_render)];m=bpy.data.materials.get('blk')
     if not m:
         m=bpy.data.materials.new('blk');m.use_nodes=True;nt=m.node_tree;e=nt.nodes.new('ShaderNodeEmission');e.inputs[0].default_value=(0,0,0,1);nt.links.new(e.outputs[0],nt.nodes['Material Output'].inputs[0])
-    vl=sc.view_layers[0];vl.material_override=m;n=sc.cycles.samples;sc.cycles.samples=6;st=[(o,o.matrix_parent_inverse.copy(),o.visible_camera,o.hide_render) for o in L];gh=g.hide_render;g.hide_render=True;hid=[(o,o.hide_render) for o in sc.objects if o.type in('MESH','CURVE') and o not in L]
+    vl=sc.view_layers[0];vl.material_override=m;n=sc.cycles.samples;sc.cycles.samples=6;sc.cycles.use_denoising=False;st=[(o,o.matrix_parent_inverse.copy(),o.visible_camera,o.hide_render) for o in L];gh=g.hide_render;g.hide_render=True;hid=[(o,o.hide_render) for o in sc.objects if o.type in('MESH','CURVE') and o not in L]
     for o,_ in hid:o.hide_render=True
     M=[];PI=piv.matrix_world.inverted()
     for sx,sy,bl,q in((SUN[0]/-SUN[2],SUN[1]/-SUN[2],px*.012,op),(.12,.14,px*.045,co)):
@@ -34,7 +58,7 @@ def shadow(sc,g,L,piv,tmp,px,op=.62,co=.5,anim=False):
         a=shoot(sc,tmp).split()[3].filter(ImageFilter.GaussianBlur(bl));M.append((a,q))
     for o,w,c,h in st:o.matrix_parent_inverse=w;o.visible_camera=c;o.hide_render=h
     for o,h in hid:o.hide_render=h
-    g.hide_render=gh;sc.cycles.samples=n;vl.material_override=None
+    g.hide_render=gh;sc.cycles.samples=n;sc.cycles.use_denoising=DN;vl.material_override=None
     A=[p.point(lambda v,q=q:int(v*q)) for p,q in M];from PIL import ImageChops
     al=ImageChops.screen(A[0],A[1]);im=Image.new('RGBA',al.size,(14,12,10,0));im.putalpha(al);return im
 def under(sh,im):b=sh.copy();b.alpha_composite(im);return b

@@ -8,7 +8,7 @@ from mathutils import Vector
 from PIL import Image,ImageFilter
 from mathutils import Matrix
 SUN=(.40,.46,-.76)
-BIG={'arty_f0':(410,128),'arty_f1':(410,128),'mcv_f0':(410,128),'mcv_f1':(410,128),'carr':(420,104),'hcar':(380,112)}
+BIG={'bm_f0':(430,128),'bm_f1':(430,128),'mgen':(430,128),'jugg':(430,128),'tunnel':(440,128),'arty_f0':(410,128),'arty_f1':(410,128),'mcv_f0':(410,128),'mcv_f1':(410,128),'carr':(420,104),'hcar':(380,112)}
 def _dn():
     try:bpy.context.scene.cycles.denoiser='OPENIMAGEDENOISE';return os.environ.get('DN','1')=='1'
     except Exception:return False

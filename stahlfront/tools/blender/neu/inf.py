@@ -3,7 +3,7 @@ from kit import *
 import kit
 from units import V,G,STY
 STY.update(flame='G',cyborg='G',dog='G')
-SC=.235;NA=9
+SC=.16;NA=9
 C=dict(rough=.95,wear=.12,var=.16,grime=.6,oil=0,dust=.35)
 kit.DEF.update({
  'clA':dict(C,col=(.215,.185,.115),edge=(.3,.27,.2),camo=(((.1,.095,.055),4.5,.54),((.3,.265,.18),6,.6))),'clG':dict(C,col=(.05,.045,.042),edge=(.12,.11,.1),camo=(((.09,.028,.018),4.5,.57),((.02,.02,.021),6,.6))),

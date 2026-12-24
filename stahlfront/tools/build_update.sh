@@ -18,7 +18,7 @@ n=0
 for dp,ds,fs in os.walk(src):
     ds[:]=[d for d in ds if not (dp==src and d in skip_dirs)]
     for f in fs:
-        if f.endswith(skip_ext) or f in skip_files:continue
+        if (f.endswith(skip_ext) and f!='LIZENZEN.txt') or f in skip_files:continue
         full=os.path.join(dp,f);z.write(full,'KommandoKontrolle/resources/app/spiel/'+os.path.relpath(full,src).replace(os.sep,'/'));n+=1
 z.writestr('KommandoKontrolle/UPDATE-'+VER+'.txt',open(os.path.join(B,'tools','paket','UPDATE-ANLEITUNG.txt'),encoding='utf-8').read().replace('{VER}',VER))
 z.close();print('Update',VER,':',n,'Dateien')

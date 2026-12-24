@@ -23,7 +23,7 @@ def cp(rel, dst=None):
     os.makedirs(os.path.dirname(d), exist_ok=True)
     shutil.copy2(os.path.join(B, rel), d)
 
-for f in ['index.html', 'version.json', 'manifest.webmanifest', 'netlify.toml', 'icons/icon-192.png', 'icons/icon-512.png']:
+for f in ['index.html', 'version.json', 'LIZENZEN.txt', 'manifest.webmanifest', 'netlify.toml', 'icons/icon-192.png', 'icons/icon-512.png']:
     cp(f)
 for f in os.listdir(os.path.join(B, 'addons')):
     cp('addons/' + f)

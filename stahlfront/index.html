@@ -2326,9 +2326,20 @@ function outline(c){const t=document.createElement('canvas');t.width=c.width;t.h
 function tintG2(a,th,neu,see){const b0_=see?7:12,bg=see?1.1:1.18,bw=see?13:22;for(let i=0;i<a.length;i+=4){if(a[i+3]<8)continue;const r=a[i],g=a[i+1],b=a[i+2],bias=b-(r+g)/2;if(bias<b0_||b<g*bg)continue;const w=Math.min(1,(bias-b0_)/bw),mx=b,mn=Math.min(r,g),sat=(mx-mn)/mx,q=mx/255,[R,G,B]=neu?[mx*.62,mx*.62,mx*.6]:hsv(th,Math.min(1,sat*1.06),Math.min(1,q*1.06));a[i]=r+(R-r)*w;a[i+1]=g+(G-g)*w;a[i+2]=b+(B-b)*w}}
 // Einzelbild eines neuen Blatts in Teamfarbe: nur gezeichnete Bilder liegen im Speicher, die ältesten fliegen raus
 const TF=new Map();let TFP=0,TFC=null;
-function tfr(k,pc,sx,sy,w,h){const key=k+'|'+sx+'|'+sy+'|'+pc.c;let c=TF.get(key);if(c){if(c._f!==TFN){c._f=TFN;TF.delete(key);TF.set(key,c)}return c}
+// Infanterie dezent vom Untergrund lösen: Figur und Größe bleiben, nur Licht (Aufhellung, Sonnenkante) und Schatten (kräftiger, weicher Saum) ändern sich
+// [Helligkeit, Schatten anheben, Farbsättigung, Sonnenkante, Schlagschatten, weicher Saum]
+const INFL={gras:[1.27,16,1.16,52,1.46,.65],wueste:[1.08,5,1.16,39,1.46,.55],winter:[1.08,5,1.18,34,1.46,.55]};
+const isInfK=k=>{const m=/^unit_([a-z0-9]+)_/.exec(k);return !!(m&&U[m[1]]&&U[m[1]].cat==='inf')};
+function infLicht(c,D,w,h){const[g,o,sa,ka,sh,hl]=INFL[opts.theme]||INFL.gras;
+ const a=D.data,n=w*h,A=new Uint8Array(n);for(let i=0;i<n;i++)A[i]=a[i*4+3];
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,k=i*4;if(A[i]<175){a[k+3]=Math.min(170,A[i]*sh);continue}
+  const e=(x<2||y<2||A[i-2*w-1]<175?1:0)*.6+(x<2||A[i-2]<175?1:0)*.4,L=a[k]*.3+a[k+1]*.59+a[k+2]*.11;
+  for(let j=0;j<3;j++)a[k+j]=Math.max(0,Math.min(255,(L+(a[k+j]-L)*sa)*g+o*(1-L/255)+e*ka*(j===2?.8:1)))}
+ const mk=()=>{const q=document.createElement('canvas');q.width=w;q.height=h;return q},B=mk(),K=mk(),kx=K.getContext('2d'),M=new ImageData(w,h);for(let i=0;i<n;i++)if(A[i]>=175){M.data[i*4]=12;M.data[i*4+1]=11;M.data[i*4+2]=9;M.data[i*4+3]=255}
+ kx.putImageData(M,0,0);B.getContext('2d').putImageData(D,0,0);c.globalAlpha=hl;c.filter='blur(3px)';c.drawImage(K,0,1);c.drawImage(K,0,1);c.filter='none';c.globalAlpha=1;c.drawImage(B,0,0)}
+function tfr(k,pc,sx,sy,w,h){const inf=isInfK(k),key=k+'|'+sx+'|'+sy+'|'+pc.c+(inf?opts.theme:'');let c=TF.get(key);if(c){if(c._f!==TFN){c._f=TFN;TF.delete(key);TF.set(key,c)}return c}
  if(!TFC)TFC=document.createElement('canvas').getContext('2d',{willReadFrequently:true});const S=TFC.canvas;if(S.width<w||S.height<h){S.width=Math.max(S.width,w);S.height=Math.max(S.height,h)}TFC.clearRect(0,0,w,h);TFC.drawImage(IMG[k],sx,sy,w,h,0,0,w,h);
- c=document.createElement('canvas');c.width=w;c.height=h;c._f=TFN;try{const D=TFC.getImageData(0,0,w,h);tintG2(D.data,hexHue(pc.c),pc.n==='Neutral',(U[(/^unit_([a-z0-9]+)_/.exec(k)||[])[1]]||{}).cat==='sea');c.getContext('2d').putImageData(D,0,0)}catch(e){c.getContext('2d').drawImage(IMG[k],sx,sy,w,h,0,0,w,h)}
+ c=document.createElement('canvas');c.width=w;c.height=h;c._f=TFN;try{const D=TFC.getImageData(0,0,w,h);tintG2(D.data,hexHue(pc.c),pc.n==='Neutral',(U[(/^unit_([a-z0-9]+)_/.exec(k)||[])[1]]||{}).cat==='sea');const x=c.getContext('2d');if(inf)infLicht(x,D,w,h);else x.putImageData(D,0,0)}catch(e){c.getContext('2d').drawImage(IMG[k],sx,sy,w,h,0,0,w,h)}
  TF.set(key,c);TFP+=w*h;while(TFP>36e6&&TF.size>1){const[ok,o]=TF.entries().next().value;if(o._f===TFN)break;TF.delete(ok);TFP-=o.width*o.height;o.width=o.height=0}return c}
 let TFN=0;
 function tinted(k,pc){const key=k+pc.c+opts.theme;if(TINT[key])return TINT[key];const im=IMG[k],c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);
@@ -4106,7 +4117,7 @@ function buildAddons(){const L=adStore();
  .catch(()=>{$('adA').innerHTML='<p class="fdesc">Mitgelieferte Erweiterungen sind nur online abrufbar. Du kannst eine Add-on-Datei aber jederzeit direkt installieren.</p>'})}
 $('adF').onclick=()=>$('adFile').click();$('adFile').onchange=e=>{const fs=[...e.target.files];fs.reduce((pr,f)=>pr.then(()=>f.text().then(t=>adInstall(t,f.name))),Promise.resolve());e.target.value=''};
 // Updates: Spielversion gegen version.json prüfen und mitgelieferte Kampagnen auffrischen
-const GAME_VER='2.7.3';
+const GAME_VER='2.7.4';
 function verCmp(a,b){const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
 $('updV').textContent=GAME_VER;
 $('updB').onclick=()=>{const S=$('updS');S.innerHTML='Suche nach Updates …';$('updR').hidden=true;

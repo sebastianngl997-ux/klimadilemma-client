@@ -146,9 +146,12 @@ def figur(P,name,kind,p):
     if kind not in('spy','eng'):   # Schulterstücke in Teamfarbe
         for q,s in(('L',1),('R',-1)):
             a,b=P.J(q+' UpperArm'),P.J(q+' Forearm');d=(b-a).normalized();S(lambda:cyl(0,0,.03,.082,.12,'z','team',14,r2=.072,bev=.01),Matrix.Translation(a+v3(0,s*.012,.0))@d.to_track_quat('Z','Y').to_matrix().to_4x4())
+    if kind=='spy':   # breite Armbinden in Teamfarbe an beiden Oberarmen
+        for q in('L','R'):
+            a,b=P.J(q+' UpperArm'),P.J(q+' Forearm');d=(b-a).normalized();S(lambda:cyl(0,0,.03,.112,.27,'z','binde',16,r2=.1,bev=.012),Matrix.Translation(a)@d.to_track_quat('Z','Y').to_matrix().to_4x4())
     h,n=P.J('Head'),P.J('Neck');up=(h-n).normalized();H=Matrix.Translation(h+up*.0)@Matrix.Rotation(math.atan2(up.x,up.z)*.5,4,'Y')
     def kopf():
-        if kind=='spy':cyl(.02,0,.19,.19,.018,'z','coat',20);cyl(.01,0,.2,.115,.1,'z','coat',18,r2=.1);cyl(.01,0,.205,.118,.028,'z','team',18)
+        if kind=='spy':cyl(.02,0,.19,.19,.018,'z','coat',20);cyl(.01,0,.2,.115,.1,'z','coat',18,r2=.1);cyl(.01,0,.203,.121,.075,'z','binde',18)
         elif kind=='cyborg':box(.13,0,.09,.04,.17,.035,'hot',.01)
         elif kind=='medic':
             for q in(0,1):box(.02,0,.275,(.13,.04)[q],(.04,.13)[q],.012,'red',0)

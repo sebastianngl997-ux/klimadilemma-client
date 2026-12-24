@@ -8,7 +8,7 @@ C=dict(rough=.95,wear=.12,var=.16,grime=.6,oil=0,dust=.35)
 kit.DEF.update({
  'clA':dict(C,col=(.215,.185,.115),edge=(.3,.27,.2),camo=(((.1,.095,.055),4.5,.54),((.3,.265,.18),6,.6))),'clG':dict(C,col=(.05,.045,.042),edge=(.12,.11,.1),camo=(((.09,.028,.018),4.5,.57),((.02,.02,.021),6,.6))),
  'veA':dict(C,col=(.12,.12,.075),edge=(.3,.29,.22),rough=.8),'veG':dict(C,col=(.03,.029,.03),edge=(.16,.14,.13),rough=.7),
- 'skin':dict(C,col=(.42,.24,.15),edge=(.5,.32,.22),dust=0,grime=.5),'coat':dict(C,col=(.035,.037,.045),edge=(.09,.09,.1)),'wht':dict(C,col=(.62,.62,.6),edge=(.75,.75,.75),dust=.1),
+ 'binde':dict(C,col=(.02,.12,.95),edge=(.05,.2,1),dust=0,grime=.1),'skin':dict(C,col=(.42,.24,.15),edge=(.5,.32,.22),dust=0,grime=.5),'coat':dict(C,col=(.035,.037,.045),edge=(.09,.09,.1)),'wht':dict(C,col=(.62,.62,.6),edge=(.75,.75,.75),dust=.1),
  'fur':dict(C,col=(.09,.05,.028),edge=(.2,.13,.08)),'belly':dict(C,col=(.25,.16,.09),edge=(.3,.2,.12)),'boot':dict(C,col=(.035,.028,.022),edge=(.12,.1,.08)),'orn':dict(C,col=(.36,.15,.03),edge=(.6,.42,.2),wear=.35)})
 v3=lambda *a:Vector(a)
 def rod(a,b,r,m,r2=None,seg=10):

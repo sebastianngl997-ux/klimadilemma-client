@@ -15,7 +15,7 @@ def _n(nt,t,**k):
     for a,b in k.items():setattr(n,a,b)
     return n
 TEX=os.environ.get('KK_TEX','/tmp/claude-0/s/390339142346/scratchpad/tex')
-def paint(name,col,rough=.55,metal=.0,wear=.5,dust=.5,var=.12,edge=(.5,.48,.44),dustc=(.3,.25,.18),grime=.85,stripes=None,emit=None,es=0,seam=0,camo=None,run=0,oil=None,chip=None):
+def paint(name,col,rough=.55,metal=.0,wear=.5,dust=.5,var=.12,edge=(.5,.48,.44),dustc=(.3,.25,.18),grime=.85,stripes=None,emit=None,es=0,seam=0,camo=None,run=0,oil=None,chip=None,fleck=None,fuge=(.52,.51,.49)):
     """Lack wie bei echtem Gerät: Tarnflecken, Bleche mit feinen Fugen, Abplatzer und Kratzer (Foto-Masken), Öl, Laufspuren, Staub"""
     m=bpy.data.materials.new(name);m.use_nodes=True;nt=m.node_tree;L=nt.links;b=nt.nodes['Principled BSDF']
     b.inputs['Roughness'].default_value=rough;b.inputs['Metallic'].default_value=metal
@@ -60,14 +60,14 @@ def paint(name,col,rough=.55,metal=.0,wear=.5,dust=.5,var=.12,edge=(.5,.48,.44),
         def br(a,b_,k0):
             cb=_n(nt,'ShaderNodeCombineXYZ');L.new(a,cb.inputs[0]);L.new(b_,cb.inputs[1]);k=_n(nt,'ShaderNodeTexBrick');k.offset=.31;k.offset_frequency=3;k.squash=.55;k.squash_frequency=2
             for i,v in(('Scale',1),('Mortar Size',.0021),('Mortar Smooth',.25),('Bias',0),('Brick Width',.31*seam*k0),('Row Height',.172*seam)):k.inputs[i].default_value=v
-            k.inputs['Color1'].default_value=(.93,.93,.93,1);k.inputs['Color2'].default_value=(1.05,1.05,1.05,1);k.inputs['Mortar'].default_value=(.52,.51,.49,1);L.new(cb.outputs[0],k.inputs['Vector'])
+            k.inputs['Color1'].default_value=(.93,.93,.93,1);k.inputs['Color2'].default_value=(1.05,1.05,1.05,1);k.inputs['Mortar'].default_value=(*fuge,1);L.new(cb.outputs[0],k.inputs['Vector'])
             v=_n(nt,'ShaderNodeTexVoronoi');v.inputs['Randomness'].default_value=0;v.inputs['Scale'].default_value=1/.0344/seam;L.new(cb.outputs[0],v.inputs['Vector']);return k.outputs['Color'],k.outputs['Fac'],rng(v.outputs['Distance'],.1,.17)
         T=br(so.outputs[0],so.outputs[1],1);Q=br(so.outputs[0],so.outputs[2],.8);F=br(so.outputs[1],so.outputs[2],.9);mz=rng(ab(sn.outputs[2]),.55,.6);my=rng(ab(sn.outputs[0]),.68,.72)
         pc=mix(mz,mix(my,Q[0],F[0]),T[0]);bfac=mix(mz,mix(my,Q[1],F[1]),T[1]);c=mix(.85,c,pc,'MULTIPLY')
         rv=mix(mz,mix(my,Q[2],F[2]),T[2]);c=mix(mul(rng(noise(5,2),.54,.58),.55),c,mix(1,c,mix(rv,(.5,.49,.47),(1,1,1)),'MULTIPLY'))
     dirt=photo('metal_plate_02_rough',1.15);fein=photo('concrete_floor_worn_001_rough',2.3,.3)
     # Ausbleichen und Flecken aus der Fotomaske
-    c=mix(.75 if seam else .5,c,mix(rng(dirt,.2,.95),(.62,.6,.57),(1.16,1.15,1.12)),'MULTIPLY')
+    c=mix(fleck if fleck is not None else .75 if seam else .5,c,mix(rng(dirt,.2,.95),(.62,.6,.57),(1.16,1.15,1.12)),'MULTIPLY')
     # senkrechte Laufspuren
     sr=noise(1,4,.6,(46,46,2.6));c=mix(mul(mul(rng(sr,.54,.68),rng(noise(3.4,3),.42,.6)),.5 if seam else .3),c,tuple(x*.38 for x in col))
     if run:

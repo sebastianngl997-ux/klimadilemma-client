@@ -48,7 +48,7 @@ def shadow(sc,g,L,piv,tmp,px,op=.62,co=.5,anim=False):
     """Bodenschatten: Modell entlang der Sonne auf z=0 geschert (Schlagschatten) und senkrecht (Kontaktschatten); zurück als weiche Maske"""
     L=[o for o in L if not(anim and o.hide_render)];m=bpy.data.materials.get('blk')
     if not m:
-        m=bpy.data.materials.new('blk');m.use_nodes=True;nt=m.node_tree;e=nt.nodes.new('ShaderNodeEmission');e.inputs[0].default_value=(0,0,0,1);nt.links.new(e.outputs[0],nt.nodes['Material Output'].inputs[0])
+        m=bpy.data.materials.new('blk');m.use_nodes=True;nt=m.node_tree;e=nt.nodes.new('ShaderNodeEmission');e.inputs[0].default_value=(0,0,0,1);tc=nt.nodes.new('ShaderNodeTexCoord');sp=nt.nodes.new('ShaderNodeSeparateXYZ');lt=nt.nodes.new('ShaderNodeMath');lt.operation='LESS_THAN';lt.inputs[1].default_value=.0035;tr=nt.nodes.new('ShaderNodeBsdfTransparent');mx=nt.nodes.new('ShaderNodeMixShader');nt.links.new(tc.outputs['Object'],sp.inputs[0]);nt.links.new(sp.outputs[2],lt.inputs[0]);nt.links.new(lt.outputs[0],mx.inputs[0]);nt.links.new(e.outputs[0],mx.inputs[1]);nt.links.new(tr.outputs[0],mx.inputs[2]);nt.links.new(mx.outputs[0],nt.nodes['Material Output'].inputs[0])   # Gischt auf z=0 wirft keinen Schatten
     vl=sc.view_layers[0];vl.material_override=m;n=sc.cycles.samples;sc.cycles.samples=6;sc.cycles.use_denoising=False;st=[(o,o.matrix_parent_inverse.copy(),o.visible_camera,o.hide_render) for o in L];gh=g.hide_render;g.hide_render=True;hid=[(o,o.hide_render) for o in sc.objects if o.type in('MESH','CURVE') and o not in L]
     for o,_ in hid:o.hide_render=True
     M=[];PI=piv.matrix_world.inverted()
@@ -67,7 +67,7 @@ def show(L,cam,shadow=True):
         o.visible_camera=cam;o.hide_render=not(cam or shadow)
 t0=lambda n:n.partition('_f')[0]
 def build(name):
-    import units,inf,sold
+    import units,inf,sold,schiffe
     t,_,f=name.partition('_f');kit.style({'0':'A','1':'G','':units.STY.get(t,'A')}[f]);H=kit.group([]);T=[];B=[]
     r=units.V[t](T,B) or {}
     if 'anim' not in r:H=kit.fuse(H)
@@ -84,15 +84,15 @@ if __name__=='__main__':
             for k,(d,p) in enumerate(((.6,0),(1.2,2),(.3,7),(2.6,8))):r['anim'](p,9);piv.rotation_euler.z=-d;im=shoot(sc,tmp);W.alpha_composite(under(shadow(sc,g,H,piv,tmp,300,anim=True),im),(k*300,0))
             W.convert('RGB').save(os.path.join(out,'i_%s.png'%name));os.remove(tmp);print('OK',name);continue
         if nd=='p':
-            sc,g=scene(360,560,470,24);H,T,B,r=build(name);piv=bpy.data.objects.new('p',None);sc.collection.objects.link(piv)
+            PP=int(os.environ.get('PP','360'));sc,g=scene(PP,560,470,24);H,T,B,r=build(name);piv=bpy.data.objects.new('p',None);sc.collection.objects.link(piv)
             for o in H+T+B:o.parent=piv
             piv.scale=[r.get('s',1)]*3
             if r.get('air'):g.hide_render=True
             if 'anim' in r:r['anim'](1,r['na'])
             ims=[]
             for d in(.35,2.0,4.1):
-                piv.rotation_euler.z=-d;bpy.context.view_layer.update();im=shoot(sc,tmp);ims.append(im if r.get('air') or r.get('sea') else under(shadow(sc,g,H+T+B,piv,tmp,360,anim='anim' in r),im))
-            W=Image.new('RGBA',(sum(i.width for i in ims),ims[0].height),(116,120,92,255));x=0
+                piv.rotation_euler.z=-d;bpy.context.view_layer.update();im=shoot(sc,tmp);ims.append(im if r.get('air') else under(shadow(sc,g,H+T+B,piv,tmp,PP,*((.42,.3) if r.get('sea') else (.62,.5)),anim='anim' in r),im))
+            W=Image.new('RGBA',(sum(i.width for i in ims),ims[0].height),(24,62,92,255) if r.get('sea') else (116,120,92,255));x=0
             for i in ims:W.alpha_composite(i,(x,0));x+=i.width
             W.convert('RGB').save(os.path.join(out,'p_%s.png'%name));os.remove(tmp);print('OK',name);continue
         if nd=='q':
@@ -120,7 +120,7 @@ if __name__=='__main__':
                 setup(p)
                 for i in range(N):
                     piv.rotation_euler.z=-2*math.pi*i/N;bpy.context.view_layer.update();im=shoot(sc,tmp)
-                    if key[-2:] in('_v','vd') and not nosh:im=under(shadow(sc,g,H+T,piv,tmp,PX,anim='anim' in r),im)
+                    if key[-2:] in('_v','vd') and not r.get('air'):im=under(shadow(sc,g,H+T,piv,tmp,PX,*((.42,.3) if r.get('sea') else (.62,.5)),anim='anim' in r),im)
                     r_,g_,b_,al=im.split();im.putalpha(al.point(lambda v:0 if v<10 else v));fr.append(im)
             S[key]=(fr,rows,N)
         def hull(p):

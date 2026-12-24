@@ -401,10 +401,20 @@ def hover(T,B):
         for k in range(m):a=2*math.pi*k/m;c_,s_=math.cos(a),math.sin(a);v+=[(-.54,y+c_*r,z+s_*r),(-.53,y+c_*(r+.025),z+s_*(r+.025)),(-.42,y+c_*(r+.03),z+s_*(r+.03)),(-.41,y+c_*r,z+s_*r)]
         for k in range(m):q=k*4;w=((k+1)%m)*4;fa+=[(q+j,q+(j+1)%4,w+(j+1)%4,w+j) for j in range(4)]
         mesh(v,fa,'b2',.003,2,True);prof([(-.55,.545),(-.4,.545),(-.42,.575),(-.53,.575)],y-.06,y+.06,'team',.004)
-        for k in range(6):o=box(0,0,0,.014,.034,.13,'gun',.002);o.data.transform(Matrix.Translation((-.47,y,z))@Matrix.Rotation(k*math.pi/3+.3,4,'X')@Matrix.Rotation(.4,4,'Z'))
         ball(-.46,y,z,.034,'b2',(1.6,1,1),12);[box(-.555,y,z+q,.03,.27,.008,'b2',0) for q in(-.05,.05)]
+    H0=kit.CUR;PS=[]   # vier Propellerstellungen (Sechsblatt: nach 60 Grad deckungsgleich)
+    for p in range(4):
+        A=kit.group([])
+        for s in(-1,1):
+            for k in range(6):o=box(0,0,0,.014,.036,.132,'gun',.002);o.data.transform(Matrix.Translation((-.47,s*.16,.41))@Matrix.Rotation(s*(k*math.pi/3+p*math.pi/12+.3),4,'X')@Matrix.Rotation(.4,4,'Z'))
+        PS.append(kit.fuse(A))
+    kit.group(H0)
     prof([(.5,.17),(.66,.05),(.69,.07),(.53,.21)],-.11,.11,'gun',.005);both(lambda s:box(.6,s*.1,.11,.2,.012,.02,'team',.002,(0,38,0)))
-    prof([(.1,.29),(.33,.28),(.27,.4),(.12,.41)],.15,.28,'b',.012);prof([(.325,.3),(.272,.392),(.255,.392),(.3,.295)],.165,.265,'glass',.002);T_(T);cyl(.12,-.21,.29,.06,.03,'z','gun',16);box(.12,-.21,.315,.1,.08,.05,'b2',.01);box(.1,-.21,.363,.05,.05,.01,'team',.002);T_(B);both(lambda q:cyl(.16,-.21+q*.016,.34,.01,.17,'x','gun',10));return dict(s=1.1)
+    prof([(.1,.29),(.33,.28),(.27,.4),(.12,.41)],.15,.28,'b',.012);prof([(.325,.3),(.272,.392),(.255,.392),(.3,.295)],.165,.265,'glass',.002);T_(T);cyl(.12,-.21,.29,.06,.03,'z','gun',16);box(.12,-.21,.315,.1,.08,.05,'b2',.01);box(.1,-.21,.363,.05,.05,.01,'team',.002);T_(B);both(lambda q:cyl(.16,-.21+q*.016,.34,.01,.17,'x','gun',10));H0[:]=kit.fuse(H0)+[o for A in PS for o in A]
+    def anim(p,n):
+        for i,A in enumerate(PS):
+            for o in A:o.visible_camera=i==p;o.hide_render=i!=p
+    return dict(s=1.1,na=4,anim=anim)
 # ================================================================ Luft (schwebt, Schatten zeichnet das Spiel)
 def wing(P,z,th,m='b',bev=.004,mirror=True):
     """Tragfläche: P Grundriss einer Seite (y>0)"""

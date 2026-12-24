@@ -67,7 +67,7 @@ def show(L,cam,shadow=True):
         o.visible_camera=cam;o.hide_render=not(cam or shadow)
 t0=lambda n:n.partition('_f')[0]
 def build(name):
-    import units,inf,sold,schiffe
+    import units,inf,sold,schiffe,wasser
     t,_,f=name.partition('_f');kit.style({'0':'A','1':'G','':units.STY.get(t,'A')}[f]);H=kit.group([]);T=[];B=[]
     r=units.V[t](T,B) or {}
     if 'anim' not in r:H=kit.fuse(H)
@@ -120,7 +120,7 @@ if __name__=='__main__':
                 setup(p)
                 for i in range(N):
                     piv.rotation_euler.z=-2*math.pi*i/N;bpy.context.view_layer.update();im=shoot(sc,tmp)
-                    if key[-2:] in('_v','vd') and not r.get('air'):im=under(shadow(sc,g,H+T,piv,tmp,PX,*((.42,.3) if r.get('sea') else (.62,.5)),anim='anim' in r),im)
+                    if key[-2:] in('_v','vd') and not r.get('air') and not r.get('nosh'):im=under(shadow(sc,g,H+T,piv,tmp,PX,*((.42,.3) if r.get('sea') else (.62,.5)),anim='anim' in r),im)
                     r_,g_,b_,al=im.split();im.putalpha(al.point(lambda v:0 if v<10 else v));fr.append(im)
             S[key]=(fr,rows,N)
         def hull(p):

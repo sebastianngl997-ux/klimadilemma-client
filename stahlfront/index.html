@@ -166,7 +166,7 @@ section ul{padding-left:18px;margin:4px 0}
 #armyL .ac{font:800 18px "Saira Condensed";color:#f4f0c8;text-align:right}
 #armyL .ad{grid-column:2/4;display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--mut)}
 #armyL .ad img{width:15px;height:15px;grid-row:auto;background:none}
-#armyL .hb2{flex:1;height:4px;background:#000;border-radius:2px;overflow:hidden}#armyL .hb2 i{display:block;height:100%}
+#armyL .hb2{padding:0;border:0;min-height:0;clip-path:none;transform:none;flex:1;height:5px;background:#000;border-radius:2px;overflow:hidden}#armyL .hb2 i{display:block;height:100%}
 #techP[hidden]{display:none}#techP{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1180px,calc(100% - 24px));height:min(760px,calc(100% - 60px));z-index:20;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 0,rgba(60,74,88,.35),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 32px),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 32px),linear-gradient(180deg,#151b21,#0b0e11);border:1px solid #46505a;box-shadow:0 0 0 1px #000,0 20px 60px rgba(0,0,0,.75);color:#e6ecf1}
 #techP .th{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid #2c343c;background:linear-gradient(180deg,rgba(255,138,58,.10),transparent)}
 #techP .th h3{margin:0;font:800 22px 'Saira Condensed';letter-spacing:.12em;color:#ff8a3a}
@@ -328,16 +328,116 @@ body.touch #cmd button,body.touch #lgrp button{min-height:36px}body.touch #tools
 #rotHint b{font:800 30px "Saira Condensed";color:#ffb066;letter-spacing:2px;text-transform:uppercase}#rotHint p{color:#d8dde2;font-size:17px;max-width:420px;line-height:1.4}#rotHint button{margin-top:14px;padding:12px 20px;font:700 16px "Saira Condensed";background:#2b3238;color:#e6ecf1;border:1px solid #4b5560}
 @media (orientation:portrait) and (max-width:1100px){body.touch:not(.rotok) #rotHint{display:flex}}
 @media (max-width:1180px){#app{grid-template-columns:minmax(0,1fr) 224px}#botL{width:176px}#objP,#msgs{left:188px}#tools button{font-size:12.5px;padding-left:2px;padding-right:2px}}
+/* ---- Handy: Karte über den ganzen Bildschirm, Leisten zum Aufklappen ---- */
+.phx{display:none}#tKeys{display:none}body.touch #tKeys{display:grid;margin-bottom:16px}
+#tbar button i{font-style:normal;margin-right:5px}
+#cineX{display:none;position:absolute;right:calc(12px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));min-height:42px;padding:0 16px;background:rgba(20,24,28,.85);border:1px solid #59636c;color:#e6ecf1;font:700 14px "Saira Condensed",sans-serif;letter-spacing:1px}body.touch #cineX{display:block}
+body.phone{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--cb:0px;overscroll-behavior:none}
+body.phone #app{display:block;height:100vh;height:100dvh;position:relative}
+body.phone #game{position:absolute;inset:0}
+body.phone #view{left:0;width:100%}
+body.phone #rotHint{display:none!important}
+body.phone #hud{height:calc(44px + var(--st));padding:var(--st) calc(6px + var(--sr)) 0 calc(6px + var(--sl));gap:6px;z-index:7;background:linear-gradient(rgba(8,10,12,.94),rgba(8,10,12,.72))}
+body.phone #hud>button{flex:none;width:44px;height:38px;padding:0;font-size:0;letter-spacing:0;clip-path:none;display:flex;align-items:center;justify-content:center}
+body.phone #hud>button[hidden]{display:none}
+body.phone #hud>button::before{font:700 18px/1 system-ui,sans-serif;content:'☰'}
+body.phone #hud #pauseB::before{content:'❚❚';font-size:14px}body.phone #hud #pauseB.on::before{content:'▶'}
+body.phone #hud #bookB::before{content:'🔔'}body.phone #hud #moreB::before{content:'⋯';font-size:24px}
+body.phone #hud #bookB em{top:-2px;right:-2px;font-size:12px}
+body.phone #clock{font-size:15px;letter-spacing:.5px;margin-left:auto}body.phone #agev{display:none}body.phone #cpv{font-size:12px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.phone #res{margin-right:auto;display:flex;align-items:center;gap:12px;flex:0 1 auto;margin-left:4px}
+body.phone #res small{font-size:10px;letter-spacing:.8px;line-height:1.1}
+body.phone #res>div{flex:none}body.phone #cr,body.phone #fpv{display:block;font:800 19px/1 "Saira Condensed",sans-serif!important}
+body.phone #pw .bar{display:none}body.phone #pwt{display:block;font:800 17px/19px "Saira Condensed",sans-serif;color:#8fd16a;white-space:nowrap}body.phone #pw.low #pwt{color:#ff7a5a;animation:bl .7s infinite}
+body.phone .phx{display:flex}body.phone .phx[hidden]{display:none}
+#phR{position:absolute;z-index:6;right:calc(6px + var(--sr));top:calc(50px + var(--st));flex-direction:column;gap:5px}
+#phR button,body.phone #tbar button{position:relative;width:58px;min-height:0;height:44px;padding:2px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:linear-gradient(rgba(50,58,66,.94),rgba(28,33,38,.94));border:1px solid #59636c;color:#eef2f5;font:700 11px/1 "Saira Condensed",sans-serif;letter-spacing:0;overflow:visible;opacity:1;text-align:center}
+#phR i,body.phone #tbar i{font:700 19px/1 system-ui,sans-serif;margin:0}
+#phR #phBau{height:56px;background:linear-gradient(#ff7a32,#b23a10);border-color:#ffb27a;font-size:13px}#phR #phBau i{font-size:23px}#phR #phBau.rdy{animation:phg .9s infinite}@keyframes phg{50%{box-shadow:0 0 0 3px #ffe27a,0 0 18px #ffb347}}
+#phR button.on,body.phone #tbar button.on{background:linear-gradient(#8a4a1c,#4a270f);border-color:#ff9a5a}
+#phR em{position:absolute;left:-7px;top:-6px;background:#111;border:1px solid #ffb27a;color:#ffd9a0;font:800 11px/15px "Saira Condensed",sans-serif;font-style:normal;padding:0 4px;border-radius:8px}#phR em:empty{display:none}
+body.phone #tbar{left:calc(6px + var(--sl));right:auto;top:calc(50px + var(--st));transform:none;gap:5px}body.phone #tbar [data-t=fs],body.phone #tbar [data-t=alert]{display:none}
+body.phone #botL{flex-direction:row;flex-wrap:wrap;top:auto;left:calc(70px + var(--sl));right:calc(70px + var(--sr));bottom:var(--sb);width:auto;padding:5px 6px;gap:5px;overflow:visible;max-height:calc(100% - 60px);border:1px solid #3d4650;border-bottom:0;background:rgba(14,17,20,.93);z-index:6}
+body.phone:not(.hasSel) #botL{display:none}body.phone #botL::before{height:2px}
+body.phone #lhint,body.phone #lgrp{display:none!important}
+body.phone #botL #selinfo{flex:0 0 100%}body.phone #botL #cmd{width:auto;flex:1 1 auto}body.phone #botL #phB{flex:1 1 auto}body.phone #selinfo{padding:0;border:0;background:none;font-size:13px;line-height:1.25;white-space:nowrap;overflow:hidden}
+body.phone #selinfo b{font-size:16px}body.phone #selinfo .row{display:inline-flex;flex-wrap:nowrap;gap:10px;margin-left:8px;vertical-align:baseline}body.phone #selinfo .rl{display:none}
+body.phone #cmd{padding:0;border:0;background:none;gap:5px;overflow:auto;max-height:46vh}
+body.phone #cmd .cr{gap:5px}body.phone #cmd .cr>span{display:none}body.phone.cmdmore #cmd .cr>span{display:block;width:100%;font-size:11px;color:#ffb066}
+body.phone:not(.cmdmore) #cmd .cr:not(:first-child){display:none}body.phone:not(.cmdmore) #cmd .cr:first-child{flex-wrap:nowrap}
+body.phone #botL #cmd button,#phB button{flex:1 1 auto;min-height:42px;padding:3px 8px;font:700 14px/1.05 "Saira Condensed",sans-serif;letter-spacing:.2px;text-transform:none}
+body.phone #cmd small{display:none}body.phone #botL #cmd #cmM{flex:0 0 78px;color:#ffb066;align-items:center;justify-content:center}body.phone.cmdmore.hasSel #adv{display:none!important}
+#phB{gap:5px}#phB button{background:linear-gradient(#323a42,#1c2126);border:1px solid #4b5560;color:#e6ecf1}#phB .dng{border-color:#a5503c;color:#ffb3a0}
+body.phone #side{display:none;position:absolute;z-index:14;right:0;top:0;bottom:0;width:calc(324px + var(--sr));padding:calc(6px + var(--st)) calc(6px + var(--sr)) var(--sb) 6px;gap:6px;box-shadow:-8px 0 26px rgba(0,0,0,.6)}
+body.phone.bau #side{display:flex}body.phone.bau #phR,body.phone.bau #pows{visibility:hidden}
+body.phone #phTop{align-items:center;gap:6px}#phTop b{flex:1;font:800 17px "Saira Condensed",sans-serif;letter-spacing:2px;color:#ffb066}#phTop button{width:52px;height:38px;background:#2a3138;border:1px solid #59636c;font-size:18px}
+body.phone #tabs{gap:3px;grid-template-columns:repeat(6,auto)}body.phone #tabs button{min-height:40px;font-size:14px;padding:0;clip-path:none}
+body.phone #tools{order:9;padding-bottom:6px}body.phone #tools button{min-height:38px!important;height:38px;font-size:13px;padding:0!important}body.phone #tools button i{display:inline;font-size:15px;margin:0 4px 0 0}
+body.phone #pwCol{display:none}body.phone #grid{grid-template-columns:repeat(3,1fr);gap:5px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+body.phone .it{padding:2px 2px 4px}body.phone .it .nm{font-size:13px}body.phone .it .cs{font-size:13px;font-weight:600}body.phone .it .lk{font-size:11px}
+body.phone #mini{position:absolute;z-index:5;right:calc(70px + var(--sr));top:calc(50px + var(--st));width:min(200px,46vh);height:auto;box-shadow:0 4px 18px #000}body.phone:not(.karte) #mini{display:none}
+body.phone #msgs{left:calc(70px + var(--sl));top:calc(50px + var(--st));max-width:min(360px,calc(100% - 350px));z-index:6}body.phone #msgs div{font-size:13px;line-height:1.25;padding:3px 8px}body.phone #msgs div:nth-last-child(n+4){display:none}
+body.phone #objP{left:auto;right:calc(70px + var(--sr));bottom:auto;top:calc(50px + var(--st));width:200px;padding:4px 8px 5px;background:rgba(14,17,20,.72)}body.phone #objP h4{font-size:11px;margin:0}body.phone #objP li{font-size:12.5px;line-height:1.22}body.phone #objP li.ok{display:none}
+body.phone.karte #objP,body.phone.bau #objP{display:none}
+body.phone #radioP{left:calc(70px + var(--sl));right:calc(70px + var(--sr));bottom:calc(6px + var(--cb) + var(--sb));max-width:none;z-index:6;padding:5px 10px 5px 5px}body.phone #radioP canvas{width:48px;height:48px}body.phone #radioP p{font-size:14px;line-height:1.25;margin:0}
+body.phone #pwWarn{left:50%;bottom:calc(8px + var(--cb) + var(--sb));font-size:13px;letter-spacing:.3px;padding:4px 12px;white-space:normal;width:min(420px,calc(100% - 140px));text-align:center}
+body.phone #pows{right:calc(70px + var(--sr));bottom:calc(6px + var(--cb) + var(--sb));max-width:60%}
+body.phone #adv:not([hidden]){display:flex;align-items:center;gap:10px;left:calc(70px + var(--sl));right:calc(70px + var(--sr));top:auto;bottom:calc(6px + var(--cb) + var(--sb));z-index:5;width:auto;padding:6px 8px 6px 10px}body.phone #adv b{display:none}body.phone #adv p{flex:1;margin:0;font-size:13px;line-height:1.28}body.phone #adv button{flex:none;min-height:42px;width:50px;padding:0;font-size:0}body.phone #adv button::before{content:'✓';font:700 19px system-ui,sans-serif}body.phone.bau #adv,body.phone #game:has(#phBar:not([hidden])) #adv,body.phone #game:has(#radioP:not([hidden])) #adv{display:none}
+body.phone #pauseOv{left:0;top:calc(44px + var(--st));z-index:3}body.phone #pauseOv b{font-size:42px}
+body.phone #tip{max-width:236px;font-size:13px;line-height:1.3}
+#phMore{position:absolute;z-index:16;right:calc(6px + var(--sr));top:calc(48px + var(--st));width:270px;max-height:calc(100% - 56px);overflow:auto;flex-direction:column;gap:6px;padding:10px;background:linear-gradient(180deg,#1b2025,#0e1114);border:1px solid #59636c;border-top:3px solid #ff7a32;box-shadow:0 10px 30px #000}
+#phMore button{min-height:42px;background:linear-gradient(#323a42,#1c2126);border:1px solid #4b5560;color:#e6ecf1;font:700 15px "Saira Condensed",sans-serif}
+#phMore #spdB{height:46px;font-size:14px;justify-content:space-between}#phMore #spdR{flex:1;height:30px}
+#phBar{position:absolute;z-index:8;left:50%;transform:translateX(-50%);bottom:calc(8px + var(--sb));gap:8px;align-items:center;padding:6px 8px 6px 12px;background:rgba(14,17,20,.95);border:1px solid #ff9a5a;max-width:calc(100% - 136px)}
+#phBar span{font-size:13.5px;line-height:1.2}#phBar button{flex:none;min-height:44px;min-width:50px;padding:0 14px;background:#2a3138;border:1px solid #59636c;color:#fff;font:800 16px "Saira Condensed",sans-serif;white-space:nowrap}#phBar #phOK{background:linear-gradient(#5fae3f,#2f6a1e);border-color:#a5e08a}#phBar #phOK.no{filter:grayscale(1) brightness(.75)}#phBar [hidden]{display:none}
+body.phone #army{left:0;top:0;bottom:0;width:min(400px,100%);padding:calc(8px + var(--st)) 10px calc(8px + var(--sb)) calc(10px + var(--sl));z-index:15}body.phone #army button{min-height:38px;font-size:14px;padding:3px 10px}body.phone #armyG button{padding:3px 0}body.phone #army .ahint,body.phone #army .ah span{display:none}
+body.phone #techP{left:0;top:0;transform:none;width:100%;height:100%;z-index:17;padding:var(--st) var(--sr) var(--sb) var(--sl)}body.phone #techP .th{padding:5px 10px;gap:10px}body.phone #techP .th h3,body.phone #tNext{display:none}body.phone #techP .tabs button{min-height:38px}body.phone #techP #techX{width:46px;height:38px}body.phone #techP .bank{font-size:0;gap:10px}body.phone #techP .bank b{font-size:18px}body.phone #tHint{display:none}body.phone #techP .tf{padding:0}body.phone #techP .tf button{min-height:38px}body.phone #techL{padding:8px 10px}
+body.phone .tgrid{grid-template-columns:repeat(3,minmax(200px,1fr));gap:8px}body.phone .tgrid>div:first-child{display:none}body.phone .tgrid .tbr{grid-column:1/-1}body.phone .tn::after{display:none}body.phone .tn p{font-size:12.5px}
+body.phone #bookP{width:min(560px,calc(100% - 16px));top:calc(48px + var(--st));max-height:calc(100% - 56px)}body.phone #bookP button{min-height:38px;min-width:44px}
+body.phone #menu{padding:calc(6px + var(--st)) calc(6px + var(--sr)) calc(6px + var(--sb)) calc(6px + var(--sl));-webkit-overflow-scrolling:touch}body.phone .mshell{padding:10px 12px;clip-path:none}
+body.phone .mtop{display:block;padding-bottom:6px;margin-bottom:10px}body.phone .logo{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}body.phone .logo .lg1,body.phone .mshell.compact .logo .lg1{font-size:27px;letter-spacing:2px}body.phone .logo .lg2,body.phone .mshell.compact .logo .lg2{font-size:11px;letter-spacing:4px;margin:0}body.phone .mshell.compact .logo{display:none}
+body.phone .tabsm{overflow-x:auto;margin:6px 0 0;scrollbar-width:none}body.phone .tabsm button{flex:none;min-height:40px;padding:4px 14px;font-size:14px;letter-spacing:.8px;clip-path:none;white-space:nowrap;margin:0!important}
+body.phone .home{display:block;min-height:0}body.phone .hmenu{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}body.phone .hside{margin-top:10px}body.phone .hb2:hover{border-left-color:#59636c}body.phone .hb2{padding:9px 20px 9px 12px;min-height:58px}body.phone .hb2 b{font-size:19px;letter-spacing:1px}body.phone .hb2 small{display:block;font-size:12.5px;line-height:1.25}body.phone .hb2:hover{transform:none}
+body.phone .chead{display:block}body.phone .chead h2{font-size:22px}body.phone .chead p{font-size:13.5px}body.phone .cdiff{margin-top:8px;flex-wrap:wrap}body.phone .cdiff span{width:100%}body.phone .cdiff button{min-height:42px}
+body.phone #campL{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));max-height:none;overflow:visible}body.phone .cm{grid-template-columns:84px minmax(0,1fr);gap:9px;align-items:start}body.phone .cm .big{grid-column:1/-1}body.phone #p-camp .chead p,body.phone #p-addons .chead p{display:none}body.phone .cimg{width:84px;height:62px}body.phone .cm .big{min-width:0;min-height:44px;padding:8px 14px;letter-spacing:1px;clip-path:none}
+body.phone #svList,body.phone .mlist{max-height:none}body.phone #svList{overflow:visible}body.phone .svr{flex-wrap:wrap}body.phone .svr .sbtn,body.phone .sbtn{min-height:42px}
+body.phone .lobby,body.phone .adwrap,body.phone #p-mp .mpwrap{grid-template-columns:minmax(0,1fr)}body.phone .pv{grid-template-columns:min(46%,260px) minmax(0,1fr)}body.phone #mprev{width:100%;height:auto}
+body.phone .lcol>.panel:first-child{overflow-x:auto}body.phone .slots{min-width:640px}body.phone .panel{padding:8px 10px 10px}
+body.phone select,body.phone input:not([type=range]){font-size:16px!important;min-height:42px!important}
+body.phone .mrow{min-height:42px;font-size:14.5px}
+body.phone #p-setup .mbar{position:sticky;bottom:-6px;margin:10px -12px -10px;padding:8px 12px;background:#0d1013;z-index:3}body.phone #p-setup .mbar .sbtn{display:none}body.phone .mbar #sumL{font-size:12.5px;line-height:1.25}body.phone #menu .big{font-size:17px;letter-spacing:1.5px;padding:8px 20px;margin:0;clip-path:none}
+body.phone #p-keys .mk{display:none}
+body.phone .keys{grid-template-columns:minmax(110px,34%) minmax(0,1fr)}
+body.phone .card{padding:14px 16px;clip-path:none}body.phone .card h1{font-size:30px;letter-spacing:2px}body.phone #endS{grid-template-columns:repeat(auto-fit,minmax(100px,1fr));margin:8px 0}body.phone #endS b{font-size:20px}
+body.phone #askBox{min-width:0;width:min(520px,calc(100% - 24px))}body.phone #askBox .ab{flex-wrap:wrap}
+@media (orientation:portrait){
+body.phone #side{left:0;top:auto;width:auto;height:58%;box-shadow:0 -8px 26px rgba(0,0,0,.6);padding-top:6px}
+body.phone.bau #phR{visibility:visible;display:none}
+body.phone #grid{grid-template-columns:repeat(4,1fr)}
+body.phone #botL{left:0;right:0;border-left:0;border-right:0}
+body.phone #botL #cmd button{padding:3px 6px;font-size:13.5px}
+body.phone #hud{gap:4px}body.phone #hud>button{width:40px}body.phone #res{gap:9px;margin-left:2px}body.phone #res small{font-size:9.5px;letter-spacing:0}
+body.phone #msgs{max-width:calc(100% - 136px)}
+body.phone #objP{top:auto;right:auto;left:calc(70px + var(--sl));bottom:calc(8px + var(--cb) + var(--sb));width:calc(100% - 136px)}
+body.phone #radioP{left:6px;right:6px}body.phone #radioP:not([hidden])~*{}
+body.phone #game:has(#radioP:not([hidden])) #objP{display:none}
+body.phone #mini{width:min(200px,calc(100vw - 140px))}
+body.phone .hmenu{grid-template-columns:minmax(0,1fr)}body.phone .pv{grid-template-columns:minmax(0,1fr)}body.phone .rules{grid-template-columns:minmax(0,1fr)}
+body.phone .tgrid{min-width:640px}
+#phBar{max-width:calc(100% - 16px);width:max-content}}
+@media (orientation:landscape) and (min-width:640px){body.phone.cmdmore #cmd .cr{flex-wrap:nowrap}body.phone.cmdmore #botL #cmd .cr>span{flex:none;width:78px;min-width:0;letter-spacing:.2px}body.phone.cmdmore #botL #cmd button{padding:3px 5px;font-size:13px;min-height:40px}body.phone #cmd{max-height:58vh}}
+@media (orientation:landscape) and (max-height:330px){#phR button,body.phone #tbar button{height:38px}#phR #phBau{height:46px}}
+@media (max-width:374px){body.phone #clock{display:none}body.phone #hud>#bookB{margin-left:auto}}
 </style>
 </head>
 <body>
 <div id="app">
  <main id="game">
   <canvas id="view"></canvas>
-  <div id="hud"><button id="menuT" class="hbig" title="Menü (Esc)">☰ MENÜ</button><button id="pauseB" class="hbig" title="Pause (P)">❚❚ PAUSE</button><span id="clock">00:00</span><span id="agev" class="hv"></span><span id="cpv" class="hv"></span><button id="bookB" hidden title="Missionsbuch (B): Ziele, Hinweise, Funkprotokoll">🔔 Missionsbuch<em id="bookN" hidden>0</em></button><button id="armyB" title="Armee-Übersicht (Tab)">Armee</button><button id="techB" title="Technologiebaum und Forschung (U)">Technik</button><button id="giveB" hidden title="500 Credits an den Koop-Partner überweisen (Umschalt: 2000)">💰 +500 Partner</button><button id="handB" hidden title="Ausgewählte Einheiten an den Koop-Partner übergeben">⇄ Übergeben</button><label id="spdB" title="Spieltempo (+ / −)">TEMPO<input id="spdR" type="range" min="0.25" max="3" step="0.25" value="1"><span id="spdV">1×</span></label><button id="fsB" title="Vollbild an/aus (F11)">⛶ Vollbild</button><button id="musB">Musik an</button><button id="muteB">Ton an</button></div>
-  <div id="stormFx"></div><div id="msgs"></div><div id="bookP" hidden><header><b>MISSIONSBUCH</b><span id="bookM"></span><button id="bookX">✕</button></header><nav><button data-bk="ziel" class="on">Ziele</button><button data-bk="tipp">Hinweise</button></nav><div id="bookL"></div></div><div id="objP" hidden><h4>MISSIONSZIELE</h4><ul id="objL"></ul></div><div id="radioP" hidden><canvas width="64" height="64"></canvas><div><b></b><p></p></div></div><div id="pwWarn" hidden>⚡ STROMMANGEL – Hochleistungs-Abwehr offline · Radar aus · Produktion halbiert</div><div id="pauseOv" hidden><b>PAUSIERT</b><span>P drücken oder „Weiter“ klicken</span></div>
+  <div id="hud"><button id="menuT" class="hbig" title="Menü (Esc)">☰ MENÜ</button><button id="pauseB" class="hbig" title="Pause (P)">❚❚ PAUSE</button><span id="clock">00:00</span><span id="agev" class="hv"></span><span id="cpv" class="hv"></span><button id="bookB" hidden title="Missionsbuch (B): Ziele, Hinweise, Funkprotokoll">🔔 Missionsbuch<em id="bookN" hidden>0</em></button><button id="armyB" title="Armee-Übersicht (Tab)">Armee</button><button id="techB" title="Technologiebaum und Forschung (U)">Technik</button><button id="giveB" hidden title="500 Credits an den Koop-Partner überweisen (Umschalt: 2000)">💰 +500 Partner</button><button id="handB" hidden title="Ausgewählte Einheiten an den Koop-Partner übergeben">⇄ Übergeben</button><label id="spdB" title="Spieltempo (+ / −)">TEMPO<input id="spdR" type="range" min="0.25" max="3" step="0.25" value="1"><span id="spdV">1×</span></label><button id="fsB" title="Vollbild an/aus (F11)">⛶ Vollbild</button><button id="musB">Musik an</button><button id="muteB">Ton an</button><button id="moreB" class="phx" title="Mehr">⋯</button></div>
+  <div id="stormFx"></div><div id="msgs"></div><div id="bookP" hidden><header><b>MISSIONSBUCH</b><span id="bookM"></span><button id="bookX">✕</button></header><nav><button data-bk="ziel" class="on">Ziele</button><button data-bk="tipp">Hinweise</button></nav><div id="bookL"></div></div><div id="objP" hidden><h4>MISSIONSZIELE</h4><ul id="objL"></ul></div><div id="radioP" hidden><canvas width="64" height="64"></canvas><div><b></b><p></p></div></div><div id="pwWarn" hidden>⚡ STROMMANGEL – Hochleistungs-Abwehr offline · Radar aus · Produktion halbiert</div><div id="pauseOv" hidden><b>PAUSIERT</b><span class="monly">P drücken oder „Weiter“ klicken</span><span class="tonly">Oben links auf ▶ tippen</span></div>
   <div id="adv" hidden><b>Berater</b><p id="advt"></p><button id="advx">Verstanden</button></div>
-  <div id="botL"><div id="lhint"><b>BEFEHLE</b>Keine Auswahl.<br><span class="monly">Rahmen ziehen oder Einheit anklicken.<br><br>Tab: Armee-Übersicht<br>Strg + Zahl: Gruppe speichern</span><span class="tonly">Einheit antippen wählt sie, Doppeltipp alle dieses Typs.<br>Lange drücken und ziehen: Auswahlrahmen.<br>Ziehen verschiebt die Karte, zwei Finger zoomen.<br>Mit Auswahl auf Boden oder Feind tippen: Befehl.</span></div><div id="selinfo"></div><div id="cmd" hidden></div><div id="lgrp"></div></div>
+  <div id="botL"><div id="lhint"><b>BEFEHLE</b>Keine Auswahl.<br><span class="monly">Rahmen ziehen oder Einheit anklicken.<br><br>Tab: Armee-Übersicht<br>Strg + Zahl: Gruppe speichern</span><span class="tonly">Einheit antippen wählt sie, Doppeltipp alle dieses Typs.<br>Lange drücken und ziehen: Auswahlrahmen.<br>Ziehen verschiebt die Karte, zwei Finger zoomen.<br>Mit Auswahl auf Boden oder Feind tippen: Befehl.</span></div><div id="selinfo"></div><div id="cmd" hidden></div><div id="phB" class="phx" hidden></div><div id="lgrp"></div></div>
   <div id="techP" hidden><div class="th"><h3>TECHNOLOGIE</h3><div class="tabs"><button data-tt="res" class="on">Forschung</button><button data-tt="plan">Bauplan</button></div><div class="bank"><span class="fpv">Forschungspunkte<b id="tFP">0</b></span><span class="crv">Credits<b id="tCR">0</b></span><small id="tNext"></small></div><button id="techX" title="Schließen (U)">✕</button></div><div id="techL"></div><div class="tf"><span id="tHint"></span><button id="tCancel" hidden>Forschung abbrechen</button></div></div>
   <div id="army" hidden><div class="ah"><b>Armee-Übersicht</b><span>Tab</span><button id="armyX">Schließen</button></div>
    <div id="armyG"></div>
@@ -345,9 +445,13 @@ body.touch #cmd button,body.touch #lgrp button{min-height:36px}body.touch #tools
    <div id="armyL"></div>
    <p class="ahint">Klick auf eine Zeile wählt alle dieses Typs, Umschalt fügt hinzu, Doppelklick springt hin. Gruppen: Klick wählt, Umschalt + Klick speichert die aktuelle Auswahl als Gruppe.</p></div>
   <div id="pows"></div>
-  <div id="tbar"><button data-t="box" title="Ziehen wählt aus statt die Karte zu verschieben">⬚ Rahmen</button><button data-t="shift" title="Wie die Umschalttaste">⇧ Mehrfach</button><button data-t="desel">✕ Abwählen</button><button data-t="all" title="Alle Kämpfer auswählen">★ Alle</button><button data-t="home">⌂ Basis</button><button data-t="alert">⚑ Meldung</button><button data-t="fs">⛶ Vollbild</button></div>
+  <div id="tbar"><button data-t="box" title="Ziehen wählt aus statt die Karte zu verschieben"><i>⬚</i><span>Rahmen</span></button><button data-t="shift" title="Wie die Umschalttaste"><i>⇧</i><span>Mehrfach</span></button><button data-t="desel"><i>✕</i><span>Abwählen</span></button><button data-t="all" title="Alle Kämpfer auswählen"><i>★</i><span>Alle</span></button><button data-t="home"><i>⌂</i><span>Basis</span></button><button data-t="alert"><i>⚑</i><span>Meldung</span></button><button data-t="fs"><i>⛶</i><span>Vollbild</span></button></div>
+  <div id="phR" class="phx"><button id="phBau"><i>⚒</i><span>Bauen</span><em></em></button><button id="phMap"><i>◈</i><span>Karte</span></button><button id="phArmy"><i>☷</i><span>Armee</span></button><button id="phTech"><i>⚙</i><span>Technik</span></button></div>
+  <div id="phBar" class="phx" hidden><span></span><button id="phOK">✓ Bauen</button><button id="phRot">↻</button><button id="phNo">✕</button></div>
+  <div id="phMore" class="phx" hidden><button id="phAl">⚑ Zur letzten Meldung</button></div>
  </main>
  <aside id="side">
+  <div id="phTop" class="phx"><b>BAUEN</b><button id="phX">✕</button></div>
   <div id="res"><div><small>Credits</small><b id="cr">0</b></div><div id="fpBox" title="Forschungspunkte: für den Technologiebaum (U)"><small>FP</small><b id="fpv" style="color:#6ec3ff">0</b></div><div id="pw"><small>Strom</small><div class="bar"><i id="pwi"></i></div><span id="pwt"></span></div></div>
   <div id="tools"><button id="repB" title="Reparieren (R): Gebäude anklicken"><i>🔧</i>Reparieren</button><button id="sellB" title="Verkaufen (X): Gebäude anklicken"><i>$</i>Verkaufen</button><button id="pwrB" title="Strom an/aus (N): Abwehr, Radar und Spezialgebäude abschalten, um Strom zu sparen"><i>⏻</i>Strom</button></div>
   <canvas id="mini" width="240" height="240"></canvas>
@@ -388,6 +492,7 @@ body.touch #cmd button,body.touch #lgrp button{min-height:36px}body.touch #tools
      <button class="hb2" id="fieldB"><b>Feldschlacht</b><small>Kein Basisbau: zwei gleich starke Armeen, nur Taktik entscheidet</small></button>
      <button class="hb2" id="quickB"><b>Schnellstart</b><small>Zufällige Karte, 1 gegen 1 gegen eine normale KI</small></button>
      <button class="hb2" data-go="guide"><b>Taktik-Handbuch</b><small>Einheiten, Konter, Technologiebaum</small></button>
+     <button class="hb2 phx" data-go="addons" style="flex-direction:column"><b>Einstellungen</b><small>Bildschirm, Updates und Erweiterungen</small></button>
      <button class="hb2" data-go="keys"><b>Steuerung</b><small>Maus, Tasten, Gruppen, Formationen</small></button>
     </div>
     <div class="hside">
@@ -540,13 +645,25 @@ body.touch #cmd button,body.touch #lgrp button{min-height:36px}body.touch #tools
   <section id="p-addons" hidden>
    <div class="chead"><div><h2>Einstellungen · Updates und Erweiterungen</h2><p>Hier hältst du das Spiel aktuell und installierst Add-ons: neue Kampagnen, Missionen und Fortsetzungen. Installierte Erweiterungen erscheinen im Kampagnenmenü unter der Hauptkampagne. Add-ons sind Programmcode, installiere deshalb nur Dateien aus Quellen, denen du vertraust.</p></div></div>
    <div class="adwrap"><div class="panel"><h4>Updates</h4><p class="fdesc" id="updS">Spielversion <b id="updV"></b>.</p><p><button class="sbtn" id="updB">Nach Updates suchen</button> <button class="sbtn" id="updR" hidden>Jetzt aktualisieren</button></p><p class="fdesc" style="margin-top:12px">Neue Kampagnen, die später erscheinen, holt „Nach Updates suchen“ automatisch herein. Eigene Add-on-Dateien (.js) installierst du rechts unten mit „Add-on aus Datei installieren“, auch mehrere auf einmal und direkt vom USB-Stick. Jede Erweiterung lässt sich hier jederzeit deaktivieren oder entfernen; deine Spielstände der Hauptkampagne bleiben davon unberührt.</p></div>
+    <div class="panel"><h4>Bildschirm</h4><p class="fdesc">Das Spiel erkennt Handys selbst und zeigt dort eine eigene Oberfläche mit großen Knöpfen. Falls dein Gerät falsch erkannt wird, stellst du es hier um.</p><div class="seg" id="devS"><button data-v="auto">Automatisch</button><button data-v="handy">Handy</button><button data-v="pc">PC / Tablet</button></div></div>
     <div class="panel"><h4>Installiert</h4><div id="adI"></div></div>
     <div class="panel"><h4>Verfügbar</h4><div id="adA"><p class="fdesc">Suche nach mitgelieferten Erweiterungen …</p></div>
      <p style="margin-top:12px"><button class="sbtn" id="adF">Add-on aus Datei installieren …</button><input type="file" id="adFile" accept=".js,.kk,.txt" multiple hidden></p></div></div>
    <footer class="mbar"><span></span><button class="sbtn" data-go="home">Zurück</button></footer>
   </section>
   <section id="p-keys" hidden>
-   <div class="keys">
+   <h3 class="tonly">Mit dem Finger</h3>
+   <div class="keys" id="tKeys">
+    <div>Einheit antippen</div><div>Auswählen. Zweimal kurz tippen oder lange drücken wählt alle gleichen Einheiten im Bild.</div>
+    <div>Boden oder Feind antippen</div><div>Die Auswahl fährt dorthin oder greift an.</div>
+    <div>Ziehen</div><div>Karte verschieben. Mit zwei Fingern zoomst du.</div>
+    <div>Lange drücken, dann ziehen</div><div>Auswahlrahmen aufziehen. Mit dem Knopf „Rahmen“ geht es ohne langes Drücken.</div>
+    <div>Mehrfach</div><div>Antippen fügt zur Auswahl hinzu, Fahrbefehle werden aneinandergehängt, Bauaufträge zählen fünffach. In der Armee-Übersicht speichert ein Gruppenknopf dann die Auswahl.</div>
+    <div>Bauen</div><div>Bauleiste öffnen und Bild antippen. Ist ein Gebäude bereit, noch einmal antippen, das Gebäude auf der Karte zurechtschieben und mit ✓ bestätigen. Mauern ziehst du direkt mit dem Finger.</div>
+    <div>Bauauftrag lange drücken</div><div>Hält den Bau an, noch einmal lange drücken bricht ihn ab.</div>
+   </div>
+   <h3 class="tonly mk">Mit Maus und Tastatur</h3>
+   <div class="keys mk">
     <div>Linksklick / Ziehen</div><div>Auswählen (Rahmen). <kbd>Umschalt</kbd> fügt hinzu, Doppelklick wählt alle gleichen Einheiten im Bild</div>
     <div>Rechtsklick</div><div>Bewegen, angreifen, ernten, Sammelpunkt setzen (Fabrik ausgewählt)</div>
     <div><kbd>Umschalt</kbd> + Rechtsklick</div><div>Wegpunkte hintereinander setzen</div>
@@ -574,7 +691,7 @@ body.touch #cmd button,body.touch #lgrp button{min-height:36px}body.touch #tools
 <div id="loadOv" hidden><div><small>Schlachtfeld wird vorbereitet</small><b></b><i></i></div></div>
 <div id="end" class="ov" hidden><div class="card"><h1 id="endT"></h1><p class="sub" id="endSub"></p><div id="endS"></div><div id="endC" hidden><button class="sbtn" id="retryB">Wiederholen</button><button class="big" id="nextB">Nächste Mission</button></div><button class="big" id="againB">Neues Gefecht</button></div></div>
 <div id="rotHint"><div><b>Bitte quer halten</b><p>Kommando &amp; Kontrolle ist für das Querformat gebaut: Lagekarte, Bauleiste und Befehle brauchen die Breite.</p><button id="rotX">Trotzdem hochkant spielen</button></div></div>
-<div id="cine" hidden><canvas id="cineC" width="960" height="540"></canvas></div>
+<div id="cine" hidden><canvas id="cineC" width="960" height="540"></canvas><button id="cineX">Überspringen ✕</button></div>
 
 <script>
 {
@@ -751,7 +868,7 @@ let TOBJ=[],TOG=new Map();let ter,ore,occ,oreTiles,springs,danger,comp,oilSpots=
 let units=[],blds=[],projs=[],parts=[],players=[],me=null,sel=[],groups={};
 let CAMP=null,optsBak=null,cdiff=1,csave={done:{}},FIELD=null,ADDON_MIS=[];
 let nextId=1,gtime=0,running=false,paused=false,speed=1,menuOpen=true;
-let camX=0,camY=0,zoom=1,W=0,H=0,DPR=1,shake=0;
+let camX=0,camY=0,zoom=1,W=0,H=0,DPR=1,shake=0,PH=false,FNG=0; // PH: Handy-Ansicht, FNG: Zusatzradius für Finger
 let vis,exp,fogCv,fogCx,fogImg,terrCv,terrCx,miniBg,TSF=1,tileCol=null;
 let opts={st:'hq',fac:0,cash:5000,ctrl:'modern',adv:1,map:0,var:'klassisch',theme:'gras',thc:'karte',light:'tag',badge:'immer',fog:'voll',sw:'an',name:'Kommandant',spd:1,voice:'an',crates:'an',beasts:'aus',tech:'an',view:'iso',slots:null,flt:{sz:'alle',pl:'alle',ty:'alle',q:''}};
 const defSlots=()=>[{ty:'du',f:0,c:0,t:1,s:-1},{ty:'normal',f:-1,c:1,t:2,s:-1,ps:'ausgewogen'},{ty:'zu',f:-1,c:2,t:3,s:-1,ps:'ausgewogen'},{ty:'zu',f:-1,c:3,t:4,s:-1,ps:'ausgewogen'},{ty:'zu',f:-1,c:5,t:5,s:-1,ps:'ausgewogen'},{ty:'zu',f:-1,c:6,t:6,s:-1,ps:'ausgewogen'}];
@@ -2298,7 +2415,7 @@ const HINTS=[
 {id:'v',w:()=>units.some(u=>u.p===me&&u.vet>0),t:'Erster Veteran! Winkel über der Einheit zeigen den Rang: mehr Schaden, mehr Panzerung. Beschädigte Veteranen zur Werkstatt bringen statt verheizen.'},
 {id:'n',w:()=>gtime>600,t:'Pioniere übernehmen feindliche Gebäude in 4 Sekunden. Eine ungeschützte gegnerische Raffinerie ist ein lohnendes Ziel.'}];
 let advDone=new Set(),advOpen=false;
-function advise(){if(!opts.adv||advOpen||CAMP)return;for(const h of HINTS){if(advDone.has(h.id))continue;let ok=false;try{ok=h.w()}catch(e){}if(ok){advDone.add(h.id);$('advt').textContent=h.t;$('adv').hidden=false;advOpen=true;sfx('ui');break}}}
+function advise(){if(!opts.adv||advOpen||CAMP)return;for(const h of HINTS){if(advDone.has(h.id))continue;let ok=false;try{ok=h.w()}catch(e){}if(ok){advDone.add(h.id);$('advt').textContent=fText(h.t);$('adv').hidden=false;advOpen=true;sfx('ui');break}}}
 $('advx').onclick=()=>{$('adv').hidden=true;advOpen=false};
 
 // ---------------- image assets (AI-generated art, optional per item)
@@ -2813,7 +2930,7 @@ function renderCore(){TFN++;
   ctx.fillStyle='rgba(12,14,10,.88)';ctx.fillRect(bx,by,w,lines*16+8);ctx.strokeStyle=e.p.team===me.team?'#6a7a50':e.p.neu?'#888':'#b0453a';ctx.lineWidth=1;ctx.strokeRect(bx+.5,by+.5,w-1,lines*16+7);
   ctx.fillStyle=e.p.team===me.team?'#f4f0c8':e.p.neu?'#ddd':'#ffb0a0';ctx.font='700 14px "Saira Condensed",sans-serif';ctx.fillText(ttl,bx+8,by+16);let yy=by+16;ctx.font='12px Saira,sans-serif';
   if(l2){yy+=16;rs.forEach((r,i)=>badge(ctx,r,bx+14+i*18,yy-4,7));ctx.fillStyle='#d8d8c8';ctx.fillText(l2,bx+8+rs.length*18,yy)}if(l3){yy+=16;ctx.fillStyle='#a8b090';ctx.fillText(l3,bx+8,yy)}}
- if(mode){ctx.fillStyle='rgba(15,18,12,.8)';ctx.fillRect(W/2-110,40,220,26);ctx.fillStyle='#ffd';ctx.font='600 14px Saira';ctx.textAlign='center';ctx.fillText(mode==='amove'?'Angriffsbewegung: Ziel wählen':mode==='patrol'?(patPts.length?`Patrouille: ${patPts.length} Punkt(e) – weiter mit Umschalt`:'Patrouille: Umschalt+Klick = Wegpunkt'):mode==='guard'?'Schützen: eigene Einheit oder Gebäude anklicken':mode==='sell'?'Verkaufen: Gebäude anklicken':mode==='power'?'Strom: Gebäude an- oder abschalten':mode.startsWith('pw:')?pName(mode.slice(3))+': Ziel wählen':'Reparieren: Gebäude anklicken',W/2,58);ctx.textAlign='start'}}
+ if(mode&&!PH){ctx.fillStyle='rgba(15,18,12,.8)';ctx.fillRect(W/2-110,40,220,26);ctx.fillStyle='#ffd';ctx.font='600 14px Saira';ctx.textAlign='center';ctx.fillText(mode==='amove'?'Angriffsbewegung: Ziel wählen':mode==='patrol'?(patPts.length?`Patrouille: ${patPts.length} Punkt(e) – weiter mit Umschalt`:'Patrouille: Umschalt+Klick = Wegpunkt'):mode==='guard'?'Schützen: eigene Einheit oder Gebäude anklicken':mode==='sell'?'Verkaufen: Gebäude anklicken':mode==='power'?'Strom: Gebäude an- oder abschalten':mode.startsWith('pw:')?pName(mode.slice(3))+': Ziel wählen':'Reparieren: Gebäude anklicken',W/2,58);ctx.textAlign='start'}}
 // Randscrollen: breiterer Rand, goldener Pfeil zeigt die Richtung
 const EDGE_M=22,EDGE_C={};let edgeOn=false;
 for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const a=Math.atan2(dy,dx)*180/Math.PI;
@@ -2883,13 +3000,13 @@ window.addEventListener('mouseup',()=>miniDrag=false);mini.addEventListener('con
 // ---------------- camera & input
 function centerOn(x,y){camAt({x,y},W/2,H/2)}
 function clampCam(){if(ISO){camX=clamp(camX,-WY*IA-W/zoom/2,WX*IA-W/zoom/2);camY=clamp(camY,-H/zoom/2,(WX+WY)*IB-H/zoom/2);return}camX=clamp(camX,-40,WX-W/zoom+40);camY=clamp(camY,-40,WY-H/zoom/TY+40)}
-function resize(){DPR=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;clampCam()}
+function resize(){const m=running&&W&&H?toW(W/2,H/2):null;DPR=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;if(m)centerOn(m.x,m.y);clampCam()}
 window.addEventListener('resize',resize);
 const mouse={x:0,y:0,wx:0,wy:0,in:false,btn:-1,bx:0,by:0,drag:false,mx:0,my:0};
 function wallLine(x0,y0,x1,y1){const L=[];let x=x0,y=y0;const dx=Math.abs(x1-x0),dy=Math.abs(y1-y0),sx=Math.sign(x1-x0),sy=Math.sign(y1-y0);let err=dx-dy;L.push([x,y]);while((x!==x1||y!==y1)&&L.length<40){const e2=2*err;if(e2>-dy&&x!==x1){err-=dy;x+=sx}else if(y!==y1){err+=dx;y+=sy}else{x+=sx}L.push([x,y])}return L}
 let wallDrag=null,placing=null,mode=null,hover=null,lastClick={t:0,type:null},keys={};
 const toW=(x,y)=>{if(ISO){const sx=camX+x/zoom,sy0=camY+y/zoom;let w,best=null;for(let h=2;h>=0;h-=.25){const sy=sy0+h*HZ;w={x:(sx/IA+sy/IB)/2,y:(sy/IB-sx/IA)/2};if(hAt(w.x,w.y)>=h-.13){best=w;break}}return best||w}return{x:camX+x/zoom,y:camY+y/zoom/TY}};
-function entAt(wx,wy){let best=null,bd=1e9;const S=ISO?{x:isoX(wx,wy),y:isoY(wx,wy)}:null,loc=e=>S?{x:e.x+(S.x-isoX(e.x,e.y)),y:e.y+(S.y-isoY(e.x,e.y))/TY}:{x:wx,y:wy};for(const u of units){if(!seen(u))continue;const q=loc(u),d=hyp(u.x-q.x,u.y-(u.air?14:0)-q.y),r=Math.max(u.d.rad*TS,9);if(d<r&&d<bd){bd=d;best=u}}if(best)return best;
+function entAt(wx,wy){let best=null,bd=1e9;const S=ISO?{x:isoX(wx,wy),y:isoY(wx,wy)}:null,loc=e=>S?{x:e.x+(S.x-isoX(e.x,e.y)),y:e.y+(S.y-isoY(e.x,e.y))/TY}:{x:wx,y:wy};for(const u of units){if(!seen(u))continue;const q=loc(u),d=hyp(u.x-q.x,u.y-(u.air?14:0)-q.y),r=Math.max(u.d.rad*TS,9,FNG&&(u.p.team!==me.team||!sel.some(s=>s.kind==='u'&&s.p===me))?FNG:0);if(d<r&&d<bd){bd=d;best=u}}if(best)return best;
  for(const b of blds){if(!seen(b))continue;const q=loc(b);if(q.x>=b.tx*TS&&q.x<(b.tx+b.w)*TS&&q.y>=b.ty*TS-PAD*(S?1.6:.5)&&q.y<(b.ty+b.h)*TS)return b}return null}
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('mousedown',e=>{if(!running||paused)return;const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;mouse.bx=mouse.x;mouse.by=mouse.y;mouse.btn=e.button;mouse.drag=false;mouse.mx=camX;mouse.my=camY;
@@ -2904,7 +3021,7 @@ cv.addEventListener('mousedown',e=>{if(!running||paused)return;const r=cv.getBou
   else if(mode==='patrol'){const us=sel.filter(s=>s.kind==='u'&&s.p===me&&s.d.wp);if(us.length){patPts.push({x:w.x,y:w.y});marks.push({x:w.x,y:w.y,l:.5,c:'#e9d36a'});sfx('ack');if(SH(e)){mouse.btn=-1;msg(`Wegpunkt ${patPts.length} gesetzt – weitere mit Umschalt+Klick, letzter ohne Umschalt`);return}act('patrol',{pts:patPts.slice()});msg(`${us.length} Einheiten patrouillieren über ${patPts.length>=2?patPts.length:2} Punkte${holdForm&&us.length>1?' – in Formation, gleiches Tempo':''}`);patPts=[]}}
   else if(t&&t.kind==='b'&&t.p===me){if(mode==='sell'&&t.t==='hq'&&!confirmSell)sell(t);else act('bmode',{m:mode,b:t.id});if(mode==='repair')sfx('ui')}if(!SH(e))mode=null;mouse.btn=-1}
  e.preventDefault()});
-window.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;mouse.in=mouse.x>=0&&mouse.y>=0&&mouse.x<W&&mouse.y<H&&e.target===cv;
+window.addEventListener('mousemove',e=>{if(PH&&e.target!==cv)return;const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;mouse.in=mouse.x>=0&&mouse.y>=0&&mouse.x<W&&mouse.y<H&&e.target===cv;
  if(mouse.btn===1){camX=mouse.mx-(mouse.x-mouse.bx)/zoom;camY=mouse.my-(mouse.y-mouse.by)/zoom/(ISO?1:TY);clampCam()}
  if(mouse.btn===0&&hyp(mouse.x-mouse.bx,mouse.y-mouse.by)>6)mouse.drag=true;
  if(running){const w=toW(mouse.x,mouse.y);mouse.wx=w.x;mouse.wy=w.y;hover=mouse.in?entAt(w.x,w.y):null;
@@ -2973,6 +3090,7 @@ function tReset(){if(tch)clearTimeout(tch.lp);tch=null;mouse.btn=-1;mouse.drag=f
 cv.addEventListener('touchstart',e=>{e.preventDefault();touchOn();if(!running||paused)return;initAudio();
  if(e.touches.length>=2){tReset();const a=tPos(e.touches[0]),b=tPos(e.touches[1]),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;tch={kind:'pinch',d0:Math.max(20,hyp(a.x-b.x,a.y-b.y)),z0:zoom,w:toW(mx,my)};return}
  if(tch)return;const t0=e.changedTouches[0],p=tPos(t0);tch={id:t0.identifier,x0:p.x,y0:p.y,x:p.x,y:p.y,kind:'tap',cx:camX,cy:camY,mv:false};
+ if(PH&&placing&&!isWallT(placing)){const g=toS(mouse.wx,mouse.wy);if(hyp(g.x-p.x,g.y-p.y)<34+BD[placing].w*TS*zoom*.6){tch.kind='gd';tch.ox=g.x-p.x;tch.oy=g.y-p.y}return}
  fakeM('mousemove',p.x,p.y);
  if(placing){ghostAt();if(isWallT(placing)&&ghostOK&&ghostOK.ok){fakeM('mousedown',p.x,p.y);tch.kind='wall'}else tch.kind='ghost';return}
  if(mode)return;
@@ -2981,10 +3099,12 @@ cv.addEventListener('touchstart',e=>{e.preventDefault();touchOn();if(!running||p
 cv.addEventListener('touchmove',e=>{e.preventDefault();if(!tch)return;
  if(tch.kind==='pinch'){if(e.touches.length<2)return;const a=tPos(e.touches[0]),b=tPos(e.touches[1]),d=hyp(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;zoom=clamp(tch.z0*d/tch.d0,.5,2.2);camAt(tch.w,mx,my);clampCam();return}
  const t=[...e.changedTouches].find(q=>q.identifier===tch.id);if(!t)return;const p=tPos(t);tch.x=p.x;tch.y=p.y;if(hyp(p.x-tch.x0,p.y-tch.y0)>12)tch.mv=true;
+ if(tch.kind==='gd'){fakeM('mousemove',p.x+tch.ox,p.y+tch.oy);ghostAt();return}
  if(tch.kind!=='tap'&&tch.kind!=='pan'){fakeM('mousemove',p.x,p.y);if(tch.kind==='ghost')ghostAt();return}
  if(tch.mv){clearTimeout(tch.lp);tch.kind='pan'}
  if(tch.kind==='pan'){camX=tch.cx-(p.x-tch.x0)/zoom;camY=tch.cy-(p.y-tch.y0)/zoom/(ISO?1:TY);clampCam()}},{passive:false});
-function tEnd(e){e.preventDefault();lastTouch=performance.now();if(!tch)return;
+function tEnd(e){FNG=28/zoom;try{tEnd0(e)}finally{FNG=0}}
+function tEnd0(e){e.preventDefault();lastTouch=performance.now();if(!tch)return;
  if(tch.kind==='pinch'){if(!e.touches.length)tch=null;return}
  const t=[...e.changedTouches].find(q=>q.identifier===tch.id);if(!t)return;const k=tch.kind,mv=tch.mv,p={x:tch.x,y:tch.y};clearTimeout(tch.lp);tch=null;hover=null;
  if(e.type==='touchcancel'||!running){mouse.btn=-1;mouse.drag=false;wallDrag=null;return}
@@ -2993,7 +3113,8 @@ function tEnd(e){e.preventDefault();lastTouch=performance.now();if(!tch)return;
  if(k==='lp'){if(mouse.drag){fakeM('mouseup',p.x,p.y);mouse.in=false;return}mouse.btn=-1;const w=toW(p.x,p.y),x=entAt(w.x,w.y);
   if(x&&x.kind==='u'&&x.p===me){sel=units.filter(u=>u.p===me&&u.t===x.t&&onScreen(u.x,u.y,0));msg(`${sel.length} × ${x.d.n} ausgewählt`)}else{sel=[];patPts=[]}sfx('sel');mouse.in=false;return}
  if(k==='ghost'){if(!mv){ghostAt();fakeM('mousedown',p.x,p.y);fakeM('mouseup',p.x,p.y)}if(!placing)mouse.in=false;return}
- if(k==='pan')return;
+ if(k==='pan'||k==='gd')return;
+ if(PH&&placing&&!isWallT(placing)){fakeM('mousemove',p.x,p.y);ghostAt();return}
  if(placing||mode){fakeM('mousedown',p.x,p.y);fakeM('mouseup',p.x,p.y);if(!placing)mouse.in=false;return}
  const w=toW(p.x,p.y),x=entAt(w.x,w.y),us=sel.filter(s=>s.kind==='u'&&s.p===me);
  const ord=us.length&&(!x||x.p.team!==me.team||(x.kind==='b'&&x.p===me&&us.some(u=>u.t==='eng'&&x.hp<x.mhp||u.t==='harv'&&x.t==='ref'))||(x.kind==='u'&&x.p===me&&(x.d.pax&&us.some(u=>u.d.cat==='inf'||x.d.vcap&&u.d.cat==='veh')||x.d.deck&&us.some(u=>u.d.ammo&&padOK(x,u)))&&!sel.includes(x)));
@@ -3004,7 +3125,7 @@ function miniT(e){e.preventDefault();touchOn();if(!running||mmO<.5||!e.touches.l
 mini.addEventListener('touchstart',miniT,{passive:false});mini.addEventListener('touchmove',miniT,{passive:false});
 $('grid').addEventListener('touchstart',e=>{touchOn();const el=e.target.closest('.it');clearTimeout(gLP);if(!el||!running)return;gLP=setTimeout(()=>{rclickQ(el.dataset.t);gSup=performance.now();if(navigator.vibrate)navigator.vibrate(15)},550)},{passive:true});
 for(const k of['touchend','touchmove','touchcancel'])$('grid').addEventListener(k,()=>{clearTimeout(gLP);clearTimeout(window._tipT);window._tipT=setTimeout(()=>$('tip').hidden=true,1800)},{passive:true});
-function updTbar(){const b=$('tbar');if(!b)return;b.querySelector('[data-t="box"]').classList.toggle('on',boxLatch);b.querySelector('[data-t="shift"]').classList.toggle('on',shiftLatch);b.querySelector('[data-t="desel"]').textContent=placing||mode?'✕ Abbrechen':'✕ Abwählen'}
+function updTbar(){const b=$('tbar');if(!b)return;b.querySelector('[data-t="box"]').classList.toggle('on',boxLatch);b.querySelector('[data-t="shift"]').classList.toggle('on',shiftLatch);b.querySelector('[data-t="desel"]').lastChild.textContent=placing||mode?'Abbrechen':'Abwählen'}
 $('tbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;initAudio();
  if(t==='box'){boxLatch=!boxLatch;msg(boxLatch?'Rahmen-Modus: Finger ziehen wählt aus. Verschieben wieder mit dem Knopf ausschalten.':'Rahmen-Modus aus: Ziehen verschiebt die Karte.')}
  else if(t==='shift'){shiftLatch=!shiftLatch;msg(shiftLatch?'Mehrfach an: Antippen fügt hinzu, Befehle werden angehängt, Bauaufträge ×5, Gruppenknöpfe speichern.':'Mehrfach aus')}
@@ -3016,7 +3137,7 @@ $('tbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  sfx('ui');updTbar();updCmd(true)});
 function isFS(){const d=document;return !!(d.fullscreenElement||d.webkitFullscreenElement)}
 function toggleFS(){const d=document,el=d.documentElement;if(isFS()){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}const f=el.requestFullscreen||el.webkitRequestFullscreen;
- if(!f){msg('Vollbild wird hier nicht unterstützt – im Browser F11 drücken.','#ff8a6a');return}Promise.resolve(f.call(el,{navigationUI:'hide'})).catch(()=>msg('Vollbild ist in dieser Ansicht gesperrt – im Browser F11 drücken oder das PC-Programm nutzen.','#ff8a6a'))}
+ if(!f){msg(PH?'Dieses Handy erlaubt hier kein Vollbild.':'Vollbild wird hier nicht unterstützt – im Browser F11 drücken.','#ff8a6a');return}Promise.resolve(f.call(el,{navigationUI:'hide'})).catch(()=>msg(PH?'Vollbild ist in dieser Ansicht gesperrt.':'Vollbild ist in dieser Ansicht gesperrt – im Browser F11 drücken oder das PC-Programm nutzen.','#ff8a6a'))}
 function fsShow(){for(const id of['fsB','fsM']){const b=$(id);if(b)b.textContent=isFS()?'⛶ Fenster':'⛶ Vollbild'}}
 document.addEventListener('fullscreenchange',fsShow);document.addEventListener('webkitfullscreenchange',fsShow);
 $('fsB').onclick=$('fsM').onclick=e=>{e.stopPropagation();sfx('ui');toggleFS()};
@@ -3215,7 +3336,7 @@ function roleIcon(c,k,col,x,y,tc){c.save();c.translate(x,y);c.fillStyle=col;c.st
  case 'bomb':c.arc(-.5,1,3,0,7);c.fill();c.beginPath();c.moveTo(1.5,-1.5);c.lineTo(3.5,-4);c.stroke();break}
  c.restore()}
 function boltIcon(c,x,y){c.save();c.translate(x,y);c.fillStyle='rgba(90,10,5,.9)';c.strokeStyle='#ff6a3a';c.lineWidth=1.5;c.beginPath();c.arc(0,0,8,0,7);c.fill();c.stroke();c.fillStyle='#ffe14a';c.beginPath();c.moveTo(1.5,-6);c.lineTo(-4,1);c.lineTo(-.5,1);c.lineTo(-2,6.5);c.lineTo(4,-1);c.lineTo(.5,-1);c.closePath();c.fill();c.restore()}
-function msg(t,c){const el=document.createElement('div');el.textContent=t;if(c)el.style.borderLeftColor=c;const m=$('msgs');m.appendChild(el);while(m.children.length>5)m.firstChild.remove();setTimeout(()=>{el.style.opacity=0;setTimeout(()=>el.remove(),700)},4500)}
+function msg(t,c){t=fText(t);const el=document.createElement('div');el.textContent=t;if(c)el.style.borderLeftColor=c;const m=$('msgs');m.appendChild(el);while(m.children.length>5)m.firstChild.remove();setTimeout(()=>{el.style.opacity=0;setTimeout(()=>el.remove(),700)},4500)}
 
 // ---------------- sidebar
 let tab='bld';const icons={};
@@ -3239,44 +3360,46 @@ function iconFor(t,p){const k=t+p.fac+p.ci;if(icons[k])return icons[k];const cn=
  {const rs=ROLE[t]||[];rs.forEach((r,i)=>badge(c,r,12+i*21,12,9))}
  return icons[k]=cn.toDataURL()}
 function buildTabs(){$('tabs').innerHTML=CATS.map(([k,n])=>`<button data-c="${k}" class="${k===tab?'on':''}">${n}</button>`).join('');$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.c;buildTabs();sfx('ui')});buildGrid()}
-function rclickQ(t){const q=me.q[catOf(t)];if(q.cur===t&&!q.hold&&!q.list.includes(t)){act('hold',{t,on:1});msg('Bau angehalten – Linksklick setzt fort, Rechtsklick bricht ab');sfx('ui');return}act('deq',{t});msg(q.hold&&q.cur===t&&!q.list.includes(t)?'Bauauftrag abgebrochen, Geld zurück':'Bauauftrag storniert');sfx('ui')}
+function rclickQ(t){const q=me.q[catOf(t)];if(q.cur===t&&!q.hold&&!q.list.includes(t)){act('hold',{t,on:1});msg(document.body.classList.contains('touch')?'Bau angehalten – Antippen setzt fort, langes Drücken bricht ab':'Bau angehalten – Linksklick setzt fort, Rechtsklick bricht ab');sfx('ui');return}act('deq',{t});msg(q.hold&&q.cur===t&&!q.list.includes(t)?'Bauauftrag abgebrochen, Geld zurück':'Bauauftrag storniert');sfx('ui')}
 function buildGrid(){const items=itemsFor(me,tab);$('grid').innerHTML=items.map(t=>{const d=defOf(me,t);return`<div class="it" data-t="${t}"><img src="${iconFor(t,me)}" alt="" style="width:100%;display:block;border-radius:3px;background:radial-gradient(#4a5a3a,#262d1e)"><div class="nm">${d.n}</div><div class="cs">${d.cost}</div><div class="pr"></div><div class="bd"></div><div class="lk"></div><div class="rd">BEREIT</div></div>`}).join('');
  $('grid').querySelectorAll('.it').forEach(el=>{const t=el.dataset.t;
   el.addEventListener('mousedown',e=>{e.preventDefault();if(!running)return;if(performance.now()-gSup<700)return;initAudio();if(e.button===2){rclickQ(t);return}
    const c=catOf(t),q=me.q[c];if(q.cur===t&&q.hold){act('hold',{t,on:0});msg('Bau fortgesetzt');sfx('ui');return}if(me.ban&&me.ban.has(t)){msg('Das baut in dieser Mission nur '+(me.mate?me.mate.name:'dein Partner')+'. Sprecht euch ab!','#ffb07a');sfx('err');return}if(!reqOk(me,t)){msg('Voraussetzung fehlt: '+(defOf(me,t).req||[]).filter(r=>!me.cnt[r]).map(r=>BD[r].n).join(', ')||'Bauhof','#ff8a6a');sfx('err');return}
-   if(c==='bld'||c==='def'){if(q.ready===t){placing=t;mode=null;return}if(q.cur||q.ready){msg(q.cur===t?'Wird bereits gebaut':'Bauhof ist beschäftigt','#ff8a6a');sfx('err');return}act('enq',{t,n:1});sfx('ui')}
+   if(c==='bld'||c==='def'){if(q.ready===t){placing=t;mode=null;if(PH)setTimeout(phPlace,60);return}if(q.cur||q.ready){msg(q.cur===t?'Wird bereits gebaut':'Bauhof ist beschäftigt','#ff8a6a');sfx('err');return}act('enq',{t,n:1});sfx('ui')}
    else{act('enq',{t,n:SH(e)?5:1});sfx('ui')}});
   el.addEventListener('contextmenu',e=>e.preventDefault());
   el.addEventListener('mouseenter',()=>showTip(el,t));el.addEventListener('mouseleave',()=>$('tip').hidden=true)})}
 function showTip(el,t){const d=defOf(me,t);let h=`<b>${d.n}</b> <span class="k">${d.cost} Credits</span>`;if(ROLE[t])h+=`<br><span class="rl">${rolesHTML(t)}</span> ${ROLE[t].map(r=>RN[r][0]).join(' · ')}`;h+=`<br>${d.tip||''}`;if(d.wp)h+=`<br><span class="k">Trifft ${hitsTxt(d)} · Reichweite ${d.r}</span>`;
  if(d.wp){const m=WP[d.wp].m,lab=['Infanterie','leichte Fahrz.','Panzer','Gebäude'];const best=lab.filter((_,i)=>m[i]>=.85),worst=lab.filter((_,i)=>m[i]<=.35);h+=`<br><span class="g">Stark gegen: ${best.join(', ')||'–'}</span><br><span class="r">Schwach gegen: ${worst.join(', ')||'–'}</span>`}
  if(d.pw)h+=`<br><span class="k">Strom: ${d.pw>0?'+':''}${d.pw}</span>`;if(opts.var==='epochen'&&AGE[t]>me.age)h+=`<br><span class="r">Ab Epoche ${['','I','II','III','IV'][AGE[t]]}</span>`;if(d.water)h+=`<br><span class="k">Platzierung auf Wasser</span>`;const miss=(d.req||[]).filter(r=>!me.cnt[r]);if(miss.length)h+=`<br><span class="r">Benötigt: ${miss.map(r=>BD[r].n).join(', ')}</span>`;if(d.dep)h+=`<br><span class="r">Muss aufgestellt werden (Taste E, ${d.dep} s), erst dann feuert sie. Aufgestellt unbeweglich.</span>`;if(d.ammo)h+=`<br><span class="k">Munition: ${d.ammo} – danach Rückkehr zum Flugfeld${d.plane?' (kann nicht schweben, landet zum Nachladen)':' oder Fahrzeugwerk'}</span>`;{const ul=unlocksOf(t);if(ul.length)h+=`<br><span class="g">Schaltet frei: ${[...new Set(ul)].join(', ')}</span>`}if(UPG[t])h+=`<br><span class="k">Ausbau mit Technikum: ${UPG[t].n} (${UPG[t].tip})</span>`;
- const tp=$('tip');tp.innerHTML=h;tp.hidden=false;const r=el.getBoundingClientRect();tp.style.left=Math.max(8,r.left-280)+'px';tp.style.top=Math.min(window.innerHeight-160,r.top)+'px'}
-function updUI(){if(document.body.classList.contains('touch'))updTbar();$('cr').textContent=Math.max(0,Math.floor(me.cr));$('fpv').textContent=me.fp||0;const pr=me.pw.prod,us=me.pw.use;$('pwi').style.width=clamp(pr?us/pr*100:100,0,100)+'%';$('pwi').style.background=us>pr?'#e5533a':us>pr*.85?'#e9c53a':'#8fd16a';$('pwt').textContent=`${Math.round(us)} / ${Math.round(pr)}`;drawPwCol(pr,us);$('clock').textContent=fmtT(gtime);$('agev').textContent=opts.var==='epochen'?`Epoche ${['I','II','III','IV'][me.age-1]}`:'';$('cpv').textContent=opts.var==='modern'?`Kommandopunkte ${Math.floor(me.cp)}`:'';updPows();
+ const tp=$('tip');tp.innerHTML=fText(h);tp.hidden=false;const r=el.getBoundingClientRect();tp.style.left=Math.max(8,PH?(innerWidth<innerHeight?Math.min(r.left,innerWidth-246):innerWidth-$('side').offsetWidth-244):r.left-280)+'px';tp.style.top=(PH?Math.max(48,Math.min(innerHeight-tp.offsetHeight-6,innerWidth<innerHeight?$('side').getBoundingClientRect().top-tp.offsetHeight-6:r.top)):Math.min(window.innerHeight-160,r.top))+'px'}
+function updUI(){if(document.body.classList.contains('touch'))updTbar();if(PH)phUI();$('cr').textContent=Math.max(0,Math.floor(me.cr));$('fpv').textContent=me.fp||0;const pr=me.pw.prod,us=me.pw.use;$('pwi').style.width=clamp(pr?us/pr*100:100,0,100)+'%';$('pwi').style.background=us>pr?'#e5533a':us>pr*.85?'#e9c53a':'#8fd16a';$('pwt').textContent=`${Math.round(us)} / ${Math.round(pr)}`;drawPwCol(pr,us);$('clock').textContent=fmtT(gtime);$('agev').textContent=opts.var==='epochen'?`Epoche ${['I','II','III','IV'][me.age-1]}`:'';$('cpv').textContent=opts.var==='modern'?`Kommandopunkte ${Math.floor(me.cp)}`:'';updPows();
  $('grid').querySelectorAll('.it').forEach(el=>{const t=el.dataset.t,c=catOf(t),q=me.q[c];{const ok=reqOk(me,t);el.classList.toggle('dis',!ok);const lk=el.querySelector('.lk');if(lk){const tx=ok?'':lockTxt(me,t);if(lk.textContent!==tx)lk.textContent=tx}}el.classList.toggle('ready',q.ready===t);el.classList.toggle('held',q.cur===t&&!!q.hold);const pr=el.querySelector('.pr'),bd=el.querySelector('.bd');
   pr.style.height=q.cur===t?(100-q.prog*100)+'%':'0';const n=q.list.filter(x=>x===t).length+(q.cur===t?1:0);bd.style.display=n>1||(c!=='bld'&&c!=='def'&&n)?'block':'none';bd.textContent=n});
  updCmd();updArmy();coopUI();
  $('repB').classList.toggle('on',mode==='repair');$('sellB').classList.toggle('on',mode==='sell');$('pwrB').classList.toggle('on',mode==='power');
  const si=$('selinfo');if(!sel.length){si.style.display='none'}else{si.style.display='block';
   if(sel.length===1){const e=sel[0],d=e.d;const own=e.p===me;let h=`<b>${d.n}</b> <span class="rl">${rolesHTML(e.t)}</span> <span style="color:${e.p.pc.c}">■</span> ${own?'':e.p.name}<div class="row"><span>Zustand ${Math.ceil(e.hp)}/${Math.round(e.mhp)}</span>`;
-   if(e.kind==='u'){if(e.vet)h+=`<span>Rang ${e.vet}</span>`;if(d.ammo)h+=`<span>Munition ${e.ammo}/${d.ammo}${e.landed?' · gelandet':''}</span>`;if(e.rule)h+=`<span>Auto-Reparatur unter ${Math.round(e.rule*100)} %</span>`;if(d.dep)h+=`<span>${e.depS==='on'?'aufgestellt':e.depS==='dep'?'stellt sich auf …':e.depS==='pack'?'baut ab …':'fahrbereit – zum Feuern aufstellen (E)'}</span>`;if(d.mines)h+=`<span>Minen ${e.mines}/${d.mines}</span>`;if(e.kills)h+=`<span>${e.kills} Abschüsse</span>`;if(d.pax)h+=`<span>An Bord ${paxN(e)}/${d.cap} · D: Entladen</span>`;if(e.t==='sub')h+=`<span>${gtime-e.fireT<2.5?'Aufgetaucht':e.son?'Getaucht, vom Sonar geortet':'Getaucht (für Gegner unsichtbar)'}</span>`;if(e.t==='harv')h+=`<span>Ladung ${Math.round(e.cargo)}/${d.cap}</span>`;if(d.wp)h+=`<span>${WP[d.wp].n}, Reichweite ${d.r}, trifft ${hitsTxt(d)}</span>`;if(own)h+=`<span>Verhalten: ${STN[e.stance||'def']}</span>`;const ok=e.o.pat?'Patrouilliert':{idle:'Bereit',move:'Bewegt sich',amove:'Rückt vor',attack:'Greift an',harvest:'Erntet',capture:'Übernimmt',board:'Steigt ein'}[e.o.k];h+=`<span>${ok}</span>`}
-   else{if(d.pw)h+=`<span>Strom ${d.pw>0?'+':''}${d.pw}</span>`;if(own&&(e.t==='bar'||e.t==='fac'))h+=`<span>Rechtsklick: Sammelpunkt</span>`;if(own)h+=`<span>R: Reparieren · X: Verkaufen${canOff(e)?' · N: Strom '+(e.off?'an':'aus'):''}</span>`}
+   if(e.kind==='u'){if(e.vet)h+=`<span>Rang ${e.vet}</span>`;if(d.ammo)h+=`<span>Munition ${e.ammo}/${d.ammo}${e.landed?' · gelandet':''}</span>`;if(e.rule)h+=`<span>Auto-Reparatur unter ${Math.round(e.rule*100)} %</span>`;if(d.dep)h+=`<span>${e.depS==='on'?'aufgestellt':e.depS==='dep'?'stellt sich auf …':e.depS==='pack'?'baut ab …':'fahrbereit – zum Feuern aufstellen'+(PH?'':' (E)')}</span>`;if(d.mines)h+=`<span>Minen ${e.mines}/${d.mines}</span>`;if(e.kills)h+=`<span>${e.kills} Abschüsse</span>`;if(d.pax)h+=`<span>An Bord ${paxN(e)}/${d.cap}${PH?'':' · D: Entladen'}</span>`;if(e.t==='sub')h+=`<span>${gtime-e.fireT<2.5?'Aufgetaucht':e.son?'Getaucht, vom Sonar geortet':'Getaucht (für Gegner unsichtbar)'}</span>`;if(e.t==='harv')h+=`<span>Ladung ${Math.round(e.cargo)}/${d.cap}</span>`;if(d.wp)h+=`<span>${WP[d.wp].n}, Reichweite ${d.r}, trifft ${hitsTxt(d)}</span>`;if(own)h+=`<span>Verhalten: ${STN[e.stance||'def']}</span>`;const ok=e.o.pat?'Patrouilliert':{idle:'Bereit',move:'Bewegt sich',amove:'Rückt vor',attack:'Greift an',harvest:'Erntet',capture:'Übernimmt',board:'Steigt ein'}[e.o.k];h+=`<span>${ok}</span>`}
+   else{if(d.pw)h+=`<span>Strom ${d.pw>0?'+':''}${d.pw}</span>`;if(own&&(e.t==='bar'||e.t==='fac'))h+=`<span>${PH?'Boden antippen: Sammelpunkt':'Rechtsklick: Sammelpunkt'}</span>`;if(own&&!PH)h+=`<span>R: Reparieren · X: Verkaufen${canOff(e)?' · N: Strom '+(e.off?'an':'aus'):''}</span>`}
    si.innerHTML=h+'</div>'}
   else{const c={};for(const e of sel)c[e.d.n]=(c[e.d.n]||0)+1;si.innerHTML=`<b>${sel.length} ausgewählt</b><div class="row">${Object.entries(c).map(([n,k])=>`<span>${k}× ${n}</span>`).join('')}</div>`}}}
+// Auf Touch-Geräten Maus- und Tastenhinweise in Fingersprache übersetzen
+function fText(t){if(!document.body.classList.contains('touch'))return t;return String(t).replace(/Umschalt\s?\+\s?(Klick|Linksklick)/g,'„Mehrfach“ und Antippen').replace(/weiter mit Umschalt/g,'weiter mit „Mehrfach“').replace(/ohne Umschalt/g,'ohne „Mehrfach“').replace(/Per Rechtsklick/g,'Durch Antippen').replace(/per Rechtsklick/g,'durch Antippen').replace(/Rechtsklick|Linksklick/g,'Antippen').replace(/Erneut klicken/g,'Erneut antippen').replace(/anklicken/g,'antippen').replace(/ \((?:Taste )?[A-Z]\)/g,'').replace(/ \(Taste ([A-Z]), /g,' (').replace('(Seitenleiste, Bauten)','(Knopf „Bauen“)').replace(/, mit D /g,', mit „Entladen“ ')}
 const STN={agg:'Aggressiv',def:'Verteidigen',ret:'Zurückkehren',hold:'Stellung halten',pas:'Passiv'};
 function setStance(s){const us=sel.filter(x=>x.kind==='u'&&x.p===me);for(const u of us){u.stance=s;if(s==='pas'&&u.o.k!=='attack')u.tg=null}msg(`Verhalten: ${STN[s]} (${us.length})`);sfx('ui');updCmd(true)}
 let cmdSig='';
 let grpSig='';function updGroups(){const el=$('lgrp');if(!el)return;const c=[];for(let g=1;g<=9;g++){const a=(groups[g]||[]).filter(u=>!u.dead);groups[g]=a;c.push(a.length)}const sg=c.join(',');if(sg===grpSig)return;grpSig=sg;el.innerHTML='<b>GRUPPEN</b>'+c.map((n,i)=>`<button data-g="${i+1}" class="${n?'has':''}" title="Klick: auswählen · Umschalt+Klick: Auswahl hier speichern">${i+1}<small>${n?n+' Einh.':'leer'}</small></button>`).join('')+'<p>Umschalt+Klick speichert die Auswahl. Tastatur: Strg+Zahl speichern, Zahl wählen, 2× springen.</p>'}
-function updCmd(force){updGroups();const el=$('cmd'),us=sel.filter(x=>x.kind==='u'&&x.p===me);$('lhint').hidden=sel.length>0;if(!us.length){const b=sel.length===1&&sel[0].kind==='b'&&sel[0].p===me?sel[0]:null,g=b&&upOf(b);if(b&&b.t==='hq'&&!CAMP_NOPACK()){el.hidden=false;const sg='H'+b.id;if(sg===cmdSig&&!force)return;cmdSig=sg;el.innerHTML=`<div class="cr"><span>Bauhof</span><button data-c="pack" title="Der Bauhof wird wieder zum Baufahrzeug. Laufende Bauaufträge werden erstattet.">Einpacken (E)</button><small>Zum Baufahrzeug zusammenfalten und woanders neu aufbauen.</small></div>`;return}if(g){el.hidden=false;const sg='B'+b.id+'|'+(b.up?1:0)+'|'+(b.upT!==undefined?1:0)+'|'+(me.cnt.tec?1:0);if(sg===cmdSig&&!force)return;cmdSig=sg;const dis=b.up||b.upT!==undefined||!me.cnt.tec;el.innerHTML=`<div class="cr"><span>Ausbau</span><button data-c="up" class="${b.up?'on':''}" ${dis?'disabled':''} title="${g.tip}">${b.up?'✔ '+g.n:b.upT!==undefined?g.n+' läuft …':(me.cnt.tec?'':'🔒 ')+g.n+' · '+g.c}</button><small>${me.cnt.tec?g.tip:'Benötigt Technikum'}</small></div>`;return}el.hidden=true;cmdSig='';return}el.hidden=false;
+function updCmd(force){updGroups();const el=$('cmd'),us=sel.filter(x=>x.kind==='u'&&x.p===me);$('lhint').hidden=sel.length>0;if(!us.length){const b=sel.length===1&&sel[0].kind==='b'&&sel[0].p===me?sel[0]:null,g=b&&upOf(b);if(b&&b.t==='hq'&&!CAMP_NOPACK()){el.hidden=false;const sg='H'+b.id;if(sg===cmdSig&&!force)return;cmdSig=sg;el.innerHTML=`<div class="cr"><span>Bauhof</span><button data-c="pack" title="Der Bauhof wird wieder zum Baufahrzeug. Laufende Bauaufträge werden erstattet.">Einpacken${PH?'':' (E)'}</button><small>Zum Baufahrzeug zusammenfalten und woanders neu aufbauen.</small></div>`;return}if(g){el.hidden=false;const sg='B'+b.id+'|'+(b.up?1:0)+'|'+(b.upT!==undefined?1:0)+'|'+(me.cnt.tec?1:0);if(sg===cmdSig&&!force)return;cmdSig=sg;const dis=b.up||b.upT!==undefined||!me.cnt.tec;el.innerHTML=`<div class="cr"><span>Ausbau</span><button data-c="up" class="${b.up?'on':''}" ${dis?'disabled':''} title="${g.tip}">${b.up?'✔ '+g.n:b.upT!==undefined?g.n+' läuft …':(me.cnt.tec?'':'🔒 ')+g.n+' · '+g.c}</button><small>${me.cnt.tec?g.tip:'Benötigt Technikum'}</small></div>`;return}el.hidden=true;cmdSig='';return}el.hidden=false;
  const st=us.every(u=>(u.stance||'def')===(us[0].stance||'def'))?(us[0].stance||'def'):'',tr=us.some(u=>u.d.pax),ml=us.some(u=>u.t==='minel'),mv=us.some(u=>u.d.mcv),dp=us.some(u=>u.d.dep),dps=us.filter(u=>u.d.dep).every(u=>u.dep>0),rp=us.some(u=>u.d.cat==='veh'||u.d.cat==='sea'||u.d.cat==='inf'||u.d.ammo),rl=us.every(u=>(u.rule||0)===(us[0].rule||0))?(us[0].rule||0):-1,sig=[st,formation,holdForm,tr,mode,us.length>1,ml,rp,rl,dp,dps,mv].join('|');if(sig===cmdSig&&!force)return;cmdSig=sig;
  const B=(a,lab,on,tt)=>`<button ${a} class="${on?'on':''}" title="${tt||''}">${lab}</button>`;
  el.innerHTML=`<div class="cr"><span>Befehl</span>${B('data-c="amove"','Angriff (A)',mode==='amove','Angriffsbewegung: unterwegs alles bekämpfen')}${B('data-c="patrol"','Patrouille (T)',mode==='patrol','Zwischen Standort und Ziel pendeln und alles bekämpfen')}${B('data-c="guard"','Schützen (G)',mode==='guard','Danach eine eigene Einheit oder ein Gebäude anklicken: die Auswahl begleitet das Ziel, wehrt Angreifer ab und kehrt danach zu ihm zurück')}${B('data-c="stop"','Stopp (S)')}${tr?B('data-c="unload"','Entladen (D)'):''}${dp?B('data-c="deploy"',dps?'Abbauen (E)':'Aufstellen (E)',dps,'Fernwaffen feuern nur aufgestellt. Aufbau dauert einige Sekunden, danach unbeweglich. Ein Fahrbefehl baut automatisch ab.'):''}${mv?B('data-c="mcv"','Entfalten (E)',0,'Baut an dieser Stelle einen Bauhof auf. Braucht 3×3 freie, ebene Felder.'):''}${ml?B('data-c="mine"','Minen legen (L)',mode==='mine','Klick: Feld aus 4 Minen legen. Umschalt+Klick: mehrere Felder nacheinander. Nachladen nahe Fahrzeugwerk/Werkstatt.'):''}</div>
  ${rp?`<div class="cr"><span>Regel</span>${[[0,'Aus'],[.35,'Rep. < 35 %'],[.6,'Rep. < 60 %']].map(([v,n])=>B(`data-r="${v}"`,n,rl===v,'Wenn die Einheit nicht im Gefecht ist und unter diesen Wert fällt, fährt sie selbst zur nächsten Werkstatt oder zum Bergepanzer (Infanterie: zum Sanitäter, Schiffe: zur Werft oder zum Werkstattschiff, Flugzeuge: zum Flugfeld) und kehrt danach zu Auftrag, Patrouille oder Gruppe zurück')).join('')}</div>`:''}
  <div class="cr"><span>Verhalten</span>${Object.entries(STN).map(([k,n])=>B(`data-s="${k}"`,n,st===k,{agg:'Verfolgt Feinde weit und greift alles in Sichtweite an',def:'Erwidert Feuer und verfolgt Feinde ein Stück',ret:'Verteidigt wie „Verteidigen“, kehrt aber nach jedem Gefecht an den Ausgangspunkt zurück und lässt sich nicht aus der Basis locken',hold:'Bewegt sich nie von selbst, feuert nur in Reichweite',pas:'Feuert nicht von selbst (nur bei Angriffsbefehl)'}[k])).join('')}</div>
- <div class="cr"><span>Formation</span>${FORMS.map(([k,n])=>B(`data-f="${k}"`,n,formation===k,k==='eigen'&&!customForm?'Noch keine eigene Formation gespeichert':'')).join('')}${B('data-c="save"','Speichern',false,'Aktuelle Aufstellung der Auswahl als eigene Formation speichern')}${B('data-c="hold"','Tempo halten',holdForm,'Alle fahren im Tempo der langsamsten Einheit')}</div>`}
+ <div class="cr"><span>Formation</span>${FORMS.map(([k,n])=>B(`data-f="${k}"`,n,formation===k,k==='eigen'&&!customForm?'Noch keine eigene Formation gespeichert':'')).join('')}${B('data-c="save"','Speichern',false,'Aktuelle Aufstellung der Auswahl als eigene Formation speichern')}${B('data-c="hold"','Tempo halten',holdForm,'Alle fahren im Tempo der langsamsten Einheit')}</div>`;if(document.body.classList.contains('touch')){for(const b of el.querySelectorAll('button'))b.textContent=b.textContent.replace(/ \([A-Z]\)$/,'');el.firstElementChild.insertAdjacentHTML('beforeend','<button data-c="more" id="cmM" class="phx">'+(document.body.classList.contains('cmdmore')?'▾ Weniger':'▴ Mehr')+'</button>')}}
 $('lgrp').addEventListener('mousedown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();const g=b.dataset.g;if(SH(e)){groups[g]=sel.filter(s=>s.kind==='u'&&s.p===me);msg(`Gruppe ${g} gespeichert (${groups[g].length})`);grpSig=''}else if(groups[g]&&groups[g].length){sel=groups[g].filter(u=>!u.dead);sfx('sel')}updCmd(true)});
 $('cmd').addEventListener('mousedown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();const c=b.dataset.c;
- if(c==='amove')mode='amove';else if(c==='patrol')mode='patrol';else if(c==='guard')mode='guard';else if(c==='stop')act('stop');else if(c==='unload')act('unload')
+ if(c==='more')document.body.classList.toggle('cmdmore');else if(c==='amove')mode='amove';else if(c==='patrol')mode='patrol';else if(c==='guard')mode='guard';else if(c==='stop')act('stop');else if(c==='unload')act('unload')
  else if(c==='mine')mode=mode==='mine'?null:'mine';else if(c==='deploy')act('deploy');else if(c==='mcv')act('mcv');else if(c==='pack'){const b=sel[0];if(b&&b.t==='hq')act('pack',{b:b.id})}else if(c==='up'){const b=sel[0];if(b&&b.kind==='b')act('up',{b:b.id})}else if(b.dataset.r!==undefined){act('rule',{v:+b.dataset.r})}else if(c==='save')saveForm();else if(c==='hold'){holdForm=!holdForm}else if(b.dataset.s)act('stance',{s:b.dataset.s});else if(b.dataset.f){if(b.dataset.f==='eigen'&&!customForm){msg('Erst Einheiten aufstellen, auswählen und „Speichern" drücken','#ff8a6a');sfx('err');return}formation=b.dataset.f}
  sfx('ui');updCmd(true)});
 function toggleTechP(){const a=$('techP');if(!a)return;a.hidden=!a.hidden;if(!a.hidden)renderTechP();sfx('ui')}
@@ -3384,7 +3507,7 @@ function buildMenu(){renderSlots();renderRules();renderFilters();renderMapList()
  saveOpts()}
 try{const s=JSON.parse(localStorage.getItem('stahlfront-opts2')||'null');if(s){Object.assign(opts,s);if(!s.beastsOff){opts.beasts='aus';opts.beastsOff=1}if(!Array.isArray(opts.slots)||opts.slots.length!==6)opts.slots=defSlots();if(!MAPS[opts.map])opts.map=0;opts.flt=Object.assign({sz:'alle',pl:'alle',ty:'alle',q:''},opts.flt||{});if(!['alle','96','128','160','200','240'].includes(String(opts.flt.sz)))opts.flt.sz='alle';if(!OPTS.cash.some(c=>c[0]===opts.cash))opts.cash=5000}}catch(e){opts.slots=defSlots()}
 opts.slots[0].ty='du';
-function showPage(pg){if(pg==='mp')setTimeout(netUI,0);document.querySelector('.mshell').classList.toggle('compact',pg!=='home');document.querySelectorAll('.tabsm button[data-p]').forEach(x=>x.classList.toggle('on',x.dataset.p===pg));for(const p of['home','setup','guide','keys','camp','addons','saves','mp'])$('p-'+p).hidden=p!==pg;if(pg==='saves')svPage();if(pg==='setup')buildMenu();if(pg==='camp')buildCamp();if(pg==='addons')buildAddons()}
+function showPage(pg){if(PH)setTimeout(()=>{$('menu').scrollTop=0;const t=document.querySelector('.tabsm button.on');if(t)t.parentNode.scrollLeft=t.offsetLeft-t.parentNode.offsetLeft-60},0);if(pg==='mp')setTimeout(netUI,0);document.querySelector('.mshell').classList.toggle('compact',pg!=='home');document.querySelectorAll('.tabsm button[data-p]').forEach(x=>x.classList.toggle('on',x.dataset.p===pg));for(const p of['home','setup','guide','keys','camp','addons','saves','mp'])$('p-'+p).hidden=p!==pg;if(pg==='saves')svPage();if(pg==='setup')buildMenu();if(pg==='camp')buildCamp();if(pg==='addons')buildAddons()}
 document.querySelectorAll('.tabsm button[data-p]').forEach(b=>b.onclick=()=>{showPage(b.dataset.p);initAudio();sfx('ui')});
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{showPage(b.dataset.go);initAudio();sfx('ui')});
 function openMenu(){menuOpen=true;setTimeout(setAmb,0);$('menu').hidden=false;svMenu();showPage('home');$('tip').hidden=true;restartUI()}
@@ -4057,10 +4180,10 @@ function cineFrame(){const C=CINE;if(!C)return;C.raf=requestAnimationFrame(cineF
  const RX=!sh.title&&CSPK[sh.s]&&CSPK[sh.s].rx;if(RX&&Math.random()<.07){for(let k=0;k<4;k++){const y=Math.random()*H2,h=2+Math.random()*10;c.drawImage(cv,0,y,W2,h,(Math.random()-.5)*30,y,W2,h)}}
  c.textAlign='left';c.font='700 15px "Saira Condensed",sans-serif';if(RX){if(now%1<.6){c.fillStyle='#ff3a2a';c.beginPath();c.arc(26,26,5,0,7);c.fill()}c.fillStyle='#ffb08a';c.fillText('AUFGEFANGENE SENDUNG · '+fmtT(el*1+C.i*7.3).replace(':','')+'.'+String(now*100%100|0).padStart(2,'0'),38,31)}else{c.fillStyle='#e8e8e0';c.fillText(/^Nachbesprechung/.test(C.title||'')?'NACHBESPRECHUNG':'EINSATZBESPRECHUNG',20,31)}
  c.textAlign='right';c.fillStyle='rgba(255,170,90,.9)';c.fillText((C.title||'').toUpperCase(),W2-20,31);
- let full=true;if(!sh.title){const S=CSPK[sh.s],n=C.full?sh.x.length:Math.min(sh.x.length,el*36|0);full=n>=sh.x.length;if(full)C.full=true;c.font='500 21px "Saira",sans-serif';const L=wrapT(c,sh.x,W2-140),bh=40+L.length*27;
-  c.fillStyle='rgba(5,8,10,.72)';c.fillRect(50,H2-bh-28,W2-100,bh);c.fillStyle=S.c;c.fillRect(50,H2-bh-28,4,bh);c.textAlign='left';c.font='800 16px "Saira Condensed",sans-serif';c.fillText(S.n.toUpperCase(),70,H2-bh-6);
-  c.font='500 21px "Saira",sans-serif';c.fillStyle='#eef0e8';let left=n;L.forEach((l,j)=>{const s2=l.slice(0,Math.max(0,left));left-=l.length+1;c.fillText(s2,70,H2-bh+22+j*27)})}
- c.textAlign='right';c.font='600 13px "Saira",sans-serif';c.fillStyle='rgba(220,220,210,.6)';c.fillText('Klick / Leertaste: weiter · Esc: überspringen',W2-20,H2-8);
+ let full=true;if(!sh.title){const S=CSPK[sh.s],n=C.full?sh.x.length:Math.min(sh.x.length,el*36|0);full=n>=sh.x.length;if(full)C.full=true;const fs=clamp(Math.round(15.5*W2/(cv.clientWidth||W2)),21,38),lh=Math.round(fs*1.28),ns=Math.round(fs*.76);c.font=`500 ${fs}px "Saira",sans-serif`;const L=wrapT(c,sh.x,W2-140),bh=ns+24+L.length*lh;
+  c.fillStyle='rgba(5,8,10,.72)';c.fillRect(50,H2-bh-28,W2-100,bh);c.fillStyle=S.c;c.fillRect(50,H2-bh-28,4,bh);c.textAlign='left';c.font=`800 ${ns}px "Saira Condensed",sans-serif`;c.fillText(S.n.toUpperCase(),70,H2-bh-22+ns);
+  c.font=`500 ${fs}px "Saira",sans-serif`;c.fillStyle='#eef0e8';let left=n;L.forEach((l,j)=>{const s2=l.slice(0,Math.max(0,left));left-=l.length+1;c.fillText(s2,70,H2-bh-18+ns+fs+j*lh)})}
+ c.textAlign='right';c.font='600 13px "Saira",sans-serif';c.fillStyle='rgba(220,220,210,.6)';c.fillText(document.body.classList.contains('touch')?'Antippen: weiter':'Klick / Leertaste: weiter · Esc: überspringen',W2-20,H2-8);
  if(C.spDone&&full&&el>2.2){if(!C.adv)C.adv=now+.9;if(now>C.adv)cineNext()}}
 window.addEventListener('keydown',e=>{if(!CINE)return;e.stopImmediatePropagation();e.preventDefault();if(e.key==='Escape')cineEnd();else if(e.key===' '||e.key==='Enter')cineClick()},true);
 $('cine').addEventListener('click',cineClick);
@@ -4117,7 +4240,7 @@ function buildAddons(){const L=adStore();
  .catch(()=>{$('adA').innerHTML='<p class="fdesc">Mitgelieferte Erweiterungen sind nur online abrufbar. Du kannst eine Add-on-Datei aber jederzeit direkt installieren.</p>'})}
 $('adF').onclick=()=>$('adFile').click();$('adFile').onchange=e=>{const fs=[...e.target.files];fs.reduce((pr,f)=>pr.then(()=>f.text().then(t=>adInstall(t,f.name))),Promise.resolve());e.target.value=''};
 // Updates: Spielversion gegen version.json prüfen und mitgelieferte Kampagnen auffrischen
-const GAME_VER='2.7.5';
+const GAME_VER='2.8.0';
 function verCmp(a,b){const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
 $('updV').textContent=GAME_VER;
 $('updB').onclick=()=>{const S=$('updS');S.innerHTML='Suche nach Updates …';$('updR').hidden=true;
@@ -4315,6 +4438,46 @@ function mpInit(){const sv=srvDefault();if(sv)$('mpSrv').value=sv;$('mpName').va
  netUI()}
 mpInit();
 // ==== /NETZ ====
+
+// ---------------- Handy-Ansicht: erkennt kleine Touch-Bildschirme und baut die Oberfläche um
+const PHH=new Map();let phSig='',phBS='';
+const phDev=()=>{try{return localStorage.getItem('kk-dev')||'auto'}catch(e){return 'auto'}};
+function phWant(){const v=phDev();if(v!=='auto')return v==='handy';const ua=navigator.userAgent,co=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
+ return /iPhone|iPod|Android.+Mobile|Windows Phone/i.test(ua)||co&&Math.min(screen.width||1e4,screen.height||1e4)<=560}
+function phMove(id,to,before){const n=$(id);if(!PHH.has(id)){const c=document.createComment(id);n.before(c);PHH.set(id,c)}before?to.insertBefore(n,before):to.appendChild(n)}
+function phBack(){for(const[id,c]of PHH)c.replaceWith($(id));PHH.clear()}
+function phApply(){const w=phWant();if(w!==PH){PH=w;const B=document.body.classList;B.toggle('phone',w);
+  if(w){B.add('touch');phMove('res',$('hud'),$('clock'));phMove('mini',$('game'));for(const k of['spdB','giveB','handB','musB','muteB','fsB'])phMove(k,$('phMore'));phMove('armyB',$('phMore'));phMove('techB',$('phMore'));$('armyB').style.display=$('techB').style.display='none';const el=document.documentElement;$('fsB').style.display=$('fsM').style.display=el.requestFullscreen||el.webkitRequestFullscreen?'':'none'}
+  else{phBack();$('armyB').style.display=$('techB').style.display='';B.remove('bau','karte','cmdmore','hasSel');$('phMore').hidden=$('phBar').hidden=$('phB').hidden=true;if(!(window.matchMedia&&matchMedia('(pointer:coarse)').matches))B.remove('touch')}
+  cmdSig='';phSig=phBS='';}
+ resize()}
+function phDrawer(on){document.body.classList.toggle('bau',on);$('phMore').hidden=true;if(!on)$('tip').hidden=true}
+function phPlace(){phDrawer(false);if(!placing)return;fakeM('mousemove',W/2,H/2);ghostAt()}
+function phUI(){const B=document.body.classList;B.toggle('hasSel',sel.length>0&&!placing&&!mode);
+ let t='';if(placing)t=isWallT(placing)?'Mit dem Finger ziehen: Mauer bauen. Zwei Finger verschieben die Karte.':BD[placing].n+' zurechtschieben';else if(mode)t=({amove:'Angriff: Ziel antippen',patrol:'Patrouille: Ziel antippen, mit „Mehrfach“ mehrere',guard:'Schützen: eigene Einheit oder Gebäude antippen',mine:'Minen: Stelle antippen',repair:'Reparieren: Gebäude antippen',sell:'Verkaufen: Gebäude antippen',power:'Strom an/aus: Gebäude antippen'})[mode]||'Ziel antippen';
+ const sg=t+(placing||'');if(sg!==phSig){phSig=sg;const P=$('phBar');P.hidden=!t;P.firstElementChild.textContent=t;$('phOK').hidden=!placing||isWallT(placing);$('phRot').hidden=!(placing&&BD[placing].gate);if(mode)phDrawer(false)}
+ if(placing)$('phOK').classList.toggle('no',!(ghostOK&&ghostOK.ok));
+ const b=sel.length===1&&sel[0].kind==='b'&&sel[0].p===me&&!sel[0].dead?sel[0]:null,bs=b?b.id+'|'+(b.off?1:0)+'|'+(b.rep?1:0)+'|'+(b.hp<b.mhp?1:0)+canOff(b):'';
+ if(bs!==phBS){phBS=bs;const E=$('phB');E.hidden=!b;E.innerHTML=b?`<button data-b="rep">🔧 Reparieren</button>${canOff(b)?`<button data-b="off">⏻ Strom ${b.off?'an':'aus'}</button>`:''}<button data-b="sell" class="dng">$ Verkaufen</button>`:''}
+ const q=me.q.bld||{},d=me.q.def||{},rd=q.ready||d.ready,pr=[q,d].filter(x=>x.cur&&!x.ready).map(x=>x.prog),em=$('phBau').querySelector('em'),tx=rd?'bereit':pr.length?Math.floor(Math.max(...pr)*100)+' %':'';if(em.textContent!==tx)em.textContent=tx;$('phBau').classList.toggle('rdy',!!rd);
+ $('phMap').classList.toggle('on',B.contains('karte'));
+ const h=t?$('phBar').offsetHeight+8:$('botL').offsetHeight; // Funk und Hinweise rücken über die untere Leiste
+ document.body.style.setProperty('--cb',h+'px')}
+$('phBau').onclick=()=>{if(placing){placing=null;mouse.in=false}phDrawer(true);sfx('ui')};$('phX').onclick=()=>{phDrawer(false);sfx('ui')};
+$('phMap').onclick=()=>{document.body.classList.toggle('karte');sfx('ui')};$('phArmy').onclick=toggleArmy;$('phTech').onclick=toggleTechP;
+$('moreB').onclick=()=>{$('phMore').hidden=!$('phMore').hidden;sfx('ui')};$('phAl').onclick=()=>{$('phMore').hidden=true;if(alertPos)centerOn(alertPos.x,alertPos.y);else msg('Keine aktuelle Meldung')};
+$('phOK').onclick=()=>{if(!placing)return;ghostAt();if(ghostOK&&ghostOK.ok){act('place',{t:placing,x:ghostOK.tx,y:ghostOK.ty});placing=null;mouse.in=false;phUI()}else{msg('Hier kann nicht gebaut werden','#ff8a6a');sfx('err')}};
+$('phRot').onclick=()=>{if(placing&&BD[placing].gate){gateMan=!(BD[placing].gbase);ghostAt();sfx('ui')}};
+$('phNo').onclick=()=>{placing=null;mode=null;patPts=[];mouse.in=false;sfx('ui');updCmd(true);phUI()};
+$('phB').onclick=async e=>{const k=e.target.closest('button'),b=sel[0];if(!k||!b||b.kind!=='b'||b.p!==me)return;sfx('ui');if(k.dataset.b==='rep')act('rep',{b:b.id});else if(k.dataset.b==='off')act('togoff',{b:b.id});else if(await ask(b.d.n+' wirklich verkaufen?',{ok:'Verkaufen',danger:1})&&!b.dead)act('bmode',{m:'sell',b:b.id})};
+$('cineX').onclick=e=>{e.stopPropagation();cineEnd()};
+cv.addEventListener('touchstart',()=>{if(PH){$('phMore').hidden=true;$('tip').hidden=true}},{passive:true});
+function devShow(){for(const b of $('devS').children)b.classList.toggle('on',b.dataset.v===phDev())}
+$('devS').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem('kk-dev',b.dataset.v)}catch(x){}phApply();devShow();sfx('ui')};devShow();
+window.addEventListener('resize',phApply);window.addEventListener('orientationchange',()=>setTimeout(phApply,250));
+// Anruf, Bildschirmsperre, App-Wechsel: laufendes Spiel auf dem Handy anhalten
+document.addEventListener('visibilitychange',()=>{if(PH&&document.hidden&&running&&!paused&&!menuOpen&&!CINE&&!(NET&&NET.live))togglePause()});
+phApply();
 
 }
 

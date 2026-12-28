@@ -390,6 +390,23 @@ def cbat(T,A):
     mandoor(0,-.87,.02);[drum(-.7+.08*i,-.85,.02) for i in range(2)];crate(.7,-.85,.02,.18,.14,.1,'b2')
     T_(T);plan([(.4,.2),(.28,.34),(-.3,.36),(-.44,.2)],.41,.68,mt('w'),top=[(.24,.16),(.16,.26),(-.28,.28),(-.38,.16)],bev=.018);both(lambda s:(box(-.06,s*.32,.5,.34,.03,.12,'team',.006,(s*-16,0,0)),hatch(-.2,s*.12,.68,.05),smoke(.1,s*.3,.62,s,4)));box(-.44,0,.46,.12,.36,.18,'b2',.012);peri(.0,.0,.68,.05);ant(-.3,.2,.68,.35);both(lambda s:barrel(.24,s*.1,.55,.86,.036,brake=2,el=12));box(.27,0,.46,.14,.36,.18,'b2',.016)
 @bau(2,2)
+def emp(T,A):
+    """EMP-Kanone: Spulengeschütz auf runder Lafette, rundum Kondensatorbänke"""
+    g=G();gl='cy' if not g else 'hot';apron(2,2);cyl(0,0,0,.84,.1,'z','conc2',40);cyl(0,0,.1,.62,.2,'z',mt('w'),36,r2=.55);cyl(0,0,.3,.5,.04,'z','gun',36);tube([(math.cos(a*math.pi/18)*.585,math.sin(a*math.pi/18)*.585,.24) for a in range(36)],.024,'team',2,True)
+    for k in range(6):   # Kondensatoren mit Leuchtringen, per Kabel an der Lafette
+        a=k*math.pi/3+math.pi/6;x,y=math.cos(a)*.74,math.sin(a)*.74
+        cyl(x,y,.08,.1,.3,'z','b' if not g else 'gun',20);cyl(x,y,.2,.106,.022,'z',gl,20);cyl(x,y,.3,.106,.022,'z',gl,20);cyl(x,y,.38,.07,.05,'z','steel' if not g else 'rust',18,r2=.04);pipe([(x,y,.42),(x*.82,y*.82,.44),(x*.7,y*.7,.33)],.018,'gun')
+        if g:horn(x*1.16,y*1.16,.02,.42,-x*.12,-y*.12,.035)
+    vol(.74,-.76,0,.3,.28,.24,'w',.92);win(.74,-.905,.12,.18,.06,'f',3,.7);mandoor(.895,-.76,.02,'r');box(-.76,-.76,0,.26,.2,.16,'b2',.012);ac(-.76,-.76,.16)
+    T_(T);cyl(0,0,.34,.36,.06,'z',mt('r'),32);box(-.12,0,.4,.42,.5,.1,'b2',.014)
+    both(lambda s:(prof([(-.3,.42),(.22,.42),(.12,.86),(-.16,.86)],s*.2,s*.27,'b',.012),box(-.03,s*.276,.52,.26,.014,.16,'team',.005,(0,0,0)),cyl(-.02,s*.24,.76,.07,.09,'y','gun',18)))
+    def rohr():
+        cyl(-.34,0,0,.15,.34,'x','b2',26);cyl(-.38,0,0,.11,.05,'x','gun',22);cyl(0,0,0,.075,.92,'x','gun',24)
+        for i in range(6):cyl(.04+i*.13,0,0,.165-.011*i,.05,'x','steel' if not g else 'rust',28);cyl(.092+i*.13,0,0,.125-.009*i,.055,'x',gl,24)
+        [box(.4,sy*.13,sz*.13-.012,.86,.024,.024,'b',.004) for sy,sz in((1,1),(-1,1),(1,-1),(-1,-1))]
+        cyl(.86,0,0,.15,.07,'x','b' if not g else 'gun',26,r2=.17);cyl(.925,0,0,.1,.012,'x',gl,24)
+    xf(rohr,Matrix.Translation((0,0,.78))@Matrix.Rotation(math.radians(-34),4,'Y'))
+@bau(2,2)
 def hosp(T,A):
     apron(2,2);vol(-.05,.1,0,1.5,1.2,.44,'w',.98);rim(-.05,.1,.44,1.46,1.17);teamroof(-.05,.1,.445,.62,.62);box(-.05,.1,.46,.42,.13,.006,'white',0);box(-.05,.1,.46,.13,.42,.0065,'white',0);door(-.35,-.5,.02,.32,.28,'f','white',5);box(-.35,-.6,.31,.5,.22,.03,'b2',.006);win(.3,-.503,.2,.5,.1,'f',6,.7);win(.698,.1,.2,.8,.1,'r',8,.6,3);[ac(.45,.5-.2*i,.44,.13) for i in range(3)];crate(-.75,-.72,.02,.16,.14,.1,'white');crate(-.55,-.76,.02,.16,.14,.1,'canv');ant(.5,.6,.44,.4);tank_(.82,-.6,.02,.09,.24,'white',False)
 @bau(2,2)

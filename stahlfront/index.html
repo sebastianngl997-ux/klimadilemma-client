@@ -7,9 +7,16 @@
 <title>Kommando &amp; Kontrolle</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="theme-color" content="#1d2119">
 <meta name="claude:search" content="Kommando & Kontrolle ist ein Echtzeit-Strategiespiel im Browser: Basis bauen, Kristalle ernten, Panzer und Infanterie produzieren und die gegnerische KI besiegen. Zwei Fraktionen, Gefechte 1 gegen 1, 1 gegen 2 oder 2 gegen 2 mit KI-Verbündetem, Kriegsnebel, Minikarte und Bau-Seitenleiste. Klassisches Basisbau-RTS mit modernen Komfortfunktionen wie Angriffsbewegung, Sammelpunkten, Bauschleifen und einem Berater mit Taktik-Tipps.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap" rel="stylesheet">
 <style>
+/* Schrift liegt im Spiel, damit sie auch ohne Internet da ist (SIL Open Font License) */
+@font-face{font-family:'Saira';font-weight:400;font-display:swap;src:url(assets/font/Saira-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Saira';font-weight:400;font-display:swap;src:url(assets/font/Saira.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Saira';font-weight:600;font-display:swap;src:url(assets/font/Saira-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Saira';font-weight:600;font-display:swap;src:url(assets/font/Saira.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Saira Condensed';font-weight:600;font-display:swap;src:url(assets/font/SairaCondensed-600-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Saira Condensed';font-weight:600;font-display:swap;src:url(assets/font/SairaCondensed-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Saira Condensed';font-weight:800;font-display:swap;src:url(assets/font/SairaCondensed-800-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Saira Condensed';font-weight:800;font-display:swap;src:url(assets/font/SairaCondensed-800.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:dark;--bg:#1d2119;--pan:#2b3124;--pan2:#363d2d;--line:#4a5340;--ink:#e6ead9;--mut:#a6ae94;--acc:#ff5a36;--ok:#8fd16a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
@@ -329,6 +336,8 @@ body.touch #cmd button,body.touch #lgrp button{min-height:36px}body.touch #tools
 @media (orientation:portrait) and (max-width:1100px){body.touch:not(.rotok) #rotHint{display:flex}}
 @media (max-width:1180px){#app{grid-template-columns:minmax(0,1fr) 224px}#botL{width:176px}#objP,#msgs{left:188px}#tools button{font-size:12.5px;padding-left:2px;padding-right:2px}}
 /* ---- Handy: Karte über den ganzen Bildschirm, Leisten zum Aufklappen ---- */
+/* kleine Tablets: obere Leiste einzeilig (Vollbild steht rechts in der Fingerleiste) */
+@media (max-width:1150px){body.touch:not(.phone) #hud button{white-space:nowrap;letter-spacing:.6px;padding-left:9px;padding-right:9px}body.touch:not(.phone) #hud #fsB{display:none}body.touch:not(.phone) .tabsm button{white-space:nowrap;padding-left:13px;padding-right:13px;letter-spacing:1.2px}}
 .phx{display:none}#tKeys{display:none}body.touch #tKeys{display:grid;margin-bottom:16px}
 #tbar button i{font-style:normal;margin-right:5px}
 #cineX{display:none;position:absolute;right:calc(12px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));min-height:42px;padding:0 16px;background:rgba(20,24,28,.85);border:1px solid #59636c;color:#e6ecf1;font:700 14px "Saira Condensed",sans-serif;letter-spacing:1px}body.touch #cineX{display:block}
@@ -4240,7 +4249,7 @@ function buildAddons(){const L=adStore();
  .catch(()=>{$('adA').innerHTML='<p class="fdesc">Mitgelieferte Erweiterungen sind nur online abrufbar. Du kannst eine Add-on-Datei aber jederzeit direkt installieren.</p>'})}
 $('adF').onclick=()=>$('adFile').click();$('adFile').onchange=e=>{const fs=[...e.target.files];fs.reduce((pr,f)=>pr.then(()=>f.text().then(t=>adInstall(t,f.name))),Promise.resolve());e.target.value=''};
 // Updates: Spielversion gegen version.json prüfen und mitgelieferte Kampagnen auffrischen
-const GAME_VER='2.8.0';
+const GAME_VER='2.8.1';
 function verCmp(a,b){const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
 $('updV').textContent=GAME_VER;
 $('updB').onclick=()=>{const S=$('updS');S.innerHTML='Suche nach Updates …';$('updR').hidden=true;

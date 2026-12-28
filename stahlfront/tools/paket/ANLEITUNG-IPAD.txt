@@ -1,0 +1,28 @@
+KOMMANDO & KONTROLLE AUF DEM IPAD
+=================================
+
+Das iPad startet Spiele nicht direkt aus einer ZIP- oder HTML-Datei. Das Spiel braucht deshalb
+einmal eine eigene Internetadresse. Danach liegt es als App auf dem Home-Bildschirm und läuft
+auch ohne Internet.
+
+1. SPIEL HOCHLADEN (einmalig, am besten am PC)
+   - https://app.netlify.com öffnen und ein kostenloses Konto anlegen.
+   - https://app.netlify.com/drop öffnen und diese ZIP-Datei in das Feld ziehen.
+     Wird die ZIP nicht angenommen: entpacken und den Ordner hineinziehen.
+   - Netlify zeigt danach eine Adresse wie https://zufallsname-123.netlify.app
+   Wichtig: Wer die Adresse kennt, kann das Spiel öffnen. Suchmaschinen werden gebeten,
+   die Seite nicht aufzunehmen.
+
+2. AUF DAS IPAD HOLEN
+   - Die Adresse auf dem iPad in Safari öffnen.
+   - Teilen-Symbol antippen > "Zum Home-Bildschirm" > "Hinzufügen".
+   - Das neue Symbol antippen und das Spiel beim ersten Mal mit WLAN etwa fünf Minuten offen lassen.
+     Dabei lädt es rund 70 MB Bilder und Stimmen auf das iPad.
+   - Probe: Flugmodus an und das Spiel über das Symbol starten.
+
+3. GUT ZU WISSEN
+   - iPad quer halten.
+   - Spielstände liegen auf dem iPad. Unter "Speichern und Laden" lassen sie sich als Datei sichern.
+     Wer das Symbol löscht, löscht auch die Spielstände.
+   - Neue Version: neue ZIP bei Netlify auf derselben Seite unter "Deploys" hochladen.
+   - Online-Mehrspieler braucht die Einrichtung über GitHub (NETLIFY-ANLEITUNG.txt im PC-Paket).

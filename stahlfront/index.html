@@ -1636,7 +1636,7 @@ const WALLISH=t=>t==='slab'||t==='wall'||t==='sand'||!!(BD[t]&&BD[t].gate)||t===
 function bReach(b,t){if(b.d.cat==='x'&&b.t!=='hq'||WALLISH(b.t))return -1;const d=BD[t],w=WALLISH(t),df=!w&&d.cat==='def';if(d.water)return b.d.cat==='def'?3:7;if(b.t==='hq')return w?7:df?6:4;return b.d.cat==='def'?(w?4:df?3:2):(w?6:df?5:3)}
 // Rampen bleiben immer frei: kein Gebäude, keine Mauer, keine Betonplatte
 function onRamp(tx,ty,w,h){if(plat)for(let y=ty;y<ty+h;y++)for(let x=tx;x<tx+w;x++)if(inB(x,y)&&plat[I(x,y)]===3)return true;return false}
-const noBuild=(t,x,y)=>BD[t]&&onRamp(x,y,BD[t].w,BD[t].h)?'Auf Rampen kann nicht gebaut werden':'Hier kann nicht gebaut werden';
+const noBuild=(t,x,y)=>{if(!(BD[t]&&onRamp(x,y,BD[t].w,BD[t].h)))msg('Hier kann nicht gebaut werden','#ff8a6a')}; // auf Rampen genügt die rote Vorschau
 function canPlace(p,t,tx,ty,margin){const d=BD[t];if(tx<1||ty<1||tx+d.w>MW-1||ty+d.h>MH-1)return 0;if(onRamp(tx,ty,d.w,d.h))return 0;if(sockOf(p,t,tx,ty))return 1;if(t==='slab'){const i=I(tx,ty);return ter[i]<=DI&&!occ[i]&&!(bridgeT&&bridgeT[i])&&!(TUNBLK&&TUNBLK[i])&&!SLABS.includes(i)&&(!plat||plat[i]!==1&&plat[i]!==3)?1:0}
  const gO=d.gate?gateOver(p,t,tx,ty):null;MVc=0;MTeam=-1;let nw=0;for(let y=ty;y<ty+d.h;y++)for(let x=tx;x<tx+d.w;x++){const i=I(x,y);if(occ[i]&&!(gO&&gO.some(w=>w.tx===x&&w.ty===y))||bridgeT&&bridgeT[i]||craterT&&craterT[i]||TUNBLK&&TUNBLK[i])return 0;if(d.water){if(ter[i]===WA)nw++;else if(ter[i]>DI)return 0}else if(ter[i]>DI&&ter[i]!==TR)return 0}/* Bäume werden beim Bauen gefällt */if(d.water&&nw<Math.ceil(d.w*d.h*.55))return 0;
  if(margin){for(let y=ty-1;y<=ty+d.h;y++)for(let x=tx-1;x<=tx+d.w;x++){if(!inB(x,y))return 0;if(occ[I(x,y)])return 0}
@@ -3205,7 +3205,7 @@ cv.addEventListener('mousedown',e=>{if(!running||paused)return;const r=cv.getBou
  const w=toW(mouse.x,mouse.y);
  if(e.button===2){if(placing||mode){placing=null;mode=null;return}if(opts.ctrl==='classic'){sel=[];return}act('issue',{x:w.x,y:w.y,sh:SH(e),tg:eid(entAt(w.x,w.y))});mouse.btn=-1}
  if(e.button===0&&placing&&(placing==='wall'||placing==='sand'||placing==='lfence')&&ghostOK&&ghostOK.ok){wallDrag={tx:ghostOK.tx,ty:ghostOK.ty};mouse.btn=-1;return}
- if(e.button===0&&placing){if(ghostOK&&ghostOK.ok){act('place',{t:placing,x:ghostOK.tx,y:ghostOK.ty});placing=null}else{msg(noBuild(placing,ghostOK?ghostOK.tx:-9,ghostOK?ghostOK.ty:-9),'#ff8a6a');sfx('err')}mouse.btn=-1}
+ if(e.button===0&&placing){if(ghostOK&&ghostOK.ok){act('place',{t:placing,x:ghostOK.tx,y:ghostOK.ty});placing=null}else{noBuild(placing,ghostOK?ghostOK.tx:-9,ghostOK?ghostOK.ty:-9);sfx('err')}mouse.btn=-1}
  if(e.button===0&&mode&&mode.startsWith('pw:')){const id=mode.slice(3);act('pow',{id,x:w.x,y:w.y});mode=null;mouse.btn=-1;e.preventDefault();return}
  if(e.button===0&&mode){const t=entAt(w.x,w.y);if(mode==='amove'){const us=sel.filter(s=>s.kind==='u'&&s.p===me);if(us.length){act('amove',{x:w.x,y:w.y,sh:SH(e),tg:eid(t)});marks.push({x:w.x,y:w.y,l:.5,c:'#ff7a5a'});sfx('ack')}}
   else if(mode==='mine'){const us=sel.filter(s=>s.kind==='u'&&s.p===me&&s.t==='minel');if(us.length){act('mine',{x:w.x,y:w.y,sh:SH(e)});marks.push({x:w.x,y:w.y,l:.5,c:'#e9a33a'});sfx('ack')}}
@@ -3218,7 +3218,7 @@ window.addEventListener('mousemove',e=>{if(PH&&e.target!==cv)return;const r=cv.g
  if(mouse.btn===0&&hyp(mouse.x-mouse.bx,mouse.y-mouse.by)>6)mouse.drag=true;
  if(running){const w=toW(mouse.x,mouse.y);mouse.wx=w.x;mouse.wy=w.y;hover=mouse.in?entAt(w.x,w.y):null;
   if(!edgeOn)cv.style.cursor=placing?'copy':mode?'crosshair':hover&&hover.p.team!==me.team&&sel.some(s=>s.kind==='u'&&s.p===me)?'crosshair':hover&&hover.p===me?'pointer':'default'}});
-window.addEventListener('mouseup',e=>{if(!running){mouse.btn=-1;return}if(wallDrag&&e.button===0){const t=placing,d=BD[t];if(t&&ghostOK){const L=dragPts(t,wallLine(wallDrag.tx,wallDrag.ty,ghostOK.tx,ghostOK.ty)).filter(([x,y])=>canPlace(me,t,x,y));if(L.length){act('wall',{t,L});placing=null}else{msg(noBuild(t,ghostOK.tx,ghostOK.ty),'#ff8a6a');sfx('err')}}wallDrag=null;mouse.btn=-1;return}if(mouse.btn===0&&e.button===0){const w=toW(mouse.x,mouse.y);
+window.addEventListener('mouseup',e=>{if(!running){mouse.btn=-1;return}if(wallDrag&&e.button===0){const t=placing,d=BD[t];if(t&&ghostOK){const L=dragPts(t,wallLine(wallDrag.tx,wallDrag.ty,ghostOK.tx,ghostOK.ty)).filter(([x,y])=>canPlace(me,t,x,y));if(L.length){act('wall',{t,L});placing=null}else{noBuild(t,ghostOK.tx,ghostOK.ty);sfx('err')}}wallDrag=null;mouse.btn=-1;return}if(mouse.btn===0&&e.button===0){const w=toW(mouse.x,mouse.y);
   if(mouse.drag){const a=toW(Math.min(mouse.bx,mouse.x),Math.min(mouse.by,mouse.y)),b=toW(Math.max(mouse.bx,mouse.x),Math.max(mouse.by,mouse.y));const x0=Math.min(mouse.bx,mouse.x),x1=Math.max(mouse.bx,mouse.x),y0=Math.min(mouse.by,mouse.y),y1=Math.max(mouse.by,mouse.y);let s=units.filter(u=>{if(u.p!==me)return false;const q=toS(u.x,u.y);return q.x>=x0&&q.x<=x1&&q.y>=y0&&q.y<=y1});if(s.some(u=>u.t!=='harv'))s=s.filter(u=>u.t!=='harv');if(SH(e)){for(const u of s)if(!sel.includes(u))sel.push(u)}else sel=s;if(s.length)sfx('sel')}
   else{const t=entAt(w.x,w.y);const own=sel.some(s=>s.kind==='u'&&s.p===me);
    if(opts.ctrl==='classic'&&own&&(!t||t.p.team!==me.team||(t.kind==='b'&&(sel.some(s=>s.t==='eng'||s.t==='harv')&&t.p===me)))){act('issue',{x:w.x,y:w.y,sh:SH(e),tg:eid(t)})}
@@ -4448,7 +4448,7 @@ function buildAddons(){const L=adStore();
  .catch(()=>{$('adA').innerHTML='<p class="fdesc">Mitgelieferte Erweiterungen sind nur online abrufbar. Du kannst eine Add-on-Datei aber jederzeit direkt installieren.</p>'})}
 $('adF').onclick=()=>$('adFile').click();$('adFile').onchange=e=>{const fs=[...e.target.files];fs.reduce((pr,f)=>pr.then(()=>f.text().then(t=>adInstall(t,f.name))),Promise.resolve());e.target.value=''};
 // Updates: Spielversion gegen version.json prüfen und mitgelieferte Kampagnen auffrischen
-const GAME_VER='2.8.7';
+const GAME_VER='2.8.8';
 function verCmp(a,b){const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
 $('updV').textContent=GAME_VER;
 $('updB').onclick=()=>{const S=$('updS');S.innerHTML='Suche nach Updates …';$('updR').hidden=true;
@@ -4674,7 +4674,7 @@ function phUI(){const B=document.body.classList;B.toggle('hasSel',sel.length>0&&
 $('phBau').onclick=()=>{if(placing){placing=null;mouse.in=false}phDrawer(true);sfx('ui')};$('phX').onclick=()=>{phDrawer(false);sfx('ui')};
 $('phMap').onclick=()=>{document.body.classList.toggle('karte');sfx('ui')};$('phArmy').onclick=toggleArmy;$('phTech').onclick=toggleTechP;
 $('moreB').onclick=()=>{$('phMore').hidden=!$('phMore').hidden;sfx('ui')};$('phAl').onclick=()=>{$('phMore').hidden=true;if(alertPos)centerOn(alertPos.x,alertPos.y);else msg('Keine aktuelle Meldung')};
-$('phOK').onclick=()=>{if(!placing)return;ghostAt();if(ghostOK&&ghostOK.ok){act('place',{t:placing,x:ghostOK.tx,y:ghostOK.ty});placing=null;mouse.in=false;phUI()}else{msg(noBuild(placing,ghostOK?ghostOK.tx:-9,ghostOK?ghostOK.ty:-9),'#ff8a6a');sfx('err')}};
+$('phOK').onclick=()=>{if(!placing)return;ghostAt();if(ghostOK&&ghostOK.ok){act('place',{t:placing,x:ghostOK.tx,y:ghostOK.ty});placing=null;mouse.in=false;phUI()}else{noBuild(placing,ghostOK?ghostOK.tx:-9,ghostOK?ghostOK.ty:-9);sfx('err')}};
 $('phRot').onclick=()=>{if(placing&&BD[placing].gate){gateMan=!(BD[placing].gbase);ghostAt();sfx('ui')}};
 $('phNo').onclick=()=>{placing=null;mode=null;patPts=[];mouse.in=false;sfx('ui');updCmd(true);phUI()};
 $('phB').onclick=async e=>{const k=e.target.closest('button'),b=sel[0];if(!k||!b||b.kind!=='b'||b.p!==me)return;sfx('ui');if(k.dataset.b==='rep')act('rep',{b:b.id});else if(k.dataset.b==='off')act('togoff',{b:b.id});else if(await ask(b.d.n+' wirklich verkaufen?',{ok:'Verkaufen',danger:1})&&!b.dead)act('bmode',{m:'sell',b:b.id})};

@@ -217,26 +217,53 @@ def pow(T,A):
         [xf(lambda:grille(0,0,0,.26,.2,6,glow='hot'),Matrix.Translation((x,-.375,.27))@Matrix.Rotation(math.radians(76),4,'X')) for x in(-.5,-.02)];xf(lambda:grille(0,0,0,.2,.3,6,glow='hot'),Matrix.Translation((.265,.1,.27))@Matrix.Rotation(math.radians(76),4,'Y'))
         both(lambda s:horn(-.25+s*.52,-.36,.1,.62,-s*.1,.15,.055));cyl(.62,-.05,.02,.2,.34,'z','Gr',26);ball(.62,-.05,.36,.2,'Gr',(1,1,.5),26,True);cyl(.62,-.05,.2,.204,.06,'z','team',26);pipe([(.3,.1,.42),(.62,.1,.52),(.62,-.0,.52)],.035,'rust');pipe([(.62,.35,.2),(.62,.12,.2)],.045,'rust');teamroof(-.25,.2,.7,.3,.3)
         vol(.45,-.65,0,.7,.36,.24,'w',.9);mandoor(.6,-.825,.02);win(.3,-.83,.12,.2,.05,'f',3,.4);ac(.35,-.65,.24);[drum(-.7+i*.08,-.75,.02,'rust') for i in range(4)];ant(-.25,.2,.7,.4)
+def splitter(x,y,z,n,r,h,seed=1):
+    """Kristallhaufen"""
+    rn=random.Random(seed)
+    for i in range(n):
+        q=rn.random()*6.28;d=math.sqrt(rn.random())*r;M=Matrix.Rotation(rn.uniform(-.7,.7),4,'X')@Matrix.Rotation(rn.uniform(-.7,.7),4,'Y');cyl(x+math.cos(q)*d,y+math.sin(q)*d,z,.026+rn.random()*.016,h*(.6+rn.random()*.7),M,'cry',5,r2=.008,bev=0)
+def greifer(x,y,z,zb,o,voll):
+    """Laufkatze mit Mehrschalengreifer: o = Öffnung 0..1, voll = trägt Kristalle"""
+    box(x,y,zb-.02,.2,.3,.07,'crane',.008);box(x,y,zb+.05,.12,.16,.06,'gun',.006);both(lambda s:cyl(x+s*.07,y,zb+.03,.03,.34,'y','gun',12,cx=True));box(x+.09,y-.13,zb-.05,.03,.03,.03,'amb',0)
+    both(lambda s:tube([(x+s*.035,y,zb),(x+s*.025,y,z+.17)],.007,'gun',1));cyl(x,y,z+.1,.06,.08,'z','crane',14);cyl(x,y,z+.085,.075,.02,'z','gun',14)
+    for i in range(6):
+        a=i*math.pi/3+.3;c,q=math.cos(a),math.sin(a);R=.115+.07*o;t=.02+.13*o;tube([(x+c*.05,y+q*.05,z+.1),(x+c*R,y+q*R,z+.05),(x+c*(R*.9+t*.2),y+q*(R*.9+t*.2),z-.03),(x+c*t,y+q*t,z-.1+.035*o)],.017,'b2',2)
+    if voll:splitter(x,y,z-.045,16,.075,.09,5)
 @bau(3,2)
 def ref(T,A):
-    apron(3,2);g=G()
-    # Entladerampe vorn Mitte (Sammler steht davor)
-    box(0,-.72,.0,.86,.5,.045,'conc2',.01);lines([(-.36,-.75,.02,.4),(.36,-.75,.02,.4)],'crane',.047)
-    D=hall(0,-.5,.03,1.12,1.2,.66,.86,.52,'w','rust' if g else 'b2');A.append((8,lambda k:D(k/7)));rim(0,.1,.69,1.12,1.2)
-    bx(0,-.6,.62,1.0,.2,.05,'r',.01);teamroof(0,.05,.692,.5,.4)
-    # Förderband zum Mahlwerk
-    prof([(-.42,.7),(-1.02,.98),(-1.02,1.03),(-.42,.78)],.08,.26,'b2',.006);prof([(-.45,.77),(-1.0,1.025),(-1.0,1.035),(-.45,.785)],.11,.23,'cry',0);[tube([(x,.09,0),(x,.09,.62+(-x-.42)*.6)],.014,'steel') for x in(-.62,-.82)]
+    apron(3,2);g=G();ye=-.34;xh=-.8;zb=1.0
+    # Entladebucht vorn offen und ohne Dach: der Sammler steht vollständig sichtbar darin
+    box(0,-.17,.0,.96,1.62,.016,'conc2',.006);lines([(-.33,-.2,.022,1.4),(.33,-.2,.022,1.4)],'crane',.0165);[box(q*.18,-.93,.016,.2,.045,.004,'haz',0) for q in(-2,0,2)]
+    box(-.5,-.12,0,.1,1.4,.15,'conc2',.012);box(-.5,-.12,.15,.1,1.4,.012,'gun',.002);box(-.5,-.84,.02,.106,.05,.14,'haz',0);box(0,.55,.016,.7,.07,.07,'haz',.01)
+    # Leitstand hinter der Bucht
+    vol(.02,.78,0,1.24,.36,.62,'w',.97);rim(.02,.78,.62,1.2,.35,.04,.04);teamroof(.02,.78,.622,.6,.2);win(0,.6,.36,.62,.1,'f',7,.8);both(lambda s:box(s*.36,.592,.2,.1,.012,.05,'lit',0));box(0,.592,.27,.62,.008,.03,'amb',0);ac(.45,.8,.64);beacon(-.5,.8,.65,.14)
+    # Annahmetrichter mit Förderband zum Mahlwerk
+    box(xh,ye,0,.42,.44,.3,'b2',.012);prof([(xh-.24,.46),(xh-.2,.28),(xh+.2,.28),(xh+.24,.46),(xh+.21,.46),(xh+.17,.31),(xh-.17,.31),(xh-.21,.46)],ye-.24,ye+.24,'rust' if g else 'b2',.004);both(lambda s:box(xh,ye+s*.225,.28,.44,.025,.18,'rust' if g else 'b2',.004));box(xh,ye,.31,.38,.42,.02,'dark',0);splitter(xh,ye,.3,34,.17,.1,3);box(xh,ye-.243,.34,.3,.008,.07,'haz',0)
+    xf(lambda:(prof([(-.05,.3),(.62,.72),(.62,.78),(-.05,.38)],-.1,.1,'b2',.006),both(lambda s:prof([(-.05,.38),(.62,.78),(.62,.81),(-.05,.41)],s*.085,s*.1,'gun',.002))),Matrix.Translation((-1.12,ye-.02,0))@Matrix.Rotation(math.pi/2,4,'Z'))
     if not g:
-        vol(-1.05,.2,0,.7,.9,.55,'w',.9);cyl(-1.05,.2,.55,.27,.36,'z','b',28,r2=.2);cyl(-1.05,.2,.9,.24,.06,'z','b2',28);cyl(-1.05,.2,.66,.262,.06,'z','team',28);grille(-1.05,-.12,.55,.3,.12,5)
-        for x,y in((.82,.6),(1.2,.6),(.82,.18),(1.2,.18)):tank_(x,y,.03,.165,.62 if y>.4 else .5)
-        pipe([(.5,.3,.45),(.82,.3,.75),(.82,.18,.75)],.03);pipe([(1.2,.18,.62),(1.2,.18,.8),(1.2,.6,.8),(1.2,.6,.75)],.024);pipe([(.7,-.05,.1),(1.35,-.05,.1),(1.35,.75,.1)],.022)
-        vol(1.05,-.55,0,.62,.4,.3,'w',.95);rim(1.05,-.55,.3,.6,.38,.03,.03);win(1.05,-.755,.13,.4,.08,'f',5,.6);mandoor(1.36,-.55,.02,'r');ac(1.05,-.52,.3);stack(-1.35,.78,.0,.07,1.1);stack(-1.15,.82,.0,.06,.95,'w',False)
+        vol(-1.05,.42,0,.76,.96,.52,'w',.9);cyl(-1.05,.5,.52,.27,.36,'z','b',28,r2=.2);cyl(-1.05,.5,.87,.24,.06,'z','b2',28);cyl(-1.05,.5,.63,.262,.06,'z','team',28);teamroof(-1.05,.12,.522,.3,.18);stack(-1.35,.84,.0,.07,1.15);stack(-.75,.86,.0,.06,1.0,'w',False)
+        for x,y in((.84,.74),(1.22,.74),(.84,.34),(1.22,.34)):tank_(x,y,.03,.165,.56 if y>.5 else .44)
+        pipe([(.5,.72,.4),(.84,.72,.7),(.84,.34,.7)],.03);pipe([(1.22,.34,.56),(1.22,.34,.72),(1.22,.74,.74),(1.22,.74,.69)],.024);pipe([(.68,.12,.1),(1.4,.12,.1),(1.4,.88,.1)],.022)
+        vol(1.08,-.55,0,.6,.4,.3,'w',.95);rim(1.08,-.55,.3,.58,.38,.03,.03);win(1.08,-.755,.13,.38,.08,'f',5,.6);mandoor(1.38,-.55,.02,'r');ac(1.08,-.52,.3)
     else:
-        vol(-1.05,.2,0,.74,.95,.5,'w',.78);vol(-1.05,.2,.5,.5,.6,.36,'r',.6);teamroof(-1.05,.2,.86,.22,.26);[xf(lambda:grille(0,0,0,.3,.16,6,glow='hot'),Matrix.Translation((-1.05,-.245,.27))@Matrix.Rotation(math.radians(74),4,'X')) for _ in(0,)]
-        for x,y,h in((.86,.62,1.05),(1.22,.62,.9)):stack(x,y,.02,.14,h,'w',True,True)
-        for x in(.84,1.22):cyl(x,.14,.0,.18,.46,'z','Gr',26);ball(x,.14,.46,.18,'Gr',(1,1,.5),26,True);cyl(x,.14,.26,.184,.06,'z','team',26);horn(x,-.06,.02,.6,0,.12,.035)
-        pipe([(.5,.3,.45),(.84,.3,.62),(.84,.14,.62)],.034,'rust');vol(1.05,-.58,0,.6,.36,.24,'w',.86);mandoor(1.0,-.765,.02);win(1.2,-.765,.12,.14,.05,'f',2,.4);both(lambda s:horn(s*.44,-.5,.05,.85,s*.02,.12,.05))
-    [ball(x,y,.03,r,'cry',seg=6) for x,y,r in((-.5,-.72,.035),(-.56,-.66,.025),(.5,-.8,.03),(-.6,-.78,.03),(.55,-.7,.022))];[drum(-1.35+i*.08,-.72,.02,'rust' if g else 'b2') for i in range(3)];crate(-1.0,-.72,.02,.17,.13,.1,'b2');beacon(0,.55,.7,.16)
+        vol(-1.05,.42,0,.78,.98,.48,'w',.78);vol(-1.05,.48,.48,.5,.6,.34,'r',.6);teamroof(-1.05,.48,.82,.22,.26);stack(-1.34,.84,.0,.09,1.1,'w',True,True)
+        for x,y,h in((.88,.76,1.05),(1.24,.76,.9)):stack(x,y,.02,.14,h,'w',True,True)
+        for x in(.88,1.24):cyl(x,.3,.0,.17,.42,'z','Gr',26);ball(x,.3,.42,.17,'Gr',(1,1,.5),26,True);cyl(x,.3,.24,.174,.06,'z','team',26);horn(x,.11,.02,.55,0,.12,.035)
+        pipe([(.5,.72,.4),(.88,.7,.6),(.88,.3,.6)],.034,'rust');vol(1.08,-.58,0,.58,.36,.24,'w',.86);mandoor(1.03,-.765,.02);win(1.23,-.765,.12,.14,.05,'f',2,.4)
+    # Portalkran: linke Stütze steht hinter dem Sammler, alles übrige liegt im Bild davor
+    both(lambda s:tube([(-.52,ye+s*.17,.14),(-.52,ye+s*.1,zb)],.028,'crane' if not g else 'rust',1));box(-.52,ye,.55,.05,.3,.035,'gun',.004)
+    [ball(x,y,.03,r,'cry',seg=6) for x,y,r in((-.62,-.66,.03),(-.95,-.66,.025),(-.7,-.7,.022),(-.45,-.92,.02))];[drum(-1.38+i*.08,-.78,.02,'rust' if g else 'b2') for i in range(3)];crate(-1.15,-.8,.02,.17,.13,.1,'b2')
+    def kran(k):
+        t=(k-1)/24 if k else 0;e=lambda a,b:ease(t,a,b);x=xh+(0-xh)*(e(0,.2)-e(.58,.78));zt=.6;z=zt+.12-(zt+.12-.56)*(e(.2,.34)-e(.44,.58))-.1*(e(.78,.86)-e(.94,1));o=1 if not k else 1-e(.34,.44)+e(.84,.92);voll=.4<t<.88
+        c='crane' if not g else 'rust'
+        box(.5,-.12,0,.08,1.4,.11,'conc2',.012);box(.5,-.84,.02,.086,.05,.1,'haz',0);[box(.5,-.6+i*.3,.11,.03,.03,.05,'lit',0) for i in range(5)]
+        both(lambda s:tube([(.52,ye+s*.17,.1),(.52,ye+s*.1,zb)],.028,c,1));box(.52,ye,.55,.05,.3,.035,'gun',.004)
+        both(lambda s:(box(-.24,ye+s*.1,zb,1.66,.035,.07,c,.005),box(-.24,ye+s*.1,zb+.07,1.66,.05,.01,'gun',.002)));[box(q,ye,zb+.01,.04,.24,.05,'gun',.004) for q in(-1.06,.58)];box(.58,ye,zb+.08,.05,.05,.05,'amb',0)
+        greifer(x,ye,z,zb-.03,o,voll)
+        if .86<t<.98:splitter(xh,ye,.52-(t-.86)*1.0,9,.08,.08,k)
+        for i in range(7):
+            q=((i+(k/24. if k else 0)*3)/7)%1;yy=ye-.05+q*.6;splitter(-1.12,yy,.4+(yy-ye+.07)*.62,4,.05,.06,i+2 if not k else 9)
+    A.append((25,kran))
 @bau(2,2)
 def bar(T,A):
     apron(2,2);g=G()
